@@ -1110,6 +1110,59 @@
 }
 
 /* ======================================================================
+   Meet the author, pp. 81–83 (.ow-big): bigger type, and the clue table of p. 81
+   with only three columns: the clue, the inference, the check (yes ✓ / no ✗)
+   ====================================================================== */
+.ow-big .lt-pill { font-size: 1.35cqw; }
+.ow-big .lt-pill b { font-size: 1.9cqw; }
+.ow-big .hint-line { font-size: 1.35cqw; }
+.ow-big .pd-intro { font-size: 1.75cqw; line-height: 1.4; }
+
+.ow-clues3 .ow-clue-head, .ow-clues3 li { grid-template-columns: 3cqw 23cqw 1fr 7.6cqw; column-gap: 1.2cqw; }
+.ow-clues3 .ow-clue-head { padding-bottom: .6cqw; border-bottom-width: .2cqw; font-size: 1.3cqw; letter-spacing: .1em; }
+.ow-clues3 .ow-clue-head > span:nth-child(n+2) { padding: .5cqw .8cqw .4cqw; border-radius: .6cqw .6cqw 0 0; background: rgba(255,155,133,.22); }
+.ow-clues3 .ow-clue-head > span:last-child { text-align: center; padding-left: 0; padding-right: 0; }
+.ow-clues3 .ow-clue-head small { margin-top: .35cqw; font-size: 1.2cqw; color: #6f6458; }
+.ow-clues3 li { height: 5.6cqw; border-bottom: .12cqw solid var(--ow-line); }
+.ow-clues3 li > b { margin-top: .7cqw; font-size: 1.7cqw; }
+.ow-clues3 textarea.fill {
+  height: 5.4cqw; font-size: 1.7cqw; line-height: 2.7cqw;
+  background: repeating-linear-gradient(transparent 0 calc(2.7cqw - .12cqw), var(--ow-line) calc(2.7cqw - .12cqw) 2.7cqw);
+}
+.ow-clues3 li > textarea + textarea { border-left: .12cqw dashed var(--ow-line); padding-left: 1cqw; }
+.ow-clues3 li .pd-mark { width: 4cqw; height: 4cqw; border-width: .16cqw; }
+.ow-clues3 li.model { height: 6cqw; }
+.ow-clues3 li.model > span { font-size: 1.5cqw; color: #4a433c; }
+.ow-clues3 li.area { height: 2.6cqw; }
+.ow-clues3 li.area::before { height: 2.4cqw; top: .1cqw; width: 30cqw; }
+.ow-clues3 li.area span { font-size: 1.7cqw; }
+.ow-clues3 li.area small { font-size: 1.25cqw; color: #5f5549; }
+
+/* p. 82: the steps a little bigger */
+.ow-big .ow-steps p { font-size: 1.25cqw; }
+.ow-big .ow-steps h3 { font-size: 2.1cqw; }
+.ow-big .ow-sure span { font-size: 1.4cqw; padding: .7cqw 1cqw; }
+.ow-big .ow-yn { font-size: 1.55cqw; }
+.ow-big .ow-yn h3 { font-size: 1.7cqw; }
+.ow-big .ow-yn p { height: 4cqw; grid-template-columns: 34cqw 28cqw 1fr; }
+.ow-big .ow-yn i { font-size: 1.5cqw; }
+.ow-big .ow-yn span { font-size: 1.35cqw; }
+.ow-big .ow-mistakes { font-size: 1.3cqw; }
+.ow-big .ow-chain { font-size: 1.55cqw; }
+.ow-big .ow-topics span { font-size: 1.4cqw; }
+
+/* p. 83: questions and team, bigger */
+.ow-big .al-fill { font-size: 1.7cqw; }
+.ow-big .ow-yn-head { font-size: 1.1cqw; }
+.ow-big .ow-qs .ink { font-size: 2.1cqw; }
+.ow-team { z-index: 2; display: grid; grid-template-columns: repeat(5, 1fr); column-gap: 1.4cqw; }
+.ow-team label { display: flex; flex-direction: column; justify-content: flex-end; height: 5.4cqw; border-bottom: .13cqw solid var(--ow-line); }
+.ow-team label > span { font: 800 1.2cqw/1.1 'Nunito', sans-serif; color: var(--ow-ink); white-space: nowrap; }
+.ow-team label small { display: none; }
+.ow-team input.fill { height: 3cqw; font-size: 1.8cqw; }
+
+
+/* ======================================================================
    PRINTED BOOK: the black pages of 1984 turn white, so pupils can write on them
    (on the screen they stay black). Always, not only in the ink-saving print.
    ====================================================================== */
@@ -1142,3 +1195,34 @@
   .s84-chain label, .s84-fact { background: #fff !important; color: #17191a !important; box-shadow: inset 0 0 0 .16cqw #17191a; }
   .ow .s84-chain input.fill { color: #1d3a8a; border-bottom-color: #777; }
 }
+
+/* ---------- [scaf-ow-bring]: the oral test on his life (orwell-oral.js) ---------- */
+.ow-oral-open { display: flex; align-items: center; gap: 1.4cqw; margin-top: 2.4cqw; }
+.ow-oral-open button { padding: 1.2cqw 2.2cqw; border: 0; border-radius: 999px; background: #ee6054; color: #fff; font: 800 1.7cqw/1 'Nunito', sans-serif; cursor: pointer; }
+.ow-oral-open button:hover { background: #d94c41; }
+.ow-oral-open small { font: 400 1.3cqw/1.3 'Nunito', sans-serif; color: #5f5549; }
+.ow-oral .gq-box { max-width: 860px; }
+.ow-oral-name { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 14px; font-weight: 800; }
+.ow-oral-name input { width: 240px; padding: 8px 12px; border: 2px solid #e2d5bf; border-radius: 10px; font: 600 17px 'Nunito', sans-serif; }
+.ow-oral-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 8px 0; }
+.ow-oral-row b { width: 100px; text-align: right; margin-right: 6px; }
+.ow-oral-row small { color: #8a7f72; margin-left: 4px; }
+.ow-oral-n { min-width: 46px; padding: 8px 12px; border: 0; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 2px #e2d5bf; font: 800 16px 'Nunito', sans-serif; cursor: pointer; }
+.ow-oral-n.on { background: #ee6054; color: #fff; box-shadow: none; }
+.ow-oral-card { text-align: center; }
+.ow-oral-card.must { box-shadow: inset 0 6px 0 #ee6054; }
+.ow-oral-card.detail { box-shadow: inset 0 6px 0 #9a8550; }
+.ow-oral-clue { font-size: 64px; line-height: 1; margin: 6px 0 0; }
+.ow-oral-q { margin: 14px auto 18px; max-width: 680px; font: 400 34px/1.25 'Gloock', Georgia, serif; color: #2b2723; }
+.ow-oral-a { margin: 0 auto 16px; max-width: 680px; padding: 14px 18px; border-radius: 12px; background: #fff; box-shadow: inset 5px 0 0 #3aa04a; text-align: left; font: 400 20px/1.45 'Nunito', sans-serif; }
+.ow-oral-a b { color: #1f6b2c; }
+.ow-oral-a i { color: #6f6458; }
+.ow-oral-marks { display: flex; justify-content: center; gap: 10px; margin: 6px 0 14px; }
+.ow-oral-marks button { width: 58px; height: 58px; border: 0; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px #e2d5bf; font: 800 26px 'Nunito', sans-serif; cursor: pointer; }
+.ow-oral-marks button[data-m="✓"].on { background: #3aa04a; color: #fff; box-shadow: none; }
+.ow-oral-marks button[data-m="½"].on { background: #f9b11a; color: #fff; box-shadow: none; }
+.ow-oral-marks button[data-m="✗"].on { background: #d8473a; color: #fff; box-shadow: none; }
+.ow-oral-sum ol { margin: 0 auto 14px; max-width: 640px; padding: 0; list-style: none; }
+.ow-oral-sum li { display: flex; gap: 12px; align-items: baseline; padding: 7px 4px; border-bottom: 1px solid #e2d5bf; font-size: 17px; }
+.ow-oral-sum li i { flex: 0 0 26px; font-style: normal; font-weight: 800; text-align: center; }
+.ow-oral-sum li.detail { color: #6f6458; }

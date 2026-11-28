@@ -324,6 +324,10 @@ textarea.fill.dt-ta.sm { min-height: 10cqw; font-size: 1.8cqw; }
 .dt-hang-line { z-index: 2; width: .25cqw; background: var(--dt-a); }
 .dt-fr.pill { border-radius: 50cqw; }
 .dt-fr.pill::before { border-radius: 50cqw; }
+.dt-fr.bare::before { display: none; }
+/* Brandon pops out of the top and sides of the capsule, but its round bottom cuts him (centre of the curve: 80cqw 27cqw) */
+.dt-brandon.abs { z-index: 4; left: 64cqw; top: 0; width: 32cqw; height: 37.55cqw; pointer-events: none; clip-path: polygon(0 0, 32cqw 0, 32cqw 27cqw, 26.55cqw 27cqw, 26.39cqw 28.83cqw, 25.91cqw 30.61cqw, 25.14cqw 32.27cqw, 24.08cqw 33.78cqw, 22.78cqw 35.08cqw, 21.28cqw 36.14cqw, 19.61cqw 36.91cqw, 17.83cqw 37.39cqw, 16cqw 37.55cqw, 14.17cqw 37.39cqw, 12.39cqw 36.91cqw, 10.73cqw 36.14cqw, 9.22cqw 35.08cqw, 7.92cqw 33.78cqw, 6.86cqw 32.27cqw, 6.09cqw 30.61cqw, 5.61cqw 28.83cqw, 5.45cqw 27cqw, 0 27cqw); }
+.dt-brandon img { position: absolute; left: 4.3cqw; top: 8.6cqw; width: 23.4cqw; height: auto; }
 .dt-kick.sl[style*="text-align:right"]::before { content: none; }
 .dt-h em.fx { background: none; color: var(--dt-c); }
 
