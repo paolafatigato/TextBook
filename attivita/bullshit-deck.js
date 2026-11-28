@@ -87,7 +87,7 @@
     if (!deck().length) { alert('The deck is empty: choose some cards first.'); return; }
     const w = window.open('', '_blank');
     if (!w) { alert('Allow pop-ups for this site to print the cards.'); return; }
-    const css = ['poker-deck.css', 'bullshit-deck.css'].map(f => `<link rel="stylesheet" href="${new URL(f, location.href).href}">`).join('');
+    const css = ['attivita/poker-deck.css', 'attivita/bullshit-deck.css'].map(f => `<link rel="stylesheet" href="${new URL(f, location.href).href}">`).join('');
     const sheets = sheetCount() * (st.backs ? 2 : 1);
     w.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Bullshit cards</title>
       <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

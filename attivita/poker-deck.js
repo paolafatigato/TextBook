@@ -80,7 +80,7 @@
     if (!deck().length) { alert('The deck is empty: put some cards back first.'); return; }
     const w = window.open('', '_blank');
     if (!w) { alert('Allow pop-ups for this site to print the cards.'); return; }
-    const css = new URL('poker-deck.css', location.href).href;
+    const css = new URL('attivita/poker-deck.css', location.href).href;
     const sheets = sheetCount() * (st.backs ? 2 : 1);
     w.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Grammar Poker cards</title>
       <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
