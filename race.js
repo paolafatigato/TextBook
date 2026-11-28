@@ -276,6 +276,7 @@
     area.querySelector('#rcJoin').disabled = true; msg.textContent = 'Joining…';
     try {
       const d = await raceApi().open(c);
+      if (d.rc.kind) throw Object.assign(new Error('notfound'), { code: 'notfound' });   // the code of another game (Fashion Crew)
       let saved = null;
       try { saved = JSON.parse(store.get('me')); } catch { /* none */ }
       const back = saved && saved.code === c && saved.rid === d.rc.rid && saved.me;      // the same child, after the page was reloaded

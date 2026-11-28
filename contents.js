@@ -8,6 +8,7 @@
 // follow (optional): 'deer-home' puts the deer that follows the mouse (home-deer.js) in the circle instead of an image.
 // zoom (optional) enlarges the drawing inside its circle, e.g. 1.5.
 // dy (optional) moves the drawing down by that % of the circle (negative = up).
+// ink (optional): for a pale `color`, the dark color of the text on it and of the page numbers.
 // linkColors (optional): spread name → the color of its link.
 //
 // Topics: each item of `pages` is
@@ -20,7 +21,7 @@ const CONTENTS = {
     {
       title: '1st year · Prima media',
       chapters: [
-        { title: 'Getting to know each other', start: 'gk-guess', color: '#f05f4b', image: 'img/ms-fatigato.png' },
+        { title: 'Getting to know each other', start: 'gk-guess', color: 'var(--pal-lemon)', ink: 'var(--navy)', image: 'img/ms-fatigato.png' },
         { title: 'Classroom Bank', start: 'bank-intro', color: '#8e2de2', image: 'img/bank-bird.png' },
         { title: 'Pronouns & To Be', start: 'tobe-intro', color: '#0b4e87', image: 'img/tobe-p18.png' },
         { title: 'Literature: Greek mythology', start: 'greek-gods', color: '#fe7366', image: 'img/hades-p34.png' },

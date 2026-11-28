@@ -1872,6 +1872,10 @@ body.at-home .side, body.at-home .goto span, body.at-home #printBtn { display: n
 .chapter-more[open] summary { margin-bottom: 0; }
 .chapter-more[open] summary::after { content: ' ▴'; }
 .chapter-more summary:hover { background: #f6f1fb; }
+/* a chapter with a pale color (`ink` in contents.js): dark text, the color stays behind it */
+.chapter.pale .chapter-cover, .chapter.pale .chapter-links a b, .chapter.pale .chapter-more summary { color: var(--ink-c); }
+.chapter.pale .chapter-pages { background: rgba(31,42,107,.1); }
+.chapter.pale .chapter-links a b { background: linear-gradient(transparent 55%, var(--c) 55%); }
 
 .home-search { margin: 22px 0 14px; }
 .home-search input {
@@ -1983,8 +1987,9 @@ body.print-job .print-pad { display: block; width: 100%; aspect-ratio: var(--pag
   body.print-job .page.print-on, body.print-job .print-pad { break-after: page; }
   body.print-job .page.print-on.print-last, body.print-job .print-pad.print-last { break-after: auto; }
   .print-panel { display: none !important; }
-  body.eco-print .page-bg, body.eco-print .art:not(.art-top) { display: none !important; }
-  body.eco-print .page *:not(img):not(svg):not(svg *) {
+  body.eco-print .page-bg, body.eco-print .art:not(.art-top):not(.art-board) { display: none !important; }
+  /* .eco-colour keeps its own colours (small coloured decorations); .eco-own draws its own save-ink outlines */
+  body.eco-print .page *:not(img):not(svg):not(svg *):not(:where(.eco-colour)) {
     background: none !important; color: #000 !important; text-shadow: none !important; box-shadow: none !important;
   }
   /* the page itself is white paper; very light ::before/::after get the classes from script.js */
@@ -4508,6 +4513,7 @@ body.toc-open .toc { display: block; }
 .toc-ch a:hover { background: color-mix(in srgb, var(--c) 10%, #fff); color: #2f2a36; }
 .toc-ch a.here { background: var(--c); color: #fff; box-shadow: 0 3px 10px color-mix(in srgb, var(--c) 35%, transparent); }
 .toc-ch a.here b { color: #fff; }
+.toc-ch.pale a b, .toc-ch.pale a.here, .toc-ch.pale a.here b { color: var(--ink-c); }
 /* scaffolding: the number (or range of numbers) takes a bit more room */
 .toc-ch li.scaffold-link b { min-width: 74px; }
 .toc-ch a.off:not(.here) { opacity: .5; } /* hidden from students (the teacher sees it lighter) */

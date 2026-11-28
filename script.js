@@ -1684,7 +1684,7 @@ else {
       if (!page.getClientRects().length) continue; // not printed
       const pr = page.getBoundingClientRect();
       for (const el of page.querySelectorAll('*')) {
-        if (!(el instanceof SVGElement) && !(el instanceof HTMLImageElement) && !el.closest('.art, .page-bg')) {
+        if (!(el instanceof SVGElement) && !(el instanceof HTMLImageElement) && !el.closest('.art, .page-bg, .eco-own')) {
           const cs = getComputedStyle(el);
           if (cs.display === 'none' || cs.visibility === 'hidden') continue;
           const r = el.getBoundingClientRect();
@@ -1715,7 +1715,20 @@ else {
           if (box) changes.push([el, 'box-shadow', `inset 0 0 0 max(1px, .12cqw) ${GREY}`]);
         }
         if (el instanceof SVGElement) {
-          if (el instanceof SVGSVGElement || el instanceof SVGTextContentElement || el.closest('.art-top')) continue;
+          if (el instanceof SVGSVGElement || el.closest('.art-top')) continue;
+          // game boards: every square white with a border of its own colour (a pale colour a bit stronger),
+          // white writing on a dark square becomes dark
+          if (el.closest('.art-board')) {
+            const fill = getComputedStyle(el).fill, m = fill.match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/);
+            const set = (p, v) => { const old = el.style.getPropertyValue(p); undo.push(() => el.style.setProperty(p, old)); el.style.setProperty(p, v); };
+            if (el instanceof SVGTextContentElement) { if (m && Math.min(m[1], m[2], m[3]) > 240) set('fill', '#333'); continue; }
+            if (!m || el.closest('svg svg') || Math.min(m[1], m[2], m[3]) > 250) continue;
+            const c = m.slice(1).map(Number), pale = Math.min(...c) >= 200;
+            set('stroke', pale ? `rgb(${c.map(v => Math.max(0, Math.round(v - (255 - v) * 1.5))).join(',')})` : fill);
+            set('stroke-width', '3'); set('fill', '#fff');
+            continue;
+          }
+          if (el instanceof SVGTextContentElement) continue;
           if (veryLight(getComputedStyle(el).fill)) { const old = el.style.fill; undo.push(() => { el.style.fill = old; }); el.style.fill = '#fff'; }
           continue;
         }
@@ -1868,7 +1881,7 @@ const scaffoldName = (s, ch) => {
 };
 
 // the number of a scaffolding spread has the color of the chapter it belongs to in the book
-const scaffoldColor = s => { const c = chapterOf.get(s)?.color; return c ? ` style="color:${esc(c)}"` : ''; };
+const scaffoldColor = s => { const ch = chapterOf.get(s); const c = ch?.ink || ch?.color; return c ? ` style="color:${esc(c)}"` : ''; };
 
 function chapterCard(ch) {
   const color = esc(ch.color || '#f05f4b');
@@ -1890,7 +1903,7 @@ function chapterCard(ch) {
   });
   const off = !ch.teacher && !inside.some(isVisible);
   return `
-    <article class="chapter${off ? ' off' : ''}${ch.gradient ? ' grad' : ''}" data-ch="${esc(ch.title)}" style="--c:${color}">
+    <article class="chapter${off ? ' off' : ''}${ch.gradient ? ' grad' : ''}${ch.ink ? ' pale' : ''}" data-ch="${esc(ch.title)}" style="--c:${color}${ch.ink ? `;--ink-c:${esc(ch.ink)}` : ''}">
       <a class="chapter-cover" href="${hrefOf(inside[0])}">
         ${pic}
         <span class="chapter-pages">${ch.collect ? 'inside the chapters' : range(pagesOf(ch.items[0])[0], pagesOf(ch.items.at(-1))[1])}</span>
@@ -1999,7 +2012,7 @@ function renderToc() {
         const [a] = pagesOf(inside[0]);
         const [, b] = pagesOf(inside.at(-1));
         return `
-        <details class="toc-ch" data-ch="${esc(ch.title)}" style="--c:${esc(ch.color || '#f05f4b')}"${tocChaptersOpen.has(ch.title) ? ' open' : ''}>
+        <details class="toc-ch${ch.ink ? ' pale' : ''}" data-ch="${esc(ch.title)}" style="--c:${esc(ch.color || '#f05f4b')}${ch.ink ? `;--ink-c:${esc(ch.ink)}` : ''}"${tocChaptersOpen.has(ch.title) ? ' open' : ''}>
           <summary><i class="toc-dot"></i><span>${esc(ch.title)}</span><small>${ch.collect ? inside.length : `${sh(a)}–${sh(b)}`}</small></summary>
           <ul>${tocEntries(inside).map(entry => {
             if (Array.isArray(entry)) return tocGroup(entry, ch);
@@ -2160,7 +2173,7 @@ function renderTopics() {
     });
   }
   const chapterCards = (found, icon) => [...found].map(([ch, links]) => `
-    <article class="topic" style="--c:${esc(ch?.color || '#7b3fc4')}">
+    <article class="topic" style="--c:${esc(ch?.ink || ch?.color || '#7b3fc4')}">
       <h3>${icon} ${esc(ch?.title || 'Other pages')}</h3>
       <div class="topic-pages">${links.join('')}</div>
     </article>`);

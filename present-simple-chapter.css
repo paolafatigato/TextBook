@@ -244,6 +244,20 @@
 .cg-die.three i { width: 1.2cqw; height: 1.2cqw; background: #c9de3c; }
 .cg-die.three i:nth-child(1) { left: .9cqw; top: .9cqw; } .cg-die.three i:nth-child(2) { left: 2.4cqw; top: 2.4cqw; right: auto; background: #8e2de2; } .cg-die.three i:nth-child(3) { right: .9cqw; bottom: .9cqw; left: auto; top: auto; }
 @media print { .cg-die, .cg-deco, .cg-bubble, .cg-star, .cg-tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+/* save ink: the same page, only coloured outlines instead of coloured backgrounds */
+@media print {
+  body.eco-print .page .cg-bubble { border: .3cqw solid #c97df6; border-top-color: #c97df6; color: #3a2a4d !important; }
+  body.eco-print .page .cg-bubble.lime { border-color: #c9de3c; }
+  body.eco-print .page .cg-bubble.coral { border-color: #fa6e5f; }
+  body.eco-print .page .cg-bubble::after { bottom: -1.5cqw; }
+  body.eco-print .page .cg-tag { border: .3cqw solid #8e2de2; color: #8e2de2 !important; }
+  body.eco-print .page .cg-die { box-shadow: inset 0 0 0 .3cqw #8e2de2 !important; }
+  body.eco-print .page .cg-die.three { box-shadow: inset 0 0 0 .3cqw #c9de3c !important; }
+  body.eco-print .page .cg-die i { background: #8e2de2 !important; }
+  body.eco-print .page .cg-die i:nth-child(3) { background: #fa6e5f !important; }
+  body.eco-print .page .cg-die.three i { background: #c9de3c !important; }
+  body.eco-print .page .cg-die.three i:nth-child(2) { background: #8e2de2 !important; }
+}
 
 /* perfect day: four question cards in a row + hourly timeline */
 .psx-chips.four { grid-template-columns: repeat(4, 1fr); }

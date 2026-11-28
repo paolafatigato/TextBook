@@ -73,6 +73,19 @@ function clArtFallback(img) {
   });
   rows.forEach(tr => tr.addEventListener('input', paintRows));
 
+  // [clothes-pc-story:R]: the arrows slide the strip of models, five at a time (the printed page has only the first five)
+  document.querySelectorAll('.cl-md-strip').forEach(strip => {
+    const row = strip.querySelector('.cl-md-row'), prev = strip.querySelector('.prev'), next = strip.querySelector('.next');
+    const paint = () => {
+      prev.disabled = row.scrollLeft < 2;
+      next.disabled = row.clientWidth > 0 && row.scrollLeft > row.scrollWidth - row.clientWidth - 2;
+    };
+    const go = way => row.scrollBy({ left: way * (row.clientWidth + parseFloat(getComputedStyle(row).columnGap || 0)), behavior: 'smooth' });
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    row.addEventListener('scroll', paint);
+  });
+
   // [clothes-pc-story:R]: tap a model to see the photo big (the details are small), tap again to close
   document.querySelectorAll('.cl-md-pic').forEach(btn => btn.addEventListener('click', () => {
     const big = document.createElement('button');
