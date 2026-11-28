@@ -2,6 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- a game opened from the games page (?sheet= or #play=): a "loading" screen covers the book from the first
+       moment; sheet.js / play-link.js take it away when the game is ready -->
+  <style>
+    html.solo-wait { background: #2c2140; }
+    html.solo-wait body { visibility: hidden; }
+    html.solo-wait::after { content: "Loading the game…"; position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font: 800 22px 'Nunito', sans-serif; }
+  </style>
+  <script>
+    if (new URLSearchParams(location.search).has('sheet') || location.hash.startsWith('#play=')) {
+      document.documentElement.classList.add('solo-wait');
+      setTimeout(() => document.documentElement.classList.remove('solo-wait'), 20000); // never stuck on this screen
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>English Textbook for Middle School: ESL Activities &amp; Games</title>
   <meta name="description" content="Ms. Fatigato’s interactive English textbook for middle school ESL students: grammar, vocabulary, reading, speaking activities and online games.">
@@ -65,6 +78,7 @@
   <link rel="stylesheet" href="alice-chapter.css">
   <link rel="stylesheet" href="rj-challenge.css">
   <link rel="stylesheet" href="clothes-chapter.css">
+  <link rel="stylesheet" href="game-app.css">
 </head>
 <body>
   <nav class="toolbar">
@@ -25094,6 +25108,7 @@
   <script src="assign-pages.js"></script>
   <script src="pages.js"></script>
   <script src="contents.js"></script>
+  <script src="page-turn.js"></script>
   <script src="script.js"></script>
   <script src="rhyme-machine.js"></script>
   <script src="rj-games.js"></script>

@@ -1,0 +1,40 @@
+/* The word wheel and the word matrix played on screen (word-play.js). On paper: only the sheets. */
+#game { display: none; }
+@media screen {
+  body { min-height: 100vh; margin: 0; background: #2c2140 radial-gradient(circle at 50% 0, #503873, #2c2140 70%) fixed; font-family: 'Nunito', sans-serif; }
+  .sheet { display: none; }
+  #game { display: block; padding: 0 12px 32px; }
+  .bar { justify-content: space-between; padding: 12px 20px; font: 800 15px 'Nunito', sans-serif; }
+  .bar strong { font-size: 20px; color: #dda0ff; }
+  .bar a, .bar button { padding: 8px 16px; border: 2px solid #c97ff7; border-radius: 999px; color: #fff; text-decoration: none; }
+  .bar button { background: #c97ff7; color: #232323; font: inherit; }
+  .wp-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 18px 0; }
+  .wp-tabs button { padding: 9px 18px; border: 2px solid #c97ff7; border-radius: 999px; background: transparent; color: #fff; font: 800 15px 'Nunito', sans-serif; cursor: pointer; }
+  .wp-tabs button[aria-pressed="true"] { background: #c97ff7; color: #232323; }
+  .wp-card { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; align-items: flex-start; width: min(1100px, 100%); margin: 0 auto; padding: 28px 20px; box-sizing: border-box; border-radius: 22px; background: #fff; color: #232323; box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+  .wp-board { flex: 1 1 480px; min-width: 0; }
+  .wp-side { flex: 1 1 320px; }
+
+  .wp-wheel { position: relative; flex: 0 1 460px; width: min(460px, 100%); aspect-ratio: 1; border: 3px solid #232323; border-radius: 50%; }
+  .wp-wheel button { position: absolute; transform: translate(-50%, -50%); width: 15%; aspect-ratio: 1; border: 3px solid #232323; border-radius: 50%; background: #fff; color: #232323; font: 800 clamp(20px, 5vw, 34px)/1 'Nunito', sans-serif; cursor: pointer; }
+  .wp-wheel button.mid { width: 24%; background: #c97ff7; font-size: clamp(28px, 7vw, 48px); }
+  .wp-wheel button.used { background: #232323; color: #fff; }
+
+  .wp-matrix .tg-mx { min-height: 380px; }
+  .wp-matrix [role="button"] { cursor: pointer; padding: 1px 6px; border-radius: 8px; }
+  .wp-matrix [role="button"]:hover, .wp-matrix [role="button"]:focus-visible { background: #ecd2fd; }
+
+  .wp-how { margin: 0 0 16px; line-height: 1.5; }
+  .wp-form { display: flex; gap: 10px; }
+  .wp-form input { flex: 1; min-width: 0; padding: 10px 14px; border: 2px solid #232323; border-radius: 12px; font: 800 22px 'Nunito', sans-serif; }
+  .wp-form button, .wp-tools button { padding: 10px 18px; border: 2px solid #232323; border-radius: 999px; background: #dfec72; color: #232323; font: 800 15px 'Nunito', sans-serif; cursor: pointer; }
+  .wp-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .wp-tools button { background: #fff; font-size: 14px; padding: 7px 14px; }
+  .wp-msg { min-height: 1.5em; margin: 14px 0 0; font-weight: 800; }
+  .wp-msg.ok { color: #2e7d32; }
+  .wp-msg.no { color: #c62828; }
+  .wp-count { margin: 6px 0 10px; font-weight: 800; color: #67288a; }
+  .wp-found { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .wp-found li { padding: 4px 12px; border-radius: 14px; background: #ecd2fd; font-size: 15px; }
+  .wp-found li.missed { background: #eee; color: #666; }
+}

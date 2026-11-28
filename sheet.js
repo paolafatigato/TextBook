@@ -66,15 +66,19 @@
     input.remove();
   });
 
-  // the dress-up game: only the game, without "Describe your model"
+  // the dress-up game: only the game, without "Describe your model"; how to play goes under the model
   const dressWords = page => {
-    page.querySelector('.cl-lines')?.remove();
     page.querySelector('.du-start')?.remove();
     [...page.querySelectorAll('.cl-pill')].slice(1).forEach(e => e.remove());
-    page.append(el('div', 'abs gs-mid', `<h2 class="gs-h2">How to play</h2><ol class="gs-ol">
+    page.querySelector('.cl-lines')?.remove();
+  };
+  const dressModel = page => {
+    dressWords(page);
+    [...page.querySelectorAll('.hint-line')].slice(1).forEach(e => e.remove());
+    page.append(el('div', 'abs gs-mid', `<ol class="gs-ol">
       <li>Write the word under a picture to unlock the clothes.</li>
       <li>Drag them onto the model.</li>
-      <li>Say what your model is wearing: <b>My model is wearing…</b></li></ol>`, at(12, 99, 76)));
+      <li>Say what your model is wearing: <b>My model is wearing…</b></li></ol>`, at(9, 121, 82)));
   };
   // the paper clothes: a title and instructions above the drawings (the drawings are only made a bit smaller)
   const paperClothes = page => {
@@ -87,17 +91,34 @@
     );
   };
 
+  // the house game: the unlocking page and the house, without "Which room is it?"
+  const houseRight = page => {
+    const pill = [...page.querySelectorAll('.hmc-pill')][1];
+    pill?.remove();
+    page.querySelectorAll('.check, #hm-rooms').forEach(e => e.remove());
+    page.append(el('div', 'abs gs-mid', `<h2 class="gs-h2">How to play</h2><ol class="gs-ol">
+      <li>Write the word on the left to unlock the object.</li>
+      <li>Drag it into the house.</li>
+      <li>Say where it is: <b>There is a sofa in the living room.</b></li></ol>`, at(10, 103, 80)));
+  };
+  const clothesClues = page => {
+    const hint = page.querySelector('.cw-dig');
+    if (hint) hint.textContent = 'Click a picture to see the word.';
+  };
+
   // pages: [spread, or "spread:L" / "spread:R", what to do with the page]
   const SHEETS = {
     'mazes': { title: 'Mazes', pages: [['own-mistakes:R', maze]] },
     'murdoku': { title: 'Murdoku', pages: [['mk-intro:L'], ['mk-intro:R', oneMoreClue], ['mk-party:L', oneMoreClue], ['mk-party:R'], ['mk-create:R']] },
-    'crosswords': { title: 'Crosswords', pages: [['clothes-wearing:R'], ['emo-puzzle:L', emotionsCrossword]] },
+    'crosswords': { title: 'Crosswords', pages: [['clothes-wearing:R', clothesClues], ['emo-puzzle:L', emotionsCrossword]] },
     'word-searches': { title: 'Word searches', pages: [['jobs-vocab:R', jobSearch], ['wh-final:L']] },
     'routine-race': { title: 'Daily routine race', pages: [['ps-clil-race'], ['print-ps-clil-cards']] },
     'fashion-board': { title: 'Fashion board game', pages: [['clothes-pc-practice:L', fashionLeft], ['clothes-pc-practice:R', fashionRight], ['scaf-clothes-board-cards']] },
     'bingo': { title: 'Bingo', pages: [...each('bingo-class', 10), ...each('bingo-holiday', 6)].map(id => [id]) },
-    'dress-up': { title: 'Dress the model', pages: [['clothes-dress:L', dressWords], ['clothes-dress:R'], ['clothes-dress2:L', dressWords], ['clothes-dress2:R']] },
+    'house': { title: 'Decorate the house', pages: [['home-vocab:L'], ['home-vocab:R', houseRight]] },
+    'dress-up': { title: 'Dress the model', pages: [['clothes-dress:L', dressWords], ['clothes-dress:R', dressModel], ['clothes-dress2:L', dressWords], ['clothes-dress2:R', dressModel]] },
     'paper-clothes': { title: 'Paper clothes: dress the model', pages: [['print-clothes-paper', paperClothes]] },
+    'emotion-ttt': { title: 'Emotion Tic-Tac-Toe', pages: [['emo-ttt']] },
     'spoons': { title: 'Spoons', pages: each('spoons', 2).map(id => [id]) },
     'bullshit': { title: 'Bullshit cards', pages: each('bsdeck', 3).map(id => [id]) },
     'poker-deck': { title: 'Grammar Poker deck', pages: each('pokerdeck', 3).map(id => [id]) },
@@ -123,7 +144,7 @@
   document.title = `${sheet ? sheet.title : 'Game not found'} · Printable game | English Textbook`;
 
   // back to the part of the games page the sheet comes from
-  const home = key === 'dress-up' ? 'digital'
+  const home = key === 'emotion-ttt' ? 'versus' : key === 'dress-up' || key === 'house' ? 'digital'
     : ['mazes', 'murdoku', 'crosswords', 'word-searches', 'paper-clothes'].includes(key) ? 'printable' : 'teacher-printable';
   const bar = document.createElement('nav');
   bar.className = 'sheet-bar';
@@ -141,21 +162,47 @@
   });
   document.body.prepend(bar);
 
-  // the dress-up game is played on screen: the two pages side by side, one day at a time
-  // (no "Print" in the bar: the page has "Print my model")
-  if (key === 'dress-up') {
-    document.body.classList.add('game-play');
-    bar.querySelector('button')?.remove();
-    const days = [['clothes-dress', 'A casual day'], ['clothes-dress2', 'A fancy party']];
-    const tabs = el('div', 'sheet-tabs', days.map(([, name]) => `<button type="button">${name}</button>`).join(''));
+  // The games that are played on screen look like online games (game-app.css), not like pages: one level
+  // at a time, with tabs and "Start again". On paper they stay the same sheets: "Print" prints them all.
+  // levels: [name of the tab, spread or "spread:L" / "spread:R"]
+  const APPS = {
+    'mazes': [['Possessive maze', 'own-mistakes:R']],
+    'murdoku': [['Case 1 ★', 'mk-intro:L'], ['Case 2 ★★', 'mk-intro:R'], ['Case 3 ★★', 'mk-party:L'], ['Case 4 ★★★', 'mk-party:R'], ['Create your own', 'mk-create:R']],
+    'crosswords': [['Clothes', 'clothes-wearing:R'], ['Coping words', 'emo-puzzle:L']],
+    'word-searches': [['Jobs', 'jobs-vocab:R'], ['Witch hunt', 'wh-final:L']],
+    'dress-up': [['A casual day', 'clothes-dress'], ['A fancy party', 'clothes-dress2']],
+    'house': [['Decorate the house', 'home-vocab']],
+    'emotion-ttt': [['Two boards', 'emo-ttt']],
+  };
+  const levels = shown.length && APPS[key];
+  if (levels) {
+    document.body.classList.add('game-app', `app-${key}`);
+    document.title = `${sheet.title} · Online game | English Textbook`;
+    bar.setAttribute('aria-label', 'Game');
+    // "Print my model" is inside the dress-up game; the house is only played on screen
+    if (key === 'dress-up' || key === 'house') bar.querySelector('button')?.remove();
+    const again = el('button', 'app-again', '↺ Start again');
+    again.type = 'button';
+    // nothing is saved on these pages: a reload starts every level again
+    again.addEventListener('click', () => { if (confirm('Start again? Your answers in this game will be lost.')) location.reload(); });
+    bar.querySelector('.sheet-actions').prepend(again);
+    const tabs = el('div', 'sheet-tabs', levels.map(([name]) => `<button type="button">${name}</button>`).join(''));
+    tabs.hidden = levels.length < 2;
     const choose = n => {
-      days.forEach(([id], i) => PAGES.spread(id)?.classList.toggle('sheet-on', i === n));
+      const [, ref] = levels[n];
+      const [id, side] = ref.split(':');
+      document.querySelectorAll('.page.app-on').forEach(p => p.classList.remove('app-on'));
+      const all = [...PAGES.spread(id).querySelectorAll(':scope > .page')];
+      (side ? [all[side === 'R' ? 1 : 0]] : all).forEach(p => p.classList.add('app-on'));
       [...tabs.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
-      bar.querySelector('[data-book]').href = `index.html#s=${days[n][0]}`;
+      bar.querySelector('[data-book]').href = `index.html#s=${ref}`;
+      history.replaceState(null, '', `#level-${n + 1}`);
+      window.dispatchEvent(new Event('resize')); // the games measure their boards
     };
     [...tabs.children].forEach((b, i) => b.addEventListener('click', () => choose(i)));
     bar.after(tabs);
-    choose(0);
+    const wanted = Number(location.hash.match(/^#level-(\d+)$/)?.[1]) - 1;
+    choose(levels[wanted] ? wanted : 0);
   }
 
   // after "load": the scripts of the games have drawn their boards and cards
@@ -172,5 +219,6 @@
       page.querySelectorAll('b, i.n').forEach(n => { if (/^\d+\.\d+$/.test(n.textContent.trim())) n.remove(); });
     });
     if (typeof redrawAllMatches === 'function') redrawAllMatches();
+    document.documentElement.classList.remove('solo-wait'); // the game is ready: show it
   }, 100));
 })();

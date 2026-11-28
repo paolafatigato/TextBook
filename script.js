@@ -306,7 +306,12 @@ async function route() {
 }
 window.addEventListener('hashchange', route);
 
-const step = dir => { const i = visibleFrom(current + dir, dir); if (i >= 0) show(i); };
+// (page-turn.js: the corner of the page folds over to the other side)
+const step = dir => {
+  if (visibleFrom(current + dir, dir) < 0) return;
+  // worked out again inside: the arrow may have been pressed twice before the page changed
+  turnPage(dir, spreads[current], () => { const i = visibleFrom(current + dir, dir); if (i >= 0) show(i); });
+};
 prevBtn.addEventListener('click', () => step(-1));
 nextBtn.addEventListener('click', () => step(1));
 document.getElementById('gotoForm').noValidate = true; // 1000+ is above the last page (max) but is allowed

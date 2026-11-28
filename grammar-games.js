@@ -263,7 +263,7 @@
   GAMES.speed = () => {
     setTitle('⚡ Speed Clicker');
     const subjects = shuffle(SUBJECTS);
-    let subIdx = 0, score = 0, attempts = 0, speed = 80, lives = 5, elapsed = 0; // starts slow: 80 px/s is the 1.0x of the counter
+    let subIdx = 0, score = 0, attempts = 0, speed = 50, lives = 5, elapsed = 0; // starts slow: 50 px/s is the 1.0x of the counter
     let raf = null, timer = null, active = false, bubbles = [];
     let curr = subjects[0];
     setLives(lives, 5);
@@ -303,8 +303,8 @@
         setScore(score);
         good();
         burstAt(el, PC[p]);
-        speed = Math.min(speed + (score <= 5 ? 4 : 8), 440); // the first five turns speed up gently
-        $('gqSpeedX').textContent = (speed / 80).toFixed(1);
+        speed = Math.min(speed + (score <= 5 ? 3 : 7), 440); // the first five turns speed up gently
+        $('gqSpeedX').textContent = (speed / 50).toFixed(1);
         curr = subjects[++subIdx % subjects.length];
         $('gqSpeedWord').textContent = `${curr.emoji} ${curr.word} → ?`;
         spawn();
@@ -779,6 +779,8 @@
       clearFalling();
       const w = arena.clientWidth || 360;
       const slot = Math.floor(w / ALL_ENDINGS.length);
+      // slow at first (about 45 px/s), the old pace after 20 words, then a little faster every word
+      const pace = 40 + Math.min(played, 20) * 2.6 + Math.max(0, played - 20) * 3;
       shuffle(ALL_ENDINGS).forEach((end, i) => {
         const el = document.createElement('div');
         el.className = 'gq-ending';
@@ -789,7 +791,7 @@
         el.style.top = '-76px';
         el.addEventListener('click', () => pick(end, el, q));
         arena.append(el);
-        falling.push({ el, y: -76, speed: 78 + Math.random() * 28 + qi * 5 + Math.max(0, played - 20) * 3 });
+        falling.push({ el, y: -76, speed: pace + Math.random() * 12 });
       });
       active = true;
       let last = performance.now();

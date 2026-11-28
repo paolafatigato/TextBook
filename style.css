@@ -130,6 +130,40 @@ body.at-home .goto select { display: none; }
   box-shadow: 0 10px 40px rgba(60,40,20,.18);
 }
 .spread.current { display: flex; }
+
+/* ---------- page turn (script.js, step) ---------- */
+/* page-turn.js cuts the pictures along the fold: the page is taken by its outer corner */
+:root.turn-next .spread.current > :nth-child(1 of .page),
+:root.turn-prev .spread.current > :nth-child(1 of .page) { view-transition-name: page-l; }
+:root.turn-next .spread.current > :nth-child(2 of .page),
+:root.turn-prev .spread.current > :nth-child(2 of .page) { view-transition-name: page-r; }
+.turn-shade { display: none; position: fixed; pointer-events: none; }
+.turn-shade i { position: absolute; inset: 0; clip-path: polygon(0 0, 0 0, 0 0); }
+:root:is(.turn-next, .turn-prev) .turn-shade { display: block; view-transition-name: page-shade; }
+/* no cross-fade: everything changes at once, only the turning page moves */
+:root:is(.turn-next, .turn-prev)::view-transition-group(*),
+:root:is(.turn-next, .turn-prev)::view-transition-old(*),
+:root:is(.turn-next, .turn-prev)::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+:root:is(.turn-next, .turn-prev)::view-transition-old(root) { display: none; }
+/* the toolbar and the arrows stay in front of the turning page */
+:root:is(.turn-next, .turn-prev) .toolbar { view-transition-name: toolbar; }
+:root:is(.turn-next, .turn-prev) #prevBtn { view-transition-name: arrow-prev; }
+:root:is(.turn-next, .turn-prev) #nextBtn { view-transition-name: arrow-next; }
+:root:is(.turn-next, .turn-prev)::view-transition-group(toolbar),
+:root:is(.turn-next, .turn-prev)::view-transition-group(arrow-prev),
+:root:is(.turn-next, .turn-prev)::view-transition-group(arrow-next) { z-index: 5; }
+:root:is(.turn-next, .turn-prev)::view-transition-old(toolbar),
+:root:is(.turn-next, .turn-prev)::view-transition-old(arrow-prev),
+:root:is(.turn-next, .turn-prev)::view-transition-old(arrow-next) { display: none; }
+/* forward: the back of the right page (the new left page) comes over; back: the other way round */
+:root.turn-next::view-transition-group(page-r) { z-index: 1; }
+:root.turn-next::view-transition-group(page-l) { z-index: 2; }
+:root.turn-prev::view-transition-group(page-l) { z-index: 1; }
+:root.turn-prev::view-transition-group(page-r) { z-index: 2; }
+:root:is(.turn-next, .turn-prev)::view-transition-group(page-shade) { z-index: 3; }
+:root.turn-next::view-transition-old(page-r), :root.turn-prev::view-transition-old(page-l) { z-index: 1; }
+:root.turn-next::view-transition-new(page-r), :root.turn-prev::view-transition-new(page-l) { z-index: 0; }
+:root.turn-next::view-transition-new(page-l), :root.turn-prev::view-transition-new(page-r) { z-index: 1; transform-origin: 0 0; }
 .page {
   position: relative;
   flex: 1 1 50%;
@@ -5526,11 +5560,3 @@ body.game-sheet .mz-cell { font-size: 1.35cqw; }
 .home-h2 a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
 .home-h2 a span { padding: 4px 14px; border-radius: 999px; background: #c97ff7; color: #232323; font: 800 14px 'Nunito', sans-serif; }
 .home-h2 a:hover span, .home-h2 a:focus-visible span { background: #dda0ff; }
-.sheet-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
-.sheet-tabs button { padding: 10px 20px; border: 2px solid #232323; border-radius: 999px; background: #fff; color: #232323; font: 800 16px 'Nunito', sans-serif; cursor: pointer; }
-.sheet-tabs button[aria-pressed="true"] { background: #c97ff7; }
-@media screen and (min-width: 761px) {
-  body.game-sheet.game-play .spread.sheet-on { flex-direction: row; gap: 0; width: min(calc(420mm * var(--zoom, 1)), calc(100% - 24px)); }
-  body.game-sheet.game-play .page.sheet-page { flex: 1 1 50%; }
-}
-@media print { .sheet-tabs { display: none; } }
