@@ -521,3 +521,33 @@ input.fill.hp-name::placeholder { color: color-mix(in srgb, var(--c) 35%, transp
   .wolf-cv { display: none; }
   .lr-photo.wolf .wolf-print { display: block; }
 }
+
+/* ---------- Create your hero [ps-clash-hero] on paper: only what makes sense on a sheet ---------- */
+@media print {
+  /* no instructions for the screen ("draw your hero…", "Choose your people…") and no dashes in the stats */
+  .hp-ph, .hp-perk.empty, .hp-intro .empty { display: none; }
+  .hp-sg .base.empty, .hp-sg .fin.empty { color: transparent !important; border-bottom: .15cqw solid #8a8a8a; }
+  /* the name: a small label and the line next to it */
+  .hp-name-w { display: flex; align-items: flex-end; gap: 1.2cqw; }
+  .hp-name-w::before { content: "your hero’s name"; flex: none; padding-bottom: .8cqw; font: 700 1.4cqw/1 'Nunito', sans-serif; color: #555; }
+  input.fill.hp-name { flex: 1; min-width: 0; height: 6cqw; }
+  /* "adjectives:", then the three round spaces on the next line */
+  .hp-adjs { flex-wrap: wrap; row-gap: .4cqw; }
+  .hp-adjs::before { content: "adjectives:"; flex: 0 0 100%; font: 700 1.25cqw/1 'Nunito', sans-serif; color: #555; }
+  .hp-adjs input.adj { height: 3.3cqw; }
+  /* the lists become lines to write on */
+  .hero .lr-sel { min-width: 9cqw; border: 0 !important; border-bottom: .15cqw solid #8a8a8a !important; border-radius: 0; background: none !important; }
+  .hp-look .lr-sel { min-width: 11cqw; }
+  /* languages: no people chosen yet → both, with their names */
+  .hp-langs:not([data-p="R"], [data-p="L"]) .n { display: none; }
+  .hp-langs:not([data-p="R"], [data-p="L"]) .r, .hp-langs:not([data-p="R"], [data-p="L"]) .l { display: inline; }
+  .hp-langs:not([data-p="R"], [data-p="L"]) .r::before { content: "Romans: "; font-weight: 800; }
+  .hp-langs:not([data-p="R"], [data-p="L"]) .l::before { content: "Longobards: "; font-weight: 800; }
+}
+
+/* the Venn diagram under the true / false of the timeline (p.79): lower circles */
+.lr-venn.small { height: 40cqw; }
+.lr-venn.small .c { height: 40cqw; }
+.lr-venn.small h3 { top: -5.6cqw; font-size: 2.1cqw; }
+.lr-venn.small h3 small { font-size: 1.4cqw; margin-top: .2cqw; }
+.lr-venn.small .t { top: 11.4cqw !important; gap: .9cqw; }

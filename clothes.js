@@ -10,7 +10,7 @@ function clArtFallback(img) {
 }
 
 // Clothes & Fashion show ([clothes-vocab … clothes-show-crew]): the A-Z counter on [clothes-accessories], the judges' totals on [clothes-auction:R],
-// the fashion show bingo on [clothes-pc-story:R], the sentence builders on [clothes-show-build:R], the voice buttons (listen, record yourself)
+// the model photos on [clothes-pc-story:R], the sentence builders on [clothes-show-build:R], the voice buttons (listen, record yourself)
 // on the show-training pages and the host cards on [clothes-show-script].
 // The answers themselves are saved by script.js.
 
@@ -73,35 +73,20 @@ function clArtFallback(img) {
   });
   rows.forEach(tr => tr.addEventListener('input', paintRows));
 
-  // [clothes-pc-story:R]: fashion show bingo. A square is crossed when a name is written in it; 5 in a row = BINGO
-  const bingo = $('cl-bingo');
-  const bingoCards = bingo ? [...bingo.querySelectorAll('.cl-bingo-card')] : [];
-  const bingoLines = (() => {
-    const l = [];
-    for (let i = 0; i < 5; i++) { l.push([0, 1, 2, 3, 4].map(j => i * 5 + j), [0, 1, 2, 3, 4].map(j => j * 5 + i)); }
-    l.push([0, 6, 12, 18, 24], [4, 8, 12, 16, 20]);
-    return l;
-  })();
-  const paintFsw = () => {
-    let any = false;
-    bingoCards.forEach(card => {
-      const cells = [...card.querySelectorAll('.cl-bc')];
-      cells.forEach(c => c.classList.remove('line'));
-      const done = cells.map(c => { const on = !!c.querySelector('input').value.trim(); c.classList.toggle('on', on); return on; });
-      const won = bingoLines.filter(ln => ln.every(i => done[i]));
-      won.forEach(ln => ln.forEach(i => cells[i].classList.add('line')));
-      if (!card.hidden) {
-        any = won.length > 0;
-        $('cl-bingo-count').textContent = `${done.filter(Boolean).length} / 25`;
-      }
-    });
-    if (bingo) $('cl-bingo-win').hidden = !any;
-  };
-  bingo?.addEventListener('input', paintFsw);
-  bingo?.querySelectorAll('.cl-bingo-tab').forEach(tab => tab.addEventListener('click', () => {
-    bingo.querySelectorAll('.cl-bingo-tab').forEach(t => t.classList.toggle('on', t === tab));
-    bingoCards.forEach(c => { c.hidden = c.dataset.card !== tab.dataset.card; });
-    paintFsw();
+  // [clothes-pc-story:R]: tap a model to see the photo big (the details are small), tap again to close
+  document.querySelectorAll('.cl-md-pic').forEach(btn => btn.addEventListener('click', () => {
+    const big = document.createElement('button');
+    big.type = 'button';
+    big.className = 'cl-md-big';
+    big.setAttribute('aria-label', 'Close the photo');
+    big.append(btn.querySelector('img').cloneNode());
+    // the arrow keys must not turn the page under the photo
+    const onKey = e => { e.stopPropagation(); if (e.key === 'Escape') close(); };
+    const close = () => { big.remove(); window.removeEventListener('keydown', onKey, true); };
+    big.addEventListener('click', close);
+    window.addEventListener('keydown', onKey, true);
+    document.body.append(big);
+    big.focus();
   }));
 
   // [clothes-show-script]: a host card writes the three sentences of the host from its fields
@@ -128,7 +113,7 @@ function clArtFallback(img) {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   cards.forEach(card => card.addEventListener('input', paintCards));
 
-  const paintAll = () => { paintAbc(); paintRows(); paintFsw(); paintCards(); };
+  const paintAll = () => { paintAbc(); paintRows(); paintCards(); };
   paintAll();
   // script.js puts the saved answers back after the page has loaded
   window.addEventListener('load', () => setTimeout(paintAll));

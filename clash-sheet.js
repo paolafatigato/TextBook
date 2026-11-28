@@ -91,12 +91,15 @@
       const b = +onText(E(s, 'b-' + k)) || 0;
       used += b;
       E(s, 'base-' + k).textContent = base ? base[i] : '–';
+      E(s, 'base-' + k).classList.toggle('empty', !base); // on paper: a blank to write in
       const fin = base ? base[i] + b : null;
       E(s, 'fin-' + k).textContent = fin == null ? '–' : fin;
       E(s, 'fin-' + k).classList.toggle('no', fin != null && fin > 5);
+      E(s, 'fin-' + k).classList.toggle('empty', fin == null);
       if (fin != null && fin > 5) over = true;
     });
     E(s, 'perk').textContent = j ? `${j.e} ${j.n}: ${j.perk}` : 'Choose your people, then your job: the stats fill in by themselves.';
+    E(s, 'perk').classList.toggle('empty', !j); // only instructions for the screen: not printed
     const left = BONUS - used, pts = E(s, 'pts');
     pts.className = 'lr-pts' + (left === 0 && !over ? ' ok' : left < 0 || over ? ' no' : '');
     pts.textContent = over ? 'a stat can’t be more than 5' : left === 0 ? '✓ 3 points given' : left < 0 ? `${-left} too many` : `${left} point${left === 1 ? '' : 's'} left`;
@@ -104,6 +107,7 @@
     E(s, 'gi').textContent = D.ICON[like(E(s, 'game').value)] || '🎲';
     E(s, 'hi').textContent = D.ICON[like(E(s, 'hobby').value)] || '🎭';
     E(s, 'intro').textContent = story(s);
+    E(s, 'intro').classList.toggle('empty', story(s).startsWith('Choose your people'));
     E(s, 'ph').hidden = !!saved()[`lr-c${s}-pic`];
     pg.querySelectorAll(`.lr-slot[data-slot="${s}"] .hp-langs`).forEach(el => { el.dataset.p = P; });
   }

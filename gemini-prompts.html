@@ -21,6 +21,7 @@
   .bar button, .card button { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:8px; padding:4px 10px; cursor:pointer; }
   .bar button.on { background:var(--ink); color:var(--bg); }
   .count { margin-left:auto; font-weight:600; }
+  #q { font:inherit; flex:1 1 220px; min-width:0; padding:5px 10px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); }
   .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:8px 0; }
   .card.done { background:var(--ok); }
   .head { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:baseline; }
@@ -43,6 +44,7 @@
   <details><summary><b>Parte comune (già inclusa in ogni “Copia prompt”)</b></summary><div class="base" id="base"></div></details>
 
   <div class="bar">
+    <input type="search" id="q" placeholder="🔍 Cerca argomento: romeo, habits, clothes, volpe…" aria-label="Cerca per argomento">
     <button data-f="all" class="on">Tutti</button>
     <button data-f="todo">Da fare</button>
     <button data-f="gem">Solo Gemini fatto</button>
@@ -74,7 +76,7 @@ const garment = (name) => obj(`A single ${name}, drawn alone, flat front view as
 const deco = (name) => obj(`A decorative drawing of a ${name}, alone, seen slightly from three-quarters, with a few folds and hatching, like an illustration in a fashion sketchbook.`);
 
 const G = [];
-const add = (group, file, where, prompt) => G.push({ group, file, where, prompt });
+const add = (group, file, where, prompt, base) => G.push({ group, file, where, prompt, base });
 
 /* ---------- Present simple / extra reading / CLIL ---------- */
 add('Present simple · extra reading e CLIL', 'img/auggie-face.png', 'ps-extra-reading · cerchio “Auggie’s face”',
@@ -243,8 +245,35 @@ for (const n of ['bag','boots','coat','dress','gloves','hat','heels','hoodie','j
 /* ---------- Dress-up game ---------- */
 const PAIR = { boots:1, 'cowboy-boots':1, earrings:1, 'flip-flops':1, glasses:1, 'high-heels':1, leggings:1, loafers:1, mittens:1, pajamas:1, sandals:1, slippers:1, 'suit-pants':1, suspenders:1, 'swim-trunks':1 };
 for (const n of ['apron','beanie','belt','bikini','blouse','boots','bow-tie','bracelet','cardigan','colorful-coat','cowboy-boots','dress','earrings','fancy-jacket','fleece','flip-flops','fur-coat','glasses','handbag','hat','headband','high-heels','leggings','loafers','maxi-skirt','mittens','necklace','pajamas','polo-shirt','ring','sandals','scrunchie','shirt','slippers','suit-pants','suit','suspenders','swim-trunks','swimsuit','tie','top-hat','tracksuit','turtleneck','umbrella','uniform','vest','wallet','watch','wig'])
-  add('Dress-up game (p. 292-293) · ora c’è l’emoji', `img/dress/${n}.png`, 'dress-up · pezzo da vestire la bambola (stile degli altri pezzi già in img/dress)',
+  add('Clothes · Dress-up game (p. 292-293) · ora c’è l’emoji', `img/dress/${n}.png`, 'dress-up · pezzo da vestire la bambola (stile degli altri pezzi già in img/dress)',
     garment((PAIR[n] ? 'pair of ' : '') + n.replace(/-/g, ' ')));
+
+/* ---------- Clothes test: realistic photos with animal heads ----------
+   For the "Describe the outfit" tests (now img/clothes/outfit-2.jpg / outfit-4.jpg): 4 steps = whole outfit + style,
+   top, bottom, accessories & shoes. Every character covers a different style and many words of clothes-vocab,
+   clothes-accessories (fabrics, tight/baggy...) and 7.1–7.3. These use their own BASE (photo, not pencil). */
+const PHOTO = `Create a REALISTIC full-body fashion PHOTOGRAPH, like a studio catalogue photo:
+- plain white background, soft even studio light, sharp focus, photographic textures (fabric, leather, denim, knit, fur), NOT an illustration, NOT 3D cartoon;
+- one person standing in a natural, slightly playful pose, the WHOLE body visible from the top of the head to the shoes, with some white space around;
+- the person has a human body and human hands, but a REALISTIC ANIMAL HEAD (real fur or feathers, natural animal eyes, photographic, not a mask, not cartoon), and wears face and head accessories naturally on it;
+- EVERY piece of clothing and every accessory listed below must be clearly visible and easy to name for a 12-year-old describing the photo in English; the colours must be exactly as written and clearly different from each other;
+- no logos, no brands, no text or letters on clothes or bags.
+Portrait format (2:3).`;
+const OUTFITS = [
+  ['vintage', 'Vintage 70s style · volpe', 'A young woman with the head of a red fox. Long hair in two thin braids with a thin headband across the forehead, small round sunglasses with orange lenses, big gold hoop earrings, a long beaded necklace. On top: a cream silk blouse with a small flower pattern and a brown suede vest with fringes. On the bottom: wide orange bell-bottoms in denim. Brown platform sandals. Several wooden bracelets on both wrists, a small fringed leather bag on her shoulder.'],
+  ['smart', 'Smart / elegant · procione', 'An adult man with the head of a raccoon. A black top hat, round glasses, a gold ring. On top: a white shirt, a red striped tie, a grey waistcoat with buttons and a navy blue suit jacket. On the bottom: navy blue suit pants. Black leather gloves, a black umbrella closed in one hand, a silver watch with a chain. Shiny black loafers with dark socks.'],
+  ['sporty', 'Sporty · coniglio', 'A teenage girl with the head of a white rabbit, a pink baseball cap worn backwards between the ears, small white earbuds, a ponytail with a purple scrunchie. On top: a turquoise zip-up tracksuit jacket over a white T-shirt. On the bottom: tight black leggings. White sneakers with high white socks. A big black sports watch, a green water bottle, a small black backpack.'],
+  ['street', 'Casual oversize / streetwear · orso', 'A teenage boy with the head of a brown bear. A grey woolly beanie, a silver earring in one ear, a thick silver chain necklace. On top: a very big, baggy purple oversize hoodie. On the bottom: baggy khaki cargo pants with big side pockets and a black belt. Black combat boots with laces. Several silver rings, a small black crossbody bag.'],
+  ['rain', 'Rainy day · anatra', 'A girl with the head of a white duck. A yellow rain hat, small pearl earrings. On top: a long, light yellow raincoat with big buttons, open on a navy blue sweater, a red and white striped scarf around the neck. On the bottom: black leggings. Green rubber boots. A see-through umbrella in one hand and a red handbag on the other arm.'],
+  ['winter', 'Winter colorful · gatto', 'A woman with the head of a grey tabby cat. A pink woolly hat with a big pompom, long dangling earrings, a long rainbow-striped scarf. On top: a white turtleneck sweater under a big fluffy faux-fur coat in light blue. On the bottom: a short black skirt with colorful tights (red and yellow stripes). Purple mittens. Brown ankle boots. A small green leather handbag.'],
+  ['country', 'Country / cowboy · capra', 'A man with the head of a white goat with small horns and a beard. A brown cowboy hat, a red bandana tied around the neck. On top: a blue and white checked shirt with the sleeves rolled up. On the bottom: blue denim overalls over the shirt, a brown leather belt with a big buckle visible at the waist. Brown cowboy boots. A watch with a leather strap, a coiled rope in one hand.'],
+  ['party', 'Fancy party · leonessa', 'A woman with the head of a lioness, her mane braided into an elegant updo with a sparkly hair clip. Long diamond earrings, a pearl necklace. A long, tight silver silk dress without sleeves (a maxi dress). Long black satin gloves to the elbow with a gold bracelet and a ring on top. A small gold clutch bag. Black high heels.'],
+  ['summer', 'Summer holiday · ippopotamo', 'A man with the head of a hippo. A straw hat, big black sunglasses, a shark-tooth necklace. On top: an open Hawaiian shirt with big green leaves over a white tank top. On the bottom: short red swim trunks (shorts). Blue flip-flops. A beach towel over one shoulder, a big orange backpack, a waterproof yellow watch.'],
+  ['school', 'School geek / preppy · gufo', 'A teenage boy with the head of a brown owl. Big square black glasses, a green bow tie. On top: a white polo shirt with the collar visible under a mustard yellow cardigan with buttons. On the bottom: grey checked pants held up by red suspenders. Brown loafers with white socks. A wristwatch, a brown leather school bag in one hand, a book under his arm.'],
+];
+OUTFITS.forEach(([id, title, d], i) =>
+  add('Verifica Clothes · foto realistiche con teste animali (non allegare il disegno a matita)', `img/clothes/test-outfit-${i + 1}.jpg`, `${title} · per “Describe the outfit” (verifiche A–C, pratica)`,
+    `${d}\nThe whole outfit must read clearly as one style: ${title.split(' · ')[0].toLowerCase()}.`, PHOTO));
 
 /* ---------- render ---------- */
 const KEY = 'gemini-prompts-v1';
@@ -257,7 +286,7 @@ document.getElementById('base').textContent = BASE;
 const list = document.getElementById('list');
 let html = '', last = '';
 G.forEach((it, i) => {
-  if (it.group !== last) { html += `<h2 data-g="${esc(it.group)}">${esc(it.group)}</h2>`; last = it.group; }
+  if (it.group !== last) { html += `${last ? '</section>' : ''}<section class="grp" data-o="${i}"><h2>${esc(it.group)}</h2>`; last = it.group; }
   html += `<div class="card" data-i="${i}" data-g="${esc(it.group)}">
     <div class="head"><b>${esc(it.file.split('/').pop())}</b><code>${esc(it.file)}</code></div>
     <div class="where">${esc(it.where)}</div>
@@ -268,9 +297,14 @@ G.forEach((it, i) => {
       <label class="m"><input type="checkbox" data-k="m"> Ridisegnato a matita</label>
     </div></div>`;
 });
-list.innerHTML = html;
+list.innerHTML = html + '</section>';
 
 let filter = 'all';
+// search: every word typed must appear in the group, file, place or prompt (accents and case ignored).
+// Order: first the chapters whose name/folder matches (rank 0), then where the box is (1), then the prompt text only (2).
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+let query = [];
+document.getElementById('q').addEventListener('input', e => { query = norm(e.target.value).split(/\s+/).filter(Boolean); refresh(); });
 function refresh() {
   let g = 0, m = 0;
   list.querySelectorAll('.card').forEach(c => {
@@ -279,13 +313,22 @@ function refresh() {
     c.querySelector('[data-k=m]').checked = !!s.m;
     c.classList.toggle('done', !!s.m);
     if (s.g) g++; if (s.m) m++;
-    const show = filter === 'all' || (filter === 'todo' && !s.g && !s.m) || (filter === 'gem' && s.g && !s.m) || (filter === 'done' && s.m);
+    const it = G[c.dataset.i];
+    const has = t => query.every(w => norm(t).includes(w));
+    const rank = !query.length ? 0 : has(`${it.group} ${it.file}`) ? 0 : has(`${it.group} ${it.file} ${it.where}`) ? 1
+      : has(`${it.group} ${it.file} ${it.where} ${it.prompt}`) ? 2 : -1;
+    c.dataset.r = rank;
+    const show = rank >= 0 && (filter === 'all' || (filter === 'todo' && !s.g && !s.m) || (filter === 'gem' && s.g && !s.m) || (filter === 'done' && s.m));
     c.classList.toggle('hide', !show);
   });
-  list.querySelectorAll('h2').forEach(h => {
-    const any = [...list.querySelectorAll(`.card[data-g="${CSS.escape(h.dataset.g)}"]`)].some(c => !c.classList.contains('hide'));
-    h.classList.toggle('hide', !any);
+  const secs = [...list.querySelectorAll('.grp')].map(sec => {
+    const cards = [...sec.querySelectorAll('.card')];
+    cards.sort((a, b) => a.dataset.r - b.dataset.r || a.dataset.i - b.dataset.i).forEach(c => sec.append(c));
+    const vis = cards.filter(c => !c.classList.contains('hide'));
+    sec.classList.toggle('hide', !vis.length);
+    return { sec, r: vis.length ? Math.min(...vis.map(c => +c.dataset.r)) : 9 };
   });
+  secs.sort((a, b) => a.r - b.r || a.sec.dataset.o - b.sec.dataset.o).forEach(x => list.append(x.sec));
   document.getElementById('count').textContent = `${G.length} immagini · Gemini ${g} · a matita ${m}`;
 }
 list.addEventListener('change', e => {
@@ -298,7 +341,7 @@ list.addEventListener('change', e => {
 list.addEventListener('click', async e => {
   if (!e.target.classList.contains('copy')) return;
   const it = G[e.target.closest('.card').dataset.i];
-  const text = `${BASE}\n\nWHAT TO DRAW:\n${it.prompt}`;
+  const text = `${it.base || BASE}\n\n${it.base ? 'THE PERSON' : 'WHAT TO DRAW'}:\n${it.prompt}`;
   try { await navigator.clipboard.writeText(text); }
   catch (err) { const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
   e.target.textContent = '✓ Copiato'; setTimeout(() => e.target.textContent = '📋 Copia prompt', 1200);
