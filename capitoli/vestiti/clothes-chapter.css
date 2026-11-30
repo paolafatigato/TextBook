@@ -69,6 +69,9 @@
 /* Dress to Impress 1: a white card holds the clothes, so the lemon block shows only around it */
 .spread[data-id="clothes-dress"] .du-cards { background: #fff; box-sizing: border-box; }
 
+/* the practice photo (the cat, model 10) */
+.spread[data-id="clothes-practice2"] .cl-outfit > img { flex-basis: 30cqw; width: 30cqw; }
+
 @media print {
   .page.cl .page-bg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
