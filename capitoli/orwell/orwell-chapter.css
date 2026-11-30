@@ -1201,28 +1201,59 @@
 .ow-oral-open button { padding: 1.2cqw 2.2cqw; border: 0; border-radius: 999px; background: #ee6054; color: #fff; font: 800 1.7cqw/1 'Nunito', sans-serif; cursor: pointer; }
 .ow-oral-open button:hover { background: #d94c41; }
 .ow-oral-open small { font: 400 1.3cqw/1.3 'Nunito', sans-serif; color: #5f5549; }
-.ow-oral .gq-box { max-width: 860px; }
-.ow-oral-name { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 14px; font-weight: 800; }
-.ow-oral-name input { width: 240px; padding: 8px 12px; border: 2px solid #e2d5bf; border-radius: 10px; font: 600 17px 'Nunito', sans-serif; }
-.ow-oral-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 8px 0; }
-.ow-oral-row b { width: 100px; text-align: right; margin-right: 6px; }
-.ow-oral-row small { color: #8a7f72; margin-left: 4px; }
-.ow-oral-n { min-width: 46px; padding: 8px 12px; border: 0; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 2px #e2d5bf; font: 800 16px 'Nunito', sans-serif; cursor: pointer; }
+.ow-oral .gq-box { max-width: 1120px; }
+/* setup */
+.ow-oral-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 8px 0 14px; }
+.ow-oral-row b { margin-right: 8px; }
+.ow-oral-n { min-width: 50px; padding: 9px 14px; border: 0; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 2px #e2d5bf; font: 800 18px 'Nunito', sans-serif; cursor: pointer; }
 .ow-oral-n.on { background: #ee6054; color: #fff; box-shadow: none; }
+.ow-oral-names { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 16px; }
+.ow-oral-names input { width: 180px; padding: 9px 12px; border: 2px solid #e2d5bf; border-radius: 10px; font: 600 17px 'Nunito', sans-serif; }
+.ow-oral-old h3, .ow-oral-reg h3, .ow-oral-grid h3 { margin: 0 0 10px; font: 400 22px 'Gloock', Georgia, serif; }
+.ow-oral-old ul { margin: 0; padding: 0; list-style: none; }
+.ow-oral-old li { display: flex; gap: 8px; margin: 6px 0; }
+.ow-oral-open-s { flex: 1; display: flex; align-items: baseline; gap: 14px; padding: 10px 14px; border: 0; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 2px #e2d5bf; text-align: left; font: 400 16px 'Nunito', sans-serif; cursor: pointer; }
+.ow-oral-open-s:hover { box-shadow: inset 0 0 0 2px #ee6054; }
+.ow-oral-open-s small { margin-left: auto; color: #8a7f72; }
+.ow-oral-del { border: 0; background: none; font-size: 18px; cursor: pointer; }
+/* the question */
 .ow-oral-card { text-align: center; }
 .ow-oral-card.must { box-shadow: inset 0 6px 0 #ee6054; }
 .ow-oral-card.detail { box-shadow: inset 0 6px 0 #9a8550; }
-.ow-oral-clue { font-size: 64px; line-height: 1; margin: 6px 0 0; }
-.ow-oral-q { margin: 14px auto 18px; max-width: 680px; font: 400 34px/1.25 'Gloock', Georgia, serif; color: #2b2723; }
-.ow-oral-a { margin: 0 auto 16px; max-width: 680px; padding: 14px 18px; border-radius: 12px; background: #fff; box-shadow: inset 5px 0 0 #3aa04a; text-align: left; font: 400 20px/1.45 'Nunito', sans-serif; }
+.ow-oral-clue { font-size: 60px; line-height: 1; margin: 4px 0 0; }
+.ow-oral-q { margin: 12px auto 16px; max-width: 760px; font: 400 34px/1.25 'Gloock', Georgia, serif; color: #2b2723; }
+.ow-oral-a { margin: 0 auto 16px; max-width: 760px; padding: 14px 18px; border-radius: 12px; background: #fff; box-shadow: inset 5px 0 0 #3aa04a; text-align: left; font: 400 20px/1.45 'Nunito', sans-serif; }
 .ow-oral-a b { color: #1f6b2c; }
 .ow-oral-a i { color: #6f6458; }
-.ow-oral-marks { display: flex; justify-content: center; gap: 10px; margin: 6px 0 14px; }
-.ow-oral-marks button { width: 58px; height: 58px; border: 0; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px #e2d5bf; font: 800 26px 'Nunito', sans-serif; cursor: pointer; }
-.ow-oral-marks button[data-m="✓"].on { background: #3aa04a; color: #fff; box-shadow: none; }
-.ow-oral-marks button[data-m="½"].on { background: #f9b11a; color: #fff; box-shadow: none; }
-.ow-oral-marks button[data-m="✗"].on { background: #d8473a; color: #fff; box-shadow: none; }
-.ow-oral-sum ol { margin: 0 auto 14px; max-width: 640px; padding: 0; list-style: none; }
-.ow-oral-sum li { display: flex; gap: 12px; align-items: baseline; padding: 7px 4px; border-bottom: 1px solid #e2d5bf; font-size: 17px; }
-.ow-oral-sum li i { flex: 0 0 26px; font-style: normal; font-weight: 800; text-align: center; }
-.ow-oral-sum li.detail { color: #6f6458; }
+/* one column for each pupil */
+.ow-oral-pupils { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 10px; margin-top: 6px; }
+.ow-oral-p { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 2px #e2d5bf; }
+.ow-oral-p > b { font: 800 18px 'Nunito', sans-serif; }
+.ow-oral-p > small { color: #8a7f72; font-size: 13px; }
+.ow-oral-yn { display: flex; gap: 8px; margin-top: 6px; }
+.ow-oral-yn button { width: 56px; height: 56px; border: 0; border-radius: 50%; background: #f6efe3; box-shadow: inset 0 0 0 2px #e2d5bf; font: 800 26px 'Nunito', sans-serif; color: #8a7f72; cursor: pointer; }
+.ow-oral-yn button[data-v="y"].on { background: #3aa04a; color: #fff; box-shadow: none; }
+.ow-oral-yn button[data-v="n"].on { background: #d8473a; color: #fff; box-shadow: none; }
+.ow-oral-legend { margin: 10px 0 0; text-align: center; font-size: 13px; color: #8a7f72; }
+.ow-oral-note { text-align: center; font-weight: 800; color: #d8473a; }
+.ow-oral-tools { flex-wrap: wrap; }
+.ow-oral-tools .gq-btn small { display: block; font-size: 12px; font-weight: 600; opacity: .8; }
+.ow-oral-tools .gq-btn:disabled { opacity: .35; cursor: default; }
+/* register and grading grid */
+.ow-oral-reg table, .ow-oral-grid table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ow-oral-reg th, .ow-oral-grid th { padding: 6px 8px; text-align: center; font-weight: 800; border-bottom: 2px solid #2b2723; }
+.ow-oral-reg td, .ow-oral-grid td { padding: 5px 8px; text-align: center; border-bottom: 1px solid #e2d5bf; }
+.ow-oral-reg td:nth-child(2) { text-align: left; }
+.ow-oral-reg td:nth-child(2) small { margin-left: 8px; color: #8a7f72; font-size: 12px; }
+.ow-oral-reg tr.must td:first-child { box-shadow: inset 4px 0 0 #ee6054; }
+.ow-oral-reg tr.detail td:first-child { box-shadow: inset 4px 0 0 #9a8550; }
+.ow-oral-cell { width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; font: 800 18px 'Nunito', sans-serif; color: #c9bba5; cursor: pointer; }
+.ow-oral-cell.y { background: #3aa04a; color: #fff; }
+.ow-oral-cell.n { background: #d8473a; color: #fff; }
+.ow-oral-grid tbody th { text-align: left; border-bottom: 1px solid #e2d5bf; }
+.ow-oral-grid tbody th small { display: block; font-weight: 400; font-size: 12px; color: #8a7f72; }
+.ow-oral-grid select { padding: 6px 8px; border: 2px solid #e2d5bf; border-radius: 8px; font: 700 16px 'Nunito', sans-serif; background: #fff; }
+.ow-oral-grid tr.fin td b { display: inline-block; min-width: 46px; padding: 6px 10px; border-radius: 999px; background: #2b2723; color: #fff; font-size: 18px; }
+.ow-oral-bands { margin-top: 12px; }
+.ow-oral-bands summary { cursor: pointer; font-weight: 800; color: #ee6054; }
+.ow-oral-bands td { font-size: 13px; text-align: left; vertical-align: top; }

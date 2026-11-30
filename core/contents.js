@@ -21,13 +21,13 @@ const CONTENTS = {
     {
       title: '1st year · Prima media',
       chapters: [
-        { title: 'Getting to know each other', start: 'gk-guess', color: 'var(--pal-lemon)', ink: 'var(--navy)', image: 'img/ms-fatigato.png' },
+        { title: 'Getting to know each other', start: 'gk-guess', color: '#f05f4b', image: 'img/ms-fatigato.png' },
         { title: 'Classroom Bank', start: 'bank-intro', color: '#8e2de2', image: 'img/bank-bird.png' },
         { title: 'Pronouns & To Be', start: 'tobe-intro', color: '#0b4e87', image: 'img/tobe-p18.png' },
         { title: 'Literature: Greek mythology', start: 'greek-gods', color: '#fe7366', image: 'img/hades-p34.png' },
         { title: 'Owners', start: 'own-adjectives', color: '#8fb82e', image: 'img/goat-p28.png' },
         { title: 'Present Simple', start: 'ps-affirmative', color: '#c97df6', image: 'img/game-p34.png', zoom: 1.8 },
-        { title: 'Daily routine', start: 'ps-routine-pictures', color: '#fa6e5f' },
+        { title: 'Daily routine', start: 'ps-routine-pictures', color: 'var(--pal-lilac-light)' },
         // the history lessons that used to be at the end of Daily routine: Wulf, Aemilia, the Clash (history-chapter.css)
         { title: 'CLIL: Romans & Longobards', start: 'ps-clil-wulf', color: '#4e964c', follow: 'deer-home' },   // follow: the deer in the circle follows the mouse (home-deer.js)
         { title: 'Home', start: 'home-coraline', color: '#c9de3c', image: 'img/home/sofa.png' },

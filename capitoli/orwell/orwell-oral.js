@@ -1,6 +1,9 @@
 // Orwell · oral test on his life (teacher only): a pop-up for the whiteboard or the teacher's phone.
-// It draws questions at random: first the facts every pupil must know (MUST), then details pupils may have
-// studied on their own (DETAILS). The answer is hidden until the teacher shows it; she marks ✓ · ½ · ✗.
+// The teacher questions 2–5 pupils together. One question at a time comes at random: first the facts every pupil
+// must know (MUST), then the details pupils may have studied on their own (DETAILS). Under the question, each pupil
+// has ✓ (answered) / ✗ (didn't know) / nothing (not asked to him): a question nobody answered can go to another pupil.
+// Below: the register of the questions asked and the grading grid (Content · Language · Fluency, 4–10).
+// Every session is saved in saved['ow-oral'] (this browser + the teacher's account) and can be opened again.
 // Opened by a button with data-ow-oral on the scaffolding spread [scaf-ow-bring].
 // To add a question: add ['question', 'answer'] to a list (an emoji at the start = the clue to show).
 (() => {
@@ -53,97 +56,195 @@
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const shuffle = a => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
-  // a bag: every question comes once before any comes again (also from one pupil to the next)
-  const bag = list => { let q = []; return () => { if (!q.length) q = shuffle(list); return q.pop(); }; };
-  const nextMust = bag(MUST), nextDetail = bag(DETAILS);
   const clue = q => { const m = q.match(/^(\p{Extended_Pictographic}(?:️)?)\s*/u); return m ? [m[1], q.slice(m[0].length)] : ['', q]; };
+  const pickFrom = list => list[Math.floor(Math.random() * list.length)];
+
+  /* ---------- where it is saved ----------
+     The sessions are in saved['ow-oral'] (core/script.js): in this browser and, when the teacher is signed in,
+     in her account (core/cloud.js), like the answers of the book. "Clear answers · whole book" would empty it:
+     we put it back right after. */
+  const KEY = 'ow-oral';
+  const load = () => { try { return JSON.parse(saved[KEY] || '[]'); } catch { return []; } };
+  let sessions = load();
+  const store = () => { saved[KEY] = JSON.stringify(sessions); persist(); };
+  document.getElementById('clearBtn')?.addEventListener('click', () => setTimeout(() => { if (sessions.length) store(); }));
+
+  /* ---------- the grading grid: three marks from 4 to 10 for each pupil ---------- */
+  const CRITERIA = [
+    { k: 'c', name: 'Content', sub: 'facts about his life', bands: [
+      'all the facts to know + details, linked with because / so', 'almost all the facts to know + some details', 'most of the facts to know, a few gaps', 'few facts, many gaps', 'can’t answer'] },
+    { k: 'l', name: 'Language', sub: 'past simple, grammar & vocabulary', bands: [
+      'past simple always right, rich vocabulary', 'a few mistakes', 'mistakes, but you understand', 'many mistakes', 'only single words'] },
+    { k: 'f', name: 'Fluency', sub: 'pronunciation, speaks without help', bands: [
+      'fluent and clear', 'some pauses', 'slow, needs some help', 'very slow, needs a lot of help', 'doesn’t answer'] },
+  ];
+  const BANDS = ['10', '9–8', '7–6', '5', '4'];
+  const MARKS = ['', '4', '4.5', '5', '5.5', '6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10'];
+  const round5 = x => Math.round(x * 2) / 2;
+
+  // what the pupil did: answered / asked, for the facts to know and for the details.
+  // A question with no mark for this pupil (not asked to him) is not counted.
+  const tally = (s, p) => {
+    const t = { must: [0, 0], detail: [0, 0] };
+    s.q.forEach(x => { const m = x.m[p]; if (m) { t[x.kind][1]++; if (m === 'y') t[x.kind][0]++; } });
+    return t;
+  };
+  // a suggested Content mark from the answers: the facts to know count most, each detail answered adds half a point (max 1)
+  const suggest = (s, p) => {
+    const t = tally(s, p);
+    if (!t.must[1] && !t.detail[1]) return '';
+    const m = t.must[1] ? t.must[0] / t.must[1] : t.detail[0] / t.detail[1];
+    return String(Math.min(10, Math.max(4, round5(4 + 5 * m + Math.min(1, t.detail[0] * .5)))));
+  };
+  const finalMark = (s, p) => {
+    const g = s.g[p] || {};
+    const c = g.c || suggest(s, p);
+    const v = [c, g.l, g.f].filter(Boolean).map(Number);
+    return v.length === 3 ? String(round5(v.reduce((a, b) => a + b) / 3)) : '';
+  };
 
   document.body.insertAdjacentHTML('beforeend', `
     <div class="gq-overlay rj-modal ow-modal ow-oral" id="owOral" role="dialog" aria-modal="true" aria-labelledby="owOralTitle" hidden>
       <div class="gq-box">
         <div class="gq-top">
+          <button type="button" class="gq-back" id="owOralBack" hidden>← Sessions</button>
           <span class="gq-title" id="owOralTitle">🎤 Oral test · his life</span>
-          <span class="gq-score" id="owOralScore"></span>
           <button type="button" class="gq-close" id="owOralClose" aria-label="Close">✕</button>
         </div>
         <div class="gq-area" id="owOralArea"></div>
       </div>
     </div>`);
   const modal = $('owOral'), area = $('owOralArea');
-  let howMany = { must: 5, details: 2 };
-  let run = null; // { name, list: [{ q, a, kind, mark }], i, shown }
+  let cur = null; // the open session
+  let shown = false; // the answer of the current question is visible
+  let setupN = 3;
 
+  /* ---------- 1. new session or an old one ---------- */
   function setup() {
-    run = null;
-    $('owOralScore').textContent = '';
-    const pick = (k, values) => values.map(v => `<button type="button" class="ow-oral-n${howMany[k] === v ? ' on' : ''}" data-k="${k}" data-v="${v}">${v === 99 ? 'all' : v}</button>`).join('');
+    cur = null;
+    $('owOralBack').hidden = true;
+    const old = sessions.slice().reverse();
     area.innerHTML = `<div class="gq-card ow-oral-setup">
-      <p class="gq-instr">Questions at random: first the <em>facts everybody must know</em>, then <em>details</em> pupils may have studied on their own.</p>
-      <label class="ow-oral-name">Pupil <input type="text" id="owOralName" placeholder="name (optional)" autocomplete="off"></label>
-      <p class="ow-oral-row"><b>Must know</b>${pick('must', [3, 5, 8])}<small>of ${MUST.length}</small></p>
-      <p class="ow-oral-row"><b>Details</b>${pick('details', [0, 2, 3, 5])}<small>of ${DETAILS.length}</small></p>
+      <p class="gq-instr">Ask the same question to <em>2 – 5 pupils</em>: the questions come at random, first <em>the facts everybody must know</em>, then <em>the details</em>.</p>
+      <p class="ow-oral-row"><b>Pupils</b>${[2, 3, 4, 5].map(v => `<button type="button" class="ow-oral-n${setupN === v ? ' on' : ''}" data-n="${v}">${v}</button>`).join('')}</p>
+      <div class="ow-oral-names">${Array.from({ length: setupN }, (_, i) => `<input type="text" id="owOralName${i}" placeholder="Pupil ${i + 1}" autocomplete="off">`).join('')}</div>
       <div class="gq-row"><button type="button" class="gq-btn" id="owOralGo">▶ Start</button></div>
-    </div>`;
+    </div>
+    ${old.length ? `<div class="gq-card ow-oral-old"><h3>Saved sessions</h3><ul>${old.map(s => `
+      <li><button type="button" class="ow-oral-open-s" data-id="${s.id}"><b>${new Date(s.date).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}</b>
+        <span>${s.names.map(esc).join(' · ')}</span><small>${s.q.length} questions</small></button>
+        <button type="button" class="ow-oral-del" data-id="${s.id}" aria-label="Delete this session">🗑</button></li>`).join('')}</ul></div>` : ''}`;
   }
 
   function start() {
-    const list = [];
-    for (let k = 0; k < howMany.must; k++) list.push({ ...pair(nextMust()), kind: 'must' });
-    for (let k = 0; k < howMany.details; k++) list.push({ ...pair(nextDetail()), kind: 'detail' });
-    run = { name: ($('owOralName')?.value || '').trim(), list, i: 0, shown: false };
-    show();
+    const names = Array.from({ length: setupN }, (_, i) => ($(`owOralName${i}`).value || '').trim() || `Pupil ${i + 1}`);
+    cur = { id: Date.now().toString(36), date: new Date().toISOString(), names, q: [], g: names.map(() => ({})) };
+    sessions.push(cur);
+    draw();
   }
-  const pair = ([q, a]) => ({ q, a, mark: '' });
 
-  function show() {
-    const it = run.list[run.i];
-    const [icon, text] = clue(it.q);
-    const mustDone = run.list.filter(x => x.kind === 'must').length;
-    const label = it.kind === 'must' ? `Must know · ${run.i + 1} / ${mustDone}` : `Details · ${run.i + 1 - mustDone} / ${run.list.length - mustDone}`;
-    $('owOralScore').textContent = run.name;
-    area.innerHTML = `<div class="gq-card ow-oral-card ${it.kind}">
-      <div class="gq-count">${label}</div>
-      ${icon ? `<div class="ow-oral-clue" aria-hidden="true">${icon}</div>` : ''}
-      <p class="ow-oral-q">${esc(text)}</p>
-      <div class="ow-oral-a"${run.shown ? '' : ' hidden'}>${it.a}</div>
-      <div class="gq-row">
-        <button type="button" class="gq-btn alt" id="owOralShow">${run.shown ? '🙈 Hide the answer' : '👁 Show the answer'}</button>
-        <button type="button" class="gq-btn alt" id="owOralSwap" title="Another question of the same kind">🔄 Another question</button>
+  /* ---------- 2. the questions ---------- */
+  // a question not asked yet in this session: the facts to know first, then the details
+  function draw(kind) {
+    const asked = new Set(cur.q.map(x => x.q));
+    const left = list => list.filter(([q]) => !asked.has(q));
+    const must = left(MUST), det = left(DETAILS);
+    const k = kind || (must.length ? 'must' : 'detail');
+    const pool = k === 'must' ? must : det;
+    if (!pool.length) { store(); return board(k === 'must' ? 'No more “must know” questions: go on with the details.' : 'No more questions!'); }
+    const [q, a] = pickFrom(pool);
+    cur.q.push({ q, a, kind: k, m: cur.names.map(() => '') });
+    shown = false;
+    store();
+    board();
+  }
+
+  function board(note = '') {
+    $('owOralBack').hidden = false;
+    const it = cur.q[cur.q.length - 1];
+    const asked = new Set(cur.q.map(x => x.q));
+    const mustLeft = MUST.filter(([q]) => !asked.has(q)).length, detLeft = DETAILS.filter(([q]) => !asked.has(q)).length;
+    const cols = `style="--cols:${cur.names.length}"`;
+    const [icon, text] = it ? clue(it.q) : ['', ''];
+    area.innerHTML = `
+      ${it ? `<div class="gq-card ow-oral-card ${it.kind}">
+        <div class="gq-count">${it.kind === 'must' ? 'Must know' : 'Details'} · question ${cur.q.length}</div>
+        ${icon ? `<div class="ow-oral-clue" aria-hidden="true">${icon}</div>` : ''}
+        <p class="ow-oral-q">${esc(text)}</p>
+        <div class="ow-oral-a"${shown ? '' : ' hidden'}>${it.a}</div>
+        <div class="ow-oral-pupils" ${cols}>${cur.names.map((n, p) => {
+          const t = tally(cur, p);
+          return `<div class="ow-oral-p"><b>${esc(n)}</b><small>must ${t.must[0]}/${t.must[1]} · details ${t.detail[0]}/${t.detail[1]}</small>
+            <span class="ow-oral-yn"><button type="button" data-p="${p}" data-v="y" class="${it.m[p] === 'y' ? 'on' : ''}" title="answered">✓</button><button type="button" data-p="${p}" data-v="n" class="${it.m[p] === 'n' ? 'on' : ''}" title="didn’t know">✗</button></span></div>`;
+        }).join('')}</div>
+        <p class="ow-oral-legend">✓ answered · ✗ didn’t know · nothing = not asked to this pupil</p>
+      </div>` : ''}
+      ${note ? `<p class="ow-oral-note">${esc(note)}</p>` : ''}
+      <div class="gq-row ow-oral-tools">
+        ${it ? `<button type="button" class="gq-btn alt" id="owOralShow">${shown ? '🙈 Hide the answer' : '👁 Show the answer'}</button>` : ''}
+        <button type="button" class="gq-btn" id="owOralNext"${mustLeft || detLeft ? '' : ' disabled'}>Next question ▶ <small>${mustLeft ? `must know · ${mustLeft} left` : `details · ${detLeft} left`}</small></button>
       </div>
-      <div class="ow-oral-marks">${['✓', '½', '✗'].map(m => `<button type="button" data-m="${m}" class="${it.mark === m ? 'on' : ''}">${m}</button>`).join('')}</div>
-      <div class="gq-row"><button type="button" class="gq-btn" id="owOralNext">${run.i + 1 < run.list.length ? 'Next ▶' : 'Finish ▶'}</button></div>
-    </div>`;
+      ${register()}
+      ${grid()}`;
   }
 
-  function summary() {
-    const val = { '✓': 1, '½': .5, '✗': 0 };
-    const tot = kind => { const l = run.list.filter(x => x.kind === kind); return l.length ? `${l.reduce((t, x) => t + (val[x.mark] ?? 0), 0)} / ${l.length}` : '–'; };
-    area.innerHTML = `<div class="gq-card ow-oral-sum">
-      <p class="gq-instr">${run.name ? `<span>${esc(run.name)}</span> · ` : ''}Must know <span>${tot('must')}</span> · Details <span>${tot('detail')}</span></p>
-      <ol>${run.list.map(x => `<li class="${x.kind}"><i>${x.mark || '–'}</i>${esc(clue(x.q)[1])}</li>`).join('')}</ol>
-      <div class="gq-row"><button type="button" class="gq-btn" id="owOralAgain">🎤 Next pupil</button></div>
-    </div>`;
-  }
+  // every question asked, with the marks of each pupil (click a mark to change it)
+  const register = () => cur.q.length ? `<div class="gq-card ow-oral-reg">
+    <h3>Questions asked</h3>
+    <table><thead><tr><th>#</th><th>Question</th>${cur.names.map(n => `<th>${esc(n)}</th>`).join('')}</tr></thead><tbody>
+    ${cur.q.map((x, i) => `<tr class="${x.kind}"><td>${i + 1}</td><td>${esc(clue(x.q)[1])}<small>${x.kind === 'must' ? 'must know' : 'detail'}</small></td>${x.m.map((m, p) => `<td><button type="button" class="ow-oral-cell ${m}" data-q="${i}" data-p="${p}" aria-label="change">${m === 'y' ? '✓' : m === 'n' ? '✗' : '·'}</button></td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>` : '';
 
+  // the grading grid: Content is suggested from the answers (you can change it), Language and Fluency are yours
+  const grid = () => `<div class="gq-card ow-oral-grid">
+    <h3>Grading grid</h3>
+    <table><thead><tr><th></th>${cur.names.map(n => `<th>${esc(n)}</th>`).join('')}</tr></thead><tbody>
+      ${CRITERIA.map(c => `<tr><th>${c.name}<small>${c.sub}</small></th>${cur.names.map((_, p) => {
+        const v = (cur.g[p] || {})[c.k] || '';
+        const s = c.k === 'c' ? suggest(cur, p) : '';
+        return `<td><select data-p="${p}" data-k="${c.k}">${MARKS.map(m => `<option value="${m}"${m === v ? ' selected' : ''}>${m || (s ? `${s} ✦` : '–')}</option>`).join('')}</select></td>`;
+      }).join('')}</tr>`).join('')}
+      <tr class="fin"><th>Final mark<small>average of the three</small></th>${cur.names.map((_, p) => `<td><b>${finalMark(cur, p) || '–'}</b></td>`).join('')}</tr>
+    </tbody></table>
+    <p class="ow-oral-legend">✦ = suggested from the answers: the facts to know count most, each detail answered adds ½ point (max 1).</p>
+    <details class="ow-oral-bands"><summary>What the marks mean</summary>
+      <table><thead><tr><th></th>${BANDS.map(b => `<th>${b}</th>`).join('')}</tr></thead><tbody>
+      ${CRITERIA.map(c => `<tr><th>${c.name}</th>${c.bands.map(b => `<td>${b}</td>`).join('')}</tr>`).join('')}
+      </tbody></table></details>
+  </div>`;
+
+  /* ---------- clicks ---------- */
   area.addEventListener('click', e => {
     const n = e.target.closest('.ow-oral-n');
-    if (n) { howMany[n.dataset.k] = Math.min(+n.dataset.v, n.dataset.k === 'must' ? MUST.length : DETAILS.length); setup(); return; }
+    if (n) { setupN = +n.dataset.n; return setup(); }
     if (e.target.closest('#owOralGo')) return start();
-    if (e.target.closest('#owOralAgain')) return setup();
-    if (!run) return;
-    const it = run.list[run.i];
-    if (e.target.closest('#owOralShow')) { run.shown = !run.shown; return show(); }
-    if (e.target.closest('#owOralSwap')) { Object.assign(it, pair(it.kind === 'must' ? nextMust() : nextDetail())); run.shown = false; return show(); }
-    const m = e.target.closest('.ow-oral-marks button');
-    if (m) { it.mark = it.mark === m.dataset.m ? '' : m.dataset.m; return show(); }
-    if (e.target.closest('#owOralNext')) {
-      run.shown = false;
-      if (++run.i < run.list.length) show(); else summary();
+    const o = e.target.closest('.ow-oral-open-s');
+    if (o) { cur = sessions.find(s => s.id === o.dataset.id); shown = false; return board(); }
+    const d = e.target.closest('.ow-oral-del');
+    if (d) {
+      if (!confirm('Delete this session?')) return;
+      sessions = sessions.filter(s => s.id !== d.dataset.id); store(); return setup();
     }
+    if (!cur) return;
+    const it = cur.q[cur.q.length - 1];
+    const yn = e.target.closest('.ow-oral-yn button');
+    if (yn && it) { const p = +yn.dataset.p; it.m[p] = it.m[p] === yn.dataset.v ? '' : yn.dataset.v; store(); return board(); }
+    const cell = e.target.closest('.ow-oral-cell');
+    if (cell) { const x = cur.q[+cell.dataset.q], p = +cell.dataset.p; x.m[p] = { '': 'y', y: 'n', n: '' }[x.m[p]]; store(); return board(); }
+    if (e.target.closest('#owOralShow')) { shown = !shown; return board(); }
+    if (e.target.closest('#owOralNext')) return draw();
+  });
+  area.addEventListener('change', e => {
+    const s = e.target.closest('select[data-p]');
+    if (!s || !cur) return;
+    const p = +s.dataset.p;
+    cur.g[p] = { ...(cur.g[p] || {}), [s.dataset.k]: s.value };
+    store();
+    board();
   });
 
   const open = () => {
+    sessions = load();
     modal.hidden = false;
     document.documentElement.classList.add('gq-open');
     setup();
@@ -151,6 +252,7 @@
   };
   const close = () => { modal.hidden = true; document.documentElement.classList.remove('gq-open'); };
   $('owOralClose').addEventListener('click', close);
+  $('owOralBack').addEventListener('click', setup);
   modal.addEventListener('click', e => { if (e.target === modal) close(); });
   document.addEventListener('click', e => { if (e.target.closest('[data-ow-oral]')) open(); });
   // while the pop-up is open the arrow keys must not turn the book's pages
