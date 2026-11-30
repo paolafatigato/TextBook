@@ -66,7 +66,7 @@
   const KEY = 'ow-oral';
   const load = () => { try { return JSON.parse(saved[KEY] || '[]'); } catch { return []; } };
   let sessions = load();
-  const store = () => { saved[KEY] = JSON.stringify(sessions); persist(); };
+  const store = () => { saved[KEY] = JSON.stringify(sessions); persist(); results(); };
   document.getElementById('clearBtn')?.addEventListener('click', () => setTimeout(() => { if (sessions.length) store(); }));
 
   /* ---------- the grading grid: three marks from 4 to 10 for each pupil ---------- */
@@ -261,5 +261,57 @@
     if (e.key === 'Escape') close();
     e.stopPropagation();
   }, true);
+  /* ---------- the results, under the button on [scaf-ow-bring]: export them, delete them when transcribed ---------- */
+  const DATE = iso => new Date(iso).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+  const rowsOf = s => s.names.map((n, p) => {
+    const t = tally(s, p), g = s.g[p] || {};
+    return { name: n, must: t.must, det: t.detail, c: g.c || suggest(s, p), l: g.l || '', f: g.f || '', fin: finalMark(s, p),
+      yes: s.q.filter(x => x.m[p] === 'y').map(x => clue(x.q)[1]), no: s.q.filter(x => x.m[p] === 'n').map(x => clue(x.q)[1]) };
+  });
+  // a CSV file for Excel (Italian Excel: “;” between the columns, “,” for the decimals)
+  function exportCsv(list) {
+    const cell = v => '"' + String(v).replace(/"/g, '""') + '"';
+    const num = v => String(v).replace('.', ',');
+    const head = ['Date', 'Pupil', 'Must know (answered)', 'Must know (asked)', 'Details (answered)', 'Details (asked)', 'Content', 'Language', 'Fluency', 'Final mark', 'Answered', 'Didn’t know'];
+    const lines = [head.map(cell).join(';')];
+    list.forEach(s => rowsOf(s).forEach(r => lines.push([DATE(s.date), r.name, r.must[0], r.must[1], r.det[0], r.det[1], num(r.c), num(r.l), num(r.f), num(r.fin), r.yes.join(' | '), r.no.join(' | ')].map(cell).join(';'))));
+    const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `orwell-oral-test-${list.length === 1 ? new Date(list[0].date).toISOString().slice(0, 10) : 'all'}.csv`;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  function results() {
+    const box = document.getElementById('owOralResults');
+    if (!box) return;
+    const list = load().slice().reverse();
+    box.innerHTML = list.length ? `<div class="ow-res-top"><b>Results</b><small>saved in your account</small>
+        <button type="button" data-res="csv-all">⬇ Export all</button><button type="button" data-res="del-all">🗑 Delete all</button></div>
+      ${list.map(s => `<section class="ow-res-s"><header><b>${DATE(s.date)}</b><span>${s.q.length} questions</span>
+          <button type="button" data-res="open" data-id="${s.id}">✏️ Open</button><button type="button" data-res="csv" data-id="${s.id}">⬇ Export</button><button type="button" data-res="del" data-id="${s.id}">🗑 Delete</button></header>
+        <table><thead><tr><th>Pupil</th><th>Must know</th><th>Details</th><th>Content</th><th>Language</th><th>Fluency</th><th>Final</th></tr></thead><tbody>
+        ${rowsOf(s).map(r => `<tr><td>${esc(r.name)}</td><td>${r.must[0]}/${r.must[1]}</td><td>${r.det[0]}/${r.det[1]}</td><td>${r.c || '–'}</td><td>${r.l || '–'}</td><td>${r.f || '–'}</td><td><b>${r.fin || '–'}</b></td></tr>`).join('')}
+        </tbody></table></section>`).join('')}`
+      : '<p class="ow-res-none">No results yet: they appear here after an oral test.</p>';
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-res]');
+    if (!b) return;
+    sessions = load();
+    const s = sessions.find(x => x.id === b.dataset.id);
+    const what = b.dataset.res;
+    if (what === 'csv-all') return sessions.length && exportCsv(sessions);
+    if (what === 'csv' && s) return exportCsv([s]);
+    if (what === 'open' && s) { open(); cur = s; shown = false; return board(); }
+    if (what === 'del' && s && confirm(`Delete the results of ${DATE(s.date)} (${s.names.join(', ')})? Did you write them down or export them?`)) {
+      sessions = sessions.filter(x => x !== s); store();
+    }
+    if (what === 'del-all' && confirm('Delete ALL the results of the oral tests? Did you write them down or export them?')) { sessions = []; store(); }
+  });
+  // the results come from the account after the sign-in: draw them again when the page is opened
+  document.addEventListener('spreadchange', results);
+  results();
+
   window.OW_ORAL = { open, must: MUST, details: DETAILS };
 })();

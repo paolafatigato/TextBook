@@ -1198,7 +1198,7 @@
 
 /* ---------- [scaf-ow-bring]: the oral test on his life (orwell-oral.js) ---------- */
 .ow-oral-open { display: flex; align-items: center; gap: 1.4cqw; margin-top: 2.4cqw; }
-.ow-oral-open button { padding: 1.2cqw 2.2cqw; border: 0; border-radius: 999px; background: #ee6054; color: #fff; font: 800 1.7cqw/1 'Nunito', sans-serif; cursor: pointer; }
+.ow-oral-open button { flex: 0 0 auto; white-space: nowrap; padding: 1.2cqw 2.2cqw; border: 0; border-radius: 999px; background: #ee6054; color: #fff; font: 800 1.7cqw/1 'Nunito', sans-serif; cursor: pointer; }
 .ow-oral-open button:hover { background: #d94c41; }
 .ow-oral-open small { font: 400 1.3cqw/1.3 'Nunito', sans-serif; color: #5f5549; }
 .ow-oral .gq-box { max-width: 1120px; }
@@ -1257,3 +1257,21 @@
 .ow-oral-bands { margin-top: 12px; }
 .ow-oral-bands summary { cursor: pointer; font-weight: 800; color: #ee6054; }
 .ow-oral-bands td { font-size: 13px; text-align: left; vertical-align: top; }
+/* the results under the button: from the teacher's account, to export or delete */
+.ow-res { margin-top: 2cqw; }
+.ow-res-top { display: flex; align-items: center; gap: 1cqw; margin-bottom: 1.2cqw; }
+.ow-res-top b { font: 800 2.2cqw/1 'Nunito', sans-serif; }
+.ow-res-top small { margin-right: auto; font-size: 1.3cqw; color: #8a7f72; }
+.ow-res button { padding: .6cqw 1.2cqw; border: 0; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 .15cqw #e2d5bf; font: 700 1.3cqw/1 'Nunito', sans-serif; cursor: pointer; }
+.ow-res button:hover { box-shadow: inset 0 0 0 .15cqw #ee6054; }
+.ow-res button[data-res^="del"] { color: #d8473a; }
+.ow-res-s { margin-bottom: 1.6cqw; padding: 1.2cqw 1.4cqw; border-radius: 1.2cqw; background: #fff; box-shadow: 0 0 0 .14cqw #e2d5bf; }
+.ow-res-s header { display: flex; align-items: center; gap: .8cqw; margin-bottom: .8cqw; }
+.ow-res-s header b { font: 800 1.6cqw/1 'Nunito', sans-serif; }
+.ow-res-s header span { margin-right: auto; font-size: 1.3cqw; color: #8a7f72; }
+.ow-res-s table { width: 100%; border-collapse: collapse; font-size: 1.4cqw; }
+.ow-res-s th { padding: .4cqw .6cqw; text-align: center; font-weight: 800; border-bottom: .16cqw solid #2b2723; }
+.ow-res-s td { padding: .4cqw .6cqw; text-align: center; border-bottom: .1cqw solid #e2d5bf; }
+.ow-res-s th:first-child, .ow-res-s td:first-child { text-align: left; }
+.ow-res-none { font-size: 1.4cqw; color: #8a7f72; }
+@media print { .ow-res button { display: none; } }
