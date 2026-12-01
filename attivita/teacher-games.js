@@ -1439,7 +1439,7 @@
     { icon: '🖼️', title: 'Board race', color: '#f05f4b', text: 'Two printable A4 sheets with 12 pictures: pupils run to the board and write the word in the right box. School things, clothes, jobs, animals… in 2 levels.', run: boardGame },
     { icon: '🔨', title: 'Error auction', color: '#e0584a', text: 'The pupils’ own mistakes in three piles (easy, medium, hard): a team bets coins, you draw a sentence, the team fixes it. On the whiteboard or as A4 slips to print and cut, with 3A / 3B in the corner.', run: auctionGame },
     { icon: '✏️', title: 'Draw blind', color: '#2f9e6f', text: 'Draw without looking, the team guesses. Every card has an easy word (1 point) and a hard one (2 points): on your phone or printed. Topics: home, body, clothes, jobs… or your own words.', run: drawGame },
-    { icon: '👗', title: 'Fashion Crew', color: '#dc3394', text: 'Groups against groups: a Reporter sees the model, the Stylists ask and click. Live ranking.', run: () => window.FASHION_CREW.host() },
+    { icon: '👗', title: 'Fashion Crew', color: '#dc3394', text: 'Groups against groups, with one device each (a Reporter sees the model, the Stylists ask and click) or one PC per group (each group on its own models). Live ranking.', run: () => window.FASHION_CREW.host() },
     { icon: '🅰️', title: 'Four corners', color: '#3aa04a', text: 'A question and A-B-C-D: the class walks to the right corner of the room.', run: cornersGame },
     { icon: '👋', title: 'Slap the word', color: '#4aa8ec', text: 'Six words on the board, two players: slap the right one first!', run: slapGame },
     { icon: '⏱', title: 'Beat the clock', color: '#f9b11a', text: 'A topic and 30 seconds: how many words can your team say?', run: clockGame },
