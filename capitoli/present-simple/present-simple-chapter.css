@@ -244,6 +244,21 @@
 .cg-die.three i { width: 1.2cqw; height: 1.2cqw; background: #c9de3c; }
 .cg-die.three i:nth-child(1) { left: .9cqw; top: .9cqw; } .cg-die.three i:nth-child(2) { left: 2.4cqw; top: 2.4cqw; right: auto; background: #8e2de2; } .cg-die.three i:nth-child(3) { right: .9cqw; bottom: .9cqw; left: auto; top: auto; }
 @media print { .cg-die, .cg-deco, .cg-bubble, .cg-star, .cg-tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+/* the question cards to cut out [print-conversation-cards] (game-cards.js) */
+.cgc-link { text-decoration: none; }
+.cgc-page { background: #fff; }
+.cgc-head { position: absolute; left: 3cqw; right: 3cqw; top: 2.4cqw; margin: 0; text-align: center; font: 700 2cqw/1.3 'Nunito', sans-serif; color: #67288a; }
+.cgc-grid { position: absolute; left: 3cqw; top: 7.6cqw; width: 94cqw; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 32.4cqw; }
+.cgc-card { box-sizing: border-box; display: flex; flex-direction: column; min-width: 0; padding: 1.2cqw; border: .15cqw dashed #777; text-align: center; font-family: 'Nunito', sans-serif; color: #222; }
+.cgc-n { align-self: flex-start; padding: .35cqw 1.1cqw; border-radius: 999px; border: .25cqw solid #8e2de2; font: 800 1.3cqw/1 'Nunito', sans-serif; color: #8e2de2; }
+.cgc-q { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: .8cqw; min-height: 0; }
+.cgc-q small { font: 700 1.25cqw/1.3 'Nunito', sans-serif; color: #67288a; }
+.page .cgc-q p { margin: 0; font: 800 1.7cqw/1.3 'Nunito', sans-serif; }
+.cgc-q ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .5cqw; }
+.cgc-q li { padding: .4cqw .6cqw; border-radius: 999px; border: .2cqw solid #c97df6; font: 700 1.35cqw/1.25 'Nunito', sans-serif; }
+.page .cgc-a { margin: 0; padding-top: .7cqw; border-top: .2cqw solid #c9de3c; font: 600 1.25cqw/1.3 'Nunito', sans-serif; color: #555; }
+.cgc-card.blank i { display: block; height: 3.4cqw; border-bottom: .15cqw solid #999; }
+.cgc-card.blank .cgc-a i { display: inline-block; width: 80%; height: 1.6cqw; }
 /* save ink: the same page, only coloured outlines instead of coloured backgrounds */
 @media print {
   body.eco-print .page .cg-bubble { border: .3cqw solid #c97df6; border-top-color: #c97df6; color: #3a2a4d !important; }

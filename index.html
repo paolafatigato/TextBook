@@ -3561,10 +3561,34 @@
           <button class="dice-btn" type="button" id="diceBtn">🎲 Roll the dice</button>
           <span class="dice-face" id="diceFace" aria-live="polite"></span>
           <button class="dice-btn alt" type="button" id="gameSetupBtn">👥 Players</button>
+          <a class="dice-btn alt cgc-link" href="#s=print-conversation-cards">🖨️ Question cards</a>
         </div>
         <p class="game-turn" id="gameTurn" aria-live="polite">Choose your tokens to start.</p>
       </div>
       <span class="footer abs" style="--x:69;--y:133.4;--w:19.1">Present Simple</span>
+    </section>
+  </div>
+
+  <!-- the paper version of the Conversation Game: the question cards (game-cards.js), 16 per page -->
+  <div class="spread printout" data-id="print-conversation-cards" data-title="Present Simple" data-name="Question cards to cut out · Conversation Game">
+    <section class="page page-left cgc-page">
+      <p class="cgc-head">Conversation Game · question cards · cut out<br>The player on your left reads the card and checks the answer ✔</p>
+      <div class="cgc-grid" data-cg-cards></div>
+    </section>
+    <section class="page page-right cgc-page">
+      <p class="cgc-head">Conversation Game · question cards · cut out<br>The player on your left reads the card and checks the answer ✔</p>
+      <div class="cgc-grid" data-cg-cards></div>
+    </section>
+  </div>
+
+  <div class="spread printout" data-id="print-conversation-cards-2" data-title="Present Simple" data-name="Question cards to cut out · Conversation Game (2)">
+    <section class="page page-left cgc-page">
+      <p class="cgc-head">Conversation Game · question cards · cut out<br>The player on your left reads the card and checks the answer ✔</p>
+      <div class="cgc-grid" data-cg-cards></div>
+    </section>
+    <section class="page page-right cgc-page">
+      <p class="cgc-head">Conversation Game · question cards · cut out<br>The player on your left reads the card and checks the answer ✔</p>
+      <div class="cgc-grid" data-cg-cards></div>
     </section>
   </div>
 
@@ -24674,6 +24698,7 @@
   <script src="capitoli/metafore/metaphors.js"></script>
   <script src="capitoli/present-simple/game-questions.js"></script>
   <script src="capitoli/present-simple/game.js"></script>
+  <script src="capitoli/present-simple/game-cards.js"></script>
   <script src="attivita/grammar-games-data.js"></script>
   <script src="attivita/grammar-games.js"></script>
   <script src="capitoli/personalita/personality-game.js"></script>
