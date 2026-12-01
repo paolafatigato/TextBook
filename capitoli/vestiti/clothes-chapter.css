@@ -72,6 +72,19 @@
 /* the practice photo (the cat, model 10) */
 .spread[data-id="clothes-practice2"] .cl-outfit > img { flex-basis: 30cqw; width: 30cqw; }
 
+/* Show day: the colorful extras that give a plus; the page above is a bit tighter to make room */
+.spread[data-id="clothes-auction"] .page-right .cl-flow { gap: 1.7cqw; }
+.spread[data-id="clothes-auction"] .cl-judge td { height: 4.1cqw; }
+.spread[data-id="clothes-auction"] .cl-judge td input.fill { height: 3.4cqw; }
+.spread[data-id="clothes-auction"] .cl-trend li { height: 3.9cqw; }
+.cl-plus { background: var(--cl-yel); border-radius: 2cqw; padding: 1.3cqw 1.6cqw 1.5cqw; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cl-plus h3 { margin: 0; font: 700 2.7cqw/1.1 'Fredoka', sans-serif; color: var(--cl-plum); }
+.cl-plus p { margin: .5cqw 0 1cqw; font: 600 1.45cqw/1.35 'Nunito', sans-serif; color: var(--cl-ink); }
+.cl-plus ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8cqw; }
+.cl-plus li { display: flex; align-items: center; gap: .6cqw; background: #fff; border: .25cqw solid var(--cl-mag); border-radius: 999px; padding: .45cqw .9cqw; font: 800 1.35cqw/1.15 'Nunito', sans-serif; color: var(--cl-plum); }
+.cl-plus li:nth-child(even) { border-color: var(--cl-teal); }
+.cl-plus li span { font-size: 2cqw; line-height: 1; }
+
 @media print {
   .page.cl .page-bg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

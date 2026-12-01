@@ -1,6 +1,8 @@
 // Outfit Duel (button on [clothes-pc-story:R] + the Games list): two devices, one 4-letter code (book.rooms of cloud.js,
 // the document duels/<CODE>). Both get the same photos and the same questions with 3 words to click, in a different order, each at their own speed.
 // At the end the winner is who made fewer mistakes; with the same mistakes, who answered faster.
+// "Practice on your own" (under the 1 against 1 in the same pop-up): the same game with no room and no internet;
+// the best result stays on the device (localStorage od-best).
 // The room keeps, in the field `od`: n0, n1 (the names; 0 = who made the room), gid + seed (a new game), left,
 // and r0, r1 = { gid, i: answered, err: mistakes, ms: time }: every device writes only its own.
 
@@ -128,7 +130,8 @@
       else if (what === 'make' || what === 'join') enter(what === 'make');
       else if (what === 'answer') answer(b);
       else if (what === 'again') again();
-      else if (what === 'menu') { leave(); menu(); }
+      else if (what === 'practice') practice();
+      else if (what === 'menu') { leave(); stopGame(); menu(); }
     });
     overlay.addEventListener('submit', e => { e.preventDefault(); enter(false); });
     window.addEventListener('keydown', e => {
@@ -144,7 +147,7 @@
     overlay.hidden = false;
     if (!net) menu();
   }
-  function close() { leave(); overlay.hidden = true; }
+  function close() { leave(); stopGame(); overlay.hidden = true; }
 
   function menu(message = '') {
     let name = '';
@@ -158,7 +161,28 @@
       <p class="od-or">or join your friend</p>
       <form><input id="odCode" maxlength="4" autocomplete="off" placeholder="CODE" aria-label="Room code"><button type="submit" class="od-main">Join</button></form>
       <p class="od-msg" role="status">${esc(message)}</p>
+      <div class="od-practice"><p class="od-or">only one computer?</p>
+        <button type="button" data-od="practice">🎯 Practice on your own</button></div>
     </div>`;
+  }
+
+  // alone: the same questions, new every time; nothing goes online
+  function practice() {
+    if (busy) return;
+    leave();
+    overlay.querySelector('.od-code').textContent = 'Practice';
+    countdown(0, newSeed(), true);
+  }
+  function practiceResults() {
+    const mine = { err: game.err, ms: game.ms };
+    let best = null;
+    try { best = JSON.parse(localStorage.getItem('od-best')); } catch { /* none */ }
+    const record = !best || winner(mine, best) === 0;
+    if (record) try { localStorage.setItem('od-best', JSON.stringify(mine)); } catch { /* storage unavailable */ }
+    const line = (name, x, win) => `<tr class="${win ? 'win' : ''}"><th>${name}</th><td>${x.err}</td><td>${secs(x.ms)}</td></tr>`;
+    area.innerHTML = `<div class="od-card od-res"><h2>${record && best ? 'New record! 🎉' : mine.err ? 'Finished!' : 'No mistakes! 🌟'}</h2>
+      <table><tr><th></th><td>mistakes</td><td>time</td></tr>${line('This time', mine, record)}${best && !record ? line('Your best', best, false) : ''}</table>
+      <div class="od-btns"><button type="button" class="od-main" data-od="practice">Practice again</button><button type="button" data-od="menu">Back</button></div></div>`;
   }
 
   let busy = false;
@@ -234,14 +258,14 @@
     game = null;
   }
 
-  function countdown(gid, seed) {
+  function countdown(gid, seed, solo = false) {
     stopGame();
-    game = { gid, list: questions(seed, net.me), i: 0, err: 0, ms: 0, from: 0, over: false };
+    game = { gid, solo, list: questions(seed, solo ? 0 : net.me), i: 0, err: 0, ms: 0, from: 0, over: false };
     game.list.forEach(q => { new Image().src = `img/clothes/model-${q.img}.jpg`; });
     let n = 3;
     const tick = () => {
       if (!n) { ask(); return; }
-      area.innerHTML = `<div class="od-card"><h2>You vs ${esc(rivalName())}</h2><p class="od-big">${n--}</p><p>Get ready!</p></div>`;
+      area.innerHTML = `<div class="od-card"><h2>${solo ? 'Practice' : `You vs ${esc(rivalName())}`}</h2><p class="od-big">${n--}</p><p>Get ready!</p></div>`;
       game.timer = setTimeout(tick, 900);
     };
     tick();
@@ -268,7 +292,7 @@
 
   function paintRival() {
     const p = area.querySelector('.od-rival');
-    if (!p) return;
+    if (!p || !net || game.solo) return;
     const r = rival(), done = r ? r.i : 0;
     p.innerHTML = net.od.left === 1 - net.me && done < TOTAL ? `${esc(rivalName())} has left the room.`
       : `${esc(rivalName())}: <progress max="${TOTAL}" value="${done}"></progress> ${done} / ${TOTAL}`;
@@ -292,7 +316,7 @@
     resend();
     game.timer = setTimeout(() => {
       if (game.i < TOTAL) ask();
-      else { game.over = true; results(); }
+      else { game.over = true; if (game.solo) practiceResults(); else results(); }
     }, good ? 600 : 1600);
   }
 
