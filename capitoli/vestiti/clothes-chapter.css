@@ -80,10 +80,21 @@
 .cl-plus { background: var(--cl-yel); border-radius: 2cqw; padding: 1.3cqw 1.6cqw 1.5cqw; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .cl-plus h3 { margin: 0; font: 700 2.7cqw/1.1 'Fredoka', sans-serif; color: var(--cl-plum); }
 .cl-plus p { margin: .5cqw 0 1cqw; font: 600 1.45cqw/1.35 'Nunito', sans-serif; color: var(--cl-ink); }
-.cl-plus ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8cqw; }
-.cl-plus li { display: flex; align-items: center; gap: .6cqw; background: #fff; border: .25cqw solid var(--cl-mag); border-radius: 999px; padding: .45cqw .9cqw; font: 800 1.35cqw/1.15 'Nunito', sans-serif; color: var(--cl-plum); }
+.cl-plus ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .7cqw; }
+.cl-plus li { display: flex; align-items: center; gap: .5cqw; background: #fff; border: .25cqw solid var(--cl-mag); border-radius: 999px; padding: .4cqw .7cqw; font: 800 1.2cqw/1.15 'Nunito', sans-serif; color: var(--cl-plum); }
 .cl-plus li:nth-child(even) { border-color: var(--cl-teal); }
 .cl-plus li span { font-size: 2cqw; line-height: 1; }
+
+/* p. 93: the A / an / a pair of exercise takes the place of the free writing */
+.spread[data-id="clothes-practice2"] .page-left .cl-flow { gap: 1.6cqw; }
+.spread[data-id="clothes-practice2"] .page-left .cl-qa-tight li { min-height: 4.2cqw; }
+
+/* p. 104: the four sentences to build, two by two */
+.cl-build-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2cqw; align-items: start; }
+.cl-build-grid .cl-build { height: 100%; }
+.cl-build-grid .cl-build .out { min-height: 3.2cqw; }
+.cl-build-grid .cl-build .bank { min-height: 3cqw; gap: .5cqw; }
+.cl-build-grid .cl-chip { font-size: 1.45cqw; padding: .5cqw .9cqw; }
 
 @media print {
   .page.cl .page-bg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }

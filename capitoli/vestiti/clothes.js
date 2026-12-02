@@ -9,8 +9,8 @@ function clArtFallback(img) {
   img.src = `img/dress/${CL_ART_SAME[name] || CL_ART_POOL[clArtNext++ % CL_ART_POOL.length]}.png`;
 }
 
-// Clothes & Fashion show ([clothes-vocab … clothes-show-crew]): the A-Z counter on [clothes-accessories], the judges' totals on [clothes-auction:R],
-// the model photos on [clothes-pc-story:R], the sentence builders on [clothes-show-build:R], the voice buttons (listen, record yourself)
+// Clothes & Fashion show ([clothes-vocab … clothes-show-crew]): the A-Z counter on [clothes-accessories], 
+// the model photos on [clothes-pc-story:R], the sentence builders on [clothes-auction:R], the voice buttons (listen, record yourself)
 // on the show-training pages and the host cards on [clothes-show-script].
 // The answers themselves are saved by script.js.
 
@@ -133,7 +133,7 @@ function clArtFallback(img) {
   $('clearBtn')?.addEventListener('click', () => setTimeout(paintAll));
 })();
 
-// [clothes-show-build:R]: tap the words of a sentence in the right order
+// [clothes-auction:R]: tap the words of a sentence in the right order
 (() => {
   const shuffle = a => {
     const r = a.slice();

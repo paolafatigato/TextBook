@@ -394,9 +394,9 @@ const CONTENTS = {
     { title: 'Our class photo: who is who? (describing people and clothes)', color: '#dc3394', pages: ['clothes-photo'] },
     { title: 'Fashion show: the roles', color: '#dc3394', pages: ['clothes-roles'] },
     { title: 'The auction: choose your role', color: '#dc3394', pages: ['clothes-auction:L'] },
-    { title: 'Show training 1: the sentence machine, adjective order, a / an / a pair of', color: '#dc3394', pages: ['clothes-show-build'] },
-    { title: 'Show training 2: pronunciation of clothes words, sentence stress, voice lab', color: '#dc3394', pages: ['clothes-show-voice'] },
-    { title: 'Show training 3: script for hosts, judges and the audience vote', color: '#dc3394', pages: ['clothes-show-script'] },
+    // hidden for now (the spread clothes-show-voice is commented out in index.html):
+    // { title: 'Show training 1: pronunciation of clothes words, sentence stress, voice lab', color: '#dc3394', pages: ['clothes-show-voice'] },
+    { title: 'Show training 2: script for hosts, judges and the audience vote', color: '#dc3394', pages: ['clothes-show-script'] },
     { title: 'Fashion show day: script & judges', color: '#dc3394', pages: ['clothes-auction:R'] },
     { title: 'Exit tickets: Persephone', color: '#fd7366', pages: [['exit-persephone1', 'exit-persephone2']] },
     { title: 'Exit tickets: Sonnet 130', color: '#b23a48', pages: [['exit-sonnet1', 'exit-sonnet2']] },
