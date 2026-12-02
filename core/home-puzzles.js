@@ -75,7 +75,7 @@ window.addEventListener('load', () => {
   const phone = document.createElement('details');
   phone.className = 'game-topic';
   phone.style.setProperty('--c', '#0b4e87');
-  phone.innerHTML = '<summary>Verb Telephone <small>2</small></summary><div class="topic-pages"><a href="paradigm-phone/index.html?practice" target="_blank" rel="noopener">📞 Practice alone</a><a href="paradigm-phone/index.html" target="_blank" rel="noopener">📞 Class game (code)</a></div>';
+  phone.innerHTML = '<summary>Verb Telephone <small>1</small></summary><div class="topic-pages"><a href="paradigm-phone/index.html?practice" target="_blank" rel="noopener">📞 Verb Telephone</a></div>';
   list.append(phone);
   document.addEventListener('click', e => { if (!e.target.closest('#gameList')) phone.open = false; });
   list.addEventListener('toggle', e => {

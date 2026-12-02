@@ -1,0 +1,303 @@
+// Oral exam on the Conversation Game, after p.63 ([scaf-ps-oral], teacher only): a conversation with up to 6 pupils together.
+// The teacher types the names, then draws an ORANGE question (random verb, affirmative / negative / interrogative), a PURPLE
+// question (from the board) or a ❓ card (the first one of a group is always a Saxon genitive card). Each question shows at the
+// top: ✓ / ✗ for every pupil who answers, a comment and, after a purple ✓, a mark for Grammar, Pronunciation and Fluency & speech
+// (4–10, double click = 10; 🇮🇹 = answered in Italian first and then translated: Fluency 5–6). The same question can go to
+// more pupils. Under it: what each pupil has done, with marks that can be changed, then 💾 saves them in saved['ps-oral']
+// (browser + teacher account) and ⬇ exports a CSV for teacherREGISTRO ("Student", criterion, "criterion - commento"; the
+// criteria are the ones of "Present simple · Conversation" in textbook-verifiche.js).
+// The same tool opens in a pop-up on p.63 ("Simulate your oral exam") so that pupils can assess themselves: no saving there.
+(() => {
+  const MAXN = 6;
+  const CRIT = [['g', 'Grammar'], ['p', 'Pronunciation'], ['f', 'Fluency & speech']];
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+  /* ---------- the grid (Italian), drawn in every [data-oe-grid] ---------- */
+  const GRID = [
+    ['10', 'sempre corretto (do / does, -s, to be / have)', 'chiara e naturale', 'scorrevole, parla molto, aggiunge dettagli senza che glielo si chieda'],
+    ['9–8', 'pochi errori', 'poche parole sbagliate, si capisce bene', 'qualche pausa, risposte complete con qualche dettaglio'],
+    ['7–6', 'errori, ma si capisce', 'diverse parole sbagliate, serve sforzo per capire', 'lenta, risposte brevi (1–2 frasi), serve un po’ di aiuto'],
+    ['5', 'molti errori', 'molte parole sbagliate, difficile da capire', 'molto lenta, risposte di una parola, serve molto aiuto'],
+    ['4', 'solo parole isolate / parla in italiano', 'non si capisce', 'quasi in silenzio, non risponde'],
+  ];
+  const gridHtml = () => `<table class="oral-grid"><thead><tr><th></th><th>Grammar</th><th>Pronunciation</th><th>Fluency &amp; speech</th></tr></thead><tbody>
+    ${GRID.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table>
+    <p class="oral-it">🇮🇹 <b>Se prima risponde in italiano e poi traduce: Fluency 5 o 6.</b></p>`;
+  const fillGrids = () => document.querySelectorAll('[data-oe-grid]').forEach(g => { if (!g.innerHTML.trim()) g.innerHTML = gridHtml(); });
+
+  /* ---------- the questions ---------- */
+  const VERBS = ['be', 'have', 'like', 'love', 'go', 'watch', 'study', 'play', 'live', 'work', 'eat', 'drink', 'speak', 'read', 'write', 'do', 'get up', 'wash', 'teach', 'dance', 'cook', 'listen', 'help', 'want', 'need', 'know', 'sleep', 'run', 'finish', 'try', 'fly', 'walk', 'draw'];
+  const KINDS = ['affirmative', 'negative', 'interrogative'];
+  const third = v => {
+    const [w, ...rest] = v.split(' ');
+    const s = w === 'have' ? 'has' : /(s|sh|ch|x|z|o)$/.test(w) ? w + 'es' : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : w + 's';
+    return [s, ...rest].join(' ');
+  };
+  const PRON = ['I', 'you', 'he / she / it', 'we', 'you', 'they'];
+  const forms = (v, kind) => {
+    if (v === 'be') {
+      if (kind === 'affirmative') return ['I am', 'you are', 'he / she / it is', 'we are', 'you are', 'they are'];
+      if (kind === 'negative') return ['I’m not', 'you aren’t', 'he / she / it isn’t', 'we aren’t', 'you aren’t', 'they aren’t'];
+      return ['Am I?', 'Are you?', 'Is he / she / it?', 'Are we?', 'Are you?', 'Are they?'];
+    }
+    const t = third(v);
+    return PRON.map((p, i) => {
+      const he = i === 2;
+      if (kind === 'affirmative') return `${p} ${he ? t : v}`;
+      if (kind === 'negative') return `${p} ${he ? 'doesn’t' : 'don’t'} ${v}`;
+      return `${he ? 'Does' : 'Do'} ${p} ${v}?`;
+    });
+  };
+  const purples = () => [...document.querySelectorAll('.oral-pu li')].map(li => li.textContent);
+  // the ❓ cards of the board; a Saxon genitive card = 's / s' (not the possessive adjectives)
+  const cards = () => (typeof GAME_QUESTIONS !== 'undefined' ? GAME_QUESTIONS : []);
+  const isSaxon = c => (typeof c === 'string' ? /POSSESSIVE 'S|POSSESSIVE FORM/.test(c) : (c.options || []).length > 0 && c.options.every(x => /^((THE|YOUR|OUR|THEIR|MY) )?\w+'S?$/.test(x)));
+  const cardText = c => (typeof c === 'string' ? c : c.text);
+
+  const half = x => Math.round(x * 2) / 2;
+  const avg = a => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+  const num = v => { const n = parseFloat(String(v).replace(',', '.')); return Number.isFinite(n) ? Math.min(10, Math.max(1, n)) : null; };
+
+  function mount(root, o) {
+    const N = o.single ? 1 : MAXN;            // the pupils' pop-up is for one pupil only: no names
+    const q = r => root.querySelector(`[data-r="${r}"]`);
+    root.innerHTML = `<div class="oe-card">
+        <div class="oe-names"${o.single ? ' hidden' : ''}>${Array.from({ length: N }, (_, i) => `<input type="text" data-oe-name="${i}" placeholder="Pupil ${i + 1}" aria-label="Pupil ${i + 1}">`).join('')}</div>
+        <div class="oe-btns"><button type="button" data-r="orange" class="or">🟠 Orange question</button><button type="button" data-r="purple">🟣 Purple question</button><button type="button" data-r="card" class="cd">❓ Card</button></div>
+        <div data-r="cur" class="oe-cur"></div>
+        <div data-r="hist" class="oe-hist"></div>
+      </div>
+      <div data-r="sum" class="oe-sum"></div>${o.teacher ? '<div data-r="list" class="oe-list"></div>' : ''}`;
+
+    /* saved pupils (teacher only) */
+    const KEY = 'ps-oral';
+    const load = () => { try { return JSON.parse(saved[KEY] || '[]'); } catch { return []; } };
+    let list = o.teacher ? load() : [];
+    const store = () => { saved[KEY] = JSON.stringify(list); persist(); renderList(); };
+    if (o.teacher) document.getElementById('clearBtn')?.addEventListener('click', () => setTimeout(() => { if (list.length) store(); }));
+
+    /* the session in progress (kept in this browser if the page is reloaded) */
+    const fresh = () => ({ names: Array(N).fill('').map(() => (o.single ? 'Tu' : '')), log: [], cur: -1, usedP: [], usedO: [], usedC: [], ov: Array.from({ length: N }, () => ({})) });
+    let S = fresh();
+    try {
+      const d = JSON.parse(localStorage.getItem(o.draft) || '{}');
+      // a draft saved by an older version (3 pupils) does not fit: start again
+      if (d.names && d.names.length === N && (d.log || []).every(x => x.r.length === N) && (d.ov || []).length === N) S = { ...fresh(), ...d };
+    } catch { /* no draft */ }
+    const keep = () => { try { localStorage.setItem(o.draft, JSON.stringify(S)); } catch { /* private window */ } };
+    const idxs = [...Array(N).keys()];
+    const named = i => S.names[i].trim() !== '';
+    const name = i => S.names[i].trim() || `Pupil ${i + 1}`;
+    const emptyRes = () => idxs.map(() => ({ ok: '', g: '', p: '', f: '', c: '', it: '' }));
+
+    const addOrange = () => {
+      const free = VERBS.filter(v => !S.usedO.includes(v));
+      const v = pick(free.length ? free : VERBS);
+      S.usedO = free.length > 1 ? [...S.usedO, v] : [v];
+      const kind = pick(KINDS);
+      S.log.push({ t: 'o', q: `${v} (${kind})`, key: forms(v, kind).join(' · '), r: emptyRes() });
+      S.cur = S.log.length - 1;
+    };
+    const addPurple = () => {
+      const all = purples();
+      const free = all.filter(x => !S.usedP.includes(x));
+      const x = pick(free.length ? free : all);
+      S.usedP = free.length > 1 ? [...S.usedP, x] : [x];
+      S.log.push({ t: 'p', q: x, r: emptyRes() });
+      S.cur = S.log.length - 1;
+    };
+    const addCard = () => {
+      const all = cards();
+      if (!all.length) return;
+      const free = all.filter(c => !S.usedC.includes(cardText(c)));
+      const first = !S.log.some(x => x.t === 'c');           // the first ❓ card of a group is a Saxon genitive
+      const pool = first ? all.filter(isSaxon) : (free.length ? free : all);
+      const c = pick(pool.length ? pool : all);
+      S.usedC = free.length > 1 ? [...S.usedC, cardText(c)] : [cardText(c)];
+      S.log.push({ t: 'c', q: cardText(c), opts: typeof c === 'string' ? [] : c.options, key: typeof c === 'string' ? '' : c.answer, r: emptyRes() });
+      S.cur = S.log.length - 1;
+    };
+
+    /* marks from the answers */
+    function stats(i) {
+      const ex = t => S.log.filter(x => x.t === t && x.r[i].ok);
+      const oc = [...ex('o'), ...ex('c')], p = ex('p');
+      const pYes = p.filter(x => x.r[i].ok === 'y');
+      const nums = k => pYes.map(x => num(x.r[i][k])).filter(v => v !== null);
+      // orange and ❓: right counts 10, wrong 5 (in Grammar); purple: the numbers given
+      const gAll = [...nums('g'), ...oc.map(x => (x.r[i].ok === 'y' ? 10 : 5))];
+      const sug = { g: avg(gAll), p: avg(nums('p')), f: avg(nums('f')) };
+      if (sug.f === null && p.length) sug.f = 4 + 6 * pYes.length / p.length; // no numbers: how often the pupil answered
+      CRIT.forEach(([k]) => { sug[k] = sug[k] !== null ? String(half(sug[k])) : ''; });
+      const cnt = t => { const l = ex(t); return [l.filter(x => x.r[i].ok === 'y').length, l.length]; };
+      return { o: cnt('o'), c: cnt('c'), p: [pYes.length, p.length], sug, it: p.some(x => x.r[i].it) };
+    }
+    const eff = (i, k) => (S.ov[i][k] !== undefined && S.ov[i][k] !== '' ? S.ov[i][k] : stats(i).sug[k]);
+    const finalOf = i => {
+      const v = CRIT.map(([k]) => num(eff(i, k))).filter(x => x !== null);
+      return v.length ? String(half(avg(v))) : '';
+    };
+    function autoNotes(i) {
+      const g = [];
+      S.log.forEach(x => {
+        const r = x.r[i];
+        if (!r.ok) return;
+        if (x.t !== 'p') g.push(`${x.t === 'o' ? 'orange' : 'card'} ${x.q.slice(0, 60)}: ${r.ok === 'y' ? '✓' : '✗'}`);
+        if (r.c) g.push(`${x.t === 'p' ? x.q + ': ' : ''}${r.c}`);
+      });
+      const st = stats(i), f = [];
+      if (st.p[1]) f.push(`answered ${st.p[0]}/${st.p[1]} questions`);
+      if (st.it) f.push('answered in Italian first, then translated');
+      return { g: g.join(' · '), p: '', f: f.join(' · ') };
+    }
+
+    /* drawing */
+    function drawCur() {
+      const x = S.log[S.cur], box = q('cur');
+      const who = idxs.filter(named);
+      if (!x) { box.innerHTML = `<p class="oe-hint">${o.teacher ? 'Type the names (up to 6), then press <b>🟠</b> <b>🟣</b> or <b>❓</b>. Mark ✓ or ✗ for each pupil who answers; after a purple ✓ add the marks (double click = 10). You can ask the same question to a second pupil.' : 'Premi <b>🟠</b> <b>🟣</b> oppure <b>❓</b>. Rispondi a voce, poi segna ✓ o ✗. Dopo un ✓ viola scrivi i tuoi voti (doppio clic = 10). Se rispondi prima in italiano e poi traduci, premi 🇮🇹.'}</p>`; return; }
+      const head = x.t === 'o' ? `🟠 Conjugate <b>${esc(x.q.replace(/ \(.*/, ''))}</b> in the <b>${esc(x.q.replace(/.*\(|\)/g, ''))}</b> form`
+        : x.t === 'p' ? '🟣 ' + esc(x.q) : '❓ ' + esc(x.q) + (x.opts && x.opts.length ? ` <em>(${esc(x.opts.join(' / '))})</em>` : '');
+      box.innerHTML = `<div class="oe-q ${x.t}"><span>${head}</span>${x.key ? '<button type="button" data-oe-key class="key">key</button>' : ''}</div>${x.key ? `<small class="oe-key" hidden>${esc(x.key)}</small>` : ''}
+        ${who.length ? who.map(i => {
+          const r = x.r[i];
+          return `<div class="oe-pr" data-i="${i}"><b>${esc(name(i))}</b>
+            <button type="button" class="yn ${r.ok === 'y' ? 'on y' : ''}" data-oe-yn="y" aria-label="yes">✓</button><button type="button" class="yn ${r.ok === 'n' ? 'on n' : ''}" data-oe-yn="n" aria-label="no">✗</button>
+            ${x.t === 'p' && r.ok === 'y' ? `<button type="button" class="it ${r.it ? 'on' : ''}" data-oe-it title="Ha risposto prima in italiano e poi ha tradotto">🇮🇹</button>` + CRIT.map(([k, n]) => `<label title="${n}">${k.toUpperCase()}<input type="text" inputmode="decimal" data-oe-num="${k}" value="${esc(r[k])}"></label>`).join('') : ''}
+            ${r.ok ? `<input type="text" class="note" data-oe-c placeholder="${o.teacher ? 'comment' : 'commento'}" value="${esc(r.c)}" aria-label="comment">` : ''}</div>`;
+        }).join('') : `<p class="oe-hint">${o.teacher ? 'Write the names of the pupils above.' : 'Scrivete i nomi qui sopra.'}</p>`}`;
+    }
+    function drawHist() {
+      q('hist').innerHTML = S.log.length ? S.log.map((x, k) => `<button type="button" data-oe-go="${k}" class="${x.t} ${k === S.cur ? 'on' : ''}" title="${esc(x.q)}">${{ o: '🟠', p: '🟣', c: '❓' }[x.t]}${k + 1}</button>`).join('') + '<button type="button" data-oe-undo class="undo" title="Delete the last question">↶</button>' : '';
+    }
+    function drawSum() {
+      const used = idxs.filter(named);
+      if (!used.length) { q('sum').innerHTML = ''; return; }
+      const fr = ([a, b]) => (b ? `${a}/${b}` : '–');
+      q('sum').innerHTML = `<table><thead><tr><th>Pupil</th><th>🟠</th><th>❓</th><th>🟣</th>${CRIT.map(([, n]) => `<th>${n === 'Fluency & speech' ? 'Fluency' : n}</th>`).join('')}<th>${o.teacher ? 'Final' : 'Voto'}</th></tr></thead><tbody>
+        ${used.map(i => { const st = stats(i); return `<tr data-i="${i}"><td>${esc(name(i))}</td><td>${fr(st.o)}</td><td>${fr(st.c)}</td><td>${fr(st.p)}</td>
+          ${CRIT.map(([k]) => `<td><input type="text" inputmode="decimal" class="mk" data-oe-ov="${k}" value="${esc(eff(i, k))}" aria-label="${k}"></td>`).join('')}<td><b data-oe-fin>${finalOf(i) || '–'}</b></td></tr>`; }).join('')}</tbody></table>
+        <div class="oe-end"><small>${o.teacher ? 'Marks are suggested from your numbers (orange and ❓ ✓ = 10, ✗ = 5 in Grammar); you can type over them. Final = average, to .5.' : 'I voti si calcolano dai numeri che scrivi (arancioni e ❓: ✓ = 10, ✗ = 5 in Grammar); puoi cambiarli. Voto = media, a .5.'}</small>${o.teacher ? '<button type="button" data-r="save">💾 Save these pupils</button>' : ''}<button type="button" data-r="new" class="ghost">${o.teacher ? 'New group' : (o.single ? 'Ricomincia' : 'Nuovo gruppo')}</button></div>`;
+    }
+    const drawAll = () => { root.querySelectorAll('[data-oe-name]').forEach(inp => { if (document.activeElement !== inp) inp.value = S.names[+inp.dataset.oeName]; }); drawCur(); drawHist(); drawSum(); keep(); };
+
+    /* events */
+    q('orange').addEventListener('click', () => { addOrange(); drawAll(); });
+    q('purple').addEventListener('click', () => { addPurple(); drawAll(); });
+    q('card').addEventListener('click', () => { addCard(); drawAll(); });
+    root.addEventListener('input', e => {
+      const t = e.target, x = S.log[S.cur];
+      if (t.dataset.oeName !== undefined) { S.names[+t.dataset.oeName] = t.value; drawHist(); drawCur(); drawSum(); keep(); return; }
+      const i = +t.closest('.oe-pr, tr')?.dataset.i;
+      if (t.dataset.oeNum && x) { x.r[i][t.dataset.oeNum] = t.value; drawSum(); keep(); return; }
+      if (t.hasAttribute('data-oe-c') && x) { x.r[i].c = t.value; keep(); return; }
+      if (t.dataset.oeOv) { S.ov[i][t.dataset.oeOv] = t.value; t.closest('tr').querySelector('[data-oe-fin]').textContent = finalOf(i) || '–'; keep(); }
+    });
+    root.addEventListener('dblclick', e => {            // double click on a mark box = 10
+      const t = e.target;
+      if (t.dataset && (t.dataset.oeNum || t.dataset.oeOv)) { t.value = '10'; t.dispatchEvent(new Event('input', { bubbles: true })); }
+    });
+    root.addEventListener('click', e => {
+      const x = S.log[S.cur];
+      const yn = e.target.closest('[data-oe-yn]');
+      if (yn && x) {
+        const r = x.r[+yn.closest('.oe-pr').dataset.i];
+        r.ok = r.ok === yn.dataset.oeYn ? '' : yn.dataset.oeYn;
+        if (r.ok !== 'y') { r.g = r.p = r.f = ''; r.it = ''; }
+        return drawAll();
+      }
+      const it = e.target.closest('[data-oe-it]');
+      if (it && x) {                                     // answered in Italian first and then translated: Fluency 5–6
+        const r = x.r[+it.closest('.oe-pr').dataset.i];
+        r.it = r.it ? '' : '1';
+        if (r.it) r.f = '5.5'; else if (r.f === '5.5') r.f = '';
+        return drawAll();
+      }
+      if (e.target.closest('[data-oe-key]')) { const k = q('cur').querySelector('.oe-key'); if (k) k.hidden = !k.hidden; return; }
+      const go = e.target.closest('[data-oe-go]');
+      if (go) { S.cur = +go.dataset.oeGo; return drawAll(); }
+      if (e.target.closest('[data-oe-undo]')) { S.log.pop(); S.cur = S.log.length - 1; return drawAll(); }
+      if (e.target.closest('[data-r="new"]')) { if (!S.log.length || confirm(o.teacher ? 'Start a new group? What is not saved will be lost.' : 'Ricominciare? Quello che c’è ora si cancella.')) { S = fresh(); drawAll(); } return; }
+      if (e.target.closest('[data-r="save"]')) return save();
+    });
+
+    /* save, list, export (teacher) */
+    function save() {
+      const ids = idxs.filter(named);
+      if (!ids.length) { alert('Write the names of the pupils first.'); return; }
+      const when = new Date().toISOString();
+      ids.forEach(i => {
+        const st = stats(i);
+        list.push({ id: Date.now() + i, date: when, name: S.names[i].trim(), orange: st.o, card: st.c, ans: st.p,
+          m: { g: eff(i, 'g'), p: eff(i, 'p'), f: eff(i, 'f') }, notes: autoNotes(i), final: finalOf(i) });
+      });
+      store();
+      S = fresh();
+      drawAll();
+    }
+    const DATE = iso => new Date(iso).toLocaleDateString('en-US', { day: 'numeric', month: 'short' });
+    function renderList() {
+      const box = q('list');
+      if (!box) return;
+      const fr = a => (a && a[1] ? a[0] + '/' + a[1] : '–');
+      box.innerHTML = list.length ? `<div class="oe-lt"><b>Saved pupils</b><small>${list.length} · saved in your account</small>
+        <button type="button" data-oe-x="csv">⬇ Export CSV for the register</button><button type="button" data-oe-x="del-all">🗑 Delete all</button></div>
+        <table><thead><tr><th>Pupil</th><th>🟠</th><th>❓</th><th>🟣</th><th>G</th><th>P</th><th>F</th><th>Final</th><th></th></tr></thead><tbody>
+        ${list.map(s => `<tr><td>${esc(s.name)}<small>${DATE(s.date)}</small></td><td>${fr(s.orange)}</td><td>${fr(s.card)}</td><td>${fr(s.ans)}</td><td>${esc(s.m.g) || '–'}</td><td>${esc(s.m.p) || '–'}</td><td>${esc(s.m.f) || '–'}</td><td><b>${s.final || '–'}</b></td><td><button type="button" data-oe-x="del" data-id="${s.id}" aria-label="Delete">🗑</button></td></tr>`).join('')}
+        </tbody></table>` : '';
+    }
+    function exportCsv() {
+      const cell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const dec = v => String(v ?? '').replace('.', ',');
+      const lines = [['Student', ...CRIT.flatMap(([, n]) => [n, `${n} - commento`])].map(cell).join(';')];
+      list.forEach(s => lines.push([s.name, ...CRIT.flatMap(([k]) => [dec(s.m[k]), s.notes?.[k] || ''])].map(cell).join(';')));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+      a.download = `present-simple-conversation-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+    q('list')?.addEventListener('click', e => {
+      const b = e.target.closest('[data-oe-x]');
+      if (!b) return;
+      if (b.dataset.oeX === 'csv') return exportCsv();
+      if (b.dataset.oeX === 'del-all') { if (confirm('Delete all saved pupils? Export first!')) { list = []; store(); } return; }
+      if (b.dataset.oeX === 'del') { list = list.filter(s => String(s.id) !== b.dataset.id); store(); }
+    });
+    renderList();
+    drawAll();
+  }
+
+  /* ---------- the teacher's page ---------- */
+  fillGrids();
+  const page = document.getElementById('oe');
+  if (page) mount(page.querySelector('[data-oe-mount]'), { teacher: true, draft: 'ps-oral-draft' });
+
+  /* ---------- p.63: "Simulate your oral exam" (pupils, self-assessment, nothing is saved) ---------- */
+  let modal = null;
+  const openSim = () => {
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.className = 'oe-modal';
+      modal.hidden = true;
+      modal.innerHTML = `<div class="oe-dlg" role="dialog" aria-label="Simulate your oral exam"><header><b>🎤 Simula la tua interrogazione</b><button type="button" data-oe-close aria-label="Chiudi">✕</button></header>
+        <p class="oe-intro">Immagina di essere interrogato/a: premi una domanda (arancione, viola o ❓), rispondi a voce e segna ✓ o ✗. Poi metti tu i voti guardando la griglia: <b>Grammar</b>, <b>Pronunciation</b>, <b>Fluency &amp; speech</b>.</p>
+        <details class="oe-gr" open><summary>📐 Griglia di valutazione</summary><div data-oe-grid></div></details>
+        <div data-oe-mount></div></div>`;
+      document.body.append(modal);
+      fillGrids();
+      mount(modal.querySelector('[data-oe-mount]'), { teacher: false, single: true, draft: 'ps-oral-sim-1' });
+      modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-oe-close]')) closeSim(); });
+    }
+    modal.hidden = false;
+    document.documentElement.classList.add('gq-open');
+  };
+  const closeSim = () => { if (modal) modal.hidden = true; document.documentElement.classList.remove('gq-open'); };
+  document.addEventListener('click', e => { if (e.target.closest('[data-ps-sim]')) openSim(); });
+  document.addEventListener('keydown', e => {              // while the pop-up is open the arrow keys must not turn the pages
+    if (!modal || modal.hidden) return;
+    if (e.key === 'Escape') closeSim();
+    e.stopPropagation();
+  }, true);
+})();
