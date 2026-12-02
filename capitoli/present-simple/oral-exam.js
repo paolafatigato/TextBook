@@ -49,6 +49,72 @@
       return `${he ? 'Does' : 'Do'} ${p} ${v}?`;
     });
   };
+  // model answers: a 10-mark answer for every purple question, the key of every open ❓ card
+  const PKEY = {
+    "In what room do you study?": "I study in my bedroom, at my desk. It’s quiet there and I have all my books.",
+    "Where do you live?": "I live in a small apartment with my family. It’s near my school, so I like it.",
+    "How do you get to school?": "I get to school on foot because I live really close. It takes 7 minutes.",
+    "What is your city like?": "My city is small but very nice. It has a big park and a lot of old buildings, and it’s never boring.",
+    "What does your best friend do as a hobby?": "My best friend plays soccer. He trains three times a week and he loves it.",
+    "What’s your favorite food?": "My favorite food is pizza. I eat it every Friday with my family, and I love it with mushrooms.",
+    "What is your favorite season?": "My favorite season is summer. I don’t go to school, I swim in the sea and I see my friends every day.",
+    "What is your favorite hobby?": "My favorite hobby is drawing. I draw every afternoon and I want to be an artist.",
+    "What languages do you speak?": "I speak Italian and English. I study French at school, but I don’t speak it very well.",
+    "Do you have any brothers or sisters?": "Yes, I do. I have a younger sister. Her name is Anna and she is eight. / No, I don’t. I’m an only child, but I have two cousins.",
+    "What is your home like?": "My home is a big apartment on the second floor. It has three bedrooms, and my room is small but cozy.",
+    "Do you play any instruments?": "Yes, I do. I play the violin. I am really good at it.",
+    "Do you have any pets?": "Yes, I do. I have a dog called Max. He is brown and very friendly, and I walk him every day.",
+    "Do you like board games?": "Yes, I do. I like Monopoly. I play it with my cousins on Sundays.",
+    "Where does your best friend live?": "My best friend lives near my house. We walk to school together.",
+    "Where do you like to travel to?": "I like to travel to Spain because the weather is warm and the food is great.",
+    "Do you help at home?": "Yes, I do. I set the table and I clean my room every Saturday.",
+    "What is your favorite color?": "My favorite color is blue because it’s calm. My room is blue, too.",
+    "What is your favorite subject?": "My favorite subject is English because I like talking and listening to songs.",
+    "What is your favorite movie?": "My favorite movie is Frozen. I watch it every winter and I know all the songs.",
+    "Do you study with the music on?": "No, I don’t. I can’t concentrate with music, so I study in silence.",
+    "Which subject do you find the most difficult?": "Math is the most difficult subject for me, but I study every day and my teacher helps me.",
+    "What makes you laugh?": "My brother makes me laugh because he does funny voices at dinner.",
+    "What’s your favorite sport?": "My favorite sport is volleyball. I play twice a week with my team.",
+    "Who is your best friend?": "My best friend is Sara. We are in the same class and we sit together.",
+    "Do you have a favorite book?": "Yes, I do. My favorite book is Wonder. It is about a boy called Auggie, and it’s very touching."
+  };
+  const CKEY = {
+    "WRITE THE 3RD PERSON SINGULAR: RUN, STUDY, WATCH.": "runs · studies · watches",
+    "WRITE THE 3RD PERSON SINGULAR: CARRY, FIX, WASH.": "carries · fixes · washes",
+    "WRITE THE 3RD PERSON SINGULAR: FLY, TEACH, CRY.": "flies · teaches · cries",
+    "CHANGE TO THE NEGATIVE: I LIKE HORROR FILMS.": "I don't like horror films.",
+    "CHANGE TO THE NEGATIVE: SHE PLAYS THE PIANO EVERY DAY.": "She doesn't play the piano every day.",
+    "CHANGE TO THE NEGATIVE: WE READ BOOKS IN ENGLISH.": "We don't read books in English.",
+    "CHANGE TO THE NEGATIVE: MY DOG SLEEPS ON MY BED.": "My dog doesn't sleep on my bed.",
+    "CHANGE TO THE NEGATIVE: TOM EATS VEGETABLES.": "Tom doesn't eat vegetables.",
+    "CHANGE TO THE NEGATIVE: ANNA STUDIES FRENCH.": "Anna doesn't study French.",
+    "CHANGE TO THE NEGATIVE: MY BABY BROTHER CRIES AT NIGHT.": "My baby brother doesn't cry at night.",
+    "CHANGE TO THE AFFIRMATIVE: THEY DON'T PLAY TENNIS.": "They play tennis.",
+    "CHANGE TO THE AFFIRMATIVE: HE DOESN'T WATCH CARTOONS.": "He watches cartoons.",
+    "CHANGE TO THE INTERROGATIVE: YOU LIKE MUSIC.": "Do you like music?",
+    "CHANGE TO THE INTERROGATIVE: SHE PLAYS THE PIANO.": "Does she play the piano?",
+    "CHANGE TO THE INTERROGATIVE: THEY LIVE IN MILAN.": "Do they live in Milan?",
+    "CHANGE TO THE INTERROGATIVE: WE GO TO THE SAME GYM.": "Do we go to the same gym?",
+    "CHANGE TO THE INTERROGATIVE: YOU GO TO BED AT 10.": "Do you go to bed at 10?",
+    "CHANGE TO THE INTERROGATIVE: HE HAS A DOG.": "Does he have a dog?",
+    "JOIN THESE PAIRS WITH THE POSSESSIVE 'S OR ': THE BOYS / BIKES": "the boys' bikes",
+    "JOIN THESE PAIRS WITH THE POSSESSIVE 'S OR ': MY PARENTS / CAR": "my parents' car",
+    "JOIN THESE PAIRS WITH THE POSSESSIVE 'S OR ': THE TEACHER / PURSE": "the teacher's purse",
+    "JOIN THESE PAIRS WITH THE POSSESSIVE 'S OR ': EMILY / BROTHER": "Emily's brother",
+    "JOIN THESE PAIRS WITH THE POSSESSIVE 'S OR ': THE TWINS / BEDROOM": "the twins' bedroom",
+    "WRITE THE POSSESSIVE FORM: THE DOG OF LUCA": "Luca's dog",
+    "WRITE THE POSSESSIVE FORM: THE SHOES OF THE GIRLS": "the girls' shoes",
+    "WRITE THE POSSESSIVE FORM: THE BEDROOM OF MY BROTHER": "my brother's bedroom",
+    "WRITE THE POSSESSIVE FORM: THE BIKE OF YOUR DAD": "your dad's bike",
+    "WRITE THE POSSESSIVE FORM: THE FRIENDS OF MARIA": "Maria's friends",
+    "WRITE THE POSSESSIVE FORM: THE TOYS OF THE BABIES": "the babies' toys",
+    "COMPLETE WITH POSSESSIVE ADJECTIVE: SHE HAS ___ PHONE IN HER HAND.": "her",
+    "COMPLETE WITH POSSESSIVE ADJECTIVE: THE CAT EATS ___ FOOD.": "its",
+    "COMPLETE WITH POSSESSIVE ADJECTIVE: ___ NAME IS LUCA.": "His",
+    "COMPLETE WITH POSSESSIVE ADJECTIVE: WE DO ___ HOMEWORK IN THE EVENING.": "our",
+    "COMPLETE WITH POSSESSIVE ADJECTIVE: TOM AND ANNA CLEAN ___ BIKES.": "their",
+    "COMPLETE WITH POSSESSIVE ADJECTIVE: ___ NAME IS JULIE.": "Her"
+  };
   const purples = () => [...document.querySelectorAll('.oral-pu li')].map(li => li.textContent);
   // the ❓ cards of the board; a Saxon genitive card = 's / s' (not the possessive adjectives)
   const cards = () => (typeof GAME_QUESTIONS !== 'undefined' ? GAME_QUESTIONS : []);
@@ -104,7 +170,7 @@
       const free = all.filter(x => !S.usedP.includes(x));
       const x = pick(free.length ? free : all);
       S.usedP = free.length > 1 ? [...S.usedP, x] : [x];
-      S.log.push({ t: 'p', q: x, r: emptyRes() });
+      S.log.push({ t: 'p', q: x, key: PKEY[x] ? 'Example for a 10: ' + PKEY[x] : '', r: emptyRes() });
       S.cur = S.log.length - 1;
     };
     const addCard = () => {
@@ -115,7 +181,7 @@
       const pool = first ? all.filter(isSaxon) : (free.length ? free : all);
       const c = pick(pool.length ? pool : all);
       S.usedC = free.length > 1 ? [...S.usedC, cardText(c)] : [cardText(c)];
-      S.log.push({ t: 'c', q: cardText(c), opts: typeof c === 'string' ? [] : c.options, key: typeof c === 'string' ? '' : c.answer, r: emptyRes() });
+      S.log.push({ t: 'c', q: cardText(c), opts: typeof c === 'string' ? [] : c.options, key: typeof c === 'string' ? (CKEY[c] || '') : c.answer, r: emptyRes() });
       S.cur = S.log.length - 1;
     };
 
