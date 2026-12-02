@@ -1449,6 +1449,7 @@
     { icon: '📷', title: 'Photo words', color: '#46d9c0', text: 'A photo and 5 minutes: write words about it. Then 7 bonus words worth 2, 3, 4 or 5 points.', run: photoGame },
     { icon: '⚔️', title: 'Rome vs Longobards', color: '#b23a48', text: 'The Clash: Roman and Longobard families (heroes with D&D-like stats) fight in battles, with grammar questions and dice. The pupils create their heroes in the book.', run: () => window.CLASH?.open?.() },
     { icon: '🏁', title: 'Grammar Race', color: '#8e2de2', text: 'Timed race for the whole class: needs the pupils’ own devices.', run: () => window.GRAMMAR_RACE?.open?.() },
+    { icon: '📞', title: 'Verb Telephone: class game', color: '#0b4e87', text: 'The telephone game with the paradigms: you choose the modifier cards and make a room with a code. Every team gets the same sentences and cards in a different order, all the pupils write at the same time and pass the sentence on. The game shows which team gets to the right sentences, and where the chains broke. Needs the pupils’ own devices (cards to print are in the Past simple chapter).', run: () => window.open('paradigm-phone/index.html?teacher', '_blank') },
     { icon: '🃏', title: 'Story Solitaire: class game', color: '#2e9a62', text: 'You choose 4 stories and make a room with a code: every pupil plays the same solitaire on their own device. Wins who clears the table first and who needs fewer moves. Needs the pupils’ own devices.', run: () => window.open('story-solitaire/index.html?teacher', '_blank') },
   ];
   function menu() {

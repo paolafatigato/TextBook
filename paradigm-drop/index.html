@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1633">
+<title>Paradigm Drop: Free Irregular Verbs Game Online</title>
+<meta name="description" content="A line of a story with a gap: catch the right verb form as it falls. Every mistake freezes the corrected line at the top and shrinks your time. A free online irregular verbs game for English learners.">
+<link rel="canonical" href="https://paolafatigato.github.io/TextBook/paradigm-drop/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="English Textbook">
+<meta property="og:title" content="Paradigm Drop: Free Irregular Verbs Game Online">
+<meta property="og:description" content="A line of a story with a gap: catch the right verb form as it falls. Every mistake freezes the corrected line at the top and shrinks your time. A free online irregular verbs game for English learners.">
+<meta property="og:url" content="https://paolafatigato.github.io/TextBook/paradigm-drop/">
+<meta property="og:image" content="https://paolafatigato.github.io/TextBook/img/share/paradigm-drop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- MENU -->
+  <main id="menu" class="screen">
+    <div class="card">
+      <p class="kicker">Irregular verbs · past simple &amp; participle</p>
+      <h1>Paradigm <em>Drop</em></h1>
+      <ol class="how">
+        <li>Read the line of the story: it has a <b>gap</b>.</li>
+        <li>Move the basket with the mouse, your finger or the ← → keys. A pale <b>laser band</b> comes out of it: <b>click</b> (tap, or press the space bar) to <b>shoot</b> the right verb form before it reaches the basket. You can also just catch it.</li>
+        <li>A mistake <b>freezes the corrected line at the top</b>: less space, less time. If the lines reach the basket, you lose.</li>
+      </ol>
+
+      <h2>Which form?</h2>
+      <div class="row">
+        <button type="button" class="chip" data-form="mix">Both</button>
+        <button type="button" class="chip" data-form="past">Past simple</button>
+        <button type="button" class="chip" data-form="pp">Past participle</button>
+      </div>
+
+      <h2>Which gangs? <span class="mini"><button type="button" id="allGangs">all</button> · <button type="button" id="noGangs">none</button></span></h2>
+      <div id="gangs" class="gangs"></div>
+
+      <h2>Speed</h2>
+      <div class="row">
+        <button type="button" class="chip" data-speed="easy">Slow</button>
+        <button type="button" class="chip" data-speed="normal">Normal</button>
+        <button type="button" class="chip" data-speed="fast">Fast</button>
+      </div>
+
+      <div class="go">
+        <button type="button" id="start" class="big">Play</button>
+        <span id="count"></span><span id="best"></span>
+      </div>
+    </div>
+  </main>
+
+  <!-- GAME -->
+  <section id="game" class="screen" hidden>
+    <header id="hud">
+      <div class="stat"><small>score</small><b id="score">0</b></div>
+      <div class="stat"><small>streak</small><b id="streak">0</b></div>
+      <div class="stat"><small>speed</small><b><span id="lvl">1</span>×</b></div>
+      <div class="spacebar" title="Free space"><i id="space"></i></div>
+      <button type="button" id="mute" class="icon" aria-label="Sound on">🔊</button>
+      <button type="button" id="pauseBtn" class="icon" aria-label="Pause">⏸</button>
+    </header>
+    <div id="field">
+      <div id="top"><div id="stack"></div><div id="active"></div></div>
+      <div id="laser"></div>
+      <div id="words"></div>
+      <div id="basket" aria-label="Basket">🧺</div>
+      <div id="floor"></div>
+    </div>
+    <div id="pause" hidden>
+      <div class="card small">
+        <h2>Pause</h2>
+        <button type="button" id="resume" class="big">Go on</button>
+        <button type="button" id="quit" class="ghost">Back to the menu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME OVER -->
+  <main id="over" class="screen" hidden>
+    <div class="card">
+      <p class="kicker">The stuck lines touched the basket</p>
+      <h1>Game <em>over</em></h1>
+      <p class="final"><b id="finalScore">0</b> points · <b id="finalRight">0</b> right <span id="finalNew" hidden>· ⭐ new best!</span></p>
+      <h2 id="reviewTitle">Verbs to review</h2>
+      <div id="review" class="review"></div>
+      <div class="go">
+        <button type="button" id="again" class="big">Play again</button>
+        <button type="button" id="toMenu" class="ghost">Change settings</button>
+      </div>
+    </div>
+  </main>
+
+</div>
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -64,6 +64,20 @@ window.addEventListener('load', () => {
   breaker.innerHTML = '<summary>Error Breaker <small>1</small></summary><div class="topic-pages"><a href="error-breaker/index.html" target="_blank" rel="noopener">🧱 Error Breaker</a></div>';
   list.append(breaker);
   document.addEventListener('click', e => { if (!e.target.closest('#gameList')) breaker.open = false; });
+  // Paradigm Drop (folder paradigm-drop/): a story line with a gap, catch the right verb form; mistakes freeze the corrected line at the top
+  const drop = document.createElement('details');
+  drop.className = 'game-topic';
+  drop.style.setProperty('--c', '#f06054');
+  drop.innerHTML = '<summary>Paradigm Drop <small>1</small></summary><div class="topic-pages"><a href="paradigm-drop/index.html" target="_blank" rel="noopener">🧺 Paradigm Drop</a></div>';
+  list.append(drop);
+  document.addEventListener('click', e => { if (!e.target.closest('#gameList')) drop.open = false; });
+  // Verb Telephone (folder paradigm-phone/): practice rounds alone at home, and the class game (the pupils write the code of the teacher's room)
+  const phone = document.createElement('details');
+  phone.className = 'game-topic';
+  phone.style.setProperty('--c', '#0b4e87');
+  phone.innerHTML = '<summary>Verb Telephone <small>2</small></summary><div class="topic-pages"><a href="paradigm-phone/index.html?practice" target="_blank" rel="noopener">📞 Practice alone</a><a href="paradigm-phone/index.html" target="_blank" rel="noopener">📞 Class game (code)</a></div>';
+  list.append(phone);
+  document.addEventListener('click', e => { if (!e.target.closest('#gameList')) phone.open = false; });
   list.addEventListener('toggle', e => {
     if (e.target.open) list.querySelectorAll('.game-topic').forEach(o => { if (o !== e.target) o.open = false; });
   }, true);

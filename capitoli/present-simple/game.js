@@ -2,7 +2,7 @@
 // answer a card when you land on a "?". Questions are in game-questions.js.
 
 const TOKEN_EMOJI = ['🦆', '🤡', '👻', '🐞', '👽', '🤓', '🦑', '🦝', '💃', '🧜‍♀️', '🧚', '🦋', '🐥', '🤖', '😸', '🐷', '🐸', '🦊', '🐙', '🦄'];
-const ANSWER_SECONDS = 6;
+const ANSWER_SECONDS = 9;
 const PENALTY = 2;
 const DICE_CHARS = '⚀⚁⚂⚃⚄⚅';
 const SVGNS = 'http://www.w3.org/2000/svg';
@@ -24,10 +24,10 @@ function readCells(svg) {
   const raw = shapes.map(el => {
     if (el.tagName === 'rect') {
       const [x, y, w, h] = ['x', 'y', 'width', 'height'].map(a => +el.getAttribute(a));
-      return { cx: x + w / 2, cy: y + h / 2, w, h, q: el.getAttribute('fill') === '#dfee6a' };
+      return { el, cx: x + w / 2, cy: y + h / 2, w, h, q: el.getAttribute('fill') === '#dfee6a' };
     }
     const t = el.nextElementSibling?.getAttribute('transform')?.match(/rotate\([-\d.]+ ([\d.]+) ([\d.]+)\)/);
-    return { cx: +t[1], cy: +t[2], w: 40, h: 40, q: el.getAttribute('fill') === '#dfee6a' };
+    return { el, cx: +t[1], cy: +t[2], w: 40, h: 40, q: el.getAttribute('fill') === '#dfee6a' };
   });
   return PATH_ORDER.map(i => raw[i]);
 }
@@ -158,6 +158,19 @@ async function takeTurn() {
 gDice.addEventListener('click', takeTurn);
 
 /* ---------- question cards ---------- */
+// clicking a ? square on the board always opens a random card, even when nobody is playing
+boards.forEach(svg => {
+  const qs = readCells(svg).filter(c => c.q);
+  qs.forEach(c => (c.el.style.cursor = 'pointer'));
+  svg.addEventListener('click', e => {
+    if (busy) return;
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    const { x, y } = pt.matrixTransform(svg.getScreenCTM().inverse());
+    if (qs.some(c => Math.abs(x - c.cx) <= c.w / 2 && Math.abs(y - c.cy) <= c.h / 2)) askCard(null);
+  });
+});
+
 const deck = [];
 function nextQuestion() {
   if (!deck.length) {
@@ -170,7 +183,7 @@ function nextQuestion() {
   return deck.pop();
 }
 
-// Resolves to true (right answer) or false (wrong, or no answer in 6 seconds)
+// Resolves to true (right answer) or false (wrong, or no answer in ANSWER_SECONDS)
 function askCard(p) {
   return new Promise(resolve => {
     const q = nextQuestion();
@@ -183,7 +196,7 @@ function askCard(p) {
     let done = false;
     let timer = null;
 
-    $('gmWho').textContent = `${p.emoji} Player ${turn + 1} · the player on your left reads the card`;
+    $('gmWho').textContent = p ? `${p.emoji} Player ${turn + 1} · the player on your left reads the card` : '❓ Practice card · someone reads it, someone answers';
     $('gmQ').textContent = open ? q : q.text;
     opts.innerHTML = '';
     fb.hidden = true;

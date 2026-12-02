@@ -1,0 +1,212 @@
+/* ---------- Literature: Macbeth (3rd year) · spreads mb-intro … mb-stage, print-mb-scripts, scaf-mb-lessons ---------- */
+/* Look: a night in the Scottish moors, set as a reading workbook. Three colors of the chapter:
+   wine (--mb-a, the chapter color of the contents page), night (--mb-b, dark pages) and mustard (--mb-c, the crown and small marks);
+   the paper for reading is ivory. The only other color is a pale green for the line of branches (Birnam Wood) that crosses the fold.
+   Pieces that come back, never all on one page: the pill with the exercise number, the cards where pupils write (always WHITE, so they print white),
+   the drawing frame (img/macbeth/<name>.png), the dashed "text to add" box with line numbers, the twigs that cross the middle of the book.
+   Small text is always night or wine (mustard is a fill on dark pages and a highlighter on light ones). Class prefix mb- (short names clash with style.css). */
+.mb, .mb-modal {
+  --mb-a: #7a1f2b;                    /* wine: titles, numbers, accents */
+  --mb-b: var(--pal-night);           /* night: dark pages, deep text */
+  --mb-c: var(--pal-mustard);         /* mustard: crown, marks, highlighter */
+  --mb-paper: var(--pal-ivory);
+  --mb-mist: var(--pal-pale-lime);    /* the branches of Birnam Wood */
+  --mb-soft: color-mix(in srgb, #7a1f2b 10%, var(--pal-white));
+  --mb-soft-c: color-mix(in srgb, var(--pal-mustard) 38%, var(--pal-white));
+  --mb-mute: var(--pal-slate);
+  --rc: #7a1f2b;                      /* color of the labels in .mt-line */
+}
+.mb { background: var(--mb-paper); color: var(--pal-charcoal); }
+.mb.dark { background: var(--mb-b); color: var(--pal-white); }
+.mb.wine { background: var(--mb-a); color: var(--pal-white); }
+.mb .page-bg, .mb .art { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.mb .art { z-index: 1; pointer-events: none; }
+.mb .art svg { overflow: visible; }
+
+/* ---- type ---- */
+.mb-kick { margin: 0; font: 800 1.45cqw/1 'Nunito', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--mb-a); }
+.dark .mb-kick, .wine .mb-kick { color: var(--mb-c); }
+.mb-h { margin: 0; font: 400 5.4cqw/1.02 'Gloock', 'Playfair Display', serif; color: var(--mb-b); }
+.mb-h em { font-style: italic; color: var(--mb-a); }
+.dark .mb-h, .wine .mb-h { color: var(--pal-white); }
+.dark .mb-h em, .wine .mb-h em { color: var(--mb-c); }
+.mb-h.big { font-size: 12cqw; line-height: .86; letter-spacing: -.01em; }
+.mb-p { margin: 0; font: 400 1.85cqw/1.42 'Nunito', sans-serif; }
+.mb-p.small { font-size: 1.5cqw; color: var(--mb-mute); }
+.dark .mb-p.small, .wine .mb-p.small { color: color-mix(in srgb, var(--pal-white) 78%, transparent); }
+.mb-p b { color: var(--mb-a); }
+.dark .mb-p b, .wine .mb-p b { color: var(--mb-c); }
+.mb-hand { margin: 0; font: 400 2.6cqw/1.1 'Patrick Hand', cursive; color: var(--mb-a); }
+.dark .mb-hand, .wine .mb-hand { color: var(--mb-c); }
+mark.mb-m { background: linear-gradient(transparent 52%, var(--mb-c) 52%, var(--mb-c) 92%, transparent 92%); color: inherit; padding: 0 .3cqw; }
+.mb .pageno { font: 400 2.5cqw/1 'Gloock', serif; color: var(--mb-a); }
+.mb.dark .pageno, .mb.wine .pageno { color: var(--mb-c); }
+.mb .footer { font: 800 1.25cqw/1 'Nunito', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--mb-mute); }
+.mb.dark .footer, .mb.wine .footer { color: color-mix(in srgb, var(--pal-white) 70%, transparent); }
+
+/* ---- layout ---- */
+.mb-flow { display: flex; flex-direction: column; gap: var(--g, 2.4cqw); z-index: 2; }
+.mb-row { display: flex; align-items: center; gap: 1.5cqw; }
+.mb-row.top { align-items: flex-start; }
+.mb-row.between { justify-content: space-between; }
+.mb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8cqw; align-items: start; }
+.mb-cols.three { grid-template-columns: repeat(3, 1fr); }
+.mb-grow { flex: 1 1 0; min-width: 0; }
+
+/* ---- the pill with the exercise number ---- */
+.mb-pill { display: flex; align-items: center; gap: 1.2cqw; width: fit-content; max-width: 100%; background: var(--mb-b); color: var(--pal-white); border-radius: 2.4cqw; padding: .6cqw 1.8cqw .6cqw .6cqw; font: 800 1.6cqw/1.2 'Nunito', sans-serif; }
+.mb-pill i.n { flex: 0 0 auto; font: 800 1.35cqw/1 'Nunito', sans-serif; font-style: normal; background: var(--mb-c); color: var(--mb-b); border-radius: 999px; padding: .6cqw 1.2cqw; }
+.mb-pill small { display: block; font: 600 1.3cqw/1.2 'Nunito', sans-serif; opacity: .8; margin-top: .2cqw; }
+.dark .mb-pill, .wine .mb-pill { background: var(--mb-c); color: var(--mb-b); }
+.dark .mb-pill i.n, .wine .mb-pill i.n { background: var(--mb-a); color: var(--pal-white); }
+.wine .mb-pill i.n { background: var(--mb-b); }
+.mb-pill + .check, .mb-row > .check { flex: 0 0 auto; }
+.mb .check { background: var(--mb-a); }
+.mb.wine .check, .mb.dark .check { background: var(--mb-c); color: var(--mb-b); }
+.mb .check:hover { background: color-mix(in srgb, var(--mb-a) 80%, black); }
+
+/* ---- cards (white: pupils write here, so they print white) ---- */
+.mb-card { background: var(--pal-white); color: var(--pal-charcoal); border: .22cqw solid color-mix(in srgb, var(--mb-a) 30%, transparent); border-radius: 1.2cqw; padding: 1.6cqw 2cqw; }
+.mb-card.tint { background: var(--mb-soft); border-color: transparent; }
+.mb-card.gold { background: var(--mb-soft-c); border-color: transparent; }
+.mb-card.night { background: var(--mb-b); color: var(--pal-white); border-color: transparent; }
+.mb-card.night .mb-p b { color: var(--mb-c); }
+.mb-card h4 { margin: 0 0 .8cqw; font: 800 1.45cqw/1.2 'Nunito', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--mb-a); }
+.mb-card.night h4 { color: var(--mb-c); }
+.mb-card ul, .mb-card ol { margin: 0; padding-left: 2.4cqw; font: 400 1.75cqw/1.45 'Nunito', sans-serif; }
+.mb-card p { margin: 0; font: 400 1.75cqw/1.42 'Nunito', sans-serif; }
+.mb-card p + p { margin-top: 1cqw; }
+.mb-card .mb-eg { font: 400 2.4cqw/1.1 'Patrick Hand', cursive; color: var(--mb-a); }
+.mb-card.night .mb-eg { color: var(--mb-c); }
+.mb-rule { background: var(--mb-b); color: var(--pal-white); border-radius: 1.2cqw; padding: 1.8cqw 2.2cqw; }
+.mb-rule .f { margin: 0 0 1cqw; font: 400 2.4cqw/1.2 'Gloock', serif; color: var(--mb-c); }
+.mb-rule p { margin: 0; font: 400 1.7cqw/1.4 'Nunito', sans-serif; }
+.mb-rule p + p { margin-top: .8cqw; }
+.mb-rule b { color: var(--mb-c); }
+.mb-rule i { color: var(--pal-pink); }
+
+.mb .mb-card .mb-p.small, .mb .mb-card p.small { color: var(--mb-mute); }
+.mb.dark .mb-card .mb-p b, .mb.wine .mb-card .mb-p b { color: var(--mb-a); }
+.mb.dark .mb-card .mb-p, .mb.wine .mb-card .mb-p { color: var(--pal-charcoal); }
+.mb.dark .mb-card.night .mb-p b { color: var(--mb-c); }
+
+/* ---- writing places ---- */
+textarea.fill.mb-write { height: calc(var(--n, 3) * 3.7cqw); background: repeating-linear-gradient(var(--pal-white) 0 calc(3.7cqw - .14cqw), #cfc6c8 calc(3.7cqw - .14cqw) 3.7cqw); border-radius: .8cqw; padding: 0 1.2cqw; font-size: 2.1cqw; line-height: 3.7cqw; }
+textarea.fill.mb-write:focus { background-color: var(--pal-white); }
+.mb .mt-line { height: 4cqw; }
+.mb input.fill { font-size: 2.1cqw; }
+.mb .mt-line input.fill { background: var(--pal-white); }
+.mb ol.al-fill li { min-height: 4.4cqw; align-items: center; font: 400 1.75cqw/1.3 'Nunito', sans-serif; }
+.mb ol.al-fill li > i { color: var(--mb-a); font-size: 1.5cqw; }
+.mb ol.al-fill input.fill:not(.blank) { background: var(--pal-white); border-bottom: .14cqw solid #cfc6c8; }
+.mb.white { background: var(--pal-white); }
+.mb .pd-sort li { height: 4.2cqw; }
+.mb ol.al-fill input.fill.blank { width: 12cqw; background: var(--pal-white); }
+.mb .tf-list { color: var(--pal-charcoal); font-size: 1.75cqw; }
+.mb .tf-list li { margin-bottom: 1.5cqw; align-items: center; }
+.mb .tf button, .mb .opt button { cursor: pointer; }
+.mb .opt { display: inline-flex; gap: .5cqw; vertical-align: middle; }
+.mb .opt button { font: 800 1.3cqw/1 'Nunito', sans-serif; background: #ece6e8; color: #6b5a5e; border: 0; border-radius: 999px; padding: .6cqw 1.2cqw; }
+.mb .opt button.on, .mb .tf button.on { background: var(--mb-a); color: #fff; box-shadow: none; }
+.mb .tf button { font: 800 1.3cqw/1 'Nunito', sans-serif; background: #ece6e8; color: #6b5a5e; border: 0; border-radius: 999px; padding: .6cqw 1.3cqw; }
+.mb .tf.ok, .mb .opt.ok { box-shadow: 0 0 0 .25cqw #43a047; border-radius: 999px; }
+.mb .tf.no, .mb .opt.no { box-shadow: 0 0 0 .25cqw #e53935; border-radius: 999px; }
+.mb li.ok > span:last-child { }
+.mb-chips { display: flex; flex-wrap: wrap; gap: .8cqw; }
+.mb-chips .chip { cursor: pointer; border-radius: 999px; padding: .6cqw 1.4cqw; font: 700 1.45cqw/1 'Nunito', sans-serif; color: var(--mb-a); background: var(--mb-soft); }
+.mb-chips .chip.on { background: var(--mb-a); color: #fff; }
+.dark .mb-flow > .mb-chips .chip { background: color-mix(in srgb, var(--pal-white) 14%, transparent); color: var(--pal-white); }
+.dark .mb-flow > .mb-chips .chip.on { background: var(--mb-c); color: var(--mb-b); }
+.mb-chips.plain .chip { cursor: default; }
+
+/* matching */
+.mb .match-words { width: 25cqw; }
+.mb .match li { height: 5.6cqw; }
+.mb .match-words button { font: 800 1.7cqw/1.1 'Nunito', sans-serif; color: var(--mb-a); text-align: left; }
+.mb .match-defs button { font: 400 1.5cqw/1.25 'Nunito', sans-serif; text-align: left; }
+.mb .match-lines line { stroke: var(--mb-a); }
+.mb .match button.linked-w::after, .mb .match button.linked-d::before { background: var(--mb-a); }
+.mb .match button.selected { outline-color: var(--mb-c); }
+
+/* sorting */
+.mb ol.pd-sort li > span { font: 400 1.7cqw/1.3 'Nunito', sans-serif; }
+
+/* scale 1–5 */
+.mb-scale { display: grid; gap: 1cqw; }
+.mb-scale > div { display: flex; align-items: center; justify-content: space-between; gap: 1.5cqw; background: var(--pal-white); border: .2cqw solid color-mix(in srgb, var(--mb-a) 25%, transparent); border-radius: 1cqw; padding: .9cqw 1.6cqw; font: 700 1.7cqw/1.2 'Nunito', sans-serif; color: var(--mb-b); }
+.mb-scale .dots { display: flex; gap: .8cqw; flex: 0 0 auto; }
+.mb-scale .dots button { width: 3.3cqw; height: 3.3cqw; border-radius: 50%; border: .22cqw solid var(--mb-a); background: var(--pal-white); color: var(--mb-a); font: 800 1.4cqw/1 'Nunito', sans-serif; cursor: pointer; padding: 0; }
+.mb-scale .dots button.on { background: var(--mb-a); color: #fff; }
+.mb-scalekey { display: flex; justify-content: space-between; font: 800 1.3cqw/1 'Nunito', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--mb-mute); }
+
+/* ---- drawing frame (img/macbeth/<name>.png) ---- */
+.mb-draw { position: relative; margin: 0; overflow: hidden; border-radius: 1.2cqw; border: .3cqw solid var(--mb-a); background: var(--pal-white); aspect-ratio: var(--ar, 4 / 3); display: grid; place-items: center; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.mb-draw img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.mb-draw figcaption { position: relative; text-align: center; font: 400 2.1cqw/1.2 'Patrick Hand', cursive; color: var(--mb-a); padding: 0 2cqw; }
+.mb-draw figcaption small { display: block; font: 600 1.35cqw/1.3 'Nunito', sans-serif; color: var(--mb-mute); margin-top: .3cqw; }
+.mb-draw::before { content: ""; position: absolute; inset: 1cqw; border: .2cqw dashed color-mix(in srgb, var(--mb-a) 45%, transparent); border-radius: .7cqw; pointer-events: none; }
+.dark .mb-draw { border-color: var(--mb-c); }
+
+/* ---- the dashed box for a text still to add (with line numbers) ---- */
+.mb-ph { position: relative; display: flex; gap: 1.6cqw; min-height: var(--h, 26cqw); border: .28cqw dashed var(--mb-a); border-radius: 1cqw; background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--mb-c) 22%, var(--pal-white)) 0 1.6cqw, var(--pal-white) 1.6cqw 3.2cqw); padding: 1.8cqw 2cqw; }
+.mb-ph .gut { flex: 0 0 3cqw; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; font: 700 1.3cqw/1 'Nunito', sans-serif; color: var(--mb-mute); padding: .6cqw 0; }
+.mb-ph .gut span { visibility: hidden; } .mb-ph .gut span.v { visibility: visible; }
+.mb-ph .body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: .6cqw; }
+.mb-ph .tag { align-self: flex-start; display: inline-block; background: var(--mb-a); color: #fff; font: 800 1.25cqw/1 'Nunito', sans-serif; letter-spacing: .12em; text-transform: uppercase; border-radius: 999px; padding: .6cqw 1.4cqw; }
+.mb-ph .what { margin: 0; font: 600 1.6cqw/1.35 'Nunito', sans-serif; color: var(--mb-b); }
+.mb-ph .gloss { flex: 0 0 22%; border-left: .22cqw solid var(--mb-a); padding-left: 1.4cqw; font: 600 1.3cqw/1.35 'Nunito', sans-serif; color: var(--mb-mute); display: flex; align-items: center; }
+.mb-ph.scene { background: var(--pal-white); }
+
+/* ---- comic-page frames (the pupils have the photocopies) ---- */
+.mb-comic { aspect-ratio: 3 / 4; border: .3cqw dashed var(--mb-a); border-radius: .8cqw; display: grid; place-items: center; text-align: center; font: 700 1.45cqw/1.3 'Nunito', sans-serif; color: var(--mb-a); background: var(--pal-white); padding: 1cqw; }
+
+/* ---- small recurring bits ---- */
+.mb-themes { display: flex; gap: 1.2cqw; }
+.mb-themes span { flex: 1; text-align: center; border-radius: 1cqw; padding: 1.4cqw .8cqw; font: 400 2.1cqw/1.1 'Gloock', serif; background: color-mix(in srgb, var(--pal-white) 12%, transparent); color: var(--pal-white); }
+.mb-themes span small { display: block; margin-top: .6cqw; font: 600 1.25cqw/1.3 'Nunito', sans-serif; color: color-mix(in srgb, var(--pal-white) 75%, transparent); }
+.mb-themes span b { display: block; font-size: 3.2cqw; margin-bottom: .4cqw; font-weight: 400; }
+.mb-stops { list-style: none; margin: 0; padding: 0; display: grid; gap: 1cqw; counter-reset: st; }
+.mb-stops li { counter-increment: st; display: flex; gap: 1.4cqw; align-items: baseline; font: 400 1.7cqw/1.3 'Nunito', sans-serif; color: var(--pal-white); }
+.mb-stops li::before { content: counter(st); flex: 0 0 3.2cqw; height: 3.2cqw; border-radius: 50%; background: var(--mb-c); color: var(--mb-b); display: grid; place-items: center; font: 800 1.5cqw/1 'Nunito', sans-serif; align-self: center; }
+.mb-stops li b { color: var(--mb-c); }
+.mb-arrow { text-align: center; font: 800 2.4cqw/1 'Nunito', sans-serif; color: var(--mb-a); margin: -.6cqw 0; }
+.mb-chain { display: grid; gap: .8cqw; }
+.mb-chain .box { color: var(--pal-charcoal); background: var(--pal-white); border: .22cqw solid var(--mb-a); border-radius: 1cqw; padding: 1cqw 1.6cqw; }
+.mb-chain .box > b { display: block; font: 800 1.3cqw/1 'Nunito', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--mb-a); margin-bottom: .4cqw; }
+.mb-chain .box input.fill { border-bottom: .14cqw solid #cfc6c8; }
+.mb-turns .t { display: flex; gap: 1.2cqw; align-items: flex-end; }
+.mb-turns .t > b { flex: 0 0 4.4cqw; height: 3.4cqw; border-radius: 999px; display: grid; place-items: center; font: 800 1.3cqw/1 'Nunito', sans-serif; margin-bottom: .3cqw; color: #fff; background: var(--mb-a); }
+.mb-turns .t.b > b { background: var(--mb-b); }
+.mb-turns .t input.fill { border-bottom: .14cqw solid #cfc6c8; background: var(--pal-white); }
+.mb-twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6cqw; }
+.mb-twocol > div > h4 { margin: 0 0 .8cqw; font: 400 2.6cqw/1 'Gloock', serif; color: var(--mb-a); }
+.mb-table { width: 100%; border-collapse: collapse; font: 400 1.6cqw/1.3 'Nunito', sans-serif; }
+.mb-table th { text-align: left; font: 800 1.25cqw/1.2 'Nunito', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--mb-a); padding: .8cqw 1.2cqw; }
+.mb-table td { border-bottom: .16cqw solid #d8cfd1; padding: .5cqw 1.2cqw; vertical-align: middle; background: var(--pal-white); }
+.mb-table td:first-child { font-weight: 800; color: var(--mb-a); width: 20%; }
+.mb-table td input.fill { border-bottom: .12cqw solid #cfc6c8; }
+.mb-scene { background: var(--pal-white); border: .25cqw solid var(--mb-a); border-radius: 1.2cqw; padding: 1.4cqw 1.8cqw; color: var(--pal-charcoal); }
+.mb-scene h4 { margin: 0 0 .6cqw; font: 400 2.3cqw/1.1 'Gloock', serif; color: var(--mb-a); }
+.mb-scene h4 small { display: block; font: 800 1.25cqw/1.2 'Nunito', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--mb-mute); margin-top: .4cqw; }
+.mb-scene .ln { margin: 0; font: 400 2.2cqw/1.3 'Patrick Hand', cursive; }
+.mb-scene .ln b { font: 800 1.25cqw/1 'Nunito', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--mb-a); margin-right: .8cqw; }
+.mb-grid { width: 100%; border-collapse: collapse; font: 400 1.35cqw/1.3 'Nunito', sans-serif; }
+.mb-grid th { background: var(--mb-a); color: #fff; padding: .8cqw 1cqw; font: 800 1.2cqw/1.2 'Nunito', sans-serif; text-align: left; }
+.mb-grid td { border: .16cqw solid #d8cfd1; padding: .8cqw 1cqw; vertical-align: top; background: var(--pal-white); }
+.mb-grid td:first-child { font-weight: 800; color: var(--mb-a); }
+
+/* ---- teacher & printout pages ---- */
+.scf-page.mb .scf-in { padding-top: 3.4cqw; }
+.mb-scf h2 { margin: 0 0 1.2cqw; font: 400 4cqw/1.05 'Gloock', serif; color: var(--mb-a); }
+.mb-scf h3 { margin: 1.6cqw 0 .6cqw; font: 800 1.7cqw/1.2 'Nunito', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--mb-a); }
+.mb-scf table { width: 100%; border-collapse: collapse; font: 400 1.5cqw/1.35 'Nunito', sans-serif; }
+.mb-scf th { background: var(--mb-a); color: #fff; padding: .7cqw 1cqw; text-align: left; font: 800 1.2cqw/1.2 'Nunito', sans-serif; letter-spacing: .06em; }
+.mb-scf td { border-bottom: .16cqw solid #d8cfd1; padding: .7cqw 1cqw; vertical-align: top; }
+.mb-scf td:first-child { font-weight: 800; color: var(--mb-a); white-space: nowrap; }
+.mb-scf ul { margin: 0; padding-left: 2.4cqw; font: 400 1.6cqw/1.4 'Nunito', sans-serif; }
+.mb-scf p { margin: 0 0 1cqw; font: 400 1.6cqw/1.4 'Nunito', sans-serif; }
+.mb-scf .warn { background: var(--mb-soft-c); border-radius: 1cqw; padding: 1.2cqw 1.6cqw; }
+
+@media print {
+  .mb-ph { background: var(--pal-white); }
+}
