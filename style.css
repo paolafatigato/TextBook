@@ -4702,8 +4702,23 @@ body.toc-open .toc { display: block; }
 /* [scaf-jobs-flag]: the rules of the Job Flag Game */
 .scf-in .jbd-level { margin: 0 0 2.4cqw; }
 .scf-go-row { margin: 0; text-align: center; }
-.scf-in .scf-lang { margin-top: 2cqw; gap: 1.6cqw; font-size: 2cqw; }
-.scf-in .scf-lang b { width: 14cqw; font-size: 1.5cqw; }
+/* [scaf-jobs-flag:R]: PDP reminder (codes D / C / M of the school's PDP); orange line = a different sheet is needed */
+.scf-in.pdp { padding: 3cqw 5cqw 3cqw; font-size: 1.35cqw; }
+.pdp .scf-tape { margin-bottom: 1.2cqw; }
+.pdp .scf-h2 { font-size: 3.1cqw; }
+.pdp .scf-sub { margin: .8cqw 0 1cqw; font-size: 1.8cqw; }
+.pdp-h { margin: 1.5cqw 0 .6cqw; font: 700 2.3cqw/1.1 'Fredoka', 'Nunito', sans-serif; color: var(--navy); }
+.pdp-list { display: grid; grid-template-columns: 1fr 1fr; gap: .35cqw 1.4cqw; margin: 0; padding: 0; list-style: none; }
+.pdp-list li { display: flex; gap: .8cqw; padding: .3cqw .8cqw; border-left: .35cqw solid #c9d2e0; background: #fff; font-size: 1.55cqw; line-height: 1.25; }
+.pdp-list li.v { border-left-color: #e8820c; background: #fff4e0; }
+.pdp-list b { flex: none; width: 4.4cqw; color: var(--navy); font: 800 1.65cqw 'Nunito', sans-serif; }
+.pdp-list li.v b { color: #e8820c; }
+.pdp-list.one { grid-template-columns: 1fr; gap: .9cqw; }
+.pdp-list.one li { font-size: 2cqw; padding: .7cqw 1cqw; }
+.pdp-list.one b { width: 5.4cqw; font-size: 2.1cqw; }
+.pdp .scf-why-line { padding-top: 6cqw; }
+.pdp-note { margin: 1.4cqw 0 0; font-size: 1.6cqw; }
+@media print { .pdp-list li { break-inside: avoid; } }
 
 /* ================= Clothes: Dress to Impress (dress-up.js) ================= */
 .du-intro, .du-help { font: 400 1.45cqw/1.35 'Nunito', sans-serif; color: #555; }
