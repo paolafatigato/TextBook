@@ -43,7 +43,7 @@ const ASSIGN_TOPICS = [
     // Villain Lab (pers-villain-words … ): each student draws and describes a new avatar,
     // and the best ones can become new villains of Villain Battle (img/personality/villains/)
     key: 'villains',
-    page: 'pers-villain-words', // the page of the book it is linked to (a button in both directions)
+    page: 'pers-villain-powers', // the page of the book it is linked to (a button in both directions)
     chapter: 'Personality', // the chapter of the book it goes with
     title: 'Villain avatars',
     color: '#c08be8',
@@ -80,7 +80,7 @@ const ASSIGN_TOPICS = [
   },
   {
     key: 'jobs',
-    page: 'jobs-career', // the page of the book it is linked to (a button in both directions)
+    page: 'jobs-describe', // the page of the book it is linked to (a button in both directions)
     chapter: 'Jobs & CVs', // the chapter of the book it goes with
     title: 'Jobs',
     color: '#e8820c',

@@ -3709,7 +3709,7 @@ textarea.fill.vl-lines { padding: 0 .8cqw; font-size: 2cqw; line-height: 3.9cqw;
 .aside-menu.test button:hover, .aside-menu.test button.here { background: #fbd0c9; }
 .aside-menu.oral button:hover, .aside-menu.oral button.here { background: #dccff7; }
 .aside-menu.print button:hover, .aside-menu.print button.here { background: #f6c6e0; }
-body.aside-test .side { background: #f05f4b; }
+body.aside-test .side { background: #2e7fd1; } /* (not orange: the toolbar of a test is coral) */
 body.aside-print .side { background: #dc3394; }
 body.aside-oral .side { background: #7d5bd6; }
 body.aside-scaf .side { background: #2f9e8f; }
@@ -4745,6 +4745,12 @@ body.toc-open .toc { display: block; }
 .pdp .scf-why-line { padding-top: 6cqw; }
 .pdp-note { margin: 1.4cqw 0 0; font-size: 1.6cqw; }
 @media print { .pdp-list li { break-inside: avoid; } }
+/* PDP reminder at the foot of the oral tests (teacher only): measures that matter when they speak */
+.pdp-oral { margin: 2cqw 0 0; padding: 1cqw 1.4cqw; border-left: .6cqw solid #e8820c; background: #fff4e0; border-radius: 0 1cqw 1cqw 0; font-size: 1.45cqw; line-height: 1.3; text-align: left; }
+.pdp-oral b { color: #e8820c; }
+.pdp-oral h3 { margin: 0 0 .5cqw; font: 700 1.9cqw/1.1 'Fredoka', 'Nunito', sans-serif; color: var(--navy); }
+.pdp-oral ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .3cqw 1.6cqw; }
+.pdp-oral p { margin: .6cqw 0 0; }
 
 /* ================= Clothes: Dress to Impress (dress-up.js) ================= */
 .du-intro, .du-help { font: 400 1.45cqw/1.35 'Nunito', sans-serif; color: #555; }
@@ -5709,3 +5715,41 @@ body.game-sheet .mz-cell { font-size: 1.35cqw; }
 .year-h { grid-column: 1 / -1; margin: 10px 0 0; padding: 4px 0 4px 12px; border-left: 6px solid var(--c); font: 700 17px 'Fredoka', 'Nunito', sans-serif; color: var(--c); }
 /* "For the teacher" in the index: 1st / 2nd / 3rd year headings between the folders */
 .toc-sub { margin: 10px 4px 2px; padding-left: 8px; border-left: 4px solid var(--c); font: 800 12px 'Nunito', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
+
+/* maps and cards to keep on the desk (teacher gives them to pupils who may use a map; no label on the sheet) */
+.pm { display: flex; flex-direction: column; gap: 1.8cqw; }
+.pm-title { margin: 0; font: 700 5cqw/1 'Fredoka', 'Nunito', sans-serif; color: var(--navy); }
+.pm-title span { color: #e8820c; }
+.pm-sub { margin: 0; font-size: 1.9cqw; color: #555; }
+.pm-tab { width: 100%; border-collapse: collapse; font-size: 1.9cqw; }
+.pm-tab th, .pm-tab td { padding: .8cqw 1.2cqw; border: .2cqw solid #c9d2e0; text-align: left; vertical-align: top; }
+.pm-tab thead th { background: var(--navy); color: #fff; font-weight: 800; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.pm-tab tbody th { color: #e8820c; font-weight: 800; white-space: nowrap; }
+.pm-tab tbody tr:nth-child(even) { background: #f6f8fc; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.pm-tab.sm { font-size: 1.9cqw; }
+.pm-tab.sm th, .pm-tab.sm td { padding: .7cqw 1cqw; }
+.pm-tab td b { color: var(--navy); }
+.pm-rules { display: grid; grid-template-columns: 1fr; gap: 1.4cqw; }
+.pm-rules > div { padding: 1.2cqw 1.8cqw; border-left: .6cqw solid #ffc93c; border-radius: 0 1.4cqw 1.4cqw 0; background: #fffbe8; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.pm-rules h3 { margin: 0 0 .5cqw; font: 700 2.3cqw/1.1 'Fredoka', 'Nunito', sans-serif; color: var(--navy); }
+.pm-rules p { margin: 0; font-size: 1.9cqw; line-height: 1.5; }
+.pm-rules p i { color: #e8820c; font-style: normal; font-weight: 800; }
+.pm-steps { display: grid; gap: .9cqw; margin: 0; padding: 0; list-style: none; counter-reset: pm; }
+.pm-steps li { display: flex; gap: 1.2cqw; align-items: baseline; padding: .7cqw 1.2cqw; border-radius: 1.2cqw; background: #f6f8fc; font-size: 1.8cqw; counter-increment: pm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.pm-steps li::before { content: counter(pm); flex: none; display: grid; place-items: center; width: 3.2cqw; height: 3.2cqw; border-radius: 50%; background: #ffc93c; font-weight: 800; color: var(--navy); }
+.pm-steps b { color: var(--navy); }
+.pm-time { display: grid; gap: 1cqw; margin: 0; padding: 0; list-style: none; }
+.pm-time li { display: flex; gap: 1.6cqw; align-items: center; padding: 1cqw 1.6cqw; border: .25cqw solid #c9d2e0; border-radius: 1.4cqw; background: #fff; font-size: 2cqw; }
+.pm-time li span { flex: none; font-size: 4cqw; line-height: 1; }
+.pm-time li b { color: var(--navy); }
+.pm-poem td:nth-child(2) { font-style: italic; }
+.pm-poem td:nth-child(4), .pm-poem th + td + td + td { text-align: center; font-weight: 800; color: #e8820c; }
+@media print { .pm-tab tr, .pm-rules > div, .pm-steps li, .pm-time li { break-inside: avoid; } }
+/* second grid for the oral tests (teacher only): criteria in rows, four bands in columns, bigger type than the standard grids */
+.shg-grid.alt { font-size: 1.7cqw; }
+.shg-grid.alt thead th { font-size: 1.6cqw; }
+.shg-grid.alt tbody th { width: 17cqw; font-size: 1.75cqw; }
+.shg-grid.alt tbody th small { font-size: 1.3cqw; }
+.alt-allow { margin: 0 0 1.4cqw; padding: 0; list-style: none; display: grid; gap: .7cqw; font-size: 1.75cqw; }
+.alt-allow li { padding: .6cqw 1.2cqw; border-left: .5cqw solid #e8820c; background: #fff4e0; }
+.alt-allow li b { color: #e8820c; }

@@ -122,7 +122,7 @@ const PARTS = (typeof CONTENTS === 'undefined' ? [] : CONTENTS.parts || []).map(
 PARTS.filter(p => p.folders).forEach(fp => {
   // the first folders (year 3 = numbers from 4000): what is for every class, tied to no chapter. One small folder for each
   // group of activities; its spreads say data-for="<key>" (a new group: add it here and give its spreads that data-for)
-  [['all-meditations', 'Guided meditations', '#4aa8ec'], ['all-poker', 'Grammar Poker', '#8e2de2'], ['all-spoons', 'Spoons', '#2f6fd6'], ['all-forehead', 'Forehead writing', '#d9782b']]
+  [['all-meditations', 'Guided meditations', '#4aa8ec'], ['all-poker', 'Grammar Poker', '#8e2de2'], ['all-spoons', 'Spoons', '#2f6fd6'], ['all-bullshit', 'Bullshit cards', '#1a4a2e'], ['all-forehead', 'Forehead writing', '#d9782b']]
     .forEach(([key, title, color]) => fp.chapters.push({ title, key: `folder:${key}`, color, teacher: true, folder: true, collect: true, of: { key, items: [] }, year: 3, items: [] }));
   PARTS.slice(0, 3).forEach((part, year) => part.chapters.forEach(b => {
     fp.chapters.push({ title: b.title, key: `folder:${b.key || b.start || b.title}`, color: b.color, ink: b.ink, teacher: true, folder: true, collect: true, of: b, year, items: [] });
@@ -242,11 +242,12 @@ const anchorOf = i => {
   if (lastBook >= 0 && asideGroup(lastBook).includes(i)) return lastBook;
   return naturalAnchor(i);
 };
+// the order of the buttons in the toolbar: scaffolding first, then tests, printouts, oral tests
 const ASIDE_KINDS = [
+  { key: 'scaf', sign: '🧱', label: 'Scaffolding', is: s => isScaffold(s) && !isTest(s) && !isOral(s) && !isPrintable(s) },
   { key: 'test', sign: '📝', label: 'Test', is: s => isScaffold(s) && isTest(s) },
   { key: 'print', sign: '🖨️', label: 'To print', is: s => isPrintable(s) || s.dataset.link === "print" },
   { key: 'oral', sign: '🎤', label: 'Oral test', is: s => isScaffold(s) && isOral(s) },
-  { key: 'scaf', sign: '🧱', label: 'Scaffolding', is: s => isScaffold(s) && !isTest(s) && !isOral(s) && !isPrintable(s) },
 ];
 // the pages of the same kind (tests, printouts, scaffolding) hanging from the same book page, for the side arrows
 const asideSiblings = i => {
@@ -257,7 +258,9 @@ const asideSiblings = i => {
 const asideTarget = (dir) => {
   const s = spreads[current];
   // a "shelf" spread has no book page to hang from: the arrows go to the next one of its own game (same data-folder)
-  // (a spread with a data-group: the arrows turn the pages of its own group, e.g. the sheets of Grammar Poker)
+  // tests and scaffolding linked to the same book page: the arrows go through ALL of them, group after group
+  if (isTeacher() && isUnnumbered(s) && !isPrintable(s)) { const sib = asideSiblings(current); if (sib.includes(current)) return sib[sib.indexOf(current) + dir] ?? -1; }
+  // (printable games: the arrows turn the pages of the game's own group, e.g. the sheets of Grammar Poker)
   if (isTeacher() && isUnnumbered(s) && s.dataset.group) { const sib = spreads.map((x, k) => k).filter(k => isUnnumbered(spreads[k]) && spreads[k].dataset.group === s.dataset.group && canSee(spreads[k])); return sib[sib.indexOf(current) + dir] ?? -1; }
   if (isTeacher() && isShelf(s)) { const sib = spreads.map((x, k) => k).filter(k => isShelf(spreads[k]) && spreads[k].dataset.folder === s.dataset.folder && canSee(spreads[k])); return sib[sib.indexOf(current) + dir] ?? -1; }
   if (isTeacher() && isUnnumbered(s)) { const sib = asideSiblings(current); return sib[sib.indexOf(current) + dir] ?? -1; }
