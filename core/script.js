@@ -185,10 +185,61 @@ const scaffoldSign = s => (isTest(s) ? '📝' : isPrintout(s) ? '🖨️' : '�
 const isVisible = s => visibleSpreads.has(s.dataset.id) && !teacherOnly(s);
 const canSee = s => isTeacher() || isVisible(s);
 // the closest spread we can open from i, going forward (+1) or back (-1); -1 if there is none
+// (the teacher's scaffolding, tests and printouts are not found by turning pages: they have their own buttons in the toolbar)
 const visibleFrom = (i, dir) => {
-  for (let k = i; k >= 0 && k < spreads.length; k += dir) if (canSee(spreads[k])) return k;
+  for (let k = i; k >= 0 && k < spreads.length; k += dir) if (canSee(spreads[k]) && !(isTeacher() && isUnnumbered(spreads[k]))) return k;
   return -1;
 };
+
+/* toolbar buttons next to the title: the teacher's materials that belong to the open page(s) */
+const asideBox = document.getElementById('asideBtns');
+// the book page a spread hangs from: itself, or the closest numbered spread before it
+const anchorOf = i => { while (i > 0 && isUnnumbered(spreads[i])) i--; return i; };
+const ASIDE_KINDS = [
+  { key: 'test', sign: '📝', label: 'Test', is: s => isScaffold(s) && isTest(s) },
+  { key: 'print', sign: '🖨️', label: 'To print', is: s => isPrintout(s) },
+  { key: 'scaf', sign: '🧱', label: 'Scaffolding', is: s => isScaffold(s) && !isTest(s) },
+];
+function paintAside() {
+  asideBox.innerHTML = '';
+  const open = home.hidden ? current : -1;
+  if (open < 0 || !isTeacher()) { asideBox.hidden = true; return; }
+  const a = anchorOf(open);
+  const group = [];
+  for (let k = a + 1; k < spreads.length && isUnnumbered(spreads[k]); k++) group.push(k);
+  if (!group.length) { asideBox.hidden = true; return; }
+  const add = (cls, html, title, onclick) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = `aside-btn ${cls}`; b.innerHTML = html; b.title = title; b.onclick = onclick;
+    asideBox.append(b);
+    return b;
+  };
+  const nameOf = k => spreads[k].dataset.name || spreads[k].dataset.title || spreads[k].dataset.id;
+  if (open !== a) add('back', '← <span class="lbl">Book</span>', 'Back to the book page', () => show(a));
+  ASIDE_KINDS.forEach(kind => {
+    const mine = group.filter(k => kind.is(spreads[k]));
+    if (!mine.length) return;
+    const here = mine.includes(open);
+    const label = `${kind.sign}<span class="lbl"> ${kind.label}</span>${mine.length > 1 ? `<i>${mine.length}</i>` : ''}`;
+    if (mine.length === 1) { add(`${kind.key}${here ? ' here' : ''}`, label, nameOf(mine[0]), () => show(mine[0])); return; }
+    const b = add(`${kind.key}${here ? ' here' : ''}`, label, `${kind.label}: ${mine.length}`, () => {
+      const old = asideBox.querySelector('.aside-menu');
+      if (old) { old.remove(); return; }
+      const menu = document.createElement('div');
+      menu.className = `aside-menu ${kind.key}`;
+      mine.forEach(k => {
+        const it = document.createElement('button');
+        it.type = 'button'; it.textContent = nameOf(k); it.className = k === open ? 'here' : '';
+        it.onclick = () => show(k);
+        menu.append(it);
+      });
+      b.after(menu);
+    });
+  });
+  asideBox.hidden = false;
+}
+document.addEventListener('spreadchange', paintAside);
+document.addEventListener('click', e => { if (!e.target.closest('.aside-btn')) asideBox.querySelector('.aside-menu')?.remove(); });
 
 function show(index) {
   index = Math.max(0, Math.min(spreads.length - 1, index));
@@ -2235,6 +2286,7 @@ function refreshAccess() {
   if (home.hidden && !canSee(spreads[current])) showHome();
   else updateContinueLink();
   paintDesk(); // the teacher may have just shown or hidden the open spread
+  paintAside();
   hideClosedGames();
   syncPanel();
 }
