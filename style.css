@@ -5692,3 +5692,20 @@ body.game-sheet .mz-cell { font-size: 1.35cqw; }
 .oe-key[hidden], .oe-names[hidden] { display: none; }
 .oe-pr .ex { width: 4cqw; height: 4cqw; border-radius: 50%; border: .25cqw solid #ccc; background: #fff; font-size: 1.9cqw; cursor: pointer; flex: 0 0 auto; }
 .oe-pr .ex.on { background: #c9de3c; border-color: #9fb41d; }
+
+/* "For the teacher": a thin folder for each chapter, same color as the chapter (script.js folderRange) */
+.chapter.folder { border-radius: 14px; display: flex; flex-direction: column; box-shadow: 0 3px 10px rgba(60,40,20,.12); border-top: 6px solid var(--c); }
+.chapter.folder .chapter-cover { height: auto; min-height: 0; padding: 10px 14px; display: flex; flex-direction: column-reverse; gap: 4px; align-items: flex-start; }
+.chapter.folder .chapter-cover h3 { max-width: none; margin: 0; font-size: 19px; }
+.chapter.folder .chapter-pages { font-size: 11px; padding: 2px 8px; }
+.chapter.folder .chapter-links { padding: 6px 8px 10px; }
+.chapter.folder .chapter-links a { padding: 5px 8px; font-size: 14px; }
+.chapter.folder .chapter-more { margin-top: -10px; }
+/* the folders of a row have the same height; their links are one line each, the rest is under "+ n more" */
+.chapter.folder .chapter-links a { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chapter.folder .chapter-more { margin-top: -6px; }
+.chapter.folder .chapter-cover { min-height: 62px; justify-content: flex-end; }
+/* a divider for each school year inside "For the teacher" */
+.year-h { grid-column: 1 / -1; margin: 10px 0 0; padding: 4px 0 4px 12px; border-left: 6px solid var(--c); font: 700 17px 'Fredoka', 'Nunito', sans-serif; color: var(--c); }
+/* "For the teacher" in the index: 1st / 2nd / 3rd year headings between the folders */
+.toc-sub { margin: 10px 4px 2px; padding-left: 8px; border-left: 4px solid var(--c); font: 800 12px 'Nunito', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--c); }

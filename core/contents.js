@@ -1,8 +1,7 @@
 // Table of contents shown on the home page, in the order of the book.
 // No page numbers here: a chapter starts at the spread named in `start` (its data-id in index.html)
 // and goes on until the next chapter starts. The numbers are counted by pages.js.
-// Tests and scaffolding are inside the chapters (teacher only, no page numbers, see pages.js):
-// the `collect` folders of "Scaffolding" and "Tests" (one per school year) list them all in one place.
+// Tests and scaffolding are inside the chapters (teacher only, see pages.js); "For the teacher" has a folder for each chapter that lists them.
 // A chapter without `start` is not written yet: only the teacher sees it, as "coming soon".
 // When its first spread is in index.html, add `start: '<its data-id>'`.
 // follow (optional): 'deer-home' puts the deer that follows the mouse (home-deer.js) in the circle instead of an image.
@@ -75,7 +74,7 @@ const CONTENTS = {
         { title: 'Future', start: 'fut-intro', color: '#8e2de2', image: 'img/future-p120.svg' },
         { title: 'Tiny habits', start: 'hb-intro', color: '#073226' },
         { title: 'Literature: Macbeth', start: 'mb-intro', color: '#7a1f2b' },
-        { title: 'Experiences', color: '#4aa8ec' },
+        { title: 'Experiences', key: 'present-perfect', color: '#4aa8ec' },
         { title: 'Relative clauses', color: '#c97df6' },
         { title: 'Literature: Renee Good', color: '#3d8f3d' },
         { title: 'Music', color: '#dc3394' },
@@ -93,62 +92,19 @@ const CONTENTS = {
       ],
     },
     {
-      // only the teacher sees these pages: students can never open them, not even if they are ticked
+      // only the teacher sees these pages: students can never open them, not even if they are ticked.
+      // One thin folder per chapter of the book (made in script.js: same title and color as the chapter, shown only
+      // for the chapters that have something): the scaffolding, tests, printable games, exit tickets, meditations and
+      // "Assign work" lists of that chapter. They are all spreads with class "scaffold" (see pages.js), numbered per
+      // school year: 1000 and up (1st year), 2000 and up (2nd), 3000 and up (3rd).
+      //   - inside a chapter: paste a "scaffold" spread after the pages it supports: it belongs to that chapter
+      //   - at the end of the book (class "scaffold shelf"): data-for="<start of a chapter> <start of another>…" puts it in
+      //     the folder of EACH chapter listed (a game for several chapters is numbered once, in the first folder).
+      //     A chapter not written yet has a `key` (see Experiences) to be named in data-for.
       title: 'For the teacher',
       teacher: true,
-      chapters: [
-        // scripts to read aloud for the guided meditations in class (meditation-chapter.css)
-        { title: 'Guided meditations', start: 'med-1', color: '#4aa8ec' },
-        // printable exit tickets: 24 different slips per topic
-        { title: 'Exit tickets', start: 'exit-persephone1', color: '#fd7366' },
-        // cards to print for the forehead game (jobs-forehead:R): job cards now; animal cards and character cards
-        // go after the job cards in index.html (before pokerdeck-1), each set with its own data-group
-        { title: 'Forehead game', start: 'jobcards-1', color: '#1f2a6b' },
-        // the Grammar Poker deck: choose the cards, see them, print them (poker-deck.js)
-        { title: 'Poker deck (Grammar Poker)', start: 'pokerdeck-1', color: '#8e2de2' },
-        // Bullshit: the cards with the facts (from the Bullshit♠️ site) to choose and print (bullshit-deck.js)
-        { title: 'Bullshit cards', start: 'bsdeck-1', color: '#1a4a2e' },
-        // Spoons: cards with words (adjectives, verbs, nouns, adverbs, little words) to choose and print (spoons-deck.js)
-        { title: 'Spoons (word cards)', start: 'spoons-1', color: '#2f6fd6' },
-        // Mime cards to print and cut: the clothes cards (fashion show) + the hard scenes (action + circumstance) of Mime charades
-        { title: 'Mime cards', start: 'mimecards-1', color: '#46d9c0' },
-        // "find someone who…" bingo cards to print, one per page: Classroom (20), Holiday (12), Fashion show (4)
-        { title: 'Bingo (to print)', start: 'bingo-class-1', color: '#d1a07f' },
-        // pair writing: texts to stick on the partner's forehead, A1 / A2 / B1, 4 pairs per level (forehead-writing.css)
-        { title: 'Forehead writing', start: 'fw-intro', color: '#d9782b' },
-      ],
-    },
-    // Scaffolding and tests: two groups, each with one folder per school year, in the order of the book.
-    // The folders only list pages that are inside the chapters (collect: which spreads, as a CSS selector;
-    // year: 0, 1, 2 = only the chapters of that year; withChapter: the name of their chapter is shown too)
-    {
-      title: 'Scaffolding',
-      teacher: true,
-      badge: '🧱',
-      chapters: [
-        { title: 'Scaffolding · 1st year', collect: '.scaffold:not(.test)', year: 0, withChapter: true, color: '#f05f4b' },
-        { title: 'Scaffolding · 2nd year', collect: '.scaffold:not(.test)', year: 1, withChapter: true, color: '#3aa04a' },
-        { title: 'Scaffolding · 3rd year', collect: '.scaffold:not(.test)', year: 2, withChapter: true, color: '#4aa8ec' },
-      ],
-    },
-    {
-      title: 'Tests',
-      teacher: true,
-      badge: '📝',
-      chapters: [
-        { title: 'Tests · 1st year', collect: '.test', year: 0, withChapter: true, color: '#f05f4b' },
-        { title: 'Tests · 2nd year', collect: '.test', year: 1, withChapter: true, color: '#3aa04a' },
-        { title: 'Tests · 3rd year', collect: '.test', year: 2, withChapter: true, color: '#4aa8ec' },
-      ],
-    },
-    {
-      // give each student of a class something to work on (assign-data.js, assign-pages.js): teacher only
-      title: 'Assign work',
-      teacher: true,
-      // one chapter per chapter of the book: the topics that go with the same one share it (Personality: adjectives + villains)
-      chapters: (typeof ASSIGN_TOPICS === 'undefined' ? [] : ASSIGN_TOPICS)
-        .filter((t, i, all) => !t.chapter || all.findIndex(x => x.chapter === t.chapter) === i)
-        .map(t => ({ title: `Assign: ${t.chapter || t.title}`, start: `asg-${t.key}`, color: t.color })),
+      folders: true,
+      chapters: [],
     },
   ],
 

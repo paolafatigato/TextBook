@@ -158,7 +158,7 @@ const ASSIGN = (() => {
   }
 
   function spreadsOf(t) {
-    const attrs = (id, name) => `class="spread" data-asg="${t.key}" data-id="${id}" data-title="Assign: ${esc(t.title)}" data-name="${esc(name)}"`;
+    const attrs = (id, name) => `class="spread scaffold shelf" data-for-title="${esc(t.chapter || t.title)}" data-asg="${t.key}"${t.page ? ` data-also="${t.page}"` : ''} data-id="${id}" data-title="Assign: ${esc(t.title)}" data-name="${esc(name)}"`;
     const lists = (topicData(t.key).lists || []).slice().sort((a, b) => (a.date < b.date ? -1 : 1));
     let html = `<div ${attrs(`asg-${t.key}`, `${t.title}: the list · give it to a class`)}>${listPage(t, 'left')}${assignPage(t, 'right')}</div>`;
     for (let i = 0; i < lists.length; i += 2) {
@@ -169,7 +169,7 @@ const ASSIGN = (() => {
     return html;
   }
 
-  // make all the pages again (they are the last ones of the book)
+  // make all the pages again (they are the last ones of the book: scaffolding of their chapter, with a number from 1000/2000/3000 up, see script.js)
   function build() {
     main.querySelectorAll('.spread[data-asg]').forEach(s => s.remove());
     main.insertAdjacentHTML('beforeend', TOPICS.map(spreadsOf).join(''));
