@@ -3693,11 +3693,13 @@ textarea.fill.vl-lines { padding: 0 .8cqw; font-size: 2cqw; line-height: 3.9cqw;
 .toolbar-title:has(+ .aside-btns:not([hidden])) { margin-right: 0; }
 .aside-btns { display: flex; gap: 6px; align-items: center; margin-right: auto; margin-left: 4px; position: relative; flex-wrap: wrap; }
 .aside-btns[hidden] { display: none; }
-.toolbar button.aside-btn { font-weight: 800; color: #fff; border: 2px solid #fff; border-radius: 999px; padding: 4px 12px; }
-.toolbar button.aside-btn i { font-style: normal; background: #fff; color: #333; border-radius: 99px; padding: 0 6px; margin-left: 5px; font-size: 11px; }
+.toolbar button.aside-btn { font-weight: 800; color: #fff; border: 2px solid #fff; border-radius: 999px; padding: 0; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; position: relative; font-size: 16px; }
+.toolbar button.aside-btn[data-tip]:hover::after { content: attr(data-tip); position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 8px; z-index: 60; white-space: nowrap; background: #2b2b33; color: #fff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 8px; pointer-events: none; }
+.toolbar button.aside-btn i { font-style: normal; background: #fff; color: #333; border-radius: 99px; padding: 0 6px; position: absolute; top: -7px; right: -7px; font-size: 10px; line-height: 15px; border: 1px solid #999; }
 .toolbar button.aside-btn.test { background: #f05f4b; }
 .toolbar button.aside-btn.print { background: #dc3394; }
-.toolbar button.aside-btn.scaf { background: #e0a800; color: #3a2d00; }
+.toolbar button.aside-btn.oral { background: #7d5bd6; }
+.toolbar button.aside-btn.scaf { background: #2f9e8f; }
 .toolbar button.aside-btn.back { background: #fff; color: #444; border-color: #bbb; }
 .toolbar button.aside-btn:hover { filter: brightness(1.08); }
 .toolbar button.aside-btn.here { box-shadow: 0 0 0 3px #1f2a6b; }
@@ -3705,7 +3707,13 @@ textarea.fill.vl-lines { padding: 0 .8cqw; font-size: 2cqw; line-height: 3.9cqw;
 .aside-menu button { text-align: left; border: 0; border-radius: 8px; padding: 6px 10px; background: #f6f3ee; cursor: pointer; font: inherit; color: #333; }
 .aside-menu button:hover, .aside-menu button.here { background: #ffe9b0; }
 .aside-menu.test button:hover, .aside-menu.test button.here { background: #fbd0c9; }
+.aside-menu.oral button:hover, .aside-menu.oral button.here { background: #dccff7; }
 .aside-menu.print button:hover, .aside-menu.print button.here { background: #f6c6e0; }
+body.aside-test .side { background: #f05f4b; }
+body.aside-print .side { background: #dc3394; }
+body.aside-oral .side { background: #7d5bd6; }
+body.aside-scaf .side { background: #2f9e8f; }
+body:is(.aside-test, .aside-print, .aside-scaf, .aside-oral) .side:hover { filter: brightness(.88); }
 @media print { .aside-btns { display: none; } }
 body.teacher-only { background: #2f3d55 repeating-linear-gradient(135deg, transparent 0 28px, rgba(255,255,255,.035) 28px 56px); }
 body.teacher-only .toolbar { background: #cdb9f2; border-bottom-color: #a68ad8; }

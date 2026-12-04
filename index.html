@@ -1327,7 +1327,7 @@
   </div>
 
   <!-- PDP reminder before the tests (teacher only): only the measures that matter for these tests; the full list is on [scaf-jobs-flag:R] -->
-  <div class="spread scaffold" data-id="pdp-pron" data-name="Tests: pronouns &amp; to be · PDP reminder">
+  <div class="spread scaffold test" data-folder="tests-pronouns" data-id="pdp-pron" data-name="Tests: pronouns &amp; to be · PDP reminder">
 
     <section class="page page-left scf-page"><div class="scf-in pdp">
       <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
@@ -1660,7 +1660,7 @@
   <!-- ============ SCAFFOLDING (teacher only, no page numbers: pages.js) ============ -->
   <!-- after the tests A/B/C on pronouns & to be: the class plays Bullshit with the "To Be" cards of the Bullshit♠️ site.
        Before playing, everybody writes the opposite form of their cards on the right page -->
-  <div class="spread scaffold" data-id="scaf-tobe-bullshit" data-group="Bullshit!" data-title="Pronouns &amp; To Be" data-name="Bullshit! · The opposite of my cards">
+  <div class="spread scaffold print" data-also="tobe-rules" data-id="scaf-tobe-bullshit" data-group="Bullshit!" data-title="Pronouns &amp; To Be" data-name="Bullshit! · The opposite of my cards">
 
     <section class="page page-left scf-page"><div class="scf-in">
       <p class="scf-tape">🧱 Scaffolding · cards</p>
@@ -1735,7 +1735,7 @@
        Left out: only child, mom younger than 40 (we know them), taller than my mom / shorter than my dad /
        dad taller than 1.80 m (we can see the parents), backpack, desk, phone, hair, something red, left-handed
        (we can see them), the he/she/they cards -->
-  <div class="spread scaffold" data-id="scaf-tobe-truth" data-group="Bullshit!" data-title="Pronouns &amp; To Be" data-name="Bullshit! · Lie or truth? To be">
+  <div class="spread scaffold print" data-also="tobe-rules" data-id="scaf-tobe-truth" data-group="Bullshit!" data-title="Pronouns &amp; To Be" data-name="Bullshit! · Lie or truth? To be">
 
     <section class="page page-left scf-page"><div class="scf-in">
       <p class="scf-tape">🧱 Scaffolding · lie or truth? · to be</p>
@@ -1778,7 +1778,7 @@
 
   <!-- the same for the "Present Simple" cards. Left out: walk to school (we see you arrive), the words of a song
        (sing it!), 100 followers (show us!), more than one language (say something!). AmE: movies, favorite -->
-  <div class="spread scaffold" data-id="scaf-ps-truth" data-group="Bullshit!" data-title="Pronouns &amp; To Be" data-name="Bullshit! · Lie or truth? Present simple">
+  <div class="spread scaffold print" data-also="tobe-rules" data-id="scaf-ps-truth" data-group="Bullshit!" data-title="Pronouns &amp; To Be" data-name="Bullshit! · Lie or truth? Present simple">
 
     <section class="page page-left scf-page"><div class="scf-in">
       <p class="scf-tape">🧱 Scaffolding · lie or truth? · present simple</p>
@@ -19975,8 +19975,33 @@
         <li><b>1939: the end</b> Franco won.</li>
         <li><b>After the war</b> Franco was the dictator of Spain for 36 years, until he died in 1975.</li>
       </ul>
+    </div></section>
+  </div>
+
+  <div class="spread scaffold oral" data-id="scaf-ow-oral" data-also="author-clues author-case" data-group="Meet the author" data-title="Literature: Orwell" data-name="Oral test on his life">
+    <!-- Teacher only: the oral test on Orwell's life (orwell-oral.js). Reachable from the 🎤 button on author-meet, author-clues and author-case -->
+    <section class="page page-left scf-page ow-scf"><div class="scf-in">
+      <p class="scf-tape">🎤 Oral test · Meet the author</p>
+      <h1 class="scf-title">Oral test <span>· Orwell</span></h1>
+      <p class="scf-sub">The pupils tell the story of George Orwell's life. You question 2–5 of them together.</p>
       <p class="ow-oral-open"><button type="button" data-ow-oral>🎤 Oral test on his life</button><small>2–5 pupils at a time · questions at random: first what everybody must know, then the details · marks and grading grid saved in your account.</small></p>
+      <p class="scf-note">Registers and marks are saved in your account. Export them as a CSV file when you have copied them into the register.</p>
       <div class="ow-res" id="owOralResults"></div>
+    </div></section>
+    <section class="page page-right scf-page ow-scf"><div class="scf-in">
+      <h2 class="ow-bring-h">What everybody must know</h2>
+      <ul class="ow-map-key">
+        <li><b>India</b> born in India (a British colony) in a rich family; he saw the poverty of the Indians, so he became left-wing (“communist” is accepted).</li>
+        <li><b>Journalist</b> he worked as a journalist.</li>
+        <li><b>Spanish Civil War</b> he fought in it (what it was; Franco won); he was shot in the throat and survived.</li>
+        <li><b>Eileen</b> his wife; she went to Spain too and drove ambulances.</li>
+        <li><b>Books</b> he wrote at least one: <em>Animal Farm</em> or <em>1984</em>.</li>
+        <li><b>Richard</b> he adopted a baby boy.</li>
+        <li><b>Orwell</b> is a pen name, from an English river.</li>
+        <li><b>Death</b> tuberculosis: he smoked a lot and loved smoking.</li>
+      </ul>
+      <h2 class="ow-bring-h">Marks</h2>
+      <p class="scf-sub">Content, Language and Fluency, each from 4 to 10. The final mark is the average, rounded to .5.</p>
     </div></section>
   </div>
 
@@ -24756,7 +24781,7 @@
     </section>
   </div>
   <!-- ============ Bullshit cards: the deck to make and print (teacher only; bullshit-deck.js, facts in bullshit-cards.js) ============ -->
-  <div class="spread" data-id="bsdeck-1" data-group="Bullshit cards" data-folder="bullshit-deck" data-title="Bullshit cards" data-name="Bullshit cards: make the deck and print it">
+  <div class="spread" data-link="print" data-also="tobe-rules tobe-test" data-id="bsdeck-1" data-group="Bullshit cards" data-folder="bullshit-deck" data-title="Bullshit cards" data-name="Bullshit cards: make the deck and print it">
     <section class="page page-left pd-page"><div class="pd-in">
       <p class="scf-tape">🔒 For the teacher · Bullshit</p>
       <h1 class="scf-title">Bull<span>shit!</span> cards</h1>

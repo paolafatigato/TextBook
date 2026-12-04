@@ -179,7 +179,10 @@ const addressOf = s => {
 };
 // the tests are scaffolding too (class "scaffold test"), with their own sign
 const isTest = s => s.classList.contains('test');
-const scaffoldSign = s => (isTest(s) ? '📝' : isPrintout(s) ? '🖨️' : '🧱');
+const isOral = s => s.classList.contains('oral'); // an oral test: its own button in the toolbar
+// a printable game for the teacher (class "scaffold print") is in the 🖨️ button with the printouts
+const isPrintable = s => isPrintout(s) || (isScaffold(s) && s.classList.contains('print'));
+const scaffoldSign = s => (isTest(s) ? '📝' : isOral(s) ? '🎤' : isPrintable(s) ? '🖨️' : '🧱');
 
 // students only get the spreads the teacher made visible
 const isVisible = s => visibleSpreads.has(s.dataset.id) && !teacherOnly(s);
@@ -194,34 +197,66 @@ const visibleFrom = (i, dir) => {
 /* toolbar buttons next to the title: the teacher's materials that belong to the open page(s) */
 const asideBox = document.getElementById('asideBtns');
 // the book page a spread hangs from: itself, or the closest numbered spread before it
-const anchorOf = i => { while (i > 0 && isUnnumbered(spreads[i])) i--; return i; };
+const naturalAnchor = i => { while (i > 0 && isUnnumbered(spreads[i])) i--; return i; };
+// what hangs from a book page: the materials right after it, plus those saying data-also="<its id>" (an oral test can be opened from several pages)
+const asideGroup = a => {
+  const out = [];
+  for (let k = a + 1; k < spreads.length && isUnnumbered(spreads[k]); k++) out.push(k);
+  const id = spreads[a].dataset.id;
+  spreads.forEach((s, k) => { if ((isUnnumbered(s) || s.dataset.link) && !out.includes(k) && (s.dataset.also || '').split(/\s+/).includes(id)) out.push(k); });
+  return out;
+};
+// the book page the open spread hangs from: for materials shared by several pages, the one we came from
+let lastBook = -1;
+// a normal book page (data-link) opened from a button of another page: the "←" goes back there
+let linkFrom = -1;
+const go = k => { linkFrom = spreads[k].dataset.link ? anchorOf(current) : -1; show(k); };
+const anchorOf = i => {
+  if (!isUnnumbered(spreads[i])) return linkFrom >= 0 && spreads[i].dataset.link && asideGroup(linkFrom).includes(i) ? linkFrom : i;
+  if (lastBook >= 0 && asideGroup(lastBook).includes(i)) return lastBook;
+  return naturalAnchor(i);
+};
 const ASIDE_KINDS = [
   { key: 'test', sign: '📝', label: 'Test', is: s => isScaffold(s) && isTest(s) },
-  { key: 'print', sign: '🖨️', label: 'To print', is: s => isPrintout(s) },
-  { key: 'scaf', sign: '🧱', label: 'Scaffolding', is: s => isScaffold(s) && !isTest(s) },
+  { key: 'print', sign: '🖨️', label: 'To print', is: s => isPrintable(s) || s.dataset.link === "print" },
+  { key: 'oral', sign: '🎤', label: 'Oral test', is: s => isScaffold(s) && isOral(s) },
+  { key: 'scaf', sign: '🧱', label: 'Scaffolding', is: s => isScaffold(s) && !isTest(s) && !isOral(s) && !isPrintable(s) },
 ];
+// the pages of the same kind (tests, printouts, scaffolding) hanging from the same book page, for the side arrows
+const asideSiblings = i => {
+  const kind = ASIDE_KINDS.find(k => k.is(spreads[i]));
+  return asideGroup(anchorOf(i)).filter(k => kind?.is(spreads[k]));
+};
+// where the arrow leads: inside the teacher's materials only to the next one of the same kind, otherwise the next book page
+const asideTarget = (dir) => {
+  const s = spreads[current];
+  if (isTeacher() && isUnnumbered(s)) { const sib = asideSiblings(current); return sib[sib.indexOf(current) + dir] ?? -1; }
+  return visibleFrom(current + dir, dir);
+};
 function paintAside() {
+  const onAside = home.hidden && isTeacher() && isUnnumbered(spreads[current]);
+  ASIDE_KINDS.forEach(k => document.body.classList.toggle('aside-' + k.key, onAside && k.is(spreads[current])));
+  if (home.hidden) { prevBtn.disabled = asideTarget(-1) < 0; nextBtn.disabled = asideTarget(1) < 0; }
   asideBox.innerHTML = '';
   const open = home.hidden ? current : -1;
   if (open < 0 || !isTeacher()) { asideBox.hidden = true; return; }
   const a = anchorOf(open);
-  const group = [];
-  for (let k = a + 1; k < spreads.length && isUnnumbered(spreads[k]); k++) group.push(k);
+  const group = asideGroup(a);
   if (!group.length) { asideBox.hidden = true; return; }
   const add = (cls, html, title, onclick) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = `aside-btn ${cls}`; b.innerHTML = html; b.title = title; b.onclick = onclick;
+    b.type = 'button'; b.className = `aside-btn ${cls}`; b.innerHTML = html; b.dataset.tip = title; b.setAttribute('aria-label', title); b.onclick = onclick;
     asideBox.append(b);
     return b;
   };
   const nameOf = k => spreads[k].dataset.name || spreads[k].dataset.title || spreads[k].dataset.id;
-  if (open !== a) add('back', '← <span class="lbl">Book</span>', 'Back to the book page', () => show(a));
+  if (open !== a) add('back', '←', 'Back to the book page', () => show(a));
   ASIDE_KINDS.forEach(kind => {
     const mine = group.filter(k => kind.is(spreads[k]));
     if (!mine.length) return;
     const here = mine.includes(open);
-    const label = `${kind.sign}<span class="lbl"> ${kind.label}</span>${mine.length > 1 ? `<i>${mine.length}</i>` : ''}`;
-    if (mine.length === 1) { add(`${kind.key}${here ? ' here' : ''}`, label, nameOf(mine[0]), () => show(mine[0])); return; }
+    const label = `${kind.sign}${mine.length > 1 ? `<i>${mine.length}</i>` : ''}`;
+    if (mine.length === 1) { add(`${kind.key}${here ? ' here' : ''}`, label, `${kind.label}: ${nameOf(mine[0])}`, () => go(mine[0])); return; }
     const b = add(`${kind.key}${here ? ' here' : ''}`, label, `${kind.label}: ${mine.length}`, () => {
       const old = asideBox.querySelector('.aside-menu');
       if (old) { old.remove(); return; }
@@ -230,7 +265,7 @@ function paintAside() {
       mine.forEach(k => {
         const it = document.createElement('button');
         it.type = 'button'; it.textContent = nameOf(k); it.className = k === open ? 'here' : '';
-        it.onclick = () => show(k);
+        it.onclick = () => go(k);
         menu.append(it);
       });
       b.after(menu);
@@ -245,6 +280,8 @@ function show(index) {
   index = Math.max(0, Math.min(spreads.length - 1, index));
   if (!canSee(spreads[index])) { showHome(); return; }
   current = index;
+  if (linkFrom >= 0 && !asideGroup(linkFrom).includes(index)) linkFrom = -1;
+  if (!isUnnumbered(spreads[index])) lastBook = index;
   home.hidden = true;
   document.body.classList.remove('at-home');
   spreads.forEach((s, i) => s.classList.toggle('current', i === current));
@@ -276,6 +313,8 @@ function paintDesk() {
   const title = s.dataset.title;
   spreadTitle.textContent = isPrintout(s) ? `🖨️ Printouts · ${s.dataset.name || title}`
     : isTest(s) ? `📝 Test ${scaffoldRange(s)} · ${s.dataset.name || title}`
+    : isPrintable(s) ? `🖨️ To print ${scaffoldRange(s)} · ${s.dataset.name || title}`
+    : isOral(s) ? `🎤 Oral test ${scaffoldRange(s)} · ${s.dataset.name || title}`
     : isScaffold(s) ? `🧱 Scaffolding ${scaffoldRange(s)} · ${title}`
     : mine ? `🔒 For the teacher · ${title}`
     : closed ? `🙈 Not visible to students · ${title}`
@@ -359,9 +398,9 @@ window.addEventListener('hashchange', route);
 
 // (page-turn.js: the corner of the page folds over to the other side)
 const step = dir => {
-  if (visibleFrom(current + dir, dir) < 0) return;
+  if (asideTarget(dir) < 0) return;
   // worked out again inside: the arrow may have been pressed twice before the page changed
-  turnPage(dir, spreads[current], () => { const i = visibleFrom(current + dir, dir); if (i >= 0) show(i); });
+  turnPage(dir, spreads[current], () => { const i = asideTarget(dir); if (i >= 0) show(i); });
 };
 prevBtn.addEventListener('click', () => step(-1));
 nextBtn.addEventListener('click', () => step(1));
@@ -1944,7 +1983,8 @@ function chapterCard(ch) {
         <div class="chapter-cover">${pic}<span class="chapter-pages">coming soon</span><h3>${esc(ch.title)}</h3></div>
       </article>` : '';
   }
-  const inside = ch.items.filter(canSee);
+  // the teacher's scaffolding, tests and printouts have toolbar buttons: the chapter cards list only the pages of the book
+  const inside = ch.items.filter(canSee).filter(s => ch.collect || !(isTeacher() && isUnnumbered(s)));
   if (!inside.length) return ''; // nothing opened in this chapter yet
   const links = inside.map(s => {
     if (isUnnumbered(s)) return `<li class="scaffold-link"><a href="${hrefOf(s)}"><b${scaffoldColor(s)}>${scaffoldRange(s) || scaffoldSign(s)}</b> ${esc(scaffoldName(s, ch))}</a></li>`;
@@ -2058,7 +2098,9 @@ function renderToc() {
     <a class="toc-games" href="#home" data-goto="gamesHead">🎮 Games</a>`
     + PARTS.map((part, pi) => {
       const chapters = part.chapters.map(ch => {
-        const inside = ch.items.filter(canSee);
+        // the teacher's scaffolding, tests and printouts have their buttons in the toolbar: the chapter index lists only the pages of the book
+        // (the "For the teacher" folders, which collect them, still list them)
+        const inside = ch.items.filter(canSee).filter(s => ch.collect || !(isTeacher() && isUnnumbered(s)));
         if (!inside.length) return '';
         const [a] = pagesOf(inside[0]);
         const [, b] = pagesOf(inside.at(-1));
