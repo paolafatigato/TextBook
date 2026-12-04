@@ -120,6 +120,10 @@ const PARTS = (typeof CONTENTS === 'undefined' ? [] : CONTENTS.parts || []).map(
 // "For the teacher" (folders: true): a thin folder for each chapter of the school years, with the title and color of the
 // chapter. placeChapters() fills it with the scaffolding, tests and games of that chapter (items); an empty one is not shown.
 PARTS.filter(p => p.folders).forEach(fp => {
+  // the first folders (year 3 = numbers from 4000): what is for every class, tied to no chapter. One small folder for each
+  // group of activities; its spreads say data-for="<key>" (a new group: add it here and give its spreads that data-for)
+  [['all-meditations', 'Guided meditations', '#4aa8ec'], ['all-poker', 'Grammar Poker', '#8e2de2'], ['all-spoons', 'Spoons', '#2f6fd6'], ['all-forehead', 'Forehead writing', '#d9782b']]
+    .forEach(([key, title, color]) => fp.chapters.push({ title, key: `folder:${key}`, color, teacher: true, folder: true, collect: true, of: { key, items: [] }, year: 3, items: [] }));
   PARTS.slice(0, 3).forEach((part, year) => part.chapters.forEach(b => {
     fp.chapters.push({ title: b.title, key: `folder:${b.key || b.start || b.title}`, color: b.color, ink: b.ink, teacher: true, folder: true, collect: true, of: b, year, items: [] });
   }));
@@ -140,7 +144,7 @@ function placeChapters() {
   CHAPTERS.filter(ch => ch.folder).forEach(ch => {
     const b = ch.of, id = b.key || b.start;
     ch.items = spreads.filter(s => s.classList.contains('scaffold')
-      && (s.classList.contains('shelf') ? (id && (s.dataset.for || '').split(/\s+/).includes(id)) || s.dataset.forTitle === b.title : b.items.includes(s)));
+      && (s.classList.contains('shelf') ? (id && (s.dataset.for || '').split(/\s+/).includes(id)) || (!!b.title && s.dataset.forTitle === b.title) : b.items.includes(s)));
   });
   // a spread belongs to its chapter in the book, not to the folder that lists it too
   chapterOf.clear();
@@ -169,7 +173,7 @@ function numberScaffolds() {
   scaffoldNo.clear();
   scaffoldLast.clear();
   scaffoldHome.clear();
-  const next = [0, 1, 2].map(y => SCAFFOLD_FIRST + y * SCAFFOLD_YEAR);
+  const next = [0, 1, 2, 3].map(y => SCAFFOLD_FIRST + y * SCAFFOLD_YEAR);
   // a spread has one number: in the first folder that has it (a game for several chapters keeps it in the others)
   const put = (s, year, folder) => {
     if (scaffoldNo.has(s)) return;
@@ -253,6 +257,8 @@ const asideSiblings = i => {
 const asideTarget = (dir) => {
   const s = spreads[current];
   // a "shelf" spread has no book page to hang from: the arrows go to the next one of its own game (same data-folder)
+  // (a spread with a data-group: the arrows turn the pages of its own group, e.g. the sheets of Grammar Poker)
+  if (isTeacher() && isUnnumbered(s) && s.dataset.group) { const sib = spreads.map((x, k) => k).filter(k => isUnnumbered(spreads[k]) && spreads[k].dataset.group === s.dataset.group && canSee(spreads[k])); return sib[sib.indexOf(current) + dir] ?? -1; }
   if (isTeacher() && isShelf(s)) { const sib = spreads.map((x, k) => k).filter(k => isShelf(spreads[k]) && spreads[k].dataset.folder === s.dataset.folder && canSee(spreads[k])); return sib[sib.indexOf(current) + dir] ?? -1; }
   if (isTeacher() && isUnnumbered(s)) { const sib = asideSiblings(current); return sib[sib.indexOf(current) + dir] ?? -1; }
   return visibleFrom(current + dir, dir);
@@ -297,20 +303,27 @@ function paintAside() {
     });
   } else if (open !== a) add('back', '←', 'Back to the book page', () => show(a));
   ASIDE_KINDS.forEach(kind => {
-    const mine = group.filter(k => kind.is(spreads[k]));
-    if (!mine.length) return;
-    const here = mine.includes(open);
-    const label = `${kind.sign}${mine.length > 1 ? `<i>${mine.length}</i>` : ''}`;
-    if (mine.length === 1) { add(`${kind.key}${here ? ' here' : ''}`, label, `${kind.label}: ${nameOf(mine[0])}`, () => go(mine[0])); return; }
-    const b = add(`${kind.key}${here ? ' here' : ''}`, label, `${kind.label}: ${mine.length}`, () => {
+    const all = group.filter(k => kind.is(spreads[k]));
+    if (!all.length) return;
+    // the sheets of one topic (same data-group: Grammar Poker, Bullshit cards, Classroom bingo…) are ONE entry: the arrows turn its pages
+    const entries = [];
+    all.forEach(k => {
+      const g = spreads[k].dataset.group, e = g && entries.find(x => x.g === g);
+      if (e) e.ks.push(k); else entries.push({ g, ks: [k] });
+    });
+    const here = all.includes(open);
+    const label = `${kind.sign}${entries.length > 1 ? `<i>${entries.length}</i>` : ''}`;
+    const entryName = e => e.g || nameOf(e.ks[0]);
+    if (entries.length === 1) { add(`${kind.key}${here ? ' here' : ''}`, label, `${kind.label}: ${entryName(entries[0])}`, () => go(entries[0].ks[0])); return; }
+    const b = add(`${kind.key}${here ? ' here' : ''}`, label, `${kind.label}: ${entries.length}`, () => {
       const old = asideBox.querySelector('.aside-menu');
       if (old) { old.remove(); return; }
       const menu = document.createElement('div');
       menu.className = `aside-menu ${kind.key}`;
-      mine.forEach(k => {
+      entries.forEach(e => {
         const it = document.createElement('button');
-        it.type = 'button'; it.textContent = nameOf(k); it.className = k === open ? 'here' : '';
-        it.onclick = () => go(k);
+        it.type = 'button'; it.textContent = entryName(e) + (e.ks.length > 1 ? ` (${e.ks.length})` : ''); it.className = e.ks.includes(open) ? 'here' : '';
+        it.onclick = () => go(e.ks[0]);
         menu.append(it);
       });
       b.after(menu);
@@ -2019,12 +2032,13 @@ const scaffoldName = (s, ch) => {
 const scaffoldColor = s => { const ch = chapterOf.get(s); const c = ch?.ink || ch?.color; return c ? ` style="color:${esc(c)}"` : ''; };
 
 // the year and the numbers of a teacher's folder: "1st year · 1000–1043" (the games it shares with another chapter keep their number)
+const FOLDER_YEARS = ['1st year', '2nd year', '3rd year', 'For every class'];
 function folderRange(ch) {
   // (the "Assign work" lists have their numbers at the end of the year: not in the range)
   const mine = ch.items.filter(s => scaffoldHome.get(s) === ch);
   const own = mine.filter(s => !s.dataset.asg);
   const shared = ch.items.length - own.length;
-  const tag = PAGES.years[ch.year].tag;
+  const tag = FOLDER_YEARS[ch.year];
   const nos = own.map(s => scaffoldNo.get(s)), ends = own.map(s => scaffoldLast.get(s));
   const text = nos.length ? `${Math.min(...nos)}–${Math.max(...ends)}` : '';
   return `${tag} · ${[text, mine.length > own.length && 'Assign', shared && `${shared} shared`].filter(Boolean).join(' + ')}`;
@@ -2093,7 +2107,7 @@ function renderHome() {
       const c = chapterCard(ch);
       if (!c || !ch.folder || ch.year === lastYear) return c;
       lastYear = ch.year;
-      return `<h4 class="year-h" style="--c:${YEAR_COLORS[ch.year]}">${esc(PARTS[ch.year].title)}</h4>${c}`;
+      return `<h4 class="year-h" style="--c:${YEAR_COLORS[ch.year] || '#1f2a6b'}">${esc(ch.year > 2 ? 'For every class · not tied to a chapter' : PARTS[ch.year].title)}</h4>${c}`;
     }).join('');
     // "Games for the teacher" (teacher-games.js) come first in the teacher's part, before the guided meditations
     const games = part.title === 'For the teacher' && isTeacher() && window.TEACHER_GAMES ? window.TEACHER_GAMES.tiles() : '';
@@ -2171,7 +2185,7 @@ function renderToc() {
         const [a] = pagesOf(inside[0]);
         const [, b] = pagesOf(inside.at(-1));
         let yearHead = '';
-        if (ch.folder && ch.year !== lastYear) { lastYear = ch.year; yearHead = `<div class="toc-sub" style="--c:${YEAR_COLORS[ch.year]}">${esc(PARTS[ch.year].title.split(' · ')[0])}</div>`; }
+        if (ch.folder && ch.year !== lastYear) { lastYear = ch.year; yearHead = `<div class="toc-sub" style="--c:${YEAR_COLORS[ch.year] || '#1f2a6b'}">${esc(ch.year > 2 ? 'All chapters' : PARTS[ch.year].title.split(' · ')[0])}</div>`; }
         return yearHead + `
         <details class="toc-ch${ch.ink ? ' pale' : ''}" data-ch="${esc(ch.key || ch.title)}" style="--c:${esc(ch.color || '#f05f4b')}${ch.ink ? `;--ink-c:${esc(ch.ink)}` : ''}"${tocChaptersOpen.has(ch.key || ch.title) ? ' open' : ''}>
           <summary><i class="toc-dot"></i><span>${esc(ch.title)}</span><small>${ch.folder ? folderRange(ch).replace(/^[^·]*· /, '') : ch.collect ? inside.length : `${sh(a)}–${sh(b)}`}</small></summary>
