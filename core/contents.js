@@ -29,7 +29,7 @@ const CONTENTS = {
         { title: 'Present Simple', start: 'ps-affirmative', color: '#c97df6', image: 'img/game-p34.png', zoom: 1.8 },
         { title: 'Daily routine', start: 'ps-routine-pictures', color: 'var(--pal-lilac-light)' },
         // the history lessons that used to be at the end of Daily routine: Wulf, Aemilia, the Clash (history-chapter.css)
-        { title: 'CLIL: Romans & Longobards', start: 'ps-clil-wulf', color: '#4e964c', follow: 'deer-home' },   // follow: the deer in the circle follows the mouse (home-deer.js)
+        { title: 'CLIL: Romans & Longobards', start: 'ps-clil-guess', color: '#4e964c', follow: 'deer-home' },   // follow: the deer in the circle follows the mouse (home-deer.js)
         { title: 'Home', start: 'home-coraline', color: '#c9de3c', image: 'img/home/sofa.png' },
         {
           title: 'Literature: Alice',
@@ -182,9 +182,10 @@ const CONTENTS = {
     { title: 'Linking words: first, then, after that, finally', color: '#8e2de2', pages: ['ps-routine-linking:L'] },
     { title: 'Spelling: missing vowels (daily routine)', color: '#fa6e5f', pages: ['ps-routine-linking:R'] },
     { title: 'Writing: my daily routine', color: '#c97df6', pages: ['ps-routine-clock:L', 'ps-routine-linking:R'] },
+    { title: 'Warm-up: guess facts about Romans and Longobards (true or false, who? how many?)', color: '#4e964c', pages: ['ps-clil-guess'] },
     { title: 'CLIL History: a day with a Longobard (Wulf) and a Roman (Aemilia)', color: '#4e964c', pages: [['ps-clil-wulf', 'ps-clil-aemilia']] },
     { title: 'Create your hero: Romans and Longobards (job, stats, looks, hobbies) · send it to the teacher', color: '#de3796', pages: ['ps-clash-hero:R'] },
-    { title: 'History vocabulary: Romans and Longobards (time line, table)', color: '#f06054', pages: [['ps-clil-exercises', 'ps-clil-facts']] },
+    { title: 'History vocabulary: Romans and Longobards (time line, table)', color: '#f06054', pages: ['ps-clil-guess:R', 'ps-clil-facts'] },
     { title: 'Present simple: negatives, questions, adverbs, spelling (history)', color: '#8e3db5', pages: ['ps-clash-hero:L'] },
     { title: 'Board game: daily routine race · interview', color: '#e8c547', pages: ['ps-clil-race'] },
     { title: 'Same or different? Venn diagram (Romans / Longobards)', color: '#4e964c', pages: ['ps-clil-facts:R'] },

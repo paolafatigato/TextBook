@@ -3716,13 +3716,13 @@
     </section>
   </div>
 
-  <!-- oral exam = a conversation that starts from the questions of the Conversation Game; grades Grammar, Pronunciation, Fluency & speech (oral-exam.js); it comes after p.63, where the pupils have the "Simulate your oral exam" button -->
+  <!-- oral exam = a conversation that starts from the questions of the Conversation Game; grades Grammar (orange + ❓), Content (purple), Fluency (purple: answered only / expanded and argued) (oral-exam.js); it comes after p.63, where the pupils have the "Simulate your oral exam" button -->
   <div class="spread scaffold" data-id="scaf-ps-oral" data-title="Present Simple" data-name="Oral exam · Conversation">
 
     <section class="page page-left scf-page"><div class="scf-in">
       <p class="scf-tape">🧱 Scaffolding · oral exam</p>
       <h1 class="scf-title sm">Oral exam: a conversation</h1>
-      <p class="oral-fmt">Start from the questions of the <b>Conversation Game</b> and keep talking: <i>Why? · Tell me more · What about your mom / dad / a friend / your brother or sister? · What time does she get up?</i> Question up to 6 pupils together. Grade <b>Grammar · Pronunciation · Fluency &amp; speech</b> (4–10).</p>
+      <p class="oral-fmt">Start from the questions of the <b>Conversation Game</b> and keep talking: <i>Why? · Tell me more · What about your mom / dad / a friend / your brother or sister? · What time does she get up?</i> Question up to 6 pupils together. Grade <b>Grammar</b> (orange and ❓ questions) · <b>Content</b> (purple questions) · <b>Fluency</b> (on the purple ones: only answered, or expanded and argued with 💬) (4–10).</p>
       <h2 class="oral-h"><i class="dot pu"></i> Starter questions <small>(purple squares)</small></h2>
       <ol class="oral-pu">
         <li>In what room do you study?</li>
@@ -4040,6 +4040,54 @@
 
   <!-- ===== CLIL History in the daily routine: Wulf (Longobard) and Aemilia (Roman) [ps-clil-wulf … ps-clil-write] ===== -->
 
+  <div class="spread" data-id="ps-clil-guess" data-title="Present Simple" data-name="CLIL History: guess! true or false · Roman or Longobard? · how many? · table">
+
+    <!-- ============ LEFT PAGE ============ -->
+    <section class="page page-left lr-page both">
+
+      <span class="lr-kick abs" style="--x:6;--y:4;z-index:6">History · 0</span>
+      <span class="lr-side abs" style="--x:20.4;--y:4;z-index:6;background:var(--pal-charcoal);color:var(--pal-white)">Romans &amp; Longobards</span>
+      <div class="abs" style="--x:0;--y:5.6;--w:5;height:48.4cqw;background:var(--pal-lime);z-index:0"></div>
+      <div class="lr-frame abs" style="--x:4.6;--y:5.6;--w:93.4;height:48.4cqw"><img style="height:100%;object-fit:cover" class="lr-fire-img" src="img/clil/campfire.png" alt="Animals sitting around a campfire: a badger tells a story"><video class="lr-fire-vid" src="videos/longobardifuoco.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video></div>
+      <span class="lr-spark abs" style="--x:70;--y:9;--s:4;z-index:6">✦</span><span class="lr-spark abs" style="--x:78;--y:14.6;--s:2.4;z-index:6">✦</span><span class="lr-spark abs" style="--x:86;--y:8;--s:3;z-index:6">✦</span>
+      <h1 class="lr-hero abs" style="--x:6;--y:8.6;z-index:6;text-shadow:0 0 1.2cqw var(--pal-white),0 0 .6cqw var(--pal-white)">Guess!</h1>
+      <p class="lr-hero abs" style="--x:6;--y:56.4;--w:88;margin:0;font:400 3cqw/1.1 'Patrick Hand',cursive;color:var(--c-d)">Do you know the Romans and the Longobards?</p>
+      <div class=" abs" style="--x:6;--y:62"><span class="lr-task lb"><b>7.1</b>True or false? Guess!<small>just guess</small></span></div>
+      <button class="check abs" type="button" style="--x:81;--y:62.2" data-tf="lr-gtf">✓ Check</button>
+      <ol class="lr-qs abs" id="lr-gtf" style="--x:6;--y:68;--w:88;gap:.9cqw"><li><span>Rich Romans eat pizza with tomatoes.<small class="lr-why f">False. Tomatoes come from America, after 1492. Romans eat bread, olives and cheese.</small></span><span class="tf" id="lr-g-2" data-answer="F"><button type="button">T</button><button type="button">F</button></span></li><li><span>At parties, rich Romans eat sleepy little mice.<small class="lr-why">True! A fancy snack: dormice with honey.</small></span><span class="tf" id="lr-g-3" data-answer="T"><button type="button">T</button><button type="button">F</button></span></li><li><span>Roman gladiators always fight to the death.<small class="lr-why f">False. Many gladiators survive: they cost a lot to train.</small></span><span class="tf" id="lr-g-4" data-answer="F"><button type="button">T</button><button type="button">F</button></span></li><li><span>Romans use urine to clean their clothes.<small class="lr-why">True! Launderers collect urine: it removes stains.</small></span><span class="tf" id="lr-g-5" data-answer="T"><button type="button">T</button><button type="button">F</button></span></li><li><span>Longobard men shave the back of their heads.<small class="lr-why">True! They shave the nape and keep long hair in front.</small></span><span class="tf" id="lr-g-8" data-answer="T"><button type="button">T</button><button type="button">F</button></span></li><li><span>The Longobards write their laws in a Germanic language.<small class="lr-why f">False. The first laws, the Edict of Rothari (643), are in Latin.</small></span><span class="tf" id="lr-g-9" data-answer="F"><button type="button">T</button><button type="button">F</button></span></li></ol>
+      <div class=" abs" style="--x:6;--y:106"><span class="lr-task lb"><b>7.2</b>How many? Choose the number</span></div>
+      <button class="check abs" type="button" style="--x:81;--y:106.2" data-tf="lr-gnum">✓ Check</button>
+      <ol class="lr-qs abs" id="lr-gnum" style="--x:6;--y:112;--w:88;gap:1.2cqw"><li><span>The Colosseum holds about … people.</span><span class="opt" id="lr-g-19" data-answer="50,000"><button type="button">50,000</button><button type="button">100,000</button><button type="button">500,000</button></span></li><li><span>The Western Roman Empire lasts about … years.</span><span class="opt" id="lr-g-20" data-answer="500"><button type="button">50</button><button type="button">200</button><button type="button">500</button></span></li><li><span>The Longobards rule in Italy for about … years.</span><span class="opt" id="lr-g-21" data-answer="200"><button type="button">20</button><button type="button">200</button><button type="button">2,000</button></span></li><li><span>A Roman soldier walks about … km a day with a heavy pack.</span><span class="opt" id="lr-g-22" data-answer="30"><button type="button">30</button><button type="button">100</button><button type="button">300</button></span></li></ol>
+      <span class="pageno abs" style="--x:6;--y:134.4"></span>
+    </section>
+
+    <!-- ============ RIGHT PAGE ============ -->
+    <section class="page page-right lr-page both paper">
+      <div class="abs" style="--x:0;--y:5.6;--w:100;height:48.4cqw;background:var(--pal-lime);z-index:0"></div>
+      
+
+      <div class=" abs" style="--x:8;--y:12.4"><span class="lr-task lb"><b>7.3</b>Roman or Longobard? Guess!</span></div>
+      <button class="check abs" type="button" style="--x:80;--y:12.6" data-tf="lr-grl">✓ Check</button>
+      <ol class="lr-qs abs" id="lr-grl" style="--x:8;--y:18.4;--w:84;gap:1.2cqw"><li><span>They watch gladiator fights in a huge arena.</span><span class="opt" id="lr-g-11" data-answer="Roman"><button type="button">Roman</button><button type="button">Longobard</button></span></li><li><span>Their capital city is Pavia.</span><span class="opt" id="lr-g-12" data-answer="Longobard"><button type="button">Roman</button><button type="button">Longobard</button></span></li><li><span>They bury warriors with their horses and weapons.</span><span class="opt" id="lr-g-14" data-answer="Longobard"><button type="button">Roman</button><button type="button">Longobard</button></span></li><li><span>They eat lying on couches.</span><span class="opt" id="lr-g-15" data-answer="Roman"><button type="button">Roman</button><button type="button">Longobard</button></span></li><li><span>Their name maybe means “long beards”.</span><span class="opt" id="lr-g-16" data-answer="Longobard"><button type="button">Roman</button><button type="button">Longobard</button></span></li><li><span>They build roads that still exist today.</span><span class="opt" id="lr-g-17" data-answer="Roman"><button type="button">Roman</button><button type="button">Longobard</button></span></li><li><span>A queen, Theodelinda, helps make them Christians.</span><span class="opt" id="lr-g-18" data-answer="Longobard"><button type="button">Roman</button><button type="button">Longobard</button></span></li></ol>
+      <ul class="lr-bank abs" style="--x:5;--y:117;--w:90"><li>Dinner</li><li>sunrise</li><li>lyre</li><li>slaves</li><li>swords</li><li>bread</li><li>children</li><li>hunt</li><li>rest</li></ul>
+      <div class="lr-card abs" style="--x:5;--y:60;--w:90;padding:1.8cqw">
+        <span class="lr-task lb"><b>7.4</b>Complete the table with the words in the box</span>
+        <button class="check" type="button" data-gaps="lr-tab" style="position:absolute;right:2.4cqw;top:2cqw">✓ Check</button>
+        <table class="lr-tab" id="lr-tab" style="margin-top:1.6cqw">
+          <thead><tr><th>Time of day</th><th class="r">Romans</th><th class="l">Longobards</th></tr></thead>
+          <tbody>
+            <tr><th>Dawn / Morning</th><td class="r">They wake up early, pray to the household gods and eat a light breakfast: <input class="fill " id="lr-t-1" data-given="" data-answer="bread" autocomplete="off" aria-label="gap in the table">, olives, cheese.</td><td class="l">They wake up at <input class="fill " id="lr-t-2" data-given="" data-answer="sunrise" autocomplete="off" aria-label="gap in the table">, pray to their Germanic gods or (later) to Christ. They have breakfast with bread, smoked meat, sometimes beer.</td></tr>
+            <tr><th>Late morning</th><td class="r">Patricians go to the forum for business; slaves work in the fields or the domus; <input class="fill " id="lr-t-3" data-given="" data-answer="children" autocomplete="off" aria-label="gap in the table"> study with a tutor.</td><td class="l">Warriors train with <input class="fill " id="lr-t-4" data-given="" data-answer="swords" autocomplete="off" aria-label="gap in the table"> and horses; women spin, weave or cook; children help with the animals or learn from their fathers.</td></tr>
+            <tr><th>Midday</th><td class="r">A light lunch: cold food, leftovers, fruit. Most people <input class="fill " id="lr-t-5" data-given="" data-answer="rest" autocomplete="off" aria-label="gap in the table"> after lunch.</td><td class="l">A simple hot meal: porridge, bread, vegetables, sometimes river fish. There is no rest — work continues.</td></tr>
+            <tr><th>Afternoon</th><td class="r">Patricians visit the baths; plebeians work; slaves never rest.</td><td class="l">Craftsmen work; women manage the household; nobles <input class="fill " id="lr-t-6" data-given="" data-answer="hunt" autocomplete="off" aria-label="gap in the table"> or hold council.</td></tr>
+            <tr><th>Evening / Night</th><td class="r"><input class="fill " id="lr-t-7" data-given="" data-answer="dinner" autocomplete="off" aria-label="gap in the table"> is the most important meal. Wealthy Romans recline on couches. <input class="fill " id="lr-t-8" data-given="" data-answer="slaves" autocomplete="off" aria-label="gap in the table"> serve.</td><td class="l">An evening meal together as a clan. Storytelling, music with <input class="fill " id="lr-t-9" data-given="" data-answer="lyre" autocomplete="off" aria-label="gap in the table"> or horn. They go to sleep early — there is no electric light.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <span class="footer abs" style="--x:69;--y:133.4;--w:25;text-align:right">CLIL · History</span>
+    </section>
+  </div>
+
   <div class="spread" data-id="ps-clil-wulf" data-title="Present Simple" data-name="CLIL History: Wulf, a Longobard boy">
 
     <!-- ============ LEFT PAGE ============ -->
@@ -4051,7 +4099,7 @@
       <ul class="lr-chips abs" style="--x:6;--y:27.2;--w:58"><li>📍 Italy</li><li>⚔️ son of a warrior</li><li>🎂 13 years old</li></ul>
       <span class="lr-spark abs" style="--x:56;--y:9.6;--x:56;--y:9.6;--s:3.6">✦</span><span class="lr-spark abs" style="--x:60.4;--y:15.2;--x:60.4;--y:15.2;--s:2.2">✦</span>
       <div class="lr-card abs" style="--x:5;--y:34;--w:68">
-        <span class="lr-task lb"><b>7.1</b>Read the text, then write</span>
+        <span class="lr-task lb"><b>7.5</b>Read the text, then write</span>
         <h2 style="margin-top:1.6cqw">Wulf’s daily routine</h2>
         <p class="lr-how">Write what he does at each time of day: he + verb + <b>s</b>.</p>
         <div class="lr-rows">
@@ -4102,7 +4150,7 @@
       <ul class="lr-chips abs" style="--x:6;--y:27.2;--w:58"><li>📍 Mediolanum</li><li>🏛️ daughter of a senator</li><li>🎂 12 years old</li></ul>
       <span class="lr-spark abs" style="--x:56;--y:9.6;--x:56;--y:9.6;--s:3.6">✦</span><span class="lr-spark abs" style="--x:60.4;--y:15.2;--x:60.4;--y:15.2;--s:2.2">✦</span>
       <div class="lr-card abs" style="--x:5;--y:34;--w:68">
-        <span class="lr-task rm"><b>7.2</b>Read the text, then write</span>
+        <span class="lr-task rm"><b>7.6</b>Read the text, then write</span>
         <h2 style="margin-top:1.6cqw">Aemilia’s daily routine</h2>
         <p class="lr-how">Write what she does at each time of day: she + verb + <b>s</b>.</p>
         <div class="lr-rows">
@@ -4147,16 +4195,16 @@
     <!-- ============ LEFT PAGE ============ -->
     <section class="page page-left lr-page both paper">
 
-      <div class=" abs" style="--x:8;--y:6"><span class="lr-task lb"><b>7.3</b>False? Make it true!<small>negative</small></span></div>
+      <div class=" abs" style="--x:8;--y:6"><span class="lr-task lb"><b>7.7</b>False? Make it true!<small>negative</small></span></div>
       <button class="check abs" type="button" style="--x:80;--y:6.2" data-list="lr-neg">✓ Check</button>
       <ol class="lr-gaps abs" id="lr-neg" style="--x:8;--y:13.4;--w:84"><li><span>Aemilia</span><input class="fill " id="lr-n-1" data-given="" data-answer="doesn’t choose|doesn't choose|does not choose" autocomplete="off" aria-label="negative verb 1"><span>her clothes.</span><span class="cue" style="flex:0 0 100%;margin-left:2.6cqw;text-decoration:line-through;text-decoration-color:var(--pal-coral)">Aemilia chooses her clothes.</span></li><li><span>Wulf</span><input class="fill " id="lr-n-2" data-given="" data-answer="doesn't use|does not use" autocomplete="off" aria-label="negative verb 2"><span>a real sword in training.</span><span class="cue" style="flex:0 0 100%;margin-left:2.6cqw;text-decoration:line-through;text-decoration-color:var(--pal-coral)">Wulf uses a real sword in training.</span></li><li><span>Aemilia</span><input class="fill " id="lr-n-3" data-given="" data-answer="doesn't go|does not go" autocomplete="off" aria-label="negative verb 3"><span>out alone.</span><span class="cue" style="flex:0 0 100%;margin-left:2.6cqw;text-decoration:line-through;text-decoration-color:var(--pal-coral)">Aemilia goes out alone.</span></li><li><span>The warriors</span><input class="fill " id="lr-n-4" data-given="" data-answer="don't talk|do not talk" autocomplete="off" aria-label="negative verb 4"><span>a lot at lunch.</span><span class="cue" style="flex:0 0 100%;margin-left:2.6cqw;text-decoration:line-through;text-decoration-color:var(--pal-coral)">The warriors talk a lot at lunch.</span></li><li><span>Aemilia</span><input class="fill " id="lr-n-5" data-given="" data-answer="doesn't recline|does not recline" autocomplete="off" aria-label="negative verb 5"><span>on a couch at dinner.</span><span class="cue" style="flex:0 0 100%;margin-left:2.6cqw;text-decoration:line-through;text-decoration-color:var(--pal-coral)">Aemilia reclines on a couch at dinner.</span></li></ol>
-      <div class=" abs" style="--x:8;--y:47"><span class="lr-task lb"><b>7.4</b>Ask and answer<small>question + short answer</small></span></div>
+      <div class=" abs" style="--x:8;--y:47"><span class="lr-task lb"><b>7.8</b>Ask and answer<small>question + short answer</small></span></div>
       <button class="check abs" type="button" style="--x:80;--y:47.2" data-list="lr-que">✓ Check</button>
       <ol class="lr-gaps abs" id="lr-que" style="--x:8;--y:54;--w:84"><li class="two"><div><span class="cue">Wulf / ride a horse?</span><input class="fill wide" id="lr-q-1" data-given="" data-answer="does wulf ride a horse" autocomplete="off" aria-label="question"><input class="fill " id="lr-q-1s" data-given="" data-answer="yes he does" autocomplete="off" aria-label="short answer"></div></li><li class="two"><div><span class="cue">Aemilia / get dressed alone?</span><input class="fill wide" id="lr-q-2" data-given="" data-answer="does aemilia get dressed alone" autocomplete="off" aria-label="question"><input class="fill " id="lr-q-2s" data-given="" data-answer="no she doesn't|no she does not" autocomplete="off" aria-label="short answer"></div></li><li class="two"><div><span class="cue">the warriors / eat lunch together?</span><input class="fill wide" id="lr-q-3" data-given="" data-answer="do the warriors eat lunch together" autocomplete="off" aria-label="question"><input class="fill " id="lr-q-3s" data-given="" data-answer="yes they do" autocomplete="off" aria-label="short answer"></div></li><li class="two"><div><span class="cue">Aemilia and Claudia / play in the garden?</span><input class="fill wide" id="lr-q-4" data-given="" data-answer="do aemilia and claudia play in the garden" autocomplete="off" aria-label="question"><input class="fill " id="lr-q-4s" data-given="" data-answer="yes they do" autocomplete="off" aria-label="short answer"></div></li></ol>
-      <div class=" abs" style="--x:8;--y:85"><span class="lr-task lb"><b>7.5</b>How often? Read again<small>always · sometimes · never</small></span></div>
+      <div class=" abs" style="--x:8;--y:85"><span class="lr-task lb"><b>7.9</b>How often? Read again<small>always · sometimes · never</small></span></div>
       <button class="check abs" type="button" style="--x:80;--y:85.2" data-tf="lr-adv">✓ Check</button>
       <ol class="lr-qs abs" id="lr-adv" style="--x:8;--y:91.8;--w:84"><li><span>Liutwald … wakes Wulf up before sunrise.</span><span class="opt" id="lr-d-1" data-answer="always"><button type="button">always</button><button type="button">sometimes</button><button type="button">never</button></span></li><li><span>Wulf … falls asleep by the fire.</span><span class="opt" id="lr-d-2" data-answer="sometimes"><button type="button">always</button><button type="button">sometimes</button><button type="button">never</button></span></li><li><span>Aemilia … goes out alone.</span><span class="opt" id="lr-d-3" data-answer="never"><button type="button">always</button><button type="button">sometimes</button><button type="button">never</button></span></li><li><span>Wulf’s water is … cold, even in summer.</span><span class="opt" id="lr-d-4" data-answer="always"><button type="button">always</button><button type="button">sometimes</button><button type="button">never</button></span></li><li><span>Aemilia … studies with Philon on market days.</span><span class="opt" id="lr-d-5" data-answer="never"><button type="button">always</button><button type="button">sometimes</button><button type="button">never</button></span></li></ol>
-      <div class=" abs" style="--x:8;--y:115.2"><span class="lr-task lb"><b>7.6</b>Spelling: he / she</span></div>
+      <div class=" abs" style="--x:8;--y:115.2"><span class="lr-task lb"><b>7.10</b>Spelling: he / she</span></div>
       <button class="check abs" type="button" style="--x:80;--y:115.4" data-list="lr-sp">✓ Check</button>
       <ul class="lr-sp abs" id="lr-sp" style="--x:8;--y:122;--w:84"><li><span>watch</span><i>→</i><input class="fill " id="lr-s-1" data-given="" data-answer="watches" autocomplete="off" aria-label="watch: he / she form"></li><li><span>study</span><i>→</i><input class="fill " id="lr-s-2" data-given="" data-answer="studies" autocomplete="off" aria-label="study: he / she form"></li><li><span>go</span><i>→</i><input class="fill " id="lr-s-3" data-given="" data-answer="goes" autocomplete="off" aria-label="go: he / she form"></li><li><span>have</span><i>→</i><input class="fill " id="lr-s-4" data-given="" data-answer="has" autocomplete="off" aria-label="have: he / she form"></li><li><span>wash</span><i>→</i><input class="fill " id="lr-s-5" data-given="" data-answer="washes" autocomplete="off" aria-label="wash: he / she form"></li><li><span>play</span><i>→</i><input class="fill " id="lr-s-6" data-given="" data-answer="plays" autocomplete="off" aria-label="play: he / she form"></li></ul>
       <span class="pageno abs" style="--x:6;--y:134.4"></span>
@@ -4164,7 +4212,7 @@
 
     <!-- ============ RIGHT PAGE ============ -->
     <section class="page page-right lr-page hero both" id="lr-hero-page">
-      <div class="hp-tabs abs" style="--x:6;--y:3.2;--w:88"><span class="hp-tag"><b>7.7</b>CREATE YOUR HERO</span><span class="hp-tabs-b"><button type="button" class="lr-htab on" data-slot="1">Hero 1</button><button type="button" class="lr-htab" data-slot="2">Hero 2 <small>(optional)</small></button></span></div>
+      <div class="hp-tabs abs" style="--x:6;--y:3.2;--w:88"><span class="hp-tag"><b>7.11</b>CREATE YOUR HERO</span><span class="hp-tabs-b"><button type="button" class="lr-htab on" data-slot="1">Hero 1</button><button type="button" class="lr-htab" data-slot="2">Hero 2 <small>(optional)</small></button></span></div>
       <datalist id="lr-adj-list"><option value="brave"><option value="kind"><option value="clever"><option value="funny"><option value="shy"><option value="proud"><option value="loyal"><option value="curious"><option value="calm"><option value="generous"><option value="honest"><option value="quiet"><option value="cheerful"><option value="stubborn"><option value="patient"><option value="serious"><option value="friendly"><option value="careful"><option value="lazy"><option value="strong-willed"></datalist>
       <span class="hp-deco sy r abs" style="--x:88;--y:6;--s:5">🍇</span><span class="hp-deco sy l abs" style="--x:88;--y:6;--s:5">🌲</span>
       <div class="lr-slot" data-slot="1">
@@ -4257,63 +4305,6 @@
     </section>
   </div>
   <!-- ===== end create your hero ===== -->
-
-<div class="spread" data-id="ps-clil-exercises" data-title="Present Simple" data-name="CLIL History: phrases · Romans and Longobards table · order · my routine">
-
-    <!-- ============ LEFT PAGE ============ -->
-    <section class="page page-left lr-page both mix">
-
-      <span class="lr-kick abs" style="--x:6;--y:5">History · 4</span>
-      <span class="lr-side abs" style="--x:20.4;--y:5;--x:20.4;--y:5;background:var(--pal-charcoal);color:var(--pal-white)">Romans &amp; Longobards</span>
-      <div class="lr-card abs" style="--x:5;--y:10.4;--w:90">
-        <span class="lr-task lb"><b>7.8</b>Match the phrase to its meaning</span>
-        <button class="check" type="button" data-list="lr-match" style="position:absolute;right:2.4cqw;top:2cqw">✓ Check</button>
-        <div class="lr-match" style="margin-top:1.8cqw">
-          <ol class="ph" id="lr-match"><li><i>A</i><span>Wake up</span><input class="fill " id="lr-m-a" data-given="" data-answer="4" autocomplete="off" aria-label="Wake up: number of the meaning"></li><li><i>B</i><span>Get up</span><input class="fill " id="lr-m-b" data-given="" data-answer="1" autocomplete="off" aria-label="Get up: number of the meaning"></li><li><i>C</i><span>Get dressed</span><input class="fill " id="lr-m-c" data-given="" data-answer="2" autocomplete="off" aria-label="Get dressed: number of the meaning"></li><li><i>D</i><span>Have breakfast</span><input class="fill " id="lr-m-d" data-given="" data-answer="9" autocomplete="off" aria-label="Have breakfast: number of the meaning"></li><li><i>E</i><span>Study</span><input class="fill " id="lr-m-e" data-given="" data-answer="3" autocomplete="off" aria-label="Study: number of the meaning"></li><li><i>F</i><span>Have lunch</span><input class="fill " id="lr-m-f" data-given="" data-answer="7" autocomplete="off" aria-label="Have lunch: number of the meaning"></li><li><i>G</i><span>Train</span><input class="fill " id="lr-m-g" data-given="" data-answer="5" autocomplete="off" aria-label="Train: number of the meaning"></li><li><i>H</i><span>Rest</span><input class="fill " id="lr-m-h" data-given="" data-answer="8" autocomplete="off" aria-label="Rest: number of the meaning"></li><li><i>I</i><span>Have dinner</span><input class="fill " id="lr-m-i" data-given="" data-answer="6" autocomplete="off" aria-label="Have dinner: number of the meaning"></li></ol>
-          <ol class="mn"><li><i>1</i>to leave your bed and stand up</li><li><i>2</i>to put on your clothes</li><li><i>3</i>to read and learn new things</li><li><i>4</i>to stop sleeping and open your eyes</li><li><i>5</i>to practice a skill (e.g. fighting, sports)</li><li><i>6</i>to eat the evening meal</li><li><i>7</i>to eat the midday meal</li><li><i>8</i>to stop working and relax your body</li><li><i>9</i>to eat the first meal of the day</li></ol>
-        </div>
-      </div>
-      <div class="lr-card abs" style="--x:5;--y:62.4;--w:90;--x:5;--y:62.4;--w:90;padding:1.8cqw">
-        <span class="lr-task lb"><b>7.9</b>Complete the table with the words in the box</span>
-        <button class="check" type="button" data-gaps="lr-tab" style="position:absolute;right:2.4cqw;top:2cqw">✓ Check</button>
-        <table class="lr-tab" id="lr-tab" style="margin-top:1.6cqw">
-          <thead><tr><th>Time of day</th><th class="r">Romans</th><th class="l">Longobards</th></tr></thead>
-          <tbody>
-            <tr><th>Dawn / Morning</th><td class="r">They wake up early, pray to the household gods and eat a light breakfast: <input class="fill " id="lr-t-1" data-given="" data-answer="bread" autocomplete="off" aria-label="gap in the table">, olives, cheese.</td><td class="l">They wake up at <input class="fill " id="lr-t-2" data-given="" data-answer="sunrise" autocomplete="off" aria-label="gap in the table">, pray to their Germanic gods or (later) to Christ. They have breakfast with bread, smoked meat, sometimes beer.</td></tr>
-            <tr><th>Late morning</th><td class="r">Patricians go to the forum for business; slaves work in the fields or the domus; <input class="fill " id="lr-t-3" data-given="" data-answer="children" autocomplete="off" aria-label="gap in the table"> study with a tutor.</td><td class="l">Warriors train with <input class="fill " id="lr-t-4" data-given="" data-answer="swords" autocomplete="off" aria-label="gap in the table"> and horses; women spin, weave or cook; children help with the animals or learn from their fathers.</td></tr>
-            <tr><th>Midday</th><td class="r">A light lunch: cold food, leftovers, fruit. Most people <input class="fill " id="lr-t-5" data-given="" data-answer="rest" autocomplete="off" aria-label="gap in the table"> after lunch.</td><td class="l">A simple hot meal: porridge, bread, vegetables, sometimes river fish. There is no rest — work continues.</td></tr>
-            <tr><th>Afternoon</th><td class="r">Patricians visit the baths; plebeians work; slaves never rest.</td><td class="l">Craftsmen work; women manage the household; nobles <input class="fill " id="lr-t-6" data-given="" data-answer="hunt" autocomplete="off" aria-label="gap in the table"> or hold council.</td></tr>
-            <tr><th>Evening / Night</th><td class="r"><input class="fill " id="lr-t-7" data-given="" data-answer="dinner" autocomplete="off" aria-label="gap in the table"> is the most important meal. Wealthy Romans recline on couches. <input class="fill " id="lr-t-8" data-given="" data-answer="slaves" autocomplete="off" aria-label="gap in the table"> serve.</td><td class="l">An evening meal together as a clan. Storytelling, music with <input class="fill " id="lr-t-9" data-given="" data-answer="lyre" autocomplete="off" aria-label="gap in the table"> or horn. They go to sleep early — there is no electric light.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <ul class="lr-bank abs" style="--x:5;--y:122.6;--w:90"><li>Dinner</li><li>sunrise</li><li>lyre</li><li>slaves</li><li>swords</li><li>bread</li><li>children</li><li>hunt</li><li>rest</li></ul>
-      <span class="pageno abs" style="--x:6;--y:134.4"></span>
-    </section>
-
-    <!-- ============ RIGHT PAGE ============ -->
-    <section class="page page-right lr-page both paper">
-
-      <div class="lr-frame abs" style="--x:10;--y:5.6;--w:80"><img class="lr-fire-img" src="img/clil/campfire.png" alt="Animals sitting around a campfire: a badger tells a story"><video class="lr-fire-vid" src="videos/longobardifuoco.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video></div>
-      <p class="lr-cap abs" style="--x:10;--y:56.6;--w:80">Wulf’s father tells stories around the fire.</p>
-      <div class=" abs" style="--x:8;--y:62.6"><span class="lr-task lb"><b>7.10</b>Order the routine</span></div>
-      <button class="check abs" type="button" style="--x:80;--y:62.8" data-list="lr-order">✓ Check</button>
-      <ol class="lr-ord abs" id="lr-order" style="--x:8;--y:69.4;--w:84">
-        <li><input class="fill " id="lr-o-1" data-given="" data-answer="6" autocomplete="off" aria-label="sentence 1"><span>Wulf listens to his father’s stories around the fire.</span></li>
-        <li><input class="fill " id="lr-o-2" data-given="" data-answer="2" autocomplete="off" aria-label="sentence 2"><span>Wulf washes his face with cold water and says a quick prayer.</span></li>
-        <li><input class="fill " id="lr-o-3" data-given="" data-answer="3" autocomplete="off" aria-label="sentence 3"><span>Wulf eats bread and smoked pork for breakfast.</span></li>
-        <li><input class="fill " id="lr-o-4" data-given="" data-answer="1" autocomplete="off" aria-label="sentence 4"><span>Liutwald wakes his son up.</span></li>
-        <li><input class="fill " id="lr-o-5" data-given="" data-answer="5" autocomplete="off" aria-label="sentence 5"><span>Wulf practices riding.</span></li>
-        <li><input class="fill " id="lr-o-6" data-given="" data-answer="4" autocomplete="off" aria-label="sentence 6"><span>Wulf eats lunch with the warriors.</span></li>
-      </ol>
-      <div class=" abs" style="--x:8;--y:99.8"><span class="lr-task lb"><b>7.11</b>Your turn: write your daily routine</span></div>
-      <div class="lr-lines abs" style="--x:8;--y:106.2;--w:84">
-        <label><span>At dawn,</span><input class="fill" id="lr-y-1" autocomplete="off" aria-label="At dawn,"></label><label><span>In the morning,</span><input class="fill" id="lr-y-2" autocomplete="off" aria-label="In the morning,"></label><label><span>At midday,</span><input class="fill" id="lr-y-3" autocomplete="off" aria-label="At midday,"></label><label><span>In the afternoon,</span><input class="fill" id="lr-y-4" autocomplete="off" aria-label="In the afternoon,"></label><label><span>In the evening,</span><input class="fill" id="lr-y-5" autocomplete="off" aria-label="In the evening,"></label>
-      </div>
-      <span class="footer abs" style="--x:69;--y:133.4;--w:25;text-align:right">CLIL · History</span>
-    </section>
-  </div>
-
 
   <div class="spread" data-id="ps-clil-facts" data-title="Present Simple" data-name="CLIL History: timeline · Romans vs Longobards · true or false · same or different">
 
@@ -4453,10 +4444,8 @@
     <section class="page page-left scf-page"><div class="scf-in">
       <p class="scf-tape">🧱 Scaffolding · CLIL History · answer keys</p>
       <h1 class="scf-title">Wulf &amp; <span>Aemilia</span> 🏛️</h1>
-      <p class="scf-sub">Answers for the pages [ps-clil-wulf … ps-clil-race]. Open answers (7.1, 7.2, the hero sheet, 7.11, 7.15) are free: check the verbs have <b>-s</b> with he / she.</p>
-      <div class="scf-box"><h2>7.8 Match</h2><p>A 4 · B 1 · C 2 · D 9 · E 3 · F 7 · G 5 · H 8 · I 6</p></div>
-      <div class="scf-box" style="margin-top:1.6cqw"><h2>7.9 Table</h2><p>Romans: bread · children · rest · Dinner · slaves — Longobards: sunrise · swords · hunt · lyre. (Dinner is accepted with a small letter.)</p></div>
-      <div class="scf-box" style="margin-top:1.6cqw"><h2>7.10 Order</h2><p>1 Liutwald wakes his son up · 2 washes his face and prays · 3 bread and smoked pork · 4 lunch with the warriors · 5 practices riding · 6 listens to stories.</p></div>
+      <p class="scf-sub">Answers for the pages [ps-clil-guess … ps-clil-race]. Open answers (7.5, 7.6, the hero sheet, 7.15) are free: check the verbs have <b>-s</b> with he / she.</p>
+      <div class="scf-box" style="margin-top:1.6cqw"><h2>7.4 Table</h2><p>Romans: bread · children · rest · Dinner · slaves — Longobards: sunrise · swords · hunt · lyre. (Dinner is accepted with a small letter.)</p></div>
       <div class="scf-box" style="margin-top:1.6cqw"><h2>7.12 Gaps (cards)</h2><p>Romans: domus · Latin · olives · toga · stola — Longobards: wooden · Germanic · meat · cloak</p></div>
       <div class="scf-box" style="margin-top:1.6cqw"><h2>7.13 Roman, Longobard or both?</h2><p>Roman · Longobard · Roman · Longobard · Roman · Longobard · Longobard · Roman · Both · Both</p></div>
       <div class="scf-box" style="margin-top:1.6cqw"><h2>7.14 True or false?</h2><p>F · T · T · T · F</p></div>
@@ -4464,16 +4453,18 @@
 
     <section class="page page-right scf-page"><div class="scf-in">
       <p class="scf-tape">🧱 Scaffolding · CLIL History · grammar keys and notes</p>
-      <div class="scf-box"><h2>Grammar exercises</h2>
-        <p><b>7.3</b> doesn’t choose · doesn’t use · doesn’t go · don’t talk · doesn’t recline</p>
-        <p><b>7.4</b> Does Wulf ride a horse? Yes, he does. · Does Aemilia get dressed alone? No, she doesn’t. · Do the warriors eat lunch together? Yes, they do. · Do Aemilia and Claudia play in the garden? Yes, they do.</p>
-        <p><b>7.5</b> always · sometimes · never · always · never</p>
-        <p><b>7.6</b> watches · studies · goes · has · washes · plays</p></div>
+      <div class="scf-box"><h2>Warm-up: guess! (before reading)</h2>
+        <p><b>7.1</b> F T F T T F — no tomatoes in Europe before 1500 · dormice · gladiators often survive · fullers use urine · shaved nape · laws written in Latin (Edict of Rothari, 643). <b>7.2</b> 50,000 · 500 · 200 · 30. <b>7.3</b> Roman · Longobard · Longobard · Roman · Longobard · Roman · Longobard.</p></div>
+      <div class="scf-box" style="margin-top:1.6cqw"><h2>Grammar exercises</h2>
+        <p><b>7.7</b> doesn’t choose · doesn’t use · doesn’t go · don’t talk · doesn’t recline</p>
+        <p><b>7.8</b> Does Wulf ride a horse? Yes, he does. · Does Aemilia get dressed alone? No, she doesn’t. · Do the warriors eat lunch together? Yes, they do. · Do Aemilia and Claudia play in the garden? Yes, they do.</p>
+        <p><b>7.9</b> always · sometimes · never · always · never</p>
+        <p><b>7.10</b> watches · studies · goes · has · washes · plays</p></div>
       <div class="scf-box"><h2>Grammar cards (print-out) — missing words</h2><p>1 wakes · 2 studies · 3 watches · 4 goes · 5 has · 6 doesn’t choose · 7 don’t talk · 8 doesn’t use · 9 Does · 10 Do · 11 doesn’t · 12 does · 13 always · 14 never · 15 sometimes · 16 sometimes · 17 at · 18 In · 19 in · 20 at · 21 First / Then · 22 enter · 23 chair · 24 recline</p></div>
       <h2 class="scf-h">How to use these pages (about 3 lessons)</h2>
       <ol class="scf-steps">
-        <li><b>Lesson 1 — read.</b> Pupils read Wulf, then Aemilia (the dark pages), underline the time words, and fill the routine card. 💭 “Not in the text”: they guess, and say why.</li>
-        <li><b>Lesson 2 — practice.</b> Match, table, order, timeline, Roman/Longobard sort. The grammar exercises are on the page before the hero sheet.</li>
+        <li><b>Lesson 1 — guess, then read.</b> Warm-up pages: pupils guess (check at the end), complete the table; only then they read Wulf, then Aemilia (the dark pages), underline the time words, and fill the routine card. 💭 “Not in the text”: they guess, and say why.</li>
+        <li><b>Lesson 2 — practice.</b> Timeline, Roman/Longobard sort, true or false. The grammar exercises are on the page before the hero sheet.</li>
         <li><b>Lesson 3 — speak and write.</b> Venn diagram (7.15, p. after the timeline), board game (40 squares, ❓ = grammar card).</li>
       </ol>
       <div class="scf-box" style="margin-top:1.6cqw"><h2>History notes (check before class)</h2>
@@ -19769,6 +19760,17 @@
         <tr><td>📕</td><td>1949</td><td>Yes: his last novel, <em>1984</em>.</td></tr>
       </tbody></table>
       <p class="scf-note">His real name: <b>Eric Arthur Blair</b>. He wrote as “George Orwell” from 1933. Born in Motihari, India, 1903. Eton, then Burma, Paris, London, Spain, Jura.</p>
+      <h2 class="ow-bring-h">Key · mind map of the Spanish Civil War (5.12)</h2>
+      <ul class="ow-map-key">
+        <li><b>1936: the elections</b> the left (the Popular Front) won; Spain was a republic.</li>
+        <li><b>The angry right</b> the army, the rich landowners, the Church and the monarchists did not accept it.</li>
+        <li><b>General Franco</b> in July 1936 he and other generals rebelled against the government: the war started.</li>
+        <li><b>Hitler &amp; Mussolini</b> sent soldiers, planes and weapons to Franco; they tested their armies for a new world war (Guernica, 1937).</li>
+        <li><b>The USSR, Britain, France</b> Britain and France did not help (“non-intervention”). Stalin’s USSR sent weapons and advisers, but not an army, and it wanted to control the Republic.</li>
+        <li><b>The volunteers</b> about 35,000 from many countries (the International Brigades, Orwell with the POUM): democracy against fascism.</li>
+        <li><b>1939: the end</b> Franco won.</li>
+        <li><b>After the war</b> Franco was the dictator of Spain for 36 years, until he died in 1975.</li>
+      </ul>
       <p class="ow-oral-open"><button type="button" data-ow-oral>🎤 Oral test on his life</button><small>2–5 pupils at a time · questions at random: first what everybody must know, then the details · marks and grading grid saved in your account.</small></p>
       <div class="ow-res" id="owOralResults"></div>
     </div></section>
@@ -19902,14 +19904,10 @@
         </div>
       </div>
 
-      <div class="lt-pill abs" style="--x:9.7;--y:83.4"><b>5.10</b> Think about the game</div>
-      <ol class="ow-reflect abs" style="--x:9.7;--y:87.4;--w:80.6">
-        <li><span>Which clue helped your team the most? Why?</span><input class="fill" id="ow99-1" autocomplete="off" aria-label="Which clue helped your team the most?"></li>
-        <li><span>Which inference was wrong? What did you learn?</span><input class="fill" id="ow99-2" autocomplete="off" aria-label="Which inference was wrong?"></li>
-        <li><span>Which question gave you the most information?</span><input class="fill" id="ow99-3" autocomplete="off" aria-label="Which question gave you the most information?"></li>
-        <li><span>What surprised you about his life?</span><input class="fill" id="ow99-4" autocomplete="off" aria-label="What surprised you?"></li>
-        <li><span>Next time, what will your team do better?</span><input class="fill" id="ow99-5" autocomplete="off" aria-label="What will your team do better?"></li>
-      </ol>
+      <div class="lt-pill abs" style="--x:9.7;--y:84.4"><b>5.10</b> The Spanish Civil War: complete the text</div>
+      <button class="check abs" type="button" style="--x:78;--y:84" data-list="ow-scw">✓ Check</button>
+      <p class="ow-bank abs" style="--x:9.7;--y:88.6;--w:80.6"><span>fascism</span><span>Republicans</span><span>throat</span><span>1936</span><span>dictator</span><span>Franco</span><span>POUM</span><span>Nationalists</span><span>won</span><span>1939</span><span>ambulances</span><span>Mussolini</span></p>
+      <ol class="ow-cloze abs" id="ow-scw" style="--x:9.7;--y:96.2;--w:80.6"><li><span>The Spanish Civil War started in <input class="fill blank" id="ow-scw-1" data-given="" data-answer="1936" autocomplete="off" aria-label="Gap 1"> and ended in <input class="fill blank" id="ow-scw-2" data-given="" data-answer="1939" autocomplete="off" aria-label="Gap 2">. On one side there were the <input class="fill blank wide" id="ow-scw-3" data-given="" data-answer="Republicans" autocomplete="off" aria-label="Gap 3">: the government, the left-wing parties and the workers. On the other side there were the <input class="fill blank wide" id="ow-scw-4" data-given="" data-answer="Nationalists" autocomplete="off" aria-label="Gap 4">, the fascists of General <input class="fill blank" id="ow-scw-5" data-given="" data-answer="Franco" autocomplete="off" aria-label="Gap 5">. Hitler and <input class="fill blank wide" id="ow-scw-6" data-given="" data-answer="Mussolini" autocomplete="off" aria-label="Gap 6"> helped Franco with soldiers and planes. Volunteers from many countries went to Spain to fight against <input class="fill blank" id="ow-scw-7" data-given="" data-answer="fascism" autocomplete="off" aria-label="Gap 7">. George Orwell joined the <input class="fill blank" id="ow-scw-8" data-given="" data-answer="POUM" autocomplete="off" aria-label="Gap 8"> militia, and his wife Eileen drove <input class="fill blank wide" id="ow-scw-9" data-given="" data-answer="ambulances" autocomplete="off" aria-label="Gap 9">. In 1937 a bullet hit Orwell in the <input class="fill blank" id="ow-scw-10" data-given="" data-answer="throat" autocomplete="off" aria-label="Gap 10">, but he survived. In the end Franco <input class="fill blank" id="ow-scw-11" data-given="" data-answer="won" autocomplete="off" aria-label="Gap 11">, and he ruled Spain as a <input class="fill blank" id="ow-scw-12" data-given="" data-answer="dictator" autocomplete="off" aria-label="Gap 12"> until 1975.</span></li></ol>
 
       <span class="pageno abs" style="--x:9.7;--y:133.6"></span>
     </section>
@@ -19935,9 +19933,19 @@
         <li><i>E</i><span>Sara <input class="fill blank wide" id="ow910-e1" data-given="" data-answer="wasn't listening|was not listening" autocomplete="off" aria-label="E, first verb"> (not / listen) when he <input class="fill blank wide" id="ow910-e2" data-given="" data-answer="answered" autocomplete="off" aria-label="E, second verb"> (answer) her question.</span></li>
       </ol>
 
-      <div class="lt-pill abs" style="--x:6;--y:66"><b>5.12</b> Write his biography: use your facts from p. <span data-page="author-clues:R"></span></div>
-      <p class="ow-frames abs" style="--x:6;--y:70.2;--w:88"><span>He was born in… in…</span><span>When he was … years old, he…</span><span>While he was living in…, he…</span><span>After that…</span><span>In … he wrote…</span><span>Finally…</span></p>
-      <div class="ow-lines abs" style="--x:6;--y:78.4;--w:88;--h:39.6"><textarea class="fill" id="ow911" aria-label="His biography"></textarea></div>
+      <div class="lt-pill abs" style="--x:6;--y:65.4"><b>5.12</b> Make a mind map of the Spanish Civil War</div>
+      <div class="ow-map abs" style="--x:6;--y:69.8;--w:88;--h:49">
+        <svg viewBox="0 0 88 49" preserveAspectRatio="none" aria-hidden="true"><path d="M44 24.5 L14.5 8 M44 24.5 L44 8 M44 24.5 L73.5 8 M44 24.5 L14.5 24.5 M44 24.5 L73.5 24.5 M44 24.5 L14.5 41 M44 24.5 L44 41 M44 24.5 L73.5 41"/></svg>
+        <label class="ow-map-box"><b><i>🗳️</i>1936: the elections</b><small>Who won the elections?</small><textarea class="fill" id="ow-scw-map-elections" aria-label="Mind map: 1936: the elections"></textarea></label>
+        <label class="ow-map-box"><b><i>😠</i>The angry right</b><small>Who was angry? What did they do?</small><textarea class="fill" id="ow-scw-map-right" aria-label="Mind map: The angry right"></textarea></label>
+        <label class="ow-map-box"><b><i>⚔️</i>General Franco</b><small>What did he do in July 1936?</small><textarea class="fill" id="ow-scw-map-franco" aria-label="Mind map: General Franco"></textarea></label>
+        <label class="ow-map-box"><b><i>🛩️</i>Hitler & Mussolini</b><small>How did they help Franco? Why?</small><textarea class="fill" id="ow-scw-map-axis" aria-label="Mind map: Hitler & Mussolini"></textarea></label>
+        <div class="ow-map-centre"><b>The Spanish<br>Civil War</b><small>1936 – 1939</small></div>
+        <label class="ow-map-box"><b><i>🌍</i>The USSR, Britain, France</b><small>Did they help the Republic?</small><textarea class="fill" id="ow-scw-map-others" aria-label="Mind map: The USSR, Britain, France"></textarea></label>
+        <label class="ow-map-box"><b><i>✊</i>The volunteers</b><small>Who went to Spain? Why?</small><textarea class="fill" id="ow-scw-map-volunteers" aria-label="Mind map: The volunteers"></textarea></label>
+        <label class="ow-map-box"><b><i>🏁</i>1939: the end</b><small>Who won?</small><textarea class="fill" id="ow-scw-map-end" aria-label="Mind map: 1939: the end"></textarea></label>
+        <label class="ow-map-box"><b><i>👑</i>After the war</b><small>What happened in Spain until 1975?</small><textarea class="fill" id="ow-scw-map-after" aria-label="Mind map: After the war"></textarea></label>
+      </div>
 
       <div class="rj-games abs" style="--x:6;--y:121.4;--w:88"><b>AFTER THE GAME</b><span>play on your own!</span><button type="button" data-ow="life">⚡ How much do you remember?</button><button type="button" data-ow="hangman">🎡 Hangman</button></div>
 

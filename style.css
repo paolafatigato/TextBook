@@ -5649,3 +5649,5 @@ body.game-sheet .mz-cell { font-size: 1.35cqw; }
 .oe-dlg .oe-end { gap: 8px; margin-top: 8px; } .oe-dlg .oe-end small { font-size: 11px; } .oe-dlg .oe-sum button { font-size: 14px; padding: 8px 14px; }
 .ot-sim { z-index: 8; }
 .oe-key[hidden], .oe-names[hidden] { display: none; }
+.oe-pr .ex { width: 4cqw; height: 4cqw; border-radius: 50%; border: .25cqw solid #ccc; background: #fff; font-size: 1.9cqw; cursor: pointer; flex: 0 0 auto; }
+.oe-pr .ex.on { background: #c9de3c; border-color: #9fb41d; }

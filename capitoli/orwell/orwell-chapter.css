@@ -1275,3 +1275,29 @@
 .ow-res-s th:first-child, .ow-res-s td:first-child { text-align: left; }
 .ow-res-none { font-size: 1.4cqw; color: #8a7f72; }
 @media print { .ow-res button { display: none; } }
+
+/* [author-case] 5.10: cloze on the Spanish Civil War · 5.12: mind map of his life */
+.ow-bank { z-index: 2; display: flex; flex-wrap: wrap; gap: .6cqw; margin: 0; padding: .9cqw 1.1cqw; border: .15cqw dashed var(--ow-steel); border-radius: 1cqw; }
+.ow-bank span { padding: .4cqw 1cqw; border-radius: 999px; background: var(--ow-card); box-shadow: inset 0 0 0 .12cqw var(--ow-ink); font: 700 1.35cqw/1 'Nunito', sans-serif; }
+.ow-cloze { z-index: 2; list-style: none; margin: 0; padding: 0; }
+.ow-cloze li { font: 400 1.65cqw/2.75 'Nunito', sans-serif; color: #3d3731; }
+.ow-cloze input.fill.blank { width: 8cqw; height: 2.4cqw; border-bottom: .14cqw solid var(--ow-ink); font-size: 1.8cqw; }
+.ow-cloze input.fill.blank.wide { width: 12cqw; }
+.ow-map { z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 1.6cqw 3cqw; }
+.ow-map svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.ow-map path { fill: none; stroke: var(--ow-o); stroke-width: .25; stroke-dasharray: .8 .6; }
+.ow-map-box { position: relative; z-index: 1; display: flex; flex-direction: column; padding: .8cqw 1cqw .4cqw; background: var(--ow-card); border-radius: 1cqw; box-shadow: 0 .4cqw 1cqw rgba(80,55,30,.12); }
+.ow-map-box b { display: flex; align-items: center; gap: .6cqw; font: 400 1.7cqw/1 var(--ow-head); color: var(--ow-ink); }
+.ow-map-box b i { font-style: normal; font-size: 1.5cqw; }
+.ow-map-box textarea.fill { flex: 1; padding: 0 .2cqw; font-size: 1.6cqw; line-height: 3cqw; overflow: hidden;
+  background: repeating-linear-gradient(transparent 0 calc(3cqw - .12cqw), var(--ow-line) calc(3cqw - .12cqw) 3cqw); }
+.ow-map-centre { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; background: var(--ow-o); color: #fff; text-align: center; box-shadow: 0 0 0 .5cqw var(--ow-paper), 0 0 0 .7cqw var(--ow-o); }
+.ow-map-centre b { font: 400 2.4cqw/1 var(--ow-head); }
+.ow-map-centre small { margin-top: .5cqw; font: 700 1.2cqw/1 'Nunito', sans-serif; }
+@media print { .ow-map-centre { background: #fff; color: #2b2723; } }
+.ow-map-box small { margin-top: .3cqw; font: 400 1.15cqw/1.2 var(--ow-type); color: #7b7166; }
+.ow-map-box textarea.fill { line-height: 2.7cqw; background: repeating-linear-gradient(transparent 0 calc(2.7cqw - .12cqw), var(--ow-line) calc(2.7cqw - .12cqw) 2.7cqw); }
+.ow-map-centre b { font-size: 2.2cqw; line-height: 1.05; }
+.ow-map-key { margin: 0 0 1.4cqw; padding: 0; list-style: none; font-size: 1.35cqw; line-height: 1.35; }
+.ow-map-key li { padding: .35cqw 0; border-bottom: .1cqw solid #e2d5bf; }
+.ow-map-key b { margin-right: .6cqw; color: #ee6054; }

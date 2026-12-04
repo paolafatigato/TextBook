@@ -551,3 +551,10 @@ input.fill.hp-name::placeholder { color: color-mix(in srgb, var(--c) 35%, transp
 .lr-venn.small h3 { top: -5.6cqw; font-size: 2.1cqw; }
 .lr-venn.small h3 small { font-size: 1.4cqw; margin-top: .2cqw; }
 .lr-venn.small .t { top: 11.4cqw !important; gap: .9cqw; }
+
+/* warm-up 7.1: after ✓ Check the explanation continues the sentence, only for the rows already answered */
+.lr-why { display: none; margin-left: .5cqw; font: italic 400 1.5cqw/1.25 'Nunito', sans-serif; color: var(--pal-slate); }
+.lr-why.f { color: var(--pal-coral); font-weight: 700; }
+.lr-qs li:has(.tf.ok, .tf.no) .lr-why { display: inline; }
+.lr-qs li > span:first-child:has(.lr-why) { flex: 1; }
+@media print { .lr-why { display: none !important; } }
