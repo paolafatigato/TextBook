@@ -1,0 +1,278 @@
+/* ---------- Future: [fut-intro … fut-which-sort] (will, be going to, present continuous, which future?) ---------- */
+/* Look: a dreamy "interface of tomorrow". The references: interlocking rounded modules (the profile board), giant ghost words behind the
+   titles, circles with a dashed ring (the "Dotted." slides), warm glowing gradients, a ticker strip, thin orbit lines.
+   Every photo or drawing the user adds is black and white: so the colour lives AROUND the picture (offset colour blocks, dashed rings,
+   arches), never on it, and the frames stay neutral inside.
+   The three colors of the chapter are lilac (--fu-a: will, titles' blocks), turquoise (--fu-b: be going to, lines, rails) and pale lemon
+   (--fu-c: present continuous, highlights); the accent is pale magenta (--fu-d: only small touches: the "which future?" part);
+   neutrals are night (text, dark pages, number discs), white and soft mixes of the three.
+   Small text is always night or plum (lilac, turquoise, lemon and pink are only fills). Pieces that come back now and then, never all on one
+   page: the orbit rings, the 4-point sparkles, the ghost word, the ticker, the dashed flight path, the progress track at the foot of the page
+   (4 stops = the 4 parts of the chapter), the round frames with a dashed ring. Moving bits (orbits, twinkles, ticker) stop on paper,
+   in the eco print and for people who asked for less motion. Class prefix fu- (short names clash with style.css). */
+.fu {
+  --fu-a: var(--pal-lilac);
+  --fu-b: color-mix(in srgb, var(--pal-aqua) 62%, var(--pal-green));   /* turquoise */
+  --fu-bl: var(--pal-aqua);
+  --fu-c: var(--pal-lemon);
+  --fu-d: color-mix(in srgb, var(--pal-magenta) 28%, var(--pal-white)); /* pale magenta */
+  --fu-ink: var(--pal-night);
+  --fu-plum: var(--pal-plum);
+  --fu-mute: var(--pal-slate);
+  --fu-as: color-mix(in srgb, var(--pal-lilac) 17%, var(--pal-white));
+  --fu-bs: color-mix(in srgb, var(--pal-aqua) 30%, var(--pal-white));
+  --fu-cs: color-mix(in srgb, var(--pal-lemon) 42%, var(--pal-white));
+  --fu-ds: color-mix(in srgb, var(--pal-magenta) 9%, var(--pal-white));
+  --fu-pill: var(--fu-as); --fu-line: var(--fu-a);
+  /* the old per-form colours of style.css, now in the chapter colours */
+  --ft-will: var(--fu-a); --ft-going: var(--fu-b); --ft-pc: var(--pal-mustard);
+  background: #fff; color: var(--fu-ink);
+}
+.fu.t-a { --fu-pill: var(--fu-as); --fu-line: var(--fu-a); }
+.fu.t-b { --fu-pill: var(--fu-bs); --fu-line: var(--fu-b); }
+.fu.t-c { --fu-pill: var(--fu-cs); --fu-line: var(--pal-mustard); }
+.fu.t-d { --fu-pill: var(--fu-ds); --fu-line: var(--fu-d); }
+.fu.dark { background: var(--pal-night); color: #fff; }
+.fu .art, .fu .page-bg { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.fu .art svg { overflow: hidden; }
+
+/* ---- colours of the shapes drawn in the art layer ---- */
+.fu .art .fa { fill: var(--fu-a); } .fu .art .fb { fill: var(--fu-b); } .fu .art .fc { fill: var(--fu-c); } .fu .art .fd { fill: var(--fu-d); }
+.fu .art .fn { fill: var(--pal-night); } .fu .art .fw { fill: #fff; } .fu .art .fbl { fill: var(--fu-bl); }
+.fu .art .fas { fill: var(--fu-as); } .fu .art .fbs { fill: var(--fu-bs); } .fu .art .fcs { fill: var(--fu-cs); } .fu .art .fds { fill: var(--fu-ds); }
+.fu .art .sa, .fu .art .sb, .fu .art .sc, .fu .art .sd, .fu .art .sn, .fu .art .sw, .fu .art .sm { fill: none; }
+.fu .art .sa { stroke: var(--fu-a); } .fu .art .sb { stroke: var(--fu-b); } .fu .art .sc { stroke: var(--pal-mustard); } .fu .art .sd { stroke: var(--fu-d); }
+.fu .art .sn { stroke: var(--pal-night); } .fu .art .sw { stroke: #fff; } .fu .art .sm { stroke: var(--pal-mustard); }
+
+/* ---- moving bits (all stop on paper / with reduced motion) ---- */
+@keyframes fuSpin { to { transform: rotate(360deg); } }
+@keyframes fuTwinkle { 0%, 100% { opacity: .35; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.1); } }
+@keyframes fuFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.4px); } }
+@keyframes fuFlow { to { stroke-dashoffset: -4; } }
+@keyframes fuTick { to { transform: translateX(-50%); } }
+@keyframes fuGlow { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
+.fu .art .spin { transform-box: fill-box; transform-origin: center; animation: fuSpin var(--t, 90s) linear infinite; }
+.fu .art .spin.rev { animation-direction: reverse; }
+.fu .art .twk { transform-box: fill-box; transform-origin: center; animation: fuTwinkle 3.8s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.fu .art .flt { animation: fuFloat 7s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.fu .art .flow { stroke-dasharray: 1.2 2.8; animation: fuFlow 1.6s linear infinite; }
+.fu .art .glow { animation: fuGlow 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce), print { .fu .art *, .fu-tick > div { animation: none !important; } }
+
+/* ---- type: mono labels, ghost words, chips, ticker ---- */
+.fu-kick { margin: 0; z-index: 3; font: 700 1.15cqw/1 'Space Mono', monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--fu-ink); }
+.fu-kick.light { color: var(--fu-c); }
+.fu-kick i { font-style: normal; opacity: .55; margin: 0 .8cqw; }
+.fu-chip { display: inline-block; z-index: 3; padding: .75cqw 1.6cqw; border-radius: 999px; background: var(--pal-night); color: var(--fu-c); font: 700 1.1cqw/1 'Space Mono', monospace; letter-spacing: .14em; text-transform: uppercase; }
+.fu-chip.a { background: var(--fu-a); color: var(--pal-night); } .fu-chip.b { background: var(--fu-b); color: var(--pal-night); } .fu-chip.c { background: var(--fu-c); color: var(--pal-night); }
+.fu-ghost { z-index: 1; margin: 0; pointer-events: none; white-space: nowrap; font: 700 var(--s, 26cqw)/.78 'Fredoka', 'Nunito', sans-serif; letter-spacing: -.03em; color: transparent; -webkit-text-stroke: .22cqw var(--g, rgba(10, 0, 16, .16)); }
+.fu .big-title { letter-spacing: -.025em; z-index: 3; }
+.fu .big-title em { font-style: normal; color: var(--fu-plum); }
+.fu-tick { position: absolute; left: 0; right: 0; z-index: 2; overflow: hidden; background: var(--pal-night); color: var(--fu-c); height: var(--h, 3.6cqw); display: flex; align-items: center; }
+.fu-tick.c { background: var(--fu-c); color: var(--pal-night); } .fu-tick.b { background: var(--fu-b); color: var(--pal-night); } .fu-tick.a { background: var(--fu-a); color: var(--pal-night); }
+.fu-tick > div { display: flex; white-space: nowrap; width: max-content; animation: fuTick 60s linear infinite; }
+.fu-tick span { padding: 0 1.4cqw; font: 700 1.15cqw/1 'Space Mono', monospace; letter-spacing: .2em; text-transform: uppercase; }
+.fu-tick span::after { content: "✦"; margin-left: 2.8cqw; }
+
+/* ---- the progress track at the foot of every spread: four stops = the four parts of the chapter ---- */
+.fu-track { position: absolute; z-index: 2; left: 0; right: 0; bottom: 1.1cqw; height: 2cqw; pointer-events: none; }
+.fu-track svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* ---- frames for the pupils' / teacher's black and white pictures ---- */
+.fu-fr { position: absolute; z-index: 3; margin: 0; display: grid; place-items: center; text-align: center; background: var(--fu-bs); border: .3cqw solid var(--pal-night); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.fu-fr.arch { border-radius: 50cqw 50cqw 1.4cqw 1.4cqw; } .fu-fr.circ { border-radius: 50%; } .fu-fr.caps { border-radius: 8cqw; } .fu-fr.tab { border-radius: 2.4cqw 2.4cqw 2.4cqw 9cqw; } .fu-fr.sq { border-radius: 1.6cqw; }
+.fu-fr.la { background: var(--fu-as); } .fu-fr.lc { background: var(--fu-cs); } .fu-fr.ld { background: var(--fu-ds); }
+.fu-fr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.fu-fr figcaption { position: relative; padding: 0 2cqw; font: 700 1.35cqw/1.25 'Fredoka', sans-serif; color: var(--pal-night); }
+.fu-fr figcaption small { display: block; margin-top: .4cqw; font: 400 .95cqw/1.2 'Space Mono', monospace; color: var(--fu-mute); }
+.fu-fr::before { content: ""; position: absolute; inset: 1cqw; border: .2cqw dashed color-mix(in srgb, var(--pal-night) 40%, transparent); border-radius: inherit; }
+.fu-fr:has(img)::before, .fu-fr:has(img) figcaption { display: none; }
+/* the dashed ring around a round picture ("Dotted." slides) and a colour block that sits behind and a bit off */
+.fu-fr.ring::after { content: ""; position: absolute; inset: -1.5cqw; border-radius: 50%; border: .7cqw dashed var(--fu-c); pointer-events: none; }
+.fu-fr.ring.ra::after { border-color: var(--fu-a); } .fu-fr.ring.rb::after { border-color: var(--fu-b); } .fu-fr.ring.rd::after { border-color: var(--fu-d); }
+.fu-fr.off { box-shadow: 1.1cqw 1.1cqw 0 var(--fu-a); } .fu-fr.off.ob { box-shadow: 1.1cqw 1.1cqw 0 var(--fu-b); } .fu-fr.off.oc { box-shadow: 1.1cqw 1.1cqw 0 var(--fu-c); }
+
+/* ---- exercise pills, check buttons, lines ---- */
+.fu .lt-pill, .fu .yl-pill, .fu .lav-pill {
+  display: inline-flex; align-items: center; gap: 1cqw; padding: .4cqw 1.8cqw .4cqw .4cqw; border-radius: 999px;
+  background: var(--fu-pill); border: .2cqw solid var(--fu-line); color: var(--fu-ink);
+  font: 700 1.45cqw/1 'Nunito', sans-serif; white-space: nowrap; print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+.fu .lt-pill b, .fu .yl-pill b, .fu .lav-pill b {
+  display: inline-grid; place-items: center; min-width: 3.4cqw; height: 2.5cqw; margin: 0; padding: 0 1cqw; border-radius: 999px; opacity: 1;
+  background: var(--pal-night); color: var(--fu-c); font: 700 1.15cqw/1 'Space Mono', monospace; letter-spacing: .02em;
+}
+.fu .pill-line { height: 0; margin-top: 1.5cqw; background: none; border-top: .25cqw dashed var(--fu-line); }
+.fu .check { background: var(--pal-night); color: var(--fu-c); font: 700 1.15cqw/1 'Space Mono', monospace; letter-spacing: .05em; padding: .75cqw 1.5cqw; box-shadow: .25cqw .25cqw 0 var(--fu-line); }
+.fu .check:hover { background: var(--fu-plum); }
+.fu .check.alt { background: #fff; color: var(--pal-night); border: .2cqw solid var(--pal-night); }
+.fu .tb-head { font: 700 1.5cqw/1 'Nunito', sans-serif; color: var(--fu-ink); }
+.fu .tb-head b { display: inline-grid; place-items: center; min-width: 3.4cqw; height: 2.5cqw; margin-right: 1cqw; padding: 0 1cqw; border-radius: 999px; background: var(--pal-night); color: var(--fu-c); font: 700 1.15cqw/1 'Space Mono', monospace; }
+.fu .hint-line { color: var(--fu-mute); font-style: italic; }
+.fu .wave-label { display: none; }                       /* the old wave band is gone: its labels come back as .fu-kick */
+.fu input.fill { border-bottom-color: color-mix(in srgb, var(--fu-b) 78%, var(--pal-night)) !important; }
+.fu input.fill.ok { border-bottom-color: #43a047 !important; } .fu input.fill.no { border-bottom-color: #e53935 !important; }
+.fu .lines li, .fu .lines.plain.wide li { border-bottom-color: color-mix(in srgb, var(--fu-b) 70%, var(--pal-night)); }
+.fu .lined-box { background: #fff; border: .25cqw solid var(--fu-line); border-radius: 2.2cqw; overflow: hidden; }
+.fu .lined-box textarea.fill { background: repeating-linear-gradient(transparent 0 5.25cqw, color-mix(in srgb, var(--fu-b) 65%, #fff) 5.25cqw 5.4cqw); }
+.fu .opt button:hover { background: var(--fu-as); }
+.fu.fu .opt button { background: var(--fu-as); color: var(--fu-plum); }
+.fu.fu .opt button.on { background: var(--fu-c); color: var(--pal-night); box-shadow: inset 0 0 0 .2cqw var(--pal-night); font-weight: 800; }
+.fu.fu .ft-an-list .opt button.on, .fu.fu .ft-uses .opt button.on, .fu.fu .ft-signs .opt button.on { background: var(--pal-night); color: var(--fu-c); box-shadow: none; }
+.fu.fu .ft-choose .opt button { background: var(--fu-bs); color: var(--pal-night); }
+.fu.fu .ft-choose .opt button.on { background: var(--fu-c); color: var(--pal-night); }
+.fu.fu .ft-sort .opt button.on { background: var(--fu-c); box-shadow: inset 0 0 0 .2cqw var(--pal-night); }
+.fu .ft-sort .opt button { background: var(--fu-as); }
+.fu .underlinable .w.ul, .fu .ft-letter .w.ul, .fu .ft-zodiac .w.ul { background: var(--fu-c); text-decoration: none; }
+.fu .underlinable .w.ul.ok { background: #c8ecc9; } .fu .underlinable .w.ul.no { background: #fbc9c5; }
+.fu .ft-letter.show .fut { box-shadow: inset 0 -.35cqw 0 var(--fu-a); }
+
+/* ---- the numbers and small labels that were purple in style.css ---- */
+.fu .ft-qa li::before, .fu .ft-fut li::before, .fu .ft-rw li::before, .fu .ft-8 li::before, .fu .ft-mabel li::before,
+.fu .ft-wg li::before, .fu .ft-uses li::before, .fu .ft-choose li > i, .fu .letter-list li > i { color: var(--fu-plum); }
+.fu .ft-form b, .fu .tb-card.ft-gt td b, .fu .ft-wg b, .fu .ft-forms b, .fu .ft-intro b { color: var(--fu-plum); }
+.fu .ft-diary span { color: var(--fu-plum); }
+.fu .ft-gaps em, .fu .ft-choose em, .fu .ft-wg em { color: var(--fu-mute); }
+.fu .ft-fut .q { color: var(--fu-mute); }
+.fu .ft-an-list li.q > span:first-child { color: var(--fu-plum); }
+.fu .tb-card.ft-rule s { color: var(--pal-coral); }
+
+/* ---- cards: tables of forms, rules, the little form boxes ---- */
+.fu .tb-card { background: #fff; border-radius: 2.4cqw; padding-left: 3.4cqw; box-shadow: 0 .5cqw 1.6cqw rgba(103, 40, 138, .13); border: .2cqw solid color-mix(in srgb, var(--accent, var(--fu-a)) 70%, var(--pal-night)); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.fu .tb-card h3 { color: var(--fu-ink); }
+.fu .tb-card h3::before { left: -1.9cqw; top: 50%; bottom: auto; width: 1.1cqw; height: 1.1cqw; margin-top: -.55cqw; border-radius: 50%; background: var(--accent, var(--fu-a)); }
+.fu .tb-card h3 b { color: var(--fu-plum); }
+.fu .tb-card th { background: var(--accent, var(--fu-a)); color: var(--pal-night); font-family: 'Space Mono', monospace; font-size: .9em; letter-spacing: .04em; }
+.fu .tb-card th:first-child { border-radius: 1cqw 0 0 1cqw; } .fu .tb-card th:last-child { border-radius: 0 1cqw 1cqw 0; }
+.fu .tb-card tbody tr:nth-child(odd) { background: color-mix(in srgb, var(--accent, var(--fu-a)) 14%, #fff); }
+.fu .tb-card td i { color: var(--fu-mute); }
+.fu .ft-forms div { border-left: 0; border-radius: 2cqw; background: color-mix(in srgb, var(--accent, var(--fu-a)) 18%, #fff); border: .2cqw solid color-mix(in srgb, var(--accent, var(--fu-a)) 80%, var(--pal-night)); box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.fu .ft-forms i { color: var(--fu-mute); }
+.fu .ft-tip { background: var(--fu-c); color: var(--fu-ink); border-radius: 999px; border: .2cqw solid var(--pal-night); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.fu .ft-intro { background: var(--fu-as); border: .2cqw solid var(--fu-a); border-radius: 2cqw; }
+.fu .rj-games { background: var(--pal-night); border-radius: 999px; padding: 1.1cqw 1.6cqw 1.1cqw 2.4cqw; --sh: var(--fu-c); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.fu .rj-games b { color: var(--fu-c); font-family: 'Space Mono', monospace; font-size: 1.2cqw; }
+.fu .rj-games span { color: #fff; opacity: .8; }
+.fu .rj-games button { background: var(--fu-c); color: var(--pal-night); box-shadow: .25cqw .25cqw 0 var(--fu-a); }
+.fu .rj-games button:hover { background: var(--fu-a); }
+.fu .ft-roll { background: var(--pal-night); box-shadow: 0 .3cqw 0 var(--fu-a); }
+.fu .ft-diary-game button { background: var(--pal-night); color: var(--fu-c); box-shadow: .25cqw .25cqw 0 var(--fu-a); }
+.fu .hand-note { color: var(--fu-plum); }
+
+/* ---- cover ---- */
+.fu .ft-cover-forms li { color: var(--pal-night); font-weight: 700; }
+.fu .ft-cover-forms .k-will { background: var(--fu-a); } .fu .ft-cover-forms .k-going { background: var(--fu-b); } .fu .ft-cover-forms .k-pc { background: var(--fu-c); }
+.fu .ft-sub { color: var(--fu-c); font: 700 1.2cqw/1.7 'Space Mono', monospace; letter-spacing: .2em; }
+.fu .ft-talk li { height: 11.5cqw; gap: 0; }
+.fu .ft-talk b { flex: 0 0 9.5cqw; width: 9.5cqw; height: 9.5cqw; display: grid; place-items: center; border-radius: 50%; color: var(--pal-night); font: 700 3.6cqw/1 'Fredoka', sans-serif; }
+.fu .ft-talk li:nth-child(1) b { background: var(--fu-a); } .fu .ft-talk li:nth-child(2) b { background: var(--fu-b); } .fu .ft-talk li:nth-child(3) b { background: var(--fu-c); box-shadow: inset 0 0 0 .2cqw var(--pal-night); }
+.fu .ft-talk p { color: var(--fu-ink); font-family: 'Nunito', sans-serif; }
+.fu .ft-talk input.fill { border-bottom: .15cqw solid var(--fu-b); }
+.fu .ft-map { gap: 1.6cqw; }
+.fu .ft-map a { height: 18cqw; border-radius: 999px 999px 999px 4cqw; border: .25cqw solid var(--pal-night); background: color-mix(in srgb, var(--c) 16%, #fff); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.fu .ft-map li:nth-child(1) { --c: var(--fu-a) !important; } .fu .ft-map li:nth-child(2) { --c: var(--fu-b) !important; }
+.fu .ft-map li:nth-child(3) { --c: var(--pal-mustard) !important; } .fu .ft-map li:nth-child(4) { --c: var(--fu-d) !important; }
+.fu .ft-map a:hover { background: color-mix(in srgb, var(--c) 30%, #fff); }
+.fu .ft-map b { color: var(--pal-night); background: var(--c); box-shadow: inset 0 0 0 .25cqw var(--pal-night); }
+.fu .ft-map li:nth-child(3) b { background: var(--fu-c); }
+.fu .ft-map strong { color: var(--pal-night); } .fu .ft-map span { color: var(--fu-ink); } .fu .ft-map i { color: var(--fu-plum); }
+
+/* ---- will: the fortune teller cards, match, analysis ---- */
+.fu .ft-lead { color: var(--fu-ink); }
+.fu .ft-lead li::marker { color: var(--fu-plum); }
+.fu .ft-zodiac { gap: 1.4cqw; }
+.fu .ft-zodiac li { border: .2cqw solid var(--pal-night); border-radius: 2cqw 2cqw 2cqw .8cqw; background: color-mix(in srgb, var(--c) 16%, #fff); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.fu .ft-zodiac li:nth-child(4n+1) { --c: var(--fu-a) !important; } .fu .ft-zodiac li:nth-child(4n+2) { --c: var(--fu-b) !important; }
+.fu .ft-zodiac li:nth-child(4n+3) { --c: var(--pal-mustard) !important; } .fu .ft-zodiac li:nth-child(4n) { --c: var(--fu-d) !important; }
+.fu .ft-zodiac b { color: var(--pal-night); font-size: 1.9cqw; padding: .3cqw 1cqw .3cqw .6cqw; margin: -.2cqw 0 .2cqw; background: var(--c); border-radius: 999px; align-self: flex-start; }
+.fu .ft-zodiac li:nth-child(4n+3) b { background: var(--fu-c); }
+.fu .ft-zodiac span { color: var(--fu-ink); }
+.fu .match.ft-zmatch .match-words button { color: var(--fu-plum); }
+.fu .match.ft-zmatch .match-defs button { background: var(--fu-bs); color: var(--pal-night); }
+.fu .ft-an-list li { border-bottom-color: color-mix(in srgb, var(--fu-b) 55%, #fff); }
+.fu .ft-an-list li.q > span:first-child { font-style: italic; }
+
+/* ---- be going to / present continuous ---- */
+.fu .ft-predict li { background: var(--fu-bs); border: .2cqw solid var(--fu-b); border-radius: 2cqw 2cqw 2cqw .8cqw; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.fu .ft-predict span { color: var(--fu-ink); }
+.fu .ft-predict input.fill::placeholder, .fu input.fill::placeholder { color: color-mix(in srgb, var(--fu-mute) 55%, #fff); }
+.fu .ft-find .ft-gh, .fu .ft-grid .ft-gh { background: var(--pal-night); color: var(--fu-c); font-family: 'Space Mono', monospace; letter-spacing: .06em; }
+.fu .ft-find p { border-bottom-color: color-mix(in srgb, var(--fu-b) 45%, #fff); }
+.fu .ft-grid p { border-bottom-color: color-mix(in srgb, var(--fu-a) 40%, #fff); }
+.fu .ft-grid .k-will { --k: var(--fu-a); } .fu .ft-grid .k-going { --k: var(--fu-b); } .fu .ft-grid .k-pc { --k: var(--pal-mustard); }
+.fu .ft-legend span { color: var(--pal-night); border: .2cqw solid var(--pal-night); }
+.fu .ft-legend .k-pred { background: var(--fu-a); } .fu .ft-legend .k-idea { background: var(--fu-c); } .fu .ft-legend .k-plan { background: var(--fu-b); }
+.fu .ft-ends b { background: var(--pal-night); color: var(--fu-c); }
+.fu .ft-ends span { color: var(--fu-ink); }
+.fu .ft-cootie-list li::before { background: var(--pal-night); color: var(--fu-c); }
+.fu .ft-letter { background: #fff; border: .25cqw solid var(--fu-a); border-radius: 2.4cqw; box-shadow: 1cqw 1cqw 0 var(--fu-as); }
+.fu .ft-letter p { color: var(--fu-ink); }
+.fu .ft-ulbar output { color: var(--fu-ink); }
+.fu .ft-art [fill="#fa6e5f"] { fill: var(--fu-a); } .fu .ft-art [fill="#4aa8ec"] { fill: var(--fu-b); } .fu .ft-art [fill="#8e2de2"] { fill: var(--pal-plum); }
+.fu .ft-art [fill="#fdf87e"] { fill: var(--fu-c); } .fu .ft-art [stroke="#c97df6"] { stroke: var(--fu-a); } .fu .ft-art [stroke="#1f2a6b"] { stroke: var(--pal-night); }
+.fu .bubble { border-color: var(--pal-night); color: var(--pal-night); background: var(--fu-c); }
+
+@media print { .fu-tick { display: none; } }
+.fu .ft-map a { border-radius: 9cqw 4cqw 4cqw 9cqw; }
+.fu .pageno { color: var(--fu-ink); }
+.fu.dark .pageno, .fu.dark .footer { color: #fff; }
+.fu .unit-vert { background: var(--pal-night); color: var(--fu-c); font-family: 'Space Mono', monospace; letter-spacing: .14em; }
+.page.tb-page.fu { background: #fff; }           /* the old lilac page: now white, so every writing place prints white */
+.page.fu.dark { background: var(--pal-night); }
+/* the old accent colours of the cards (coral, blue, yellow, lime, violet) in the colours of the chapter */
+.fu [style*="--accent:#fa6e5f"], .fu [style*="--accent:#c97df6"], .fu [style*="--accent:#8e2de2"] { --accent: var(--fu-a) !important; }
+.fu [style*="--accent:#4aa8ec"] { --accent: var(--fu-b) !important; }
+.fu [style*="--accent:#fdf27a"] { --accent: var(--pal-mustard) !important; }
+.fu [style*="--accent:#c9de3c"] { --accent: var(--fu-d) !important; }
+.fu .tb-card[style*="--accent:#fdf27a"] th, .fu .ft-forms [style*="--accent:#fdf27a"] { --accent: var(--pal-mustard) !important; }
+.fu .tb-card[style*="--accent:#fdf27a"] th { background: var(--fu-c); }
+/* writing places print white: cards the pupils write in or mark are white, the colour is in the border and the chips */
+.fu .ft-predict li { background: #fff; border-width: .3cqw; }
+.fu .ft-zodiac li { background: #fff; border-width: .3cqw; border-color: var(--c); }
+
+/* the games pop-up (button "Play the games"): same colours as the pages */
+.gq-overlay.ft-modal { --gq-purple: var(--pal-plum); --gq-coral: var(--pal-lilac); --gq-card: color-mix(in srgb, var(--pal-lilac) 14%, var(--pal-white)); }
+.ft-modal .gq-choice { box-shadow: inset 0 0 0 2px var(--pal-lilac-light); }
+.ft-modal .gq-choice.k-pred { box-shadow: inset 0 0 0 3px var(--pal-lilac); }
+.ft-modal .gq-choice.k-idea { box-shadow: inset 0 0 0 3px var(--pal-mustard); }
+.ft-modal .gq-choice.k-plan { box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--pal-aqua) 62%, var(--pal-green)); }
+.ft-ball { background: radial-gradient(circle at 36% 30%, #fff 0, var(--pal-lilac-light) 30%, var(--pal-lilac) 70%, var(--pal-plum) 100%); box-shadow: 0 10px 0 -2px var(--pal-night), 0 18px 24px rgba(40, 0, 80, .25); }
+
+/* ---- bigger small print (it was hard to read) ---- */
+.fu .ft-zodiac span { font-size: 1.36cqw; line-height: 1.32; }
+.fu .ft-zodiac b { font-size: 1.95cqw; }
+.fu .tb-card table, .fu .tb-card.ft-gt table { font-size: 1.58cqw; }
+.fu .tb-card.ft-rule table { font-size: 1.62cqw; }
+.fu .tb-card.ft-rule h3 { font-size: 2cqw; }
+.fu .ft-form { font-size: 1.6cqw; }
+.fu .ft-forms p { font-size: 1.55cqw; } .fu .ft-forms i { font-size: 1.5cqw; } .fu .ft-forms h4 { font-size: 2cqw; }
+.fu .ft-forms.ft-spell h4 { font-size: 1.7cqw; } .fu .ft-forms.ft-two h4 { font-size: 1.85cqw; }
+.fu .ft-short { font-size: 1.5cqw; } .fu .ft-tip { font-size: 1.6cqw; }
+.fu .letter-list { font-size: 1.78cqw; } .fu .letter-list li > i { font-size: 1.3cqw; }
+.fu .ft-qa li { font-size: 1.7cqw; } .fu .ft-qa input.fill { font-size: 1.9cqw; }
+.fu .ft-fut .q { font-size: 1.5cqw; } .fu .ft-fut .e { font-size: 1.6cqw; }
+.fu .ft-rw li { font-size: 1.7cqw; }
+.fu .ft-choose, .fu .ft-uses li { font-size: 1.72cqw; }
+.fu .ft-choose .opt button { font-size: 1.62cqw; } .fu .ft-uses .opt button { font-size: 1.4cqw; }
+.fu .ft-survey li, .fu .ft-sort li { font-size: 1.68cqw; }
+.fu .ft-an-list li { font-size: 1.62cqw; } .fu .ft-an-list .opt button { font-size: 1.35cqw; }
+.fu .ft-predict span { font-size: 1.5cqw; }
+.fu .ft-find b { font-size: 1.6cqw; } .fu .ft-grid b { font-size: 1.45cqw; }
+.fu .ft-wg li { font-size: 1.36cqw; }
+.fu .ft-ing li { font-size: 1.68cqw; }
+.fu .ft-diary span { font-size: 1.4cqw; }
+.fu .ft-lead { font-size: 1.68cqw; }
+.fu .ft-intro { font-size: 1.62cqw; }
+.fu .ft-letter p { font-size: 1.72cqw; }
+.fu .ft-ends span { font-size: 1.55cqw; }
+.fu .ft-mabel small { font-size: 1.42cqw; } .fu .ft-mabel output { font-size: 1.4cqw; }
+.fu .match.ft-zmatch .match-words button { font-size: 1.7cqw; } .fu .match.ft-zmatch .match-defs button { font-size: 1.55cqw; }
+.fu .lt-pill, .fu .yl-pill, .fu .lav-pill, .fu .tb-head { font-size: 1.62cqw; }
+.fu .hint-line { font-size: 1.4cqw; }
+.fu .fu-kick { font-size: 1.3cqw; }
+.fu .ft-map span { font-size: 1.5cqw; } .fu .ft-map strong { font-size: 2.2cqw; } .fu .ft-map i { font-size: 1.3cqw; }
+.fu .ft-talk p { font-size: 2.05cqw; }
+.fu .ft-legend span { font-size: 1.4cqw; }
+.fu .rj-games span { font-size: 1.4cqw; } .fu .rj-games button { font-size: 1.55cqw; }
+.fu .check { font-size: 1.3cqw; }
+.fu .ft-ulbar output { font-size: 1.5cqw; }
