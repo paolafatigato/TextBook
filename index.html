@@ -1326,45 +1326,6 @@
     </section>
   </div>
 
-  <!-- PDP reminder before the tests (teacher only): only the measures that matter for these tests; the full list is on [scaf-jobs-flag:R] -->
-  <div class="spread scaffold test" data-folder="tests-pronouns" data-id="pdp-pron" data-name="Tests: pronouns &amp; to be · PDP reminder">
-
-    <section class="page page-left scf-page"><div class="scf-in pdp">
-      <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
-      <h2 class="scf-h2">Before the tests: who needs what?</h2>
-      <p class="scf-sub">Check the PDP of the pupils in the class. <b>Orange lines</b> = they need a different sheet: tell me who has which code and I build their version.</p>
-      <ul class="pdp-list one">
-        <li><b>D7</b><span>No standard times → more time; plan the room.</span></li>
-        <li class="v"><b>D8</b><span>Fewer instructions → short instructions, one step each.</span></li>
-        <li><b>D11</b><span>Written counts less than oral → oral completes the test.</span></li>
-        <li><b>D13</b><span>Agree written tests → announce the date; a PC is allowed.</span></li>
-        <li class="v"><b>D15</b><span>Fewer exercises, same goals → reduced version.</span></li>
-        <li class="v"><b>D16</b><span>Multiple choice, few open questions → multiple-choice version.</span></li>
-        <li class="v"><b>D17</b><span>Instructions read aloud / speech synthesis → digital version.</span></li>
-        <li><b>D21</b><span>Content, not spelling → mark what they say, not how it is spelled.</span></li>
-        <li class="v"><b>C2</b><span>Spell-check and speech synthesis → typed test.</span></li>
-        <li class="v"><b>C6</b><span>Schemes, maps during written tests → attach the map to the test.</span></li>
-        <li class="v"><b>M9</b><span>Split the task into sub-goals → guide-box version.</span></li>
-        <li><b>M10</b><span>Give the graphic scheme in advance → study map before the test.</span></li>
-      </ul>
-    </div></section>
-
-    <section class="page page-right scf-page"><div class="scf-in pdp">
-      <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
-      <h2 class="scf-h2">Who needs a different sheet?</h2>
-      <p class="scf-sub">Name · code · which test.</p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-    </div></section>
-  </div>
-
   <!-- ============ TESTS: pronouns & to be (teacher only, like the scaffolding: no page numbers) ============ -->
   <div class="spread scaffold test" data-id="test-pron-a" data-group="Tests A–C: pronouns &amp; to be" data-folder="tests-pronouns" data-title="Test A" data-name="Test A: pronouns &amp; to be">
 
@@ -1658,7 +1619,7 @@
   </div>
 
   <!-- reduced test, same goals as [test-pron-a/b/c] (no label on the sheet): short instructions, one step each, word boxes, circle-the-word, fewer items.
-       For pupils with: short instructions / fewer exercises / multiple choice / sub-goals (see [pdp-pron]). Pair it with the map [scaf-pron-map] when a scheme is allowed.
+       For pupils with: short instructions / fewer exercises / multiple choice / sub-goals (see [scaf-pron-grid]). Pair it with the map [scaf-pron-map] when a scheme is allowed.
        Key 1: it · we · he · they · she · you · it · they  ·  2: am · is · are · are · is · are  ·  3: is · am · are · are · is
        4: I'm not / I am not · isn't · aren't · aren't -->
   <div class="spread scaffold test" data-folder="tests-pronouns" data-id="test-pron-easy" data-group="Tests A–C: pronouns &amp; to be" data-title="Pronouns &amp; to be" data-name="Test: pronouns &amp; to be · short version with word boxes">
@@ -1761,6 +1722,73 @@
   </div>
 
   <!-- ============ SCAFFOLDING (teacher only, no page numbers: pages.js) ============ -->
+  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = who needs what (PDP). Style: style.css "scf-rub" -->
+  <div class="spread scaffold" data-id="scaf-pron-grid" data-group="Tests A–C: pronouns &amp; to be" data-title="Pronouns &amp; to be" data-name="Pronouns &amp; to be test · grading grid">
+
+    <section class="page page-left scf-page"><div class="scf-in">
+      <h1 class="scf-title sm">Pronouns <span>+ to be</span></h1>
+      <p class="scf-sub">Griglia di valutazione · pronouns + to be (Standard) · punti per esercizio</p>
+      <ul class="scf-desc">
+        <li><b>0.0</b> pronouns and verb to be (if you want) · <b>1.1</b> subject pronouns (12)</li>
+        <li><b>1.2</b> underline the subject, write the pronoun</li>
+        <li><b>1.3 · 1.4 · 1.5</b> to be: affirmative, negative, questions</li>
+        <li><b>1.6</b> a short text about your classmates</li>
+        <li>Riga = punti fatti nell’esercizio, nella cella il voto. Voto = 2 + 8 × punti ÷ massimo, minimo 4, arrotondato per difetto (metà dei punti = 6)</li>
+      </ul>
+      <table class="scf-rub scf-rub-sm">
+        <thead>
+          <tr><th rowspan="2">Voto</th><th colspan="4">pronouns</th><th colspan="3">verb to be</th><th colspan="1">text</th></tr>
+          <tr class="sub"><th>0.0 <i>/16</i></th><th>pronouns <i>/12</i></th><th>subject underline <i>/10</i></th><th>pronouns <i>/10</i></th><th>affirmative <i>/10</i></th><th>negative <i>/10</i></th><th>interrogative <i>/10</i></th><th>classmate <i>/10</i></th></tr>
+        </thead>
+        <tbody>
+          <tr><th>0</th><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td></tr>
+          <tr><th>1</th><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td></tr>
+          <tr><th>2</th><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td></tr>
+          <tr><th>3</th><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td></tr>
+          <tr><th>4</th><td>4</td><td>4</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+          <tr><th>5</th><td>4</td><td>5</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr>
+          <tr><th>6</th><td>5</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr>
+          <tr><th>7</th><td>5</td><td>6</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr>
+          <tr><th>8</th><td>6</td><td>7</td><td>8</td><td>8</td><td>8</td><td>8</td><td>8</td><td>8</td></tr>
+          <tr><th>9</th><td>6</td><td>8</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td></tr>
+          <tr><th>10</th><td>7</td><td>8</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td></tr>
+          <tr><th>11</th><td>7</td><td>9</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td></tr>
+          <tr><th>12</th><td>8</td><td>10</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td></tr>
+          <tr><th>13</th><td>8</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td></tr>
+          <tr><th>14</th><td>9</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td></tr>
+          <tr><th>15</th><td>9</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td></tr>
+          <tr><th>16</th><td>10</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td><td class="scf-na">—</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+
+    <section class="page page-right scf-page"><div class="scf-in pdp">
+      <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
+      <h2 class="scf-h2">Who needs what?</h2>
+      <p class="scf-sub">Check the PDP of the pupils in the class. <b>Orange lines</b> = they need a different sheet: tell me who has which code and I build their version.</p>
+      <ul class="pdp-list one">
+        <li><b>D7</b><span>No standard times → more time; plan the room.</span></li>
+        <li class="v"><b>D8</b><span>Fewer instructions → short instructions, one step each.</span></li>
+        <li><b>D11</b><span>Written counts less than oral → oral completes the test.</span></li>
+        <li><b>D13</b><span>Agree written tests → announce the date; a PC is allowed.</span></li>
+        <li class="v"><b>D15</b><span>Fewer exercises, same goals → reduced version.</span></li>
+        <li class="v"><b>D16</b><span>Multiple choice, few open questions → multiple-choice version.</span></li>
+        <li class="v"><b>D17</b><span>Instructions read aloud / speech synthesis → digital version.</span></li>
+        <li><b>D21</b><span>Content, not spelling → mark what they say, not how it is spelled.</span></li>
+        <li class="v"><b>C2</b><span>Spell-check and speech synthesis → typed test.</span></li>
+        <li class="v"><b>C6</b><span>Schemes, maps during written tests → attach the map to the test.</span></li>
+        <li class="v"><b>M9</b><span>Split the task into sub-goals → guide-box version.</span></li>
+        <li><b>M10</b><span>Give the graphic scheme in advance → study map before the test.</span></li>
+      </ul>
+      <h2 class="scf-h2">Who needs a different sheet?</h2>
+      <p class="scf-sub">Name · code.</p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+    </div></section>
+  </div>
+
   <!-- after the tests A/B/C on pronouns & to be: the class plays Bullshit with the "To Be" cards of the Bullshit♠️ site.
        Before playing, everybody writes the opposite form of their cards on the right page -->
   <div class="spread scaffold print" data-also="tobe-rules" data-id="scaf-tobe-bullshit" data-group="Bullshit!" data-title="Pronouns &amp; To Be" data-name="Bullshit! · The opposite of my cards">
@@ -2299,6 +2327,54 @@
 
       <span class="footer abs" style="--x:69;--y:133.4;--w:19.1">Greek mythology</span>
     </section>
+  </div>
+
+  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = who needs what (PDP). Style: style.css "scf-rub" -->
+  <div class="spread scaffold" data-id="scaf-greek-grid" data-group="Persephone’s play" data-title="Greek mythology" data-name="Persephone’s play · grading grid">
+
+    <section class="page page-left scf-page"><div class="scf-in">
+      <h1 class="scf-title sm">Persephone <span>the play</span></h1>
+      <p class="scf-sub">Griglia di valutazione · Persephone (Standard) · voto su 10 = 4 + 4 + 2</p>
+      <ul class="scf-desc">
+        <li><b>Persephone: the play</b>: learn your part, act it in front of the class</li>
+        <li>Performance (4) + pronunciation (4) + creativity (2) = 10</li>
+      </ul>
+      <table class="scf-rub">
+        <thead>
+          <tr><th rowspan="2">Voto</th><th colspan="1">performance</th><th colspan="1">pronunciation</th><th colspan="1">creativity</th></tr>
+          <tr class="sub"><th>performance <i>/4</i></th><th>pronunciation <i>/4</i></th><th>creativity <i>/2</i></th></tr>
+        </thead>
+        <tbody>
+          <tr><th>0</th><td>I don’t say my lines</td><td>I cannot be understood: I say something else</td><td>I have no costume or scenery</td></tr>
+          <tr><th>1</th><td>I read from the paper. I look at the text</td><td>It is difficult to understand my words.</td><td>I have a simple costume or scenery</td></tr>
+          <tr><th>2</th><td>I remember a few words. Sometimes I look at the audience</td><td>I make pronunciation mistakes for common words</td><td>I have a complete costume.</td></tr>
+          <tr><th>3</th><td>I remember most of the text. I change tone and face expressions.</td><td>Most of my words are clear and correct</td><td class="scf-na">—</td></tr>
+          <tr><th>4</th><td>I remember all the text. I act with confidence and feelings</td><td>My pronunciation is clear, correct and confident.</td><td class="scf-na">—</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+
+    <section class="page page-right scf-page"><div class="scf-in pdp">
+      <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
+      <h2 class="scf-h2">Who needs what?</h2>
+      <p class="scf-sub">Check the PDP of the pupils in the class. <b>Orange lines</b> = they need a different sheet: tell me who has which code and I build their version.</p>
+      <ul class="pdp-list one">
+        <li><b>D1</b><span>No reading aloud: they speak, they don’t read a text.</span></li>
+        <li><b>D14</b><span>Agree oral tests: the pupil chooses day and time.</span></li>
+        <li><b>D7</b><span>More time; a quiet place if they need it.</span></li>
+        <li><b>D11 · D18</b><span>Oral completes or replaces the written test.</span></li>
+        <li><b>D21</b><span>Content, not form: mark what they say, not how.</span></li>
+        <li><b>C4</b><span>They can record the oral test.</span></li>
+        <li class="v"><b>C8 · M6</b><span>The map stays on the desk: give it in advance.</span></li>
+        <li class="v"><b>M5</b><span>Pictures and speaking: start from a picture.</span></li>
+      </ul>
+      <h2 class="scf-h2">Who needs a different sheet?</h2>
+      <p class="scf-sub">Name · code.</p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+    </div></section>
   </div>
 
   <div class="spread" data-id="own-adjectives" data-title="Owners" data-name="Owners: possessive adjectives">
@@ -10679,6 +10755,59 @@
     </section>
   </div>
 
+  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = who needs what (PDP). Style: style.css "scf-rub" -->
+  <div class="spread scaffold" data-id="scaf-people-grid" data-group="Describing people" data-title="Describing people" data-name="Physical description · grading grid">
+
+    <section class="page page-left scf-page"><div class="scf-in">
+      <h1 class="scf-title sm">Physical <span>description</span></h1>
+      <p class="scf-sub">Griglia di valutazione · Physical Description (Standard)</p>
+      <ul class="scf-desc">
+        <li><b>1.9</b> Describe yourself (or a character) with the steps of the ladder, from general to specific: who · face · eyes &amp; eyebrows · nose · mouth · skin · hair · special features</li>
+      </ul>
+      <table class="scf-rub">
+        <thead>
+          <tr><th rowspan="2">Voto</th><th colspan="1">Content</th><th colspan="1">Grammar</th></tr>
+          <tr class="sub"><th>Content <i>/10</i></th><th>Grammar <i>/10</i></th></tr>
+        </thead>
+        <tbody>
+          <tr><th>4</th><td>c’è una descrizione adeguata di almeno 2 aspetti</td><td>errori gravi / mancanze</td></tr>
+          <tr><th>5</th><td>c’è una descrizione pertinente di almeno 3 aspetti</td><td>errori che compromettono la comprensione</td></tr>
+          <tr><th>6</th><td>c’è una descrizione adeguata di almeno 4 aspetti tra i gradini della scala: who, face, eyes &amp;amp; eyebrows, nose, mouth, skin, hair, special features</td><td>molti errori gravi, ma comprensibile</td></tr>
+          <tr><th>7</th><td>almeno 6 aspetti sono descritti, come lista disordinata</td><td>alcuni errori gravi</td></tr>
+          <tr><th>8</th><td>tutti gli 8 aspetti sono descritti, nell’ordine giusto: dal generale allo specifico</td><td>pochi errori, lessico semplice</td></tr>
+          <tr><th>9</th><td>un testo completo, nell’ordine giusto, con alcuni dettagli</td><td>nessun errore, lessico adeguato</td></tr>
+          <tr><th>10</th><td>un testo completo con molti dettagli e gli aggettivi nell’ordine giusto (opinion – size – age – shape – color)</td><td>nessun errore, lessico complesso</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+
+    <section class="page page-right scf-page"><div class="scf-in pdp">
+      <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
+      <h2 class="scf-h2">Who needs what?</h2>
+      <p class="scf-sub">Check the PDP of the pupils in the class. <b>Orange lines</b> = they need a different sheet: tell me who has which code and I build their version.</p>
+      <ul class="pdp-list one">
+        <li><b>D7</b><span>No standard times → more time; plan the room.</span></li>
+        <li class="v"><b>D8</b><span>Fewer instructions → short instructions, one step each.</span></li>
+        <li><b>D11</b><span>Written counts less than oral → oral completes the test.</span></li>
+        <li><b>D13</b><span>Agree written tests → announce the date; a PC is allowed.</span></li>
+        <li class="v"><b>D15</b><span>Fewer exercises, same goals → reduced version.</span></li>
+        <li class="v"><b>D16</b><span>Multiple choice, few open questions → multiple-choice version.</span></li>
+        <li class="v"><b>D17</b><span>Instructions read aloud / speech synthesis → digital version.</span></li>
+        <li><b>D21</b><span>Content, not spelling → mark what they say, not how it is spelled.</span></li>
+        <li class="v"><b>C2</b><span>Spell-check and speech synthesis → typed test.</span></li>
+        <li class="v"><b>C6</b><span>Schemes, maps during written tests → attach the map to the test.</span></li>
+        <li class="v"><b>M9</b><span>Split the task into sub-goals → guide-box version.</span></li>
+        <li><b>M10</b><span>Give the graphic scheme in advance → study map before the test.</span></li>
+      </ul>
+      <h2 class="scf-h2">Who needs a different sheet?</h2>
+      <p class="scf-sub">Name · code.</p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+    </div></section>
+  </div>
+
   <div class="spread" data-id="meta-intro" data-group="Metaphors: the four rules" data-title="Literature · Metaphors" data-name="What is a metaphor? · Rule 1">
 
     <!-- ============ LEFT PAGE ============ -->
@@ -17187,45 +17316,6 @@
     </section>
   </div>
 
-  <!-- PDP reminder before the tests (teacher only): only the measures that matter for these tests; the full list is on [scaf-jobs-flag:R] -->
-  <div class="spread scaffold" data-id="pdp-summer" data-name="Tests: summer homework · PDP reminder">
-
-    <section class="page page-left scf-page"><div class="scf-in pdp">
-      <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
-      <h2 class="scf-h2">Before the tests: who needs what?</h2>
-      <p class="scf-sub">Check the PDP of the pupils in the class. <b>Orange lines</b> = they need a different sheet: tell me who has which code and I build their version.</p>
-      <ul class="pdp-list one">
-        <li><b>D7</b><span>No standard times → more time; plan the room.</span></li>
-        <li class="v"><b>D8</b><span>Fewer instructions → short instructions, one step each.</span></li>
-        <li><b>D11</b><span>Written counts less than oral → oral completes the test.</span></li>
-        <li><b>D13</b><span>Agree written tests → announce the date; a PC is allowed.</span></li>
-        <li class="v"><b>D15</b><span>Fewer exercises, same goals → reduced version.</span></li>
-        <li class="v"><b>D16</b><span>Multiple choice, few open questions → multiple-choice version.</span></li>
-        <li class="v"><b>D17</b><span>Instructions read aloud / speech synthesis → digital version.</span></li>
-        <li><b>D21</b><span>Content, not spelling → mark what they say, not how it is spelled.</span></li>
-        <li class="v"><b>C2</b><span>Spell-check and speech synthesis → typed test.</span></li>
-        <li class="v"><b>C6</b><span>Schemes, maps during written tests → attach the map to the test.</span></li>
-        <li class="v"><b>M9</b><span>Split the task into sub-goals → guide-box version.</span></li>
-        <li><b>M10</b><span>Give the graphic scheme in advance → study map before the test.</span></li>
-      </ul>
-    </div></section>
-
-    <section class="page page-right scf-page"><div class="scf-in pdp">
-      <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
-      <h2 class="scf-h2">Who needs a different sheet?</h2>
-      <p class="scf-sub">Name · code · which test.</p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-    </div></section>
-  </div>
-
   <!-- ============ TESTS: summer homework (teacher only, like the scaffolding: no page numbers) ============ -->
   <div class="spread scaffold test" data-id="test-summer-a" data-group="Tests A–C: summer homework" data-folder="tests-summer" data-title="Test A" data-name="Test A: the plot · verbs">
 
@@ -17327,7 +17417,7 @@
   </div>
 
   <!-- reduced test, same goals as [test-summer-a/b/c] (no label on the sheet): the book and the summer event in guide boxes (sentence frames), the verbs with a word box.
-       For pupils with: short instructions / fewer exercises / sub-goals (see [pdp-summer]). Pair it with [scaf-summer-map] when a scheme is allowed.
+       For pupils with: short instructions / fewer exercises / sub-goals (see [scaf-summer-grid]). Pair it with [scaf-summer-map] when a scheme is allowed.
        Key 3: went · swam · bought · got · spent · enjoyed -->
   <div class="spread scaffold test" data-id="test-summer-easy" data-group="Tests A–C: summer homework" data-folder="tests-summer" data-title="Summer homework" data-name="Test: summer homework · guide boxes and word box">
 
@@ -17416,6 +17506,61 @@
       <div class="pm-rules">
         <div><h3>About the book</h3><p><i>The main character is … · The story is in … · It is about … · I liked / didn’t like it because … · It is exciting / boring / funny / sad / scary · You should read it if …</i></p></div>
       </div>
+    </div></section>
+  </div>
+
+  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = who needs what (PDP). Style: style.css "scf-rub" -->
+  <div class="spread scaffold" data-id="scaf-summer-grid" data-group="Tests A–C: summer homework" data-title="Summer holidays" data-name="Summer homework test · grading grid">
+
+    <section class="page page-left scf-page"><div class="scf-in">
+      <h1 class="scf-title sm">Summer <span>homework</span></h1>
+      <p class="scf-sub">Griglia di valutazione · summer (Standard)</p>
+      <ul class="scf-desc">
+        <li><b>The book</b>: write the plot (A), the comment (B) or about two characters (C): 6–8 sentences</li>
+        <li><b>About you</b>: one summer event</li>
+        <li><b>Verbs</b>: 5 regular (+ED) and 4 irregular verbs: present · past · translation. Un verbo è esatto se il passato e la traduzione sono giusti (voto = verbi esatti + 1, minimo 4)</li>
+      </ul>
+      <table class="scf-rub scf-rub-sm">
+        <thead>
+          <tr><th rowspan="2">Voto</th><th colspan="2">Book review</th><th colspan="2">Your summer</th><th colspan="1">Verbs</th></tr>
+          <tr class="sub"><th>content <i>/10</i></th><th>grammar <i>/10</i></th><th>content <i>/10</i></th><th>grammar <i>/10</i></th><th>both <i>/9</i></th></tr>
+        </thead>
+        <tbody>
+          <tr><th>4</th><td>meno di 3 frasi</td><td>errori gravi / mancanze</td><td>meno di 3 frasi</td><td>errori gravi / mancanze</td><td>fino a 3 verbi esatti</td></tr>
+          <tr><th>5</th><td>da 3 a 5 frasi</td><td>errori che compromettono la comprensione</td><td>da 3 a 5 frasi</td><td>errori che compromettono la comprensione</td><td>4 verbi esatti</td></tr>
+          <tr><th>6</th><td>almeno 6 frasi sul contenuto richiesto</td><td>molti errori nei tempi verbali (es. manca -ed), ma si capisce</td><td>almeno 6 frasi</td><td>molti errori nei tempi verbali, ma si capisce</td><td>5 verbi esatti</td></tr>
+          <tr><th>7</th><td>ci sono le informazioni principali richieste</td><td>errori poco gravi, lessico semplice</td><td>Una storia coerente</td><td>errori poco gravi, lessico semplice</td><td>6 verbi esatti</td></tr>
+          <tr><th>8</th><td>chiaro e completo, ma privo di dettagli</td><td>nessun errore, lessico semplice</td><td>Una storia chiara, ma priva di dettagli</td><td>nessun errore, lessico semplice</td><td>7 verbi esatti</td></tr>
+          <tr><th>9</th><td>chiaro e completo, con qualche dettaglio</td><td>nessun errore, lessico adeguato</td><td>Una storia completa, coerente e chiara</td><td>nessun errore, lessico adeguato</td><td>8 verbi esatti</td></tr>
+          <tr><th>10</th><td>completo, ricco di dettagli, coinvolgente</td><td>nessun errore, lessico complesso</td><td>Una storia avvincente, con molti dettagli</td><td>nessun errore, lessico complesso</td><td>tutti e 9 i verbi esatti</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+
+    <section class="page page-right scf-page"><div class="scf-in pdp">
+      <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
+      <h2 class="scf-h2">Who needs what?</h2>
+      <p class="scf-sub">Check the PDP of the pupils in the class. <b>Orange lines</b> = they need a different sheet: tell me who has which code and I build their version.</p>
+      <ul class="pdp-list one">
+        <li><b>D7</b><span>No standard times → more time; plan the room.</span></li>
+        <li class="v"><b>D8</b><span>Fewer instructions → short instructions, one step each.</span></li>
+        <li><b>D11</b><span>Written counts less than oral → oral completes the test.</span></li>
+        <li><b>D13</b><span>Agree written tests → announce the date; a PC is allowed.</span></li>
+        <li class="v"><b>D15</b><span>Fewer exercises, same goals → reduced version.</span></li>
+        <li class="v"><b>D16</b><span>Multiple choice, few open questions → multiple-choice version.</span></li>
+        <li class="v"><b>D17</b><span>Instructions read aloud / speech synthesis → digital version.</span></li>
+        <li><b>D21</b><span>Content, not spelling → mark what they say, not how it is spelled.</span></li>
+        <li class="v"><b>C2</b><span>Spell-check and speech synthesis → typed test.</span></li>
+        <li class="v"><b>C6</b><span>Schemes, maps during written tests → attach the map to the test.</span></li>
+        <li class="v"><b>M9</b><span>Split the task into sub-goals → guide-box version.</span></li>
+        <li><b>M10</b><span>Give the graphic scheme in advance → study map before the test.</span></li>
+      </ul>
+      <h2 class="scf-h2">Who needs a different sheet?</h2>
+      <p class="scf-sub">Name · code.</p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
     </div></section>
   </div>
 
@@ -17916,6 +18061,60 @@
     </section>
   </div>
 
+
+  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = who needs what (PDP). Style: style.css "scf-rub" -->
+  <div class="spread scaffold" data-id="scaf-trip-grid" data-group="School trip" data-title="School trip" data-name="Your proposal · grading grid">
+
+    <section class="page page-left scf-page"><div class="scf-in">
+      <h1 class="scf-title sm">School <span>trip</span></h1>
+      <p class="scf-sub">Griglia di valutazione · School trip (Standard)</p>
+      <ul class="scf-desc">
+        <li><b>Your proposal</b>: you are a travel agency. Make an offer for the class: a leaflet or slides</li>
+        <li>Base camp · the journey · the money · the program · hour by hour · the summit</li>
+      </ul>
+      <table class="scf-rub">
+        <thead>
+          <tr><th rowspan="2">Voto</th><th colspan="1">Contents</th><th colspan="1">Grammar</th></tr>
+          <tr class="sub"><th>content <i>/10</i></th><th>grammar <i>/10</i></th></tr>
+        </thead>
+        <tbody>
+          <tr><th>4</th><td>una sola informazione (destinazione o trasporto)</td><td>errori gravi / mancanze: info senza frasi</td></tr>
+          <tr><th>5</th><td>contiene info su: solo destinazione e trasporti</td><td>errori che compromettono la comprensione</td></tr>
+          <tr><th>6</th><td>come sopra, più: pernottamento; almeno 1 attività</td><td>molti errori gravi, ma tutto comprensibile</td></tr>
+          <tr><th>7</th><td>come sopra, più: prezzi precisi; almeno 3 attività descritte</td><td>alcuni errori gravi</td></tr>
+          <tr><th>8</th><td>come sopra, più: 2 cose da fare al giorno; transizioni tra attività</td><td>pochi errori, lessico semplice</td></tr>
+          <tr><th>9</th><td>come sopra, più: tutto spiegato nel dettaglio h per h</td><td>nessun errore, lessico adeguato</td></tr>
+          <tr><th>10</th><td>come sopra, più: presentato come una proposta di viaggio di un’agenzia (depliant o slides)</td><td>nessun errore, lessico complesso</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+
+    <section class="page page-right scf-page"><div class="scf-in pdp">
+      <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
+      <h2 class="scf-h2">Who needs what?</h2>
+      <p class="scf-sub">Check the PDP of the pupils in the class. <b>Orange lines</b> = they need a different sheet: tell me who has which code and I build their version.</p>
+      <ul class="pdp-list one">
+        <li><b>D7</b><span>No standard times → more time; plan the room.</span></li>
+        <li class="v"><b>D8</b><span>Fewer instructions → short instructions, one step each.</span></li>
+        <li><b>D11</b><span>Written counts less than oral → oral completes the test.</span></li>
+        <li><b>D13</b><span>Agree written tests → announce the date; a PC is allowed.</span></li>
+        <li class="v"><b>D15</b><span>Fewer exercises, same goals → reduced version.</span></li>
+        <li class="v"><b>D16</b><span>Multiple choice, few open questions → multiple-choice version.</span></li>
+        <li class="v"><b>D17</b><span>Instructions read aloud / speech synthesis → digital version.</span></li>
+        <li><b>D21</b><span>Content, not spelling → mark what they say, not how it is spelled.</span></li>
+        <li class="v"><b>C2</b><span>Spell-check and speech synthesis → typed test.</span></li>
+        <li class="v"><b>C6</b><span>Schemes, maps during written tests → attach the map to the test.</span></li>
+        <li class="v"><b>M9</b><span>Split the task into sub-goals → guide-box version.</span></li>
+        <li><b>M10</b><span>Give the graphic scheme in advance → study map before the test.</span></li>
+      </ul>
+      <h2 class="scf-h2">Who needs a different sheet?</h2>
+      <p class="scf-sub">Name · code.</p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+    </div></section>
+  </div>
 
   <div class="spread" data-id="jobs-reading" data-group="Reading: The Boy Who Harnessed the Wind" data-title="Jobs &amp; CVs" data-name="Reading: The Boy Who Harnessed the Wind">
 
@@ -19690,6 +19889,61 @@
     </div></section>
   </div>
 
+  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = who needs what (PDP). Style: style.css "scf-rub" -->
+  <div class="spread scaffold" data-id="scaf-jobs-grid" data-group="Jobs tests" data-title="Jobs &amp; CVs" data-name="Jobs test · grading grid">
+
+    <section class="page page-left scf-page"><div class="scf-in">
+      <h1 class="scf-title sm">Jobs <span>test</span></h1>
+      <p class="scf-sub">Griglia di valutazione · Jobs (Standard)</p>
+      <ul class="scf-desc">
+        <li><b>1 Translate</b>: 16 words. Conta solo la traduzione esatta: articolo e singolare/plurale compresi (un poliziotto = <i>a police officer</i>, non <i>police officers</i>, <i>police officer</i> o <i>the police officer</i>). Voto = 2 + metà delle parole esatte. Se tutte e 16 sono tradotte ma senza articoli o plurali precisi, il voto è 9</li>
+        <li><b>2 A job card</b>: describe the job (8–10 sentences)</li>
+        <li><b>3 My dream job</b>: at least 100 words</li>
+      </ul>
+      <table class="scf-rub scf-rub-sm">
+        <thead>
+          <tr><th rowspan="2">Voto</th><th colspan="1">A</th><th colspan="2">assigned job</th><th colspan="2">dream job</th></tr>
+          <tr class="sub"><th>translate <i>/10</i></th><th>completeness <i>/10</i></th><th>grammar <i>/10</i></th><th>completeness <i>/10</i></th><th>grammar <i>/10</i></th></tr>
+        </thead>
+        <tbody>
+          <tr><th>4</th><td>meno di 6 traduzioni esatte</td><td>meno di 4 informazioni (tra what; where; when; money; who with; tools; skills; good side; bad side)</td><td>errori gravi / mancanze / scritto in italiano</td><td>meno di 4 informazioni (tra what; where; when; money; who with; tools; skills; good side; bad side)</td><td>errori gravi / mancanze: scritto in italiano</td></tr>
+          <tr><th>5</th><td>6 o 7 traduzioni esatte</td><td>da 4 a 6 informazioni</td><td>info senza frasi / errori che compromettono la comprensione</td><td>da 4 a 6 informazioni</td><td>info senza frasi / errori che compromettono la comprensione</td></tr>
+          <tr><th>6</th><td>8 o 9 traduzioni esatte</td><td>almeno 7 informazioni</td><td>molti errori gravi, ma tutto comprensibile</td><td>almeno 7 informazioni</td><td>molti errori gravi, ma tutto comprensibile</td></tr>
+          <tr><th>7</th><td>10 o 11 traduzioni esatte</td><td>tutte le informazioni fornite senza dettagli</td><td>alcuni errori gravi</td><td>tutte le informazioni fornite senza dettagli</td><td>alcuni errori gravi</td></tr>
+          <tr><th>8</th><td>12 o 13 traduzioni esatte</td><td>tutte le informazioni fornite con qualche dettaglio</td><td>pochi errori, lessico semplice</td><td>tutte le informazioni fornite con qualche dettaglio</td><td>pochi errori, lessico semplice</td></tr>
+          <tr><th>9</th><td>14 o 15 traduzioni esatte; oppure tutte e 16 tradotte, ma senza articoli o plurali precisi</td><td>tutte le informazioni fornite nel dettaglio</td><td>nessun errore, lessico adeguato</td><td>tutte le informazioni fornite nel dettaglio</td><td>nessun errore, lessico adeguato</td></tr>
+          <tr><th>10</th><td>tutte le 16 traduzioni esatte, con articoli e plurali</td><td>tutte le informazioni fornite nel dettaglio e in un testo fluido</td><td>nessun errore, lessico complesso</td><td>tutte le informazioni fornite nel dettaglio e in un testo fluido</td><td>nessun errore, lessico complesso</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+
+    <section class="page page-right scf-page"><div class="scf-in pdp">
+      <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
+      <h2 class="scf-h2">Who needs what?</h2>
+      <p class="scf-sub">Check the PDP of the pupils in the class. <b>Orange lines</b> = they need a different sheet: tell me who has which code and I build their version.</p>
+      <ul class="pdp-list one">
+        <li><b>D7</b><span>No standard times → more time; plan the room.</span></li>
+        <li class="v"><b>D8</b><span>Fewer instructions → short instructions, one step each.</span></li>
+        <li><b>D11</b><span>Written counts less than oral → oral completes the test.</span></li>
+        <li><b>D13</b><span>Agree written tests → announce the date; a PC is allowed.</span></li>
+        <li class="v"><b>D15</b><span>Fewer exercises, same goals → reduced version.</span></li>
+        <li class="v"><b>D16</b><span>Multiple choice, few open questions → multiple-choice version.</span></li>
+        <li class="v"><b>D17</b><span>Instructions read aloud / speech synthesis → digital version.</span></li>
+        <li><b>D21</b><span>Content, not spelling → mark what they say, not how it is spelled.</span></li>
+        <li class="v"><b>C2</b><span>Spell-check and speech synthesis → typed test.</span></li>
+        <li class="v"><b>C6</b><span>Schemes, maps during written tests → attach the map to the test.</span></li>
+        <li class="v"><b>M9</b><span>Split the task into sub-goals → guide-box version.</span></li>
+        <li><b>M10</b><span>Give the graphic scheme in advance → study map before the test.</span></li>
+      </ul>
+      <h2 class="scf-h2">Who needs a different sheet?</h2>
+      <p class="scf-sub">Name · code.</p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+    </div></section>
+  </div>
+
   <div class="spread" data-id="jobs-cv-model" data-group="Writing a CV" data-title="Jobs &amp; CVs" data-name="Writing a CV: a model">
 
     <!-- ============ LEFT PAGE ============ -->
@@ -19888,6 +20142,60 @@
       <div class="rj-games abs" style="--x:8;--y:121.4;--w:84"><b>🎮 BEFORE THE TEST</b><span>play on your own!</span><button type="button" data-jb="">🎮 Open all the games</button></div>
       <span class="footer abs" style="--x:69;--y:134.4;--w:19.1">Jobs &amp; CVs</span>
     </section>
+  </div>
+
+  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = who needs what (PDP). Style: style.css "scf-rub" -->
+  <div class="spread scaffold" data-id="scaf-jobs-cv-grid" data-group="Writing a CV" data-title="Jobs &amp; CVs" data-name="My CV · grading grid">
+
+    <section class="page page-left scf-page"><div class="scf-in">
+      <h1 class="scf-title sm">My <span>CV</span></h1>
+      <p class="scf-sub">Griglia di valutazione · CV (Standard)</p>
+      <ul class="scf-desc">
+        <li><b>My CV</b> on Canva: personal details · photo · profile · education · experience · skills · languages · hobbies</li>
+        <li>One page · spelling checked · saved as PDF</li>
+      </ul>
+      <table class="scf-rub scf-rub-sm">
+        <thead>
+          <tr><th rowspan="2">Voto</th><th colspan="4">Content</th><th colspan="1">Grammar</th><th colspan="1">Graphic design</th></tr>
+          <tr class="sub"><th>About me <i>/10</i></th><th>Education <i>/10</i></th><th>Experiences <i>/10</i></th><th>altro: skills, hobbies, languages <i>/10</i></th><th>grammar <i>/10</i></th><th>graphic design <i>/10</i></th></tr>
+        </thead>
+        <tbody>
+          <tr><th>4</th><td>Info inventate, in italiano o quasi assenti</td><td>Dati errati o inventati; mancano scuole e date</td><td>Mancano spiegazione e date/ente; o attività inventate</td><td>Info inventate, in italiano o quasi assenti</td><td>Errori gravi / mancanze / parti in italiano</td><td>Caos: testi sovrapposti o fuori posto; illeggibile</td></tr>
+          <tr><th>5</th><td>Solo parole isolate, nessuna presentazione</td><td>Solo nome scuola, mancano date</td><td>Manca la spiegazione</td><td>Solo elenco incompleto (skills o hobbies mancanti)</td><td>Info senza frasi / errori che compromettono la comprensione</td><td>Testi e paragrafi spostati; font diversi in sezioni uguali; colori fuori palette</td></tr>
+          <tr><th>6</th><td>Chi sono in 1-2 frasi minime</td><td>Scuola e date, nient’altro</td><td>Nome attività, date, ente + 2-3 parole</td><td>Elenco essenziale, senza spiegazioni</td><td>Molti errori gravi, ma tutto comprensibile</td><td>Modello riconoscibile ma impreciso: diversi errori di allineamento, font o colori</td></tr>
+          <tr><th>7</th><td>Presentazione breve, frasi molto semplici</td><td>Scuola, date + poche parole sul percorso</td><td>Breve spiegazione, poco dettagliata</td><td>Elenco + qualche breve spiegazione</td><td>Alcuni errori gravi</td><td>Alcune imprecisioni di allineamento, font o colori</td></tr>
+          <tr><th>8</th><td>Presentazione chiara, lessico semplice (come a un’amica)</td><td>Scuola, date, materie o attività; lessico semplice</td><td>Spiega cosa ha fatto; lessico semplice (come a un’amica); no punti di forza</td><td>Skills e hobbies spiegati con lessico semplice</td><td>Pochi errori, lessico semplice</td><td>Ordinata e adeguata; 1-2 piccole imprecisioni</td></tr>
+          <tr><th>9</th><td>Presentazione completa, lessico adeguato; punti di forza accennati</td><td>Percorso completo; competenze accennate</td><td>Cosa ha fatto, lessico adeguato; punti di forza accennati</td><td>Completo, lessico adeguato; esempi concreti</td><td>Nessun errore, lessico adeguato</td><td>Modello rispettato / grafica adeguata; 1 dettaglio da sistemare</td></tr>
+          <tr><th>10</th><td>Presentazione efficace: chi sono, punti di forza, obiettivi; lessico ricco</td><td>Percorso completo + competenze acquisite; lessico ricco</td><td>Cosa ha fatto + punti di forza dimostrati; lessico professionale</td><td>Completo e pertinente; skills dimostrate con esempi</td><td>Nessun errore, lessico complesso</td><td>Copia precisa del modello o grafica propria curata: allineata, font coerenti, colori in palette</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+
+    <section class="page page-right scf-page"><div class="scf-in pdp">
+      <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
+      <h2 class="scf-h2">Who needs what?</h2>
+      <p class="scf-sub">Check the PDP of the pupils in the class. <b>Orange lines</b> = they need a different sheet: tell me who has which code and I build their version.</p>
+      <ul class="pdp-list one">
+        <li><b>D7</b><span>No standard times → more time; plan the room.</span></li>
+        <li class="v"><b>D8</b><span>Fewer instructions → short instructions, one step each.</span></li>
+        <li><b>D11</b><span>Written counts less than oral → oral completes the test.</span></li>
+        <li><b>D13</b><span>Agree written tests → announce the date; a PC is allowed.</span></li>
+        <li class="v"><b>D15</b><span>Fewer exercises, same goals → reduced version.</span></li>
+        <li class="v"><b>D16</b><span>Multiple choice, few open questions → multiple-choice version.</span></li>
+        <li class="v"><b>D17</b><span>Instructions read aloud / speech synthesis → digital version.</span></li>
+        <li><b>D21</b><span>Content, not spelling → mark what they say, not how it is spelled.</span></li>
+        <li class="v"><b>C2</b><span>Spell-check and speech synthesis → typed test.</span></li>
+        <li class="v"><b>C6</b><span>Schemes, maps during written tests → attach the map to the test.</span></li>
+        <li class="v"><b>M9</b><span>Split the task into sub-goals → guide-box version.</span></li>
+        <li><b>M10</b><span>Give the graphic scheme in advance → study map before the test.</span></li>
+      </ul>
+      <h2 class="scf-h2">Who needs a different sheet?</h2>
+      <p class="scf-sub">Name · code.</p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+      <p class="scf-why-line"><span></span></p>
+    </div></section>
   </div>
 
   <!-- ============ A CV to impress: trivial things written like big achievements (the light-bulb post). Warm-up before Brandon's dating CV ============ -->

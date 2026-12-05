@@ -5756,3 +5756,14 @@ body.game-sheet .mz-cell { font-size: 1.35cqw; }
 .alt-allow { margin: 0 0 1.4cqw; padding: 0; list-style: none; display: grid; gap: .7cqw; font-size: 1.75cqw; }
 .alt-allow li { padding: .6cqw 1.2cqw; border-left: .5cqw solid #e8820c; background: #fff4e0; }
 .alt-allow li b { color: #e8820c; }
+/* grading grids with many columns (scaf-*-grid) */
+.scf-rub-sm { font-size: 1.15cqw; }
+.scf-rub-sm th, .scf-rub-sm td { padding: .5cqw .55cqw; }
+.scf-rub-sm thead th { font-size: 1.1cqw; }
+.scf-rub-sm thead .sub th { font-size: 1cqw; }
+.scf-rub-sm thead th:first-child, .scf-rub-sm tbody th { width: 4.6cqw; }
+.scf-todo { color: #b9b3a3; }
+.scf-na { text-align: center; color: #b9b3a3; background: repeating-linear-gradient(135deg, #f4f1ea 0 .6cqw, #fff .6cqw 1.2cqw) !important; }
+/* test description above a printable grading grid */
+.scf-desc { margin: 0 0 1.6cqw; padding: 1cqw 1.6cqw 1cqw 3cqw; border-radius: 1.2cqw; background: #fff4d6; font: 600 1.45cqw/1.35 'Nunito', sans-serif; color: #1f2a6b; }
+.scf-desc li { margin: .3cqw 0; }
