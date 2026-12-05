@@ -5714,7 +5714,10 @@ body.game-sheet .mz-cell { font-size: 1.35cqw; }
 /* a divider for each school year inside "For the teacher" */
 .year-h { grid-column: 1 / -1; margin: 10px 0 0; padding: 4px 0 4px 12px; border-left: 6px solid var(--c); font: 700 17px 'Fredoka', 'Nunito', sans-serif; color: var(--c); }
 /* "For the teacher" in the index: 1st / 2nd / 3rd year headings between the folders */
-.toc-sub { margin: 10px 4px 2px; padding-left: 8px; border-left: 4px solid var(--c); font: 800 12px 'Nunito', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
+.toc-sub { margin: 10px 4px 2px; padding: 2px 4px 2px 8px; border-left: 4px solid var(--c); font: 800 12px 'Nunito', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--c); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+.toc-sub::-webkit-details-marker { display: none; }
+.toc-sub::after { content: '▾'; font-size: 14px; opacity: .7; }
+.toc-subgroup[open] > .toc-sub::after { content: '▴'; }
 
 /* maps and cards to keep on the desk (teacher gives them to pupils who may use a map; no label on the sheet) */
 .pm { display: flex; flex-direction: column; gap: 1.8cqw; }

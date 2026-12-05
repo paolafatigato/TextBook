@@ -2137,6 +2137,7 @@ let tocYearsClosed = new Set();
 tocYearsClosed = new Set(PARTS.map(p => p.title));
 try { const saved = JSON.parse(localStorage.getItem('toc-years-closed-3')); if (saved) tocYearsClosed = new Set(saved); } catch { /* ignore */ }
 const tocChaptersOpen = new Set();
+const tocSubClosed = new Set(); // the groups of "For the teacher" (All chapters, 1st year…) the teacher closed
 
 // each year has a color of the book: coral, green, blue; the teacher's materials are navy
 const YEAR_COLORS = ['#f05f4b', '#3aa04a', '#4aa8ec'];
@@ -2179,17 +2180,16 @@ function renderToc() {
     </div>
     <a class="toc-games" href="#home" data-goto="gamesHead">🎮 Games</a>`
     + PARTS.map((part, pi) => {
-      let lastYear = -1; // the teacher's folders: a small heading for each school year
-      const chapters = part.chapters.map(ch => {
+      const folderYears = []; // the teacher's folders are grouped by school year (a drop down each)
+      const chapterHtml = part.chapters.map(ch => {
+        folderYears.push(ch.folder ? ch.year : -1);
         // the teacher's scaffolding, tests and printouts have their buttons in the toolbar: the chapter index lists only the pages of the book
         // (the "For the teacher" folders, which collect them, still list them)
         const inside = ch.items.filter(canSee).filter(s => ch.collect || !(isTeacher() && isUnnumbered(s)));
         if (!inside.length) return '';
         const [a] = pagesOf(inside[0]);
         const [, b] = pagesOf(inside.at(-1));
-        let yearHead = '';
-        if (ch.folder && ch.year !== lastYear) { lastYear = ch.year; yearHead = `<div class="toc-sub" style="--c:${YEAR_COLORS[ch.year] || '#1f2a6b'}">${esc(ch.year > 2 ? 'All chapters' : PARTS[ch.year].title.split(' · ')[0])}</div>`; }
-        return yearHead + `
+        return `
         <details class="toc-ch${ch.ink ? ' pale' : ''}" data-ch="${esc(ch.key || ch.title)}" style="--c:${esc(ch.color || '#f05f4b')}${ch.ink ? `;--ink-c:${esc(ch.ink)}` : ''}"${tocChaptersOpen.has(ch.key || ch.title) ? ' open' : ''}>
           <summary><i class="toc-dot"></i><span>${esc(ch.title)}</span><small>${ch.folder ? folderRange(ch).replace(/^[^·]*· /, '') : ch.collect ? inside.length : `${sh(a)}–${sh(b)}`}</small></summary>
           <ul>${tocEntries(inside).map(entry => {
@@ -2201,7 +2201,16 @@ function renderToc() {
             return `<li><a href="#p${x}" data-id="${esc(s.dataset.id)}"${off}><b>${sh(x)}–${sh(y)}</b><span>${esc(s.dataset.name || s.dataset.title || '')}</span></a></li>`;
           }).join('')}</ul>
         </details>`;
-      }).join('');
+      });
+      let chapters = chapterHtml.join('');
+      if (part.folders) {
+        // "All chapters", "1st year"…: each a drop down with its folders (open unless closed by the teacher)
+        const label = y => (y > 2 ? 'All chapters' : PARTS[y].title.split(' · ')[0]);
+        chapters = [...new Set(folderYears)].map(y => {
+          const inner = chapterHtml.filter((html, i) => folderYears[i] === y).join('');
+          return inner.trim() ? `<details class="toc-subgroup" data-sub="${y}" style="--c:${YEAR_COLORS[y] || '#1f2a6b'}"${tocSubClosed.has(String(y)) ? '' : ' open'}><summary class="toc-sub">${esc(label(y))}</summary>${inner}</details>` : '';
+        }).join('');
+      }
       // "Games for the teacher" (teacher-games.js): the first entry of the teacher's part
       const games = part.title === 'For the teacher' && isTeacher() && window.TEACHER_GAMES ? window.TEACHER_GAMES.toc(tocChaptersOpen.has('Games for the teacher')) : '';
       if (!(games + chapters).trim()) return '';
@@ -2251,6 +2260,8 @@ toc.addEventListener('toggle', e => {
   if (d.dataset.year) {
     if (d.open) tocYearsClosed.delete(d.dataset.year); else tocYearsClosed.add(d.dataset.year);
     try { localStorage.setItem('toc-years-closed-3', JSON.stringify([...tocYearsClosed])); } catch { /* ignore */ }
+  } else if (d.dataset.sub) {
+    if (d.open) tocSubClosed.delete(d.dataset.sub); else tocSubClosed.add(d.dataset.sub);
   } else if (d.dataset.ch) {
     if (d.open) tocChaptersOpen.add(d.dataset.ch); else tocChaptersOpen.delete(d.dataset.ch);
   }
