@@ -5767,3 +5767,9 @@ body.game-sheet .mz-cell { font-size: 1.35cqw; }
 /* test description above a printable grading grid */
 .scf-desc { margin: 0 0 1.6cqw; padding: 1cqw 1.6cqw 1cqw 3cqw; border-radius: 1.2cqw; background: #fff4d6; font: 600 1.45cqw/1.35 'Nunito', sans-serif; color: #1f2a6b; }
 .scf-desc li { margin: .3cqw 0; }
+/* PDP page of a test grid: small "who needs a different sheet" + which sheet for whom */
+.pdp .scf-why-line.pdp-who { padding-top: 2.2cqw; }
+.pdp-ver { width: 100%; border-collapse: collapse; background: #fff; font: 400 1.6cqw/1.3 'Nunito', sans-serif; }
+.pdp-ver th { padding: .6cqw 1cqw; background: #1f2a6b; color: #fff; font: 800 1.4cqw 'Nunito', sans-serif; text-align: left; }
+.pdp-ver td { padding: .6cqw 1cqw; border: .15cqw solid #e3dccb; vertical-align: middle; }
+.pdp-ver td:last-child { width: 30%; font-weight: 800; color: #e8820c; }

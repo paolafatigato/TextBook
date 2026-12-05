@@ -1688,42 +1688,9 @@
     </div></section>
   </div>
 
-  <!-- the map to keep on the desk (no label): pupils who may use a scheme during the written test, or who get it in advance as a study map.
-       Same content as the pronouns pages, nothing the test asks for is written in the answer boxes -->
-  <div class="spread scaffold print" data-folder="tests-pronouns" data-id="scaf-pron-map" data-group="Tests A–C: pronouns &amp; to be" data-title="Pronouns &amp; to be" data-name="Map to keep on the desk · pronouns &amp; to be">
-
-    <section class="page page-left scf-page"><div class="scf-in pm">
-      <h1 class="pm-title">Pronouns <span>&amp; to be</span></h1>
-      <p class="pm-sub">Find the person, then take the verb next to it.</p>
-      <table class="pm-tab">
-        <thead><tr><th>Italiano</th><th>English</th><th>to be</th><th>short</th><th>negative</th></tr></thead>
-        <tbody>
-          <tr><th>IO</th><td><b>I</b></td><td>am</td><td>I’m</td><td>I am not</td></tr>
-          <tr><th>TU</th><td><b>you</b></td><td>are</td><td>you’re</td><td>you aren’t</td></tr>
-          <tr><th>LEI</th><td><b>she</b></td><td>is</td><td>she’s</td><td>she isn’t</td></tr>
-          <tr><th>LUI</th><td><b>he</b></td><td>is</td><td>he’s</td><td>he isn’t</td></tr>
-          <tr><th>ESSO / ESSA</th><td><b>it</b></td><td>is</td><td>it’s</td><td>it isn’t</td></tr>
-          <tr><th>NOI</th><td><b>we</b></td><td>are</td><td>we’re</td><td>we aren’t</td></tr>
-          <tr><th>VOI</th><td><b>you</b></td><td>are</td><td>you’re</td><td>you aren’t</td></tr>
-          <tr><th>LORO</th><td><b>they</b></td><td>are</td><td>they’re</td><td>they aren’t</td></tr>
-        </tbody>
-      </table>
-    </div></section>
-
-    <section class="page page-right scf-page"><div class="scf-in pm">
-      <div class="pm-rules">
-        <div><h3>1 · Which pronoun?</h3><p>One person → <i>I · you · he · she</i>. A thing or an animal → <i>it</i>. More than one → <i>we · you · they</i>.<br>My dad and I = <i>we</i> · Luca and Anna = <i>they</i> · you and Marco = <i>you</i>.</p></div>
-        <div><h3>2 · Which verb?</h3><p><i>I</i> → am · <i>he · she · it</i> → is · <i>we · you · they</i> → are.<br>She <b>is</b> my friend · We <b>are</b> at school.</p></div>
-        <div><h3>3 · The question</h3><p>Turn the verb and the pronoun round:<br>You are late. → <i>Are</i> you late? · He is French. → <i>Is</i> he French?</p></div>
-        <div><h3>4 · The negative</h3><p>Write <i>not</i> after the verb:<br>I am <i>not</i> tired · She is<i>n’t</i> happy · They are<i>n’t</i> here.</p></div>
-        <div><h3>5 · Short answers</h3><p>Are you a student? → Yes, I <i>am</i>. · No, I’m <i>not</i>.<br>Is she Italian? → Yes, she <i>is</i>. · No, she <i>isn’t</i>.</p></div>
-      </div>
-    </div></section>
-  </div>
-
   <!-- ============ SCAFFOLDING (teacher only, no page numbers: pages.js) ============ -->
-  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = who needs what (PDP). Style: style.css "scf-rub" -->
-  <div class="spread scaffold" data-id="scaf-pron-grid" data-group="Tests A–C: pronouns &amp; to be" data-title="Pronouns &amp; to be" data-name="Pronouns &amp; to be test · grading grid">
+  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = PDP codes + which sheet for whom. Shown under the 📝 test button. Style: style.css "scf-rub" -->
+  <div class="spread scaffold test" data-id="scaf-pron-grid" data-group="Tests A–C: pronouns &amp; to be" data-title="Pronouns &amp; to be" data-name="Pronouns &amp; to be test · grading grid">
 
     <section class="page page-left scf-page"><div class="scf-in">
       <h1 class="scf-title sm">Pronouns <span>+ to be</span></h1>
@@ -1765,8 +1732,8 @@
     <section class="page page-right scf-page"><div class="scf-in pdp">
       <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
       <h2 class="scf-h2">Who needs what?</h2>
-      <p class="scf-sub">Check the PDP of the pupils in the class. <b>Orange lines</b> = they need a different sheet: tell me who has which code and I build their version.</p>
-      <ul class="pdp-list one">
+      <p class="scf-sub">Check the PDP of the pupils. <b>Orange lines</b> = they need a different sheet.</p>
+      <ul class="pdp-list">
         <li><b>D7</b><span>No standard times → more time; plan the room.</span></li>
         <li class="v"><b>D8</b><span>Fewer instructions → short instructions, one step each.</span></li>
         <li><b>D11</b><span>Written counts less than oral → oral completes the test.</span></li>
@@ -1780,12 +1747,52 @@
         <li class="v"><b>M9</b><span>Split the task into sub-goals → guide-box version.</span></li>
         <li><b>M10</b><span>Give the graphic scheme in advance → study map before the test.</span></li>
       </ul>
-      <h2 class="scf-h2">Who needs a different sheet?</h2>
-      <p class="scf-sub">Name · code.</p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
+      <h3 class="pdp-h">Who needs a different sheet?</h3>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <h3 class="pdp-h">Which sheet for whom</h3>
+      <table class="pdp-ver">
+        <thead><tr><th>Test</th><th>Give it to</th></tr></thead>
+        <tbody>
+          <tr><td>Test A · Test B · Test C</td><td>standard</td></tr>
+          <tr><td>Short version with word boxes</td><td>D8 · D15 · D16 · M9</td></tr>
+          <tr><td>Map to keep on the desk</td><td>C6 · M10</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+  </div>
+
+  <!-- the map to keep on the desk (no label): pupils who may use a scheme during the written test, or who get it in advance as a study map.
+       Same content as the pronouns pages, nothing the test asks for is written in the answer boxes -->
+  <div class="spread scaffold test" data-folder="tests-pronouns" data-id="scaf-pron-map" data-group="Tests A–C: pronouns &amp; to be" data-title="Pronouns &amp; to be" data-name="Map to keep on the desk · pronouns &amp; to be">
+
+    <section class="page page-left scf-page"><div class="scf-in pm">
+      <h1 class="pm-title">Pronouns <span>&amp; to be</span></h1>
+      <p class="pm-sub">Find the person, then take the verb next to it.</p>
+      <table class="pm-tab">
+        <thead><tr><th>Italiano</th><th>English</th><th>to be</th><th>short</th><th>negative</th></tr></thead>
+        <tbody>
+          <tr><th>IO</th><td><b>I</b></td><td>am</td><td>I’m</td><td>I am not</td></tr>
+          <tr><th>TU</th><td><b>you</b></td><td>are</td><td>you’re</td><td>you aren’t</td></tr>
+          <tr><th>LEI</th><td><b>she</b></td><td>is</td><td>she’s</td><td>she isn’t</td></tr>
+          <tr><th>LUI</th><td><b>he</b></td><td>is</td><td>he’s</td><td>he isn’t</td></tr>
+          <tr><th>ESSO / ESSA</th><td><b>it</b></td><td>is</td><td>it’s</td><td>it isn’t</td></tr>
+          <tr><th>NOI</th><td><b>we</b></td><td>are</td><td>we’re</td><td>we aren’t</td></tr>
+          <tr><th>VOI</th><td><b>you</b></td><td>are</td><td>you’re</td><td>you aren’t</td></tr>
+          <tr><th>LORO</th><td><b>they</b></td><td>are</td><td>they’re</td><td>they aren’t</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+
+    <section class="page page-right scf-page"><div class="scf-in pm">
+      <div class="pm-rules">
+        <div><h3>1 · Which pronoun?</h3><p>One person → <i>I · you · he · she</i>. A thing or an animal → <i>it</i>. More than one → <i>we · you · they</i>.<br>My dad and I = <i>we</i> · Luca and Anna = <i>they</i> · you and Marco = <i>you</i>.</p></div>
+        <div><h3>2 · Which verb?</h3><p><i>I</i> → am · <i>he · she · it</i> → is · <i>we · you · they</i> → are.<br>She <b>is</b> my friend · We <b>are</b> at school.</p></div>
+        <div><h3>3 · The question</h3><p>Turn the verb and the pronoun round:<br>You are late. → <i>Are</i> you late? · He is French. → <i>Is</i> he French?</p></div>
+        <div><h3>4 · The negative</h3><p>Write <i>not</i> after the verb:<br>I am <i>not</i> tired · She is<i>n’t</i> happy · They are<i>n’t</i> here.</p></div>
+        <div><h3>5 · Short answers</h3><p>Are you a student? → Yes, I <i>am</i>. · No, I’m <i>not</i>.<br>Is she Italian? → Yes, she <i>is</i>. · No, she <i>isn’t</i>.</p></div>
+      </div>
     </div></section>
   </div>
 
@@ -2136,26 +2143,26 @@
       <p class="ps-sub abs" style="--x:39.7;--y:14.6">The play</p>
 
       <div class="play abs" style="--x:10.2;--y:31.5;--w:74.4">
-          <p class="who-persephone"><b class="">Persephone</b>: What a perfect day! Flowers, sunshine… I love it!</p>
-          <p class="who-demeter"><b class="">Demeter</b>: Enjoy the flowers, dear, but stay close. Gods are not always safe.</p>
-          <p class="who-hades"><b class="">Hades</b> <i>(peeking in)</i>: Wow! Who is that beautiful girl?</p>
+          <p class="who-persephone"><b>Persephone</b>: What a perfect day! Flowers, sunshine… I love it!</p>
+          <p class="who-demeter"><b>Demeter</b>: Enjoy the flowers, dear, but stay close. Gods are not always safe.</p>
+          <p class="who-hades"><b>Hades</b> <i>(peeking in)</i>: Wow! Who is that beautiful girl?</p>
           <p class="who-none"> <i>(rolls in with chariot)</i>: Hello! I am Hades, king of the Underworld. Free ride? Dark style, five stars.</p>
-          <p class="who-persephone"><b class="">Persephone</b>: Thanks, but I’m fine here…</p>
+          <p class="who-persephone"><b>Persephone</b>: Thanks, but I’m fine here…</p>
           <p class="who-none"><i>(Hades grabs her and “whooshes” offstage).</i></p>
-          <p class="who-demeter"><b class="">Demeter</b>: Persephone? PER-SE-PHO-NE?!</p>
-          <p class="who-persephone"><b class="">Persephone</b>: Mom! Come get me!</p>
-          <p class="who-hades"><b class="">Hades</b>: Don’t worry, it’s just… a short trip!</p>
+          <p class="who-demeter"><b>Demeter</b>: Persephone? PER-SE-PHO-NE?!</p>
+          <p class="who-persephone"><b>Persephone</b>: Mom! Come get me!</p>
+          <p class="who-hades"><b>Hades</b>: Don’t worry, it’s just… a short trip!</p>
       </div>
       <div class="play bands flip abs" style="--x:10.8;--y:83.3;--w:89.2">
-          <p class="who-hades"><b class="">Hades</b>: Welcome to the Underworld!</p>
-          <p class="who-persephone"><b class="">Persephone</b>: Wow… it’s very dark. Like a sad basement.</p>
-          <p class="who-hades"><b class="">Hades</b>: Yeah… I am the king of darkness. My job is to look sad.</p>
-          <p class="who-persephone"><b class="">Persephone</b>: Challenge accepted. Step one: open the curtains.</p>
-          <p class="who-hades"><b class="">Hades</b>: Curtains? We only have eternal night.</p>
-          <p class="who-persephone"><b class="">Persephone</b>: Then paper stars! Throw pillows! A plant!</p>
-          <p class="who-hades"><b class="">Hades</b>: A plant? In my dark kingdom?</p>
-          <p class="who-persephone"><b class="">Persephone</b>: Yes! Now it looks cozy, almost like home!</p>
-          <p class="who-hades"><b class="">Hades</b>: Ugh… fine. One pillow. Black pillow!</p>
+          <p class="who-hades"><b>Hades</b>: Welcome to the Underworld!</p>
+          <p class="who-persephone"><b>Persephone</b>: Wow… it’s very dark. Like a sad basement.</p>
+          <p class="who-hades"><b>Hades</b>: Yeah… I am the king of darkness. My job is to look sad.</p>
+          <p class="who-persephone"><b>Persephone</b>: Challenge accepted. Step one: open the curtains.</p>
+          <p class="who-hades"><b>Hades</b>: Curtains? We only have eternal night.</p>
+          <p class="who-persephone"><b>Persephone</b>: Then paper stars! Throw pillows! A plant!</p>
+          <p class="who-hades"><b>Hades</b>: A plant? In my dark kingdom?</p>
+          <p class="who-persephone"><b>Persephone</b>: Yes! Now it looks cozy, almost like home!</p>
+          <p class="who-hades"><b>Hades</b>: Ugh… fine. One pillow. Black pillow!</p>
       </div>
 
       <span class="pageno abs" style="--x:9.7;--y:134.2"></span>
@@ -2165,30 +2172,30 @@
     <section class="page page-right">
       <div class="art art-top" aria-hidden="true"><img class="play-art" src="img/persephone.png" alt="" onerror="this.remove()"></div>
       <div class="play plain abs" style="--x:14.5;--y:9.6;--w:80">
-          <p style="margin-left:0cqw" class="who-zeus"><b class="">Zeus</b> <i>(alone on a cloud)</i>: Why is the world frozen? For days! Olive trees are ice, beaches are closed, even my thunder is cold!</p>
+          <p style="margin-left:0cqw" class="who-zeus"><b>Zeus</b> <i>(alone on a cloud)</i>: Why is the world frozen? For days! Olive trees are ice, beaches are closed, even my thunder is cold!</p>
           <p style="margin-left:0cqw" class="who-none">This is not okay. I must go down. <i>(Zeus descends to Demeter.)</i></p>
           <p style="margin-left:1.3cqw" class="who-none">Demeter, why is there endless winter?</p>
           <p style="margin-left:3.3cqw" class="who-demeter"><b class="hl">Demeter</b>: My daughter is gone. Hades took Persephone! Without her, the world is empty.</p>
-          <p style="margin-left:4.4cqw" class="who-zeus"><b class="">Zeus</b>: Mmmh… I understand. But the old rule says that if she eats food in the Underworld, she must stay there.</p>
+          <p style="margin-left:4.4cqw" class="who-zeus"><b>Zeus</b>: Mmmh… I understand. But the old rule says that if she eats food in the Underworld, she must stay there.</p>
           <p style="margin-left:5cqw" class="who-none">I will go to Hades. Don’t worry.</p>
           <p style="margin-left:5cqw" class="who-demeter"><b class="hl">Demeter</b>: Do it! No sunshine until my daughter is back!</p>
       </div>
       <div class="play flip abs" style="--x:2;--y:57;--w:83.5">
-          <p class="who-zeus"><b class="">Zeus</b>: Hades, remember: no food for Persephone. If she eats, she stays.</p>
-          <p class="who-hades"><b class="">Hades</b> <i>(innocent)</i>: Of course, big brother.</p>
+          <p class="who-zeus"><b>Zeus</b>: Hades, remember: no food for Persephone. If she eats, she stays.</p>
+          <p class="who-hades"><b>Hades</b> <i>(innocent)</i>: Of course, big brother.</p>
           <p class="who-none"><i>(Zeus exits.)</i></p>
-          <p class="who-persephone"><b class="">Persephone</b>: Hades, sweety, I am hungry, I haven’t eaten for months.</p>
-          <p class="who-hades"><b class="">Hades</b>: Snack time! Pomegranate seeds. Red, sweet, totally normal. Here… <i>(Mimes 6 seeds.)</i></p>
-          <p class="who-demeter"><b class="">Demeter</b> <i>(storms in)</i>: My child! Come home!</p>
-          <p class="who-hades"><b class="">Hades</b>: No! She ate my food. Rules are rules. She stays.</p>
-          <p class="who-persephone"><b class="">Persephone</b>: I didn’t know the rule! I was hungry…</p>
-          <p class="who-zeus"><b class="">Zeus</b> <i>(returns)</i>: Stop! We need peace. Not eternal winter.</p>
+          <p class="who-persephone"><b>Persephone</b>: Hades, sweety, I am hungry, I haven’t eaten for months.</p>
+          <p class="who-hades"><b>Hades</b>: Snack time! Pomegranate seeds. Red, sweet, totally normal. Here… <i>(Mimes 6 seeds.)</i></p>
+          <p class="who-demeter"><b>Demeter</b> <i>(storms in)</i>: My child! Come home!</p>
+          <p class="who-hades"><b>Hades</b>: No! She ate my food. Rules are rules. She stays.</p>
+          <p class="who-persephone"><b>Persephone</b>: I didn’t know the rule! I was hungry…</p>
+          <p class="who-zeus"><b>Zeus</b> <i>(returns)</i>: Stop! We need peace. Not eternal winter.</p>
           <p class="who-none">Decision: She only ate six seeds, so six months with Hades, six months with Demeter.</p>
-          <p class="who-demeter"><b class="">Demeter</b>: Fine. But when she is gone, I will make winter.</p>
-          <p class="who-hades"><b class="">Hades</b>: Fine. I will clean before she comes back.</p>
-          <p class="who-persephone"><b class="">Persephone</b>: Don’t ruin my decorations, Hades!</p>
-          <p class="who-demeter"><b class="">Demeter</b>: When she returns, the flowers and fields will bloom.</p>
-          <p class="who-zeus"><b class="">Zeus</b>: Six months of sun, six of winter. Good enough!</p>
+          <p class="who-demeter"><b>Demeter</b>: Fine. But when she is gone, I will make winter.</p>
+          <p class="who-hades"><b>Hades</b>: Fine. I will clean before she comes back.</p>
+          <p class="who-persephone"><b>Persephone</b>: Don’t ruin my decorations, Hades!</p>
+          <p class="who-demeter"><b>Demeter</b>: When she returns, the flowers and fields will bloom.</p>
+          <p class="who-zeus"><b>Zeus</b>: Six months of sun, six of winter. Good enough!</p>
       </div>
       <span class="footer abs" style="--x:69;--y:133.4;--w:19.1">Greek mythology</span>
     </section>
@@ -2329,8 +2336,8 @@
     </section>
   </div>
 
-  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = who needs what (PDP). Style: style.css "scf-rub" -->
-  <div class="spread scaffold" data-id="scaf-greek-grid" data-group="Persephone’s play" data-title="Greek mythology" data-name="Persephone’s play · grading grid">
+  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = PDP codes + which sheet for whom. Shown under the 🎤 oral test button. Style: style.css "scf-rub" -->
+  <div class="spread scaffold oral" data-id="scaf-greek-grid" data-group="Persephone’s play" data-title="Greek mythology" data-name="Persephone’s play · grading grid">
 
     <section class="page page-left scf-page"><div class="scf-in">
       <h1 class="scf-title sm">Persephone <span>the play</span></h1>
@@ -2357,8 +2364,8 @@
     <section class="page page-right scf-page"><div class="scf-in pdp">
       <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
       <h2 class="scf-h2">Who needs what?</h2>
-      <p class="scf-sub">Check the PDP of the pupils in the class. <b>Orange lines</b> = they need a different sheet: tell me who has which code and I build their version.</p>
-      <ul class="pdp-list one">
+      <p class="scf-sub">Check the PDP of the pupils. <b>Orange lines</b> = they need a different sheet.</p>
+      <ul class="pdp-list">
         <li><b>D1</b><span>No reading aloud: they speak, they don’t read a text.</span></li>
         <li><b>D14</b><span>Agree oral tests: the pupil chooses day and time.</span></li>
         <li><b>D7</b><span>More time; a quiet place if they need it.</span></li>
@@ -2368,12 +2375,21 @@
         <li class="v"><b>C8 · M6</b><span>The map stays on the desk: give it in advance.</span></li>
         <li class="v"><b>M5</b><span>Pictures and speaking: start from a picture.</span></li>
       </ul>
-      <h2 class="scf-h2">Who needs a different sheet?</h2>
-      <p class="scf-sub">Name · code.</p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
+      <h3 class="pdp-h">Who needs a different sheet?</h3>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <h3 class="pdp-h">Which sheet for whom</h3>
+      <table class="pdp-ver">
+        <thead><tr><th>Test</th><th>Give it to</th></tr></thead>
+        <tbody>
+          <tr><td>Persephone: the play</td><td>standard</td></tr>
+          <tr><td>Script in hand</td><td>D1</td></tr>
+          <tr><td>Agree the day of the performance</td><td>D14</td></tr>
+          <tr><td>Record the performance</td><td>C4</td></tr>
+          <tr><td>More time, a quiet place</td><td>D7</td></tr>
+        </tbody>
+      </table>
     </div></section>
   </div>
 
@@ -4632,7 +4648,7 @@
       <span class="lr-kick abs" style="--x:6;--y:5">History · 5</span>
       <h1 class="lr-hero abs" style="--x:6;--y:10.4">Two worlds<small>Rome and the Longobards, side by side</small></h1>
       <span class="lr-spark abs" style="--x:70;--y:9;--x:70;--y:9;--s:4">✦</span><span class="lr-spark abs" style="--x:78;--y:14.6;--x:78;--y:14.6;--s:2.4">✦</span><span class="lr-spark abs" style="--x:86;--y:8;--x:86;--y:8;--s:3">✦</span>
-      <ol class="lr-time abs" style="--x:6;--y:27;--w:88"><li class="r"><b>753 BC</b>Rome begins. The legend says: Romulus builds the city.</li><li class="r"><b>27 BC</b>Augustus becomes the first Roman emperor.</li><li class="r"><b>286 AD</b>Mediolanum (Milan) becomes a capital of the Western Roman Empire.</li><li class="r me"><b>about 350 AD</b><i>👧</i> Aemilia lives in Mediolanum, in a big domus.</li><li class=""><b>476 AD</b>The last Western emperor leaves the throne. The Western Roman Empire ends.</li><li class="l"><b>568 AD</b>The Longobards, with King Alboin, enter Italy. Their capital is Pavia.</li><li class="l me"><b>about 600 AD</b><i>👦</i> Wulf lives with his father, a Longobard warrior.</li><li class=""><b>774 AD</b>Charlemagne, king of the Franks, defeats the last Longobard king.</li></ol>
+      <ol class="lr-time abs" style="--x:6;--y:27;--w:88"><li class="r"><b>753 BC</b>Rome begins. The legend says: Romulus builds the city.</li><li class="r"><b>27 BC</b>Augustus becomes the first Roman emperor.</li><li class="r"><b>286 AD</b>Mediolanum (Milan) becomes a capital of the Western Roman Empire.</li><li class="r me"><b>about 350 AD</b><i>👧</i> Aemilia lives in Mediolanum, in a big domus.</li><li><b>476 AD</b>The last Western emperor leaves the throne. The Western Roman Empire ends.</li><li class="l"><b>568 AD</b>The Longobards, with King Alboin, enter Italy. Their capital is Pavia.</li><li class="l me"><b>about 600 AD</b><i>👦</i> Wulf lives with his father, a Longobard warrior.</li><li><b>774 AD</b>Charlemagne, king of the Franks, defeats the last Longobard king.</li></ol>
       <div class=" abs" style="--x:6;--y:85.6"><span class="lr-task lb"><b>7.12</b>Fill in the gaps</span></div>
       <button class="check abs" type="button" style="--x:81;--y:85.8" data-gaps="lr-vcs">✓ Check</button>
       <ul class="lr-bank abs" style="--x:6;--y:91.4;--w:88;--x:6;--y:91.4;--w:88;padding:.8cqw 1.4cqw;gap:.6cqw 2cqw"><li>domus</li><li>Latin</li><li>olives</li><li>toga</li><li>stola</li><li>wooden</li><li>Germanic</li><li>meat</li><li>cloak</li></ul>
@@ -7471,11 +7487,11 @@
         <div class="em-cmphead"><span></span><b>feeling</b><b>comparative</b><b>superlative</b></div>
         <ol class="em-cmp" id="em-ex31">
           <li class="given"><b><svg class="em-f happy " viewBox="0 0 100 100" aria-hidden="true"><use href="#em-happy"/></svg>happy</b><span>happier</span><span>the happiest</span></li>
-          <li class=""><b><svg class="em-f sad " viewBox="0 0 100 100" aria-hidden="true"><use href="#em-sad"/></svg>sad</b><input class="fill blank w2" id="em-ex31-2a" data-given="" data-answer="sadder" autocomplete="off" aria-label="Comparative of sad"><input class="fill blank w2" id="em-ex31-2b" data-given="" data-answer="the saddest" autocomplete="off" aria-label="Superlative of sad"></li>
-          <li class=""><b><svg class="em-f angry " viewBox="0 0 100 100" aria-hidden="true"><use href="#em-angry"/></svg>angry</b><input class="fill blank w2" id="em-ex31-3a" data-given="" data-answer="angrier" autocomplete="off" aria-label="Comparative of angry"><input class="fill blank w2" id="em-ex31-3b" data-given="" data-answer="the angriest" autocomplete="off" aria-label="Superlative of angry"></li>
-          <li class=""><b><svg class="em-f scared " viewBox="0 0 100 100" aria-hidden="true"><use href="#em-scared"/></svg>scared</b><input class="fill blank w2" id="em-ex31-4a" data-given="" data-answer="more scared" autocomplete="off" aria-label="Comparative of scared"><input class="fill blank w2" id="em-ex31-4b" data-given="" data-answer="the most scared" autocomplete="off" aria-label="Superlative of scared"></li>
-          <li class=""><b><svg class="em-f nervous " viewBox="0 0 100 100" aria-hidden="true"><use href="#em-nervous"/></svg>nervous</b><input class="fill blank w2" id="em-ex31-5a" data-given="" data-answer="more nervous" autocomplete="off" aria-label="Comparative of nervous"><input class="fill blank w2" id="em-ex31-5b" data-given="" data-answer="the most nervous" autocomplete="off" aria-label="Superlative of nervous"></li>
-          <li class=""><b><svg class="em-f excited " viewBox="0 0 100 100" aria-hidden="true"><use href="#em-excited"/></svg>excited</b><input class="fill blank w2" id="em-ex31-6a" data-given="" data-answer="more excited" autocomplete="off" aria-label="Comparative of excited"><input class="fill blank w2" id="em-ex31-6b" data-given="" data-answer="the most excited" autocomplete="off" aria-label="Superlative of excited"></li>
+          <li><b><svg class="em-f sad " viewBox="0 0 100 100" aria-hidden="true"><use href="#em-sad"/></svg>sad</b><input class="fill blank w2" id="em-ex31-2a" data-given="" data-answer="sadder" autocomplete="off" aria-label="Comparative of sad"><input class="fill blank w2" id="em-ex31-2b" data-given="" data-answer="the saddest" autocomplete="off" aria-label="Superlative of sad"></li>
+          <li><b><svg class="em-f angry " viewBox="0 0 100 100" aria-hidden="true"><use href="#em-angry"/></svg>angry</b><input class="fill blank w2" id="em-ex31-3a" data-given="" data-answer="angrier" autocomplete="off" aria-label="Comparative of angry"><input class="fill blank w2" id="em-ex31-3b" data-given="" data-answer="the angriest" autocomplete="off" aria-label="Superlative of angry"></li>
+          <li><b><svg class="em-f scared " viewBox="0 0 100 100" aria-hidden="true"><use href="#em-scared"/></svg>scared</b><input class="fill blank w2" id="em-ex31-4a" data-given="" data-answer="more scared" autocomplete="off" aria-label="Comparative of scared"><input class="fill blank w2" id="em-ex31-4b" data-given="" data-answer="the most scared" autocomplete="off" aria-label="Superlative of scared"></li>
+          <li><b><svg class="em-f nervous " viewBox="0 0 100 100" aria-hidden="true"><use href="#em-nervous"/></svg>nervous</b><input class="fill blank w2" id="em-ex31-5a" data-given="" data-answer="more nervous" autocomplete="off" aria-label="Comparative of nervous"><input class="fill blank w2" id="em-ex31-5b" data-given="" data-answer="the most nervous" autocomplete="off" aria-label="Superlative of nervous"></li>
+          <li><b><svg class="em-f excited " viewBox="0 0 100 100" aria-hidden="true"><use href="#em-excited"/></svg>excited</b><input class="fill blank w2" id="em-ex31-6a" data-given="" data-answer="more excited" autocomplete="off" aria-label="Comparative of excited"><input class="fill blank w2" id="em-ex31-6b" data-given="" data-answer="the most excited" autocomplete="off" aria-label="Superlative of excited"></li>
         </ol>
         <div class="em-row between"><div class="em-pill" style="--c:var(--pal-lime)"><i class="n">11.44</i> Choose the right form</div><button class="check" type="button" data-tf="em-ex34">✓ Check</button></div>
         <ol class="em-list" id="em-ex34" style="--lg:1.1cqw">
@@ -10755,8 +10771,8 @@
     </section>
   </div>
 
-  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = who needs what (PDP). Style: style.css "scf-rub" -->
-  <div class="spread scaffold" data-id="scaf-people-grid" data-group="Describing people" data-title="Describing people" data-name="Physical description · grading grid">
+  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = PDP codes + which sheet for whom. Shown under the 📝 test button. Style: style.css "scf-rub" -->
+  <div class="spread scaffold test" data-id="scaf-people-grid" data-group="Describing people" data-title="Describing people" data-name="Physical description · grading grid">
 
     <section class="page page-left scf-page"><div class="scf-in">
       <h1 class="scf-title sm">Physical <span>description</span></h1>
@@ -10784,8 +10800,8 @@
     <section class="page page-right scf-page"><div class="scf-in pdp">
       <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
       <h2 class="scf-h2">Who needs what?</h2>
-      <p class="scf-sub">Check the PDP of the pupils in the class. <b>Orange lines</b> = they need a different sheet: tell me who has which code and I build their version.</p>
-      <ul class="pdp-list one">
+      <p class="scf-sub">Check the PDP of the pupils. <b>Orange lines</b> = they need a different sheet.</p>
+      <ul class="pdp-list">
         <li><b>D7</b><span>No standard times → more time; plan the room.</span></li>
         <li class="v"><b>D8</b><span>Fewer instructions → short instructions, one step each.</span></li>
         <li><b>D11</b><span>Written counts less than oral → oral completes the test.</span></li>
@@ -10799,12 +10815,48 @@
         <li class="v"><b>M9</b><span>Split the task into sub-goals → guide-box version.</span></li>
         <li><b>M10</b><span>Give the graphic scheme in advance → study map before the test.</span></li>
       </ul>
-      <h2 class="scf-h2">Who needs a different sheet?</h2>
-      <p class="scf-sub">Name · code.</p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
+      <h3 class="pdp-h">Who needs a different sheet?</h3>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <h3 class="pdp-h">Which sheet for whom</h3>
+      <table class="pdp-ver">
+        <thead><tr><th>Test</th><th>Give it to</th></tr></thead>
+        <tbody>
+          <tr><td>Describe yourself / a character</td><td>standard</td></tr>
+          <tr><td>The ladder (steps 1–8) on the desk</td><td>C6 · M10</td></tr>
+          <tr><td>Typed, spell-check</td><td>C1 · C2</td></tr>
+          <tr><td>More time</td><td>D7</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+  </div>
+
+  <!-- the map to keep on the desk (no label) for the physical description: the ladder from general to specific, the adjectives and the sentence frames -->
+  <div class="spread scaffold test" data-id="scaf-people-map" data-group="Describing people" data-title="Describing people" data-name="Map to keep on the desk · describing a person">
+
+    <section class="page page-left scf-page"><div class="scf-in pm">
+      <h1 class="pm-title">The <span>ladder</span></h1>
+      <p class="pm-sub">Climb from GENERAL to SPECIFIC: one sentence for every step.</p>
+      <div class="pm-rules">
+        <div><h3>1 Who?</h3><p><i>height &amp; build · nationality · age · tall / short · slim / athletic</i></p></div>
+        <div><h3>2 Face</h3><p><i>shape · jaw · chin · cheekbones</i></p></div>
+        <div><h3>3 Eyes &amp; eyebrows</h3><p><i>shape · size · color · position</i></p></div>
+        <div><h3>4 Nose</h3><p><i>shape · size</i></p></div>
+        <div><h3>5 Mouth</h3><p><i>lips · smile · teeth</i></p></div>
+        <div><h3>6 Skin</h3><p><i>pale · fair · dark · tanned</i></p></div>
+        <div><h3>7 Hair</h3><p><i>length · texture · color · style</i></p></div>
+        <div><h3>8 Special features</h3><p><i>scar · mole · freckles · dimples · piercing</i></p></div>
+      </div>
+    </div></section>
+
+    <section class="page page-right scf-page"><div class="scf-in pm">
+      <h1 class="pm-title">Say <span>it</span></h1>
+      <div class="pm-rules">
+        <div><h3>to be or to have?</h3><p>He <i>is</i> tall. · She <i>is</i> slim. · His eyes <i>are</i> dark brown.<br>He <i>has</i> a square face. · She <i>has</i> long hair.</p></div>
+        <div><h3>Combine!</h3><p>He has a square face. He has a strong jaw. → He has a square face <i>with</i> a strong jaw.<br>Use <i>with</i> · <i>and</i> · <i>but</i> · , and adjectives before the noun.</p></div>
+        <div><h3>The order of the adjectives</h3><p><i>opinion – size – age – shape – color – origin – material – purpose</i> + noun<br>a lovely little old rectangular green French silver whittling knife</p></div>
+      </div>
     </div></section>
   </div>
 
@@ -16261,9 +16313,9 @@
       <p class="pst-k abs" style="--x:7;--y:5">Step 1 · Regular verbs</p>
       <h1 class="pst-h big abs" style="--x:7;--y:8.5">Say it!</h1>
       <p class="pst-p small abs" style="--x:7;--y:22;--w:60">The ending <b>-ed</b> has three different sounds.</p>
-      <div class="abs pst-flow" style="--x:7;--y:36;--w:86;--g:3.4cqw"><div class="pst-flow" style=""><p class="pst-p">Tap 🔊 and repeat each word. Which sound do you hear at the end?</p>
+      <div class="abs pst-flow" style="--x:7;--y:36;--w:86;--g:3.4cqw"><div class="pst-flow"><p class="pst-p">Tap 🔊 and repeat each word. Which sound do you hear at the end?</p>
         <div class="pst-sounds"><div style="--bg:var(--pst-soft-a)"><small>sound 1</small><i>/t/</i><span>walked <button class="pst-say" type="button" data-say="walked" aria-label="Listen: walked">🔊</button></span><span>helped <button class="pst-say" type="button" data-say="helped" aria-label="Listen: helped">🔊</button></span><span>watched <button class="pst-say" type="button" data-say="watched" aria-label="Listen: watched">🔊</button></span><span>danced <button class="pst-say" type="button" data-say="danced" aria-label="Listen: danced">🔊</button></span></div><div style="--bg:var(--pst-soft-b)"><small>sound 2</small><i>/d/</i><span>played <button class="pst-say" type="button" data-say="played" aria-label="Listen: played">🔊</button></span><span>called <button class="pst-say" type="button" data-say="called" aria-label="Listen: called">🔊</button></span><span>cleaned <button class="pst-say" type="button" data-say="cleaned" aria-label="Listen: cleaned">🔊</button></span><span>stayed <button class="pst-say" type="button" data-say="stayed" aria-label="Listen: stayed">🔊</button></span></div><div style="--bg:var(--pst-soft-c)"><small>sound 3</small><i>/ɪd/</i><span>wanted <button class="pst-say" type="button" data-say="wanted" aria-label="Listen: wanted">🔊</button></span><span>needed <button class="pst-say" type="button" data-say="needed" aria-label="Listen: needed">🔊</button></span><span>visited <button class="pst-say" type="button" data-say="visited" aria-label="Listen: visited">🔊</button></span><span>painted <button class="pst-say" type="button" data-say="painted" aria-label="Listen: painted">🔊</button></span></div></div></div>
-        <div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.5</i> Listen and choose <small>tap 🔊 first</small></div><button class="check" type="button" data-list="pst-e-snd" data-tf="pst-e-snd" data-gaps="pst-e-snd">✓ Check</button></div><ol class="pst-list two red" style="margin-top:1.6cqw;--lg:1.4cqw;--fs:1.7cqw" id="pst-e-snd"><li><button class="pst-say" type="button" data-say="walked" aria-label="Listen: walked">🔊</button><b>walked</b> <span class="opt" id="pst-eo-1" data-answer="/t/"><button type="button">/t/</button><button type="button">/d/</button><button type="button">/ɪd/</button></span></li>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.5</i> Listen and choose <small>tap 🔊 first</small></div><button class="check" type="button" data-list="pst-e-snd" data-tf="pst-e-snd" data-gaps="pst-e-snd">✓ Check</button></div><ol class="pst-list two red" style="margin-top:1.6cqw;--lg:1.4cqw;--fs:1.7cqw" id="pst-e-snd"><li><button class="pst-say" type="button" data-say="walked" aria-label="Listen: walked">🔊</button><b>walked</b> <span class="opt" id="pst-eo-1" data-answer="/t/"><button type="button">/t/</button><button type="button">/d/</button><button type="button">/ɪd/</button></span></li>
           <li><button class="pst-say" type="button" data-say="played" aria-label="Listen: played">🔊</button><b>played</b> <span class="opt" id="pst-eo-2" data-answer="/d/"><button type="button">/t/</button><button type="button">/d/</button><button type="button">/ɪd/</button></span></li>
           <li><button class="pst-say" type="button" data-say="wanted" aria-label="Listen: wanted">🔊</button><b>wanted</b> <span class="opt" id="pst-eo-3" data-answer="/ɪd/"><button type="button">/t/</button><button type="button">/d/</button><button type="button">/ɪd/</button></span></li>
           <li><button class="pst-say" type="button" data-say="helped" aria-label="Listen: helped">🔊</button><b>helped</b> <span class="opt" id="pst-eo-4" data-answer="/t/"><button type="button">/t/</button><button type="button">/d/</button><button type="button">/ɪd/</button></span></li>
@@ -16271,7 +16323,7 @@
           <li><button class="pst-say" type="button" data-say="needed" aria-label="Listen: needed">🔊</button><b>needed</b> <span class="opt" id="pst-eo-6" data-answer="/ɪd/"><button type="button">/t/</button><button type="button">/d/</button><button type="button">/ɪd/</button></span></li>
           <li><button class="pst-say" type="button" data-say="watched" aria-label="Listen: watched">🔊</button><b>watched</b> <span class="opt" id="pst-eo-7" data-answer="/t/"><button type="button">/t/</button><button type="button">/d/</button><button type="button">/ɪd/</button></span></li>
           <li><button class="pst-say" type="button" data-say="cleaned" aria-label="Listen: cleaned">🔊</button><b>cleaned</b> <span class="opt" id="pst-eo-8" data-answer="/d/"><button type="button">/t/</button><button type="button">/d/</button><button type="button">/ɪd/</button></span></li></ol></div>
-        <div class="pst-flow" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.6</i> Your rule <small>finish the sentence</small></div><button class="check" type="button" data-list="pst-e-r1" data-tf="pst-e-r1" data-gaps="pst-e-r1">✓ Check</button></div><ol class="pst-list blue" style="margin-top:1.6cqw" id="pst-e-r1"><li>We say /ɪd/ after the letters <input class="fill blank w1" id="pst-e-1" data-given="" data-answer="t|d" autocomplete="off" aria-label="Answer 1"> and <input class="fill blank w1" id="pst-e-2" data-given="" data-answer="d|t" autocomplete="off" aria-label="Answer 2">: want → wanted, need → needed.</li></ol>
+        <div class="pst-flow"><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.6</i> Your rule <small>finish the sentence</small></div><button class="check" type="button" data-list="pst-e-r1" data-tf="pst-e-r1" data-gaps="pst-e-r1">✓ Check</button></div><ol class="pst-list blue" style="margin-top:1.6cqw" id="pst-e-r1"><li>We say /ɪd/ after the letters <input class="fill blank w1" id="pst-e-1" data-given="" data-answer="t|d" autocomplete="off" aria-label="Answer 1"> and <input class="fill blank w1" id="pst-e-2" data-given="" data-answer="d|t" autocomplete="off" aria-label="Answer 2">: want → wanted, need → needed.</li></ol>
         <div class="pst-note white" style="margin-top:1.6cqw"><p><b>Tongue twister</b> for two: <i>Ted wanted to visit, waited, and painted it.</i></p></div></div></div>
       <span class="pageno abs" style="--x:7;--y:134.2"></span><span class="footer pst-foot abs" style="--x:13.5;--y:134.4;--w:40">Past simple</span>
     </section>
@@ -16281,17 +16333,17 @@
       <p class="pst-k abs" style="--x:7;--y:5;--w:86;text-align:right">Step 1 · Regular verbs</p>
       <h1 class="pst-h big abs" style="--x:7;--y:8.5;--w:86;text-align:right">Spell it!</h1>
       <p class="pst-p small abs" style="--x:7;--y:22;--w:86;text-align:right">What happens to the verb? Find the pattern in each box.</p>
-      <div class="abs pst-flow" style="--x:7;--y:36;--w:86;--g:3.4cqw"><div class="" style=""><div class="pst-pairs">
+      <div class="abs pst-flow" style="--x:7;--y:36;--w:86;--g:3.4cqw"><div><div class="pst-pairs">
         <div style="--c:var(--pst-b)"><b>A</b><p><span>play</span><i>→</i><span>play<u>ed</u></span></p><p><span>visit</span><i>→</i><span>visit<u>ed</u></span></p><p><span>walk</span><i>→</i><span>walk<u>ed</u></span></p></div>
         <div style="--c:var(--pst-a)"><b>B</b><p><span>dance</span><i>→</i><span>danc<u>ed</u></span></p><p><span>live</span><i>→</i><span>liv<u>ed</u></span></p><p><span>love</span><i>→</i><span>lov<u>ed</u></span></p></div>
         <div style="--c:var(--pst-c)"><b>C</b><p><span>study</span><i>→</i><span>stud<u>ied</u></span></p><p><span>try</span><i>→</i><span>tr<u>ied</u></span></p><p><span>carry</span><i>→</i><span>carr<u>ied</u></span></p><p><span>stay</span><i>→</i><span>stay<u>ed</u></span></p></div>
         <div style="--c:var(--pst-b)"><b>D</b><p><span>stop</span><i>→</i><span>stop<u>ped</u></span></p><p><span>plan</span><i>→</i><span>plan<u>ned</u></span></p><p><span>chat</span><i>→</i><span>chat<u>ted</u></span></p></div>
       </div></div>
-        <div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.7</i> Write the rule <small>one word in each rule</small></div><button class="check" type="button" data-list="pst-e-sp" data-tf="pst-e-sp" data-gaps="pst-e-sp">✓ Check</button></div><ol class="pst-list abc red" style="margin-top:1.6cqw;--lg:1.4cqw" id="pst-e-sp"><li>A · Most verbs: just add <input class="fill blank w1" id="pst-e-3" data-given="" data-answer="ed" autocomplete="off" aria-label="Answer 3">.</li>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.7</i> Write the rule <small>one word in each rule</small></div><button class="check" type="button" data-list="pst-e-sp" data-tf="pst-e-sp" data-gaps="pst-e-sp">✓ Check</button></div><ol class="pst-list abc red" style="margin-top:1.6cqw;--lg:1.4cqw" id="pst-e-sp"><li>A · Most verbs: just add <input class="fill blank w1" id="pst-e-3" data-given="" data-answer="ed" autocomplete="off" aria-label="Answer 3">.</li>
           <li>B · Verbs ending in -e: add only <input class="fill blank w1" id="pst-e-4" data-given="" data-answer="d" autocomplete="off" aria-label="Answer 4">.</li>
           <li>C · Consonant + y: change the y to <input class="fill blank w1" id="pst-e-5" data-given="" data-answer="ied" autocomplete="off" aria-label="Answer 5">. (After a vowel, no change: stay → stayed.)</li>
           <li>D · One short vowel + one consonant: <input class="fill blank" id="pst-e-6" data-given="" data-answer="double|repeat" autocomplete="off" aria-label="Answer 6"> the consonant, then add -ed.</li></ol></div>
-        <div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.8</i> Your turn <small>write the past simple</small></div><button class="check" type="button" data-list="pst-e-me" data-tf="pst-e-me" data-gaps="pst-e-me">✓ Check</button></div><ol class="pst-list blue" style="margin-top:1.6cqw;--lg:1.2cqw;--fs:1.8cqw" id="pst-e-me"><li>We <input class="fill blank" id="pst-e-7" data-given="" data-answer="danced" autocomplete="off" aria-label="Answer 7"> all night at Luca's party. <i>(dance)</i></li>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.8</i> Your turn <small>write the past simple</small></div><button class="check" type="button" data-list="pst-e-me" data-tf="pst-e-me" data-gaps="pst-e-me">✓ Check</button></div><ol class="pst-list blue" style="margin-top:1.6cqw;--lg:1.2cqw;--fs:1.8cqw" id="pst-e-me"><li>We <input class="fill blank" id="pst-e-7" data-given="" data-answer="danced" autocomplete="off" aria-label="Answer 7"> all night at Luca's party. <i>(dance)</i></li>
           <li>I <input class="fill blank" id="pst-e-8" data-given="" data-answer="studied" autocomplete="off" aria-label="Answer 8"> for two hours yesterday. <i>(study)</i></li>
           <li>The bus <input class="fill blank" id="pst-e-9" data-given="" data-answer="stopped" autocomplete="off" aria-label="Answer 9"> and everybody got off. <i>(stop)</i></li>
           <li>My dad <input class="fill blank" id="pst-e-10" data-given="" data-answer="tried" autocomplete="off" aria-label="Answer 10"> to cook, but the pasta burned! <i>(try)</i></li></ol></div></div>
@@ -16307,16 +16359,16 @@
       <p class="pst-k abs" style="--x:7;--y:5">Step 2 · was / were</p>
       <h1 class="pst-h abs" style="--x:7;--y:8;--w:86;font-size:6.4cqw">Where <em>were</em> you?</h1>
       <p class="pst-p small abs" style="--x:7;--y:19.5;--w:62">Detectives, read the alibis.</p>
-      <div class="abs pst-flow" style="--x:7;--y:27;--w:86;--g:3.4cqw"><div class="pst-flow" style=""><div class="pst-note coral"><p><b>The case:</b> At 12:55 Mr. Lopez left his sandwich in the teachers' room. At 1:05 it was gone. Only muddy paw prints were on the table!</p></div>
+      <div class="abs pst-flow" style="--x:7;--y:27;--w:86;--g:3.4cqw"><div class="pst-flow"><div class="pst-note coral"><p><b>The case:</b> At 12:55 Mr. Lopez left his sandwich in the teachers' room. At 1:05 it was gone. Only muddy paw prints were on the table!</p></div>
         <div class="pst-suspects" style="margin-top:2.4cqw">
           <div><b>Zoe</b>At 1 p.m. I <mark>was</mark> in the gym. The whole team <mark>was</mark> with me. We <mark>were</mark> so hungry!</div>
           <div><b>Max</b>I <mark>wasn't</mark> at school. I <mark>was</mark> at the dentist. My mom <mark>was</mark> with me. We <mark>weren't</mark> home until 2.</div>
           <div><b>Ms. Brown</b>I <mark>was</mark> in my classroom. Twenty-five students <mark>were</mark> with me. It <mark>wasn't</mark> quiet at all!</div>
           <div><b>Rocky, the school dog</b>Woof! I <mark>was</mark> under the table in the teachers' room. I <mark>was</mark> asleep. My mouth <mark>wasn't</mark> empty, but I'm innocent!</div>
         </div></div>
-        <div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.9</i> Who ate the sandwich? <small>choose, then explain</small></div><button class="check" type="button" data-list="pst-w-who" data-tf="pst-w-who" data-gaps="pst-w-who">✓ Check</button></div><ol class="pst-list red" style="margin-top:1.6cqw;--lg:1.3cqw" id="pst-w-who"><li>The thief is <span class="opt" id="pst-wo-1" data-answer="Rocky"><button type="button">Zoe</button><button type="button">Max</button><button type="button">Ms. Brown</button><button type="button">Rocky</button></span>.</li>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.9</i> Who ate the sandwich? <small>choose, then explain</small></div><button class="check" type="button" data-list="pst-w-who" data-tf="pst-w-who" data-gaps="pst-w-who">✓ Check</button></div><ol class="pst-list red" style="margin-top:1.6cqw;--lg:1.3cqw" id="pst-w-who"><li>The thief is <span class="opt" id="pst-wo-1" data-answer="Rocky"><button type="button">Zoe</button><button type="button">Max</button><button type="button">Ms. Brown</button><button type="button">Rocky</button></span>.</li>
           <li>Why? <input class="fill long" id="pst-w-why" autocomplete="off" aria-label="Why? Write a sentence with was or were" placeholder="Because Rocky was…"></li></ol></div>
-        <div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.10</i> was or were? <small>complete the table</small></div><button class="check" type="button" data-list="pst-w-tab" data-tf="pst-w-tab" data-gaps="pst-w-tab">✓ Check</button></div><ol class="pst-list blue" style="margin-top:1.6cqw;--lg:1.2cqw;--fs:1.75cqw" id="pst-w-tab"><li>I <input class="fill blank w1" id="pst-w-1" data-given="" data-answer="was" autocomplete="off" aria-label="Answer 1"> — I <input class="fill blank" id="pst-w-2" data-given="" data-answer="wasn't" autocomplete="off" aria-label="Answer 2"> — <input class="fill blank w1" id="pst-w-3" data-given="" data-answer="Was" autocomplete="off" aria-label="Answer 3"> I late?</li>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.10</i> was or were? <small>complete the table</small></div><button class="check" type="button" data-list="pst-w-tab" data-tf="pst-w-tab" data-gaps="pst-w-tab">✓ Check</button></div><ol class="pst-list blue" style="margin-top:1.6cqw;--lg:1.2cqw;--fs:1.75cqw" id="pst-w-tab"><li>I <input class="fill blank w1" id="pst-w-1" data-given="" data-answer="was" autocomplete="off" aria-label="Answer 1"> — I <input class="fill blank" id="pst-w-2" data-given="" data-answer="wasn't" autocomplete="off" aria-label="Answer 2"> — <input class="fill blank w1" id="pst-w-3" data-given="" data-answer="Was" autocomplete="off" aria-label="Answer 3"> I late?</li>
           <li>he / she / it <input class="fill blank w1" id="pst-w-4" data-given="" data-answer="was" autocomplete="off" aria-label="Answer 4"> — he <input class="fill blank" id="pst-w-5" data-given="" data-answer="wasn't" autocomplete="off" aria-label="Answer 5"> — <input class="fill blank w1" id="pst-w-6" data-given="" data-answer="Was" autocomplete="off" aria-label="Answer 6"> she there?</li>
           <li>you / we / they <input class="fill blank" id="pst-w-7" data-given="" data-answer="were" autocomplete="off" aria-label="Answer 7"> — you <input class="fill blank" id="pst-w-8" data-given="" data-answer="weren't" autocomplete="off" aria-label="Answer 8"> — <input class="fill blank" id="pst-w-9" data-given="" data-answer="Were" autocomplete="off" aria-label="Answer 9"> they hungry?</li></ol></div></div>
       <span class="pageno abs" style="--x:7;--y:134.2"></span><span class="footer pst-foot abs" style="--x:13.5;--y:134.4;--w:40">Past simple</span>
@@ -16324,17 +16376,17 @@
     <section class="page page-right pst ">
       <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(-100 0)"><g opacity=".4" transform="translate(0 24.2) rotate(-12.3 0 31.5)"><rect x="-2" y="28.4" width="204" height="6" style="fill:var(--pal-mustard)"/><path d="M-2 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M6 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M14 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M22 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M30 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M38 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M46 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M54 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M62 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M70 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M78 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M86 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M94 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M102 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M110 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M118 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M126 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M134 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M142 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M150 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M158 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M166 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M174 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M182 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M190 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><path d="M198 34.4l3 -6h2.6l-3 6z" style="fill:var(--pal-charcoal)"/><text x="3" y="32.9" font-size="2.7" font-family="Fredoka,sans-serif" font-weight="700" letter-spacing=".5" style="fill:var(--pal-charcoal)"></text></g></g><g transform="translate(-100 0)"><g transform="translate(104 141.6) rotate(-11.83)"><rect x="-3" y="-2.7" width="104.08164965986245" height="5.4" style="fill:var(--pal-mustard)"/><path d="M-3 2.7l2.7 -5.4h2.322l-2.7 5.4z" style="fill:var(--pal-charcoal)"/><path d="M5 2.7l2.7 -5.4h2.322l-2.7 5.4z" style="fill:var(--pal-charcoal)"/><path d="M13 2.7l2.7 -5.4h2.322l-2.7 5.4z" style="fill:var(--pal-charcoal)"/><path d="M21 2.7l2.7 -5.4h2.322l-2.7 5.4z" style="fill:var(--pal-charcoal)"/><path d="M29 2.7l2.7 -5.4h2.322l-2.7 5.4z" style="fill:var(--pal-charcoal)"/><path d="M37 2.7l2.7 -5.4h2.322l-2.7 5.4z" style="fill:var(--pal-charcoal)"/><path d="M45 2.7l2.7 -5.4h2.322l-2.7 5.4z" style="fill:var(--pal-charcoal)"/><path d="M53 2.7l2.7 -5.4h2.322l-2.7 5.4z" style="fill:var(--pal-charcoal)"/><path d="M61 2.7l2.7 -5.4h2.322l-2.7 5.4z" style="fill:var(--pal-charcoal)"/><path d="M69 2.7l2.7 -5.4h2.322l-2.7 5.4z" style="fill:var(--pal-charcoal)"/><path d="M77 2.7l2.7 -5.4h2.322l-2.7 5.4z" style="fill:var(--pal-charcoal)"/><path d="M85 2.7l2.7 -5.4h2.322l-2.7 5.4z" style="fill:var(--pal-charcoal)"/></g></g></svg>
 
-      <div class="abs pst-flow" style="--x:7;--y:7;--w:86;--g:3.4cqw"><div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.11</i> A birthday party <small>choose was or were</small></div><button class="check" type="button" data-list="pst-w-b" data-tf="pst-w-b" data-gaps="pst-w-b">✓ Check</button></div><ol class="pst-list red" style="margin-top:1.6cqw;--lg:1.2cqw;--fs:1.8cqw" id="pst-w-b"><li>Last Saturday <span class="opt" id="pst-wo-2" data-answer="was"><button type="button">was</button><button type="button">were</button></span> my cousin's birthday.</li>
+      <div class="abs pst-flow" style="--x:7;--y:7;--w:86;--g:3.4cqw"><div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.11</i> A birthday party <small>choose was or were</small></div><button class="check" type="button" data-list="pst-w-b" data-tf="pst-w-b" data-gaps="pst-w-b">✓ Check</button></div><ol class="pst-list red" style="margin-top:1.6cqw;--lg:1.2cqw;--fs:1.8cqw" id="pst-w-b"><li>Last Saturday <span class="opt" id="pst-wo-2" data-answer="was"><button type="button">was</button><button type="button">were</button></span> my cousin's birthday.</li>
           <li>The party <span class="opt" id="pst-wo-3" data-answer="was"><button type="button">was</button><button type="button">were</button></span> at a bowling alley.</li>
           <li>All my cousins <span class="opt" id="pst-wo-4" data-answer="were"><button type="button">was</button><button type="button">were</button></span> there.</li>
           <li>The music <span class="opt" id="pst-wo-5" data-answer="was"><button type="button">was</button><button type="button">were</button></span> too loud and my ears <span class="opt" id="pst-wo-6" data-answer="were"><button type="button">was</button><button type="button">were</button></span> hurting.</li>
           <li>We <span class="opt" id="pst-wo-7" data-answer="weren't"><button type="button">wasn't</button><button type="button">weren't</button></span> hungry, but the cake <span class="opt" id="pst-wo-8" data-answer="wasn't"><button type="button">wasn't</button><button type="button">weren't</button></span> bad.</li>
           <li><span class="opt" id="pst-wo-9" data-answer="Were"><button type="button">Was</button><button type="button">Were</button></span> you at a party last weekend?</li></ol></div>
-        <div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.12</i> Alibi interview <small>in pairs: A is the detective, B the suspect</small></div></div>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.12</i> Alibi interview <small>in pairs: A is the detective, B the suspect</small></div></div>
         <div class="pst-bank" style="margin-top:1.6cqw"><small>Questions for the detective</small>Where were you…? · Who was with you? · Was it…? · Were you alone? · What was the weather like?</div>
         <div class="pst-chips b" style="margin-top:1.2cqw"><span>yesterday at 9 a.m.</span><span>last night at 8</span><span>on Sunday afternoon</span><span>at lunch</span></div>
         <ol class="pst-list" style="margin-top:1.6cqw;--lg:1.1cqw"><li><span>Alibi:</span><input class="fill long" id="pst-w-n1" autocomplete="off" aria-label="Alibi note 1"></li><li><span>Alibi:</span><input class="fill long" id="pst-w-n2" autocomplete="off" aria-label="Alibi note 2"></li></ol></div>
-        <div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.13</i> My own alibi <small>three sentences, one with wasn't or weren't</small></div></div><div style="margin-top:1.4cqw"><textarea style="min-height:8cqw" class="fill pst-ta sm" id="pst-w-own" aria-label="My own alibi"></textarea></div></div></div>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.13</i> My own alibi <small>three sentences, one with wasn't or weren't</small></div></div><div style="margin-top:1.4cqw"><textarea style="min-height:8cqw" class="fill pst-ta sm" id="pst-w-own" aria-label="My own alibi"></textarea></div></div></div>
       <span class="footer pst-foot abs" style="--x:46.5;--y:134.4;--w:40;text-align:right">Past simple</span><span class="pageno abs" style="--x:90;--y:134.2"></span>
     </section>
   </div>
@@ -16347,11 +16399,11 @@
       <p class="pst-k abs" style="--x:7;--y:5">Step 3 · Negatives and questions</p>
       <h1 class="pst-h abs" style="--x:7;--y:8;--w:86;font-size:7cqw">Did you<em>…?</em></h1>
       <p class="pst-p small abs" style="--x:7;--y:19;--w:70">Read the dialog. Look at the verb after <b>did</b>.</p>
-      <div class="abs pst-flow" style="--x:7;--y:38;--w:86;--g:3.4cqw"><div class="" style=""><div style="display:flex;flex-direction:column;gap:1.1cqw"><div class="pst-msg" style="margin-right:12cqw;padding:.9cqw 1.6cqw"><b style="display:inline;margin-right:1cqw">Ms. Lee</b><mark>Did</mark> you <mark>do</mark> your homework last night?</div><div class="pst-msg" style="margin-left:12cqw;padding:.9cqw 1.6cqw"><b style="display:inline;margin-right:1cqw">Tom</b>No, I <mark>didn't</mark>. I forgot my book at school.</div><div class="pst-msg" style="margin-right:12cqw;padding:.9cqw 1.6cqw"><b style="display:inline;margin-right:1cqw">Ms. Lee</b>What <mark>did</mark> you <mark>do</mark> instead?</div><div class="pst-msg" style="margin-left:12cqw;padding:.9cqw 1.6cqw"><b style="display:inline;margin-right:1cqw">Tom</b>I played video games and watched a series.</div><div class="pst-msg" style="margin-right:12cqw;padding:.9cqw 1.6cqw"><b style="display:inline;margin-right:1cqw">Ms. Lee</b><mark>Did</mark> you <mark>have</mark> dinner?</div><div class="pst-msg" style="margin-left:12cqw;padding:.9cqw 1.6cqw"><b style="display:inline;margin-right:1cqw">Tom</b>Yes, I <mark>did</mark>. We ate pasta, but I <mark>didn't eat</mark> the vegetables!</div></div></div>
-        <div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.14</i> Notice <small>finish the rules</small></div><button class="check" type="button" data-list="pst-d-n" data-tf="pst-d-n" data-gaps="pst-d-n">✓ Check</button></div><ol class="pst-list red" style="margin-top:1.6cqw;--lg:1.2cqw;--fs:1.8cqw" id="pst-d-n"><li>After <b>did</b> and <b>didn't</b> the verb is in the <input class="fill blank" id="pst-d-1" data-given="" data-answer="base|infinitive" autocomplete="off" aria-label="Answer 1"> form.</li>
+      <div class="abs pst-flow" style="--x:7;--y:38;--w:86;--g:3.4cqw"><div><div style="display:flex;flex-direction:column;gap:1.1cqw"><div class="pst-msg" style="margin-right:12cqw;padding:.9cqw 1.6cqw"><b style="display:inline;margin-right:1cqw">Ms. Lee</b><mark>Did</mark> you <mark>do</mark> your homework last night?</div><div class="pst-msg" style="margin-left:12cqw;padding:.9cqw 1.6cqw"><b style="display:inline;margin-right:1cqw">Tom</b>No, I <mark>didn't</mark>. I forgot my book at school.</div><div class="pst-msg" style="margin-right:12cqw;padding:.9cqw 1.6cqw"><b style="display:inline;margin-right:1cqw">Ms. Lee</b>What <mark>did</mark> you <mark>do</mark> instead?</div><div class="pst-msg" style="margin-left:12cqw;padding:.9cqw 1.6cqw"><b style="display:inline;margin-right:1cqw">Tom</b>I played video games and watched a series.</div><div class="pst-msg" style="margin-right:12cqw;padding:.9cqw 1.6cqw"><b style="display:inline;margin-right:1cqw">Ms. Lee</b><mark>Did</mark> you <mark>have</mark> dinner?</div><div class="pst-msg" style="margin-left:12cqw;padding:.9cqw 1.6cqw"><b style="display:inline;margin-right:1cqw">Tom</b>Yes, I <mark>did</mark>. We ate pasta, but I <mark>didn't eat</mark> the vegetables!</div></div></div>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.14</i> Notice <small>finish the rules</small></div><button class="check" type="button" data-list="pst-d-n" data-tf="pst-d-n" data-gaps="pst-d-n">✓ Check</button></div><ol class="pst-list red" style="margin-top:1.6cqw;--lg:1.2cqw;--fs:1.8cqw" id="pst-d-n"><li>After <b>did</b> and <b>didn't</b> the verb is in the <input class="fill blank" id="pst-d-1" data-given="" data-answer="base|infinitive" autocomplete="off" aria-label="Answer 1"> form.</li>
           <li>She watched → She didn't <input class="fill blank" id="pst-d-2" data-given="" data-answer="watch" autocomplete="off" aria-label="Answer 2"> → <b>Did</b> she <input class="fill blank" id="pst-d-3" data-given="" data-answer="watch" autocomplete="off" aria-label="Answer 3">…?</li>
           <li>I, you, he, she, we and they all use <input class="fill blank w1" id="pst-d-4" data-given="" data-answer="did|didn't" autocomplete="off" aria-label="Answer 4">. It never changes.</li></ol></div>
-        <div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.15</i> Mistake doctor <small>choose the correct sentence</small></div><button class="check" type="button" data-list="pst-d-m" data-tf="pst-d-m" data-gaps="pst-d-m">✓ Check</button></div><ol class="pst-list blue" style="margin-top:1.6cqw;--lg:1.2cqw;--fs:1.8cqw" id="pst-d-m"><li><span class="opt" id="pst-do-1" data-answer="Did you go to school?"><button type="button">Did you went to school?</button><button type="button">Did you go to school?</button></span></li>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.15</i> Mistake doctor <small>choose the correct sentence</small></div><button class="check" type="button" data-list="pst-d-m" data-tf="pst-d-m" data-gaps="pst-d-m">✓ Check</button></div><ol class="pst-list blue" style="margin-top:1.6cqw;--lg:1.2cqw;--fs:1.8cqw" id="pst-d-m"><li><span class="opt" id="pst-do-1" data-answer="Did you go to school?"><button type="button">Did you went to school?</button><button type="button">Did you go to school?</button></span></li>
           <li><span class="opt" id="pst-do-2" data-answer="She didn't like pizza."><button type="button">She didn't liked pizza.</button><button type="button">She didn't like pizza.</button></span></li>
           <li><span class="opt" id="pst-do-3" data-answer="We didn't see the film."><button type="button">We didn't saw the film.</button><button type="button">We didn't see the film.</button></span></li></ol></div></div>
       <span class="pageno abs" style="--x:7;--y:134.2"></span><span class="footer pst-foot abs" style="--x:13.5;--y:134.4;--w:40">Past simple</span>
@@ -16361,9 +16413,9 @@
 
       <p class="pst-k abs" style="--x:7;--y:5">Your turn</p>
       <h1 class="pst-h abs" style="--x:7;--y:8;--w:86;font-size:7cqw">Interview <em>time</em></h1>
-      <div class="abs pst-flow" style="--x:7;--y:38;--w:86;--g:3.4cqw"><div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.16</i> Say no, then ask <small>change each sentence</small></div><button class="check" type="button" data-gaps="pst-d-t">✓ Check</button></div><ol class="pst-list stack red" id="pst-d-t" style="margin-top:1.6cqw;--lg:1.2cqw"><li><b>She watched a film.</b><span style="display:flex;gap:1.2cqw;width:100%"><span style="display:flex;flex:1;gap:.6cqw;align-items:flex-end">✗<input class="fill long" id="pst-d-t0n" data-given="" data-answer="She didn't watch a film.|She did not watch a film." autocomplete="off" aria-label="Negative 1" style="min-width:0"></span><span style="display:flex;flex:1;gap:.6cqw;align-items:flex-end">?<input class="fill long" id="pst-d-t0q" data-given="" data-answer="Did she watch a film?" autocomplete="off" aria-label="Question 1" style="min-width:0"></span></span></li><li><b>They played soccer.</b><span style="display:flex;gap:1.2cqw;width:100%"><span style="display:flex;flex:1;gap:.6cqw;align-items:flex-end">✗<input class="fill long" id="pst-d-t1n" data-given="" data-answer="They didn't play soccer.|They did not play soccer." autocomplete="off" aria-label="Negative 2" style="min-width:0"></span><span style="display:flex;flex:1;gap:.6cqw;align-items:flex-end">?<input class="fill long" id="pst-d-t1q" data-given="" data-answer="Did they play soccer?" autocomplete="off" aria-label="Question 2" style="min-width:0"></span></span></li><li><b>He ate breakfast.</b><span style="display:flex;gap:1.2cqw;width:100%"><span style="display:flex;flex:1;gap:.6cqw;align-items:flex-end">✗<input class="fill long" id="pst-d-t2n" data-given="" data-answer="He didn't eat breakfast.|He did not eat breakfast." autocomplete="off" aria-label="Negative 3" style="min-width:0"></span><span style="display:flex;flex:1;gap:.6cqw;align-items:flex-end">?<input class="fill long" id="pst-d-t2q" data-given="" data-answer="Did he eat breakfast?" autocomplete="off" aria-label="Question 3" style="min-width:0"></span></span></li><li><b>Marco wrote a letter.</b><span style="display:flex;gap:1.2cqw;width:100%"><span style="display:flex;flex:1;gap:.6cqw;align-items:flex-end">✗<input class="fill long" id="pst-d-t3n" data-given="" data-answer="Marco didn't write a letter.|Marco did not write a letter." autocomplete="off" aria-label="Negative 4" style="min-width:0"></span><span style="display:flex;flex:1;gap:.6cqw;align-items:flex-end">?<input class="fill long" id="pst-d-t3q" data-given="" data-answer="Did Marco write a letter?" autocomplete="off" aria-label="Question 4" style="min-width:0"></span></span></li></ol></div>
-        <div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.17</i> Weekend interview <small>in pairs: ask and write short answers</small></div></div><table class="pst-grid" style="margin-top:1.6cqw"><tr><th style="width:44%">Ask your partner…</th><th>Answer (short!)</th></tr><tr><td class="q">Did you go out?</td><td><input class="fill" id="pst-d-i0" autocomplete="off" aria-label="Answer to: Did you go out?"></td></tr><tr><td class="q">Where did you go?</td><td><input class="fill" id="pst-d-i1" autocomplete="off" aria-label="Answer to: Where did you go?"></td></tr><tr><td class="q">What did you eat?</td><td><input class="fill" id="pst-d-i2" autocomplete="off" aria-label="Answer to: What did you eat?"></td></tr><tr><td class="q">What time did you go to bed?</td><td><input class="fill" id="pst-d-i3" autocomplete="off" aria-label="Answer to: What time did you go to bed?"></td></tr><tr><td class="q">Did you have fun? Why / why not?</td><td><input class="fill" id="pst-d-i4" autocomplete="off" aria-label="Answer to: Did you have fun? Why / why not?"></td></tr></table></div>
-        <div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.18</i> Report <small>three sentences about your partner</small></div></div><div style="margin-top:1.4cqw"><textarea style="min-height:7.5cqw" class="fill pst-ta sm" id="pst-d-rep" aria-label="Report about my partner"></textarea></div></div></div>
+      <div class="abs pst-flow" style="--x:7;--y:38;--w:86;--g:3.4cqw"><div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.16</i> Say no, then ask <small>change each sentence</small></div><button class="check" type="button" data-gaps="pst-d-t">✓ Check</button></div><ol class="pst-list stack red" id="pst-d-t" style="margin-top:1.6cqw;--lg:1.2cqw"><li><b>She watched a film.</b><span style="display:flex;gap:1.2cqw;width:100%"><span style="display:flex;flex:1;gap:.6cqw;align-items:flex-end">✗<input class="fill long" id="pst-d-t0n" data-given="" data-answer="She didn't watch a film.|She did not watch a film." autocomplete="off" aria-label="Negative 1" style="min-width:0"></span><span style="display:flex;flex:1;gap:.6cqw;align-items:flex-end">?<input class="fill long" id="pst-d-t0q" data-given="" data-answer="Did she watch a film?" autocomplete="off" aria-label="Question 1" style="min-width:0"></span></span></li><li><b>They played soccer.</b><span style="display:flex;gap:1.2cqw;width:100%"><span style="display:flex;flex:1;gap:.6cqw;align-items:flex-end">✗<input class="fill long" id="pst-d-t1n" data-given="" data-answer="They didn't play soccer.|They did not play soccer." autocomplete="off" aria-label="Negative 2" style="min-width:0"></span><span style="display:flex;flex:1;gap:.6cqw;align-items:flex-end">?<input class="fill long" id="pst-d-t1q" data-given="" data-answer="Did they play soccer?" autocomplete="off" aria-label="Question 2" style="min-width:0"></span></span></li><li><b>He ate breakfast.</b><span style="display:flex;gap:1.2cqw;width:100%"><span style="display:flex;flex:1;gap:.6cqw;align-items:flex-end">✗<input class="fill long" id="pst-d-t2n" data-given="" data-answer="He didn't eat breakfast.|He did not eat breakfast." autocomplete="off" aria-label="Negative 3" style="min-width:0"></span><span style="display:flex;flex:1;gap:.6cqw;align-items:flex-end">?<input class="fill long" id="pst-d-t2q" data-given="" data-answer="Did he eat breakfast?" autocomplete="off" aria-label="Question 3" style="min-width:0"></span></span></li><li><b>Marco wrote a letter.</b><span style="display:flex;gap:1.2cqw;width:100%"><span style="display:flex;flex:1;gap:.6cqw;align-items:flex-end">✗<input class="fill long" id="pst-d-t3n" data-given="" data-answer="Marco didn't write a letter.|Marco did not write a letter." autocomplete="off" aria-label="Negative 4" style="min-width:0"></span><span style="display:flex;flex:1;gap:.6cqw;align-items:flex-end">?<input class="fill long" id="pst-d-t3q" data-given="" data-answer="Did Marco write a letter?" autocomplete="off" aria-label="Question 4" style="min-width:0"></span></span></li></ol></div>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.17</i> Weekend interview <small>in pairs: ask and write short answers</small></div></div><table class="pst-grid" style="margin-top:1.6cqw"><tr><th style="width:44%">Ask your partner…</th><th>Answer (short!)</th></tr><tr><td class="q">Did you go out?</td><td><input class="fill" id="pst-d-i0" autocomplete="off" aria-label="Answer to: Did you go out?"></td></tr><tr><td class="q">Where did you go?</td><td><input class="fill" id="pst-d-i1" autocomplete="off" aria-label="Answer to: Where did you go?"></td></tr><tr><td class="q">What did you eat?</td><td><input class="fill" id="pst-d-i2" autocomplete="off" aria-label="Answer to: What did you eat?"></td></tr><tr><td class="q">What time did you go to bed?</td><td><input class="fill" id="pst-d-i3" autocomplete="off" aria-label="Answer to: What time did you go to bed?"></td></tr><tr><td class="q">Did you have fun? Why / why not?</td><td><input class="fill" id="pst-d-i4" autocomplete="off" aria-label="Answer to: Did you have fun? Why / why not?"></td></tr></table></div>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.18</i> Report <small>three sentences about your partner</small></div></div><div style="margin-top:1.4cqw"><textarea style="min-height:7.5cqw" class="fill pst-ta sm" id="pst-d-rep" aria-label="Report about my partner"></textarea></div></div></div>
       <span class="footer pst-foot abs" style="--x:46.5;--y:134.4;--w:40;text-align:right">Past simple</span><span class="pageno abs" style="--x:90;--y:134.2"></span>
     </section>
   </div>
@@ -16372,31 +16424,31 @@
     <!-- Irregular verbs by gangs (from the paradigms site): what a paradigm is, Level 1 peas, Level 2 hamburger; notice, rule, complete (ex. 9.19–9.22). -->
     <section class="page page-left pst ">
       <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><rect x="7" y="5" width="86" height="11.5" rx="5.75" style="fill:var(--pal-green)"/><rect x="9" y="6.7" width="82" height="8.1" rx="4.05" style="fill:var(--pal-lime)"/><circle cx="25" cy="10.8" r="3.3" style="fill:var(--pal-green)"/><circle cx="24" cy="9.8" r=".9" style="fill:var(--pal-pale-lime)"/><circle cx="50" cy="10.8" r="3.3" style="fill:var(--pal-green)"/><circle cx="49" cy="9.8" r=".9" style="fill:var(--pal-pale-lime)"/><circle cx="75" cy="10.8" r="3.3" style="fill:var(--pal-green)"/><circle cx="74" cy="9.8" r=".9" style="fill:var(--pal-pale-lime)"/></svg>
-      <div class="abs pst-flow" style="--x:7;--y:19;--w:86;--g:3.4cqw"><div class="pst-flow" style=""><p class="pst-p">Regular verbs are easy: <b>+ ed</b>. Irregular verbs break the rule, but they travel in <b>gangs</b>. Learn the gang, not a hundred single verbs! A <b>paradigm</b> shows the 3 forms of a verb:</p>
+      <div class="abs pst-flow" style="--x:7;--y:19;--w:86;--g:3.4cqw"><div class="pst-flow"><p class="pst-p">Regular verbs are easy: <b>+ ed</b>. Irregular verbs break the rule, but they travel in <b>gangs</b>. Learn the gang, not a hundred single verbs! A <b>paradigm</b> shows the 3 forms of a verb:</p>
         <div class="pst-cols" style="--n:3">
           <div class="pst-note"><p><b>1 · Base form</b></p><p>I sing · to sing</p></div>
           <div class="pst-note coral"><p><b>2 · Past simple</b></p><p>I sang yesterday.</p></div>
           <div class="pst-note blue"><p><b>3 · Past participle</b></p><p>The song was sung.</p></div>
         </div>
         <div class="pst-gang"><span class="em" style="--c:var(--pst-b)">🫛</span><div><b>3 Peas in a Pod</b><small>Level 1</small></div></div>
-        <table class="pst-par" id="pst-p-t1"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td class="">bet</td><td class="">bet</td><td class="">bet</td><td class="it">scommettere</td></tr><tr><td class="">cut</td><td class="in"><input class="fill blank" id="pst-p-t1-2-1" data-given="" data-answer="cut" autocomplete="off" aria-label="Past simple of cut"></td><td class="">cut</td><td class="it">tagliare</td></tr><tr><td class="">hit</td><td class="">hit</td><td class="in"><input class="fill blank" id="pst-p-t1-3-2" data-given="" data-answer="hit" autocomplete="off" aria-label="Past participle of hit"></td><td class="it">colpire</td></tr><tr><td class="">hurt</td><td class="in"><input class="fill blank" id="pst-p-t1-4-1" data-given="" data-answer="hurt" autocomplete="off" aria-label="Past simple of hurt"></td><td class="in"><input class="fill blank" id="pst-p-t1-4-2" data-given="" data-answer="hurt" autocomplete="off" aria-label="Past participle of hurt"></td><td class="it">ferire</td></tr><tr><td class="">put</td><td class="in"><input class="fill blank" id="pst-p-t1-5-1" data-given="" data-answer="put" autocomplete="off" aria-label="Past simple of put"></td><td class="">put</td><td class="it">mettere</td></tr><tr><td class="">read</td><td class="">read</td><td class="in"><input class="fill blank" id="pst-p-t1-6-2" data-given="" data-answer="read" autocomplete="off" aria-label="Past participle of read"></td><td class="it">leggere <small>(say /rɛd/)</small></td></tr></table><div class="pst-tchk"><button class="check" type="button" data-gaps="pst-p-t1">✓ Check</button></div></div>
-        <div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.19</i> Notice <small>what do the peas have in common?</small></div><button class="check" type="button" data-list="pst-p-n1" data-tf="pst-p-n1" data-gaps="pst-p-n1">✓ Check</button></div><ol class="pst-list red" style="margin-top:1.4cqw;--lg:1.1cqw;--fs:1.8cqw" id="pst-p-n1"><li>All three forms are the <input class="fill blank" id="pst-p-1" data-given="" data-answer="same|identical" autocomplete="off" aria-label="Answer 1">.</li>
+        <table class="pst-par" id="pst-p-t1"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td>bet</td><td>bet</td><td>bet</td><td class="it">scommettere</td></tr><tr><td>cut</td><td class="in"><input class="fill blank" id="pst-p-t1-2-1" data-given="" data-answer="cut" autocomplete="off" aria-label="Past simple of cut"></td><td>cut</td><td class="it">tagliare</td></tr><tr><td>hit</td><td>hit</td><td class="in"><input class="fill blank" id="pst-p-t1-3-2" data-given="" data-answer="hit" autocomplete="off" aria-label="Past participle of hit"></td><td class="it">colpire</td></tr><tr><td>hurt</td><td class="in"><input class="fill blank" id="pst-p-t1-4-1" data-given="" data-answer="hurt" autocomplete="off" aria-label="Past simple of hurt"></td><td class="in"><input class="fill blank" id="pst-p-t1-4-2" data-given="" data-answer="hurt" autocomplete="off" aria-label="Past participle of hurt"></td><td class="it">ferire</td></tr><tr><td>put</td><td class="in"><input class="fill blank" id="pst-p-t1-5-1" data-given="" data-answer="put" autocomplete="off" aria-label="Past simple of put"></td><td>put</td><td class="it">mettere</td></tr><tr><td>read</td><td>read</td><td class="in"><input class="fill blank" id="pst-p-t1-6-2" data-given="" data-answer="read" autocomplete="off" aria-label="Past participle of read"></td><td class="it">leggere <small>(say /rɛd/)</small></td></tr></table><div class="pst-tchk"><button class="check" type="button" data-gaps="pst-p-t1">✓ Check</button></div></div>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.19</i> Notice <small>what do the peas have in common?</small></div><button class="check" type="button" data-list="pst-p-n1" data-tf="pst-p-n1" data-gaps="pst-p-n1">✓ Check</button></div><ol class="pst-list red" style="margin-top:1.4cqw;--lg:1.1cqw;--fs:1.8cqw" id="pst-p-n1"><li>All three forms are the <input class="fill blank" id="pst-p-1" data-given="" data-answer="same|identical" autocomplete="off" aria-label="Answer 1">.</li>
           <li>One verb is written the same, but sounds different: <input class="fill blank" id="pst-p-2" data-given="" data-answer="read" autocomplete="off" aria-label="Answer 2">. (/riːd/ → /rɛd/)</li></ol></div></div>
       <span class="pageno abs" style="--x:7;--y:134.2"></span><span class="footer pst-foot abs" style="--x:13.5;--y:134.4;--w:40">Past simple</span>
     </section>
     <section class="page page-right pst rose">
       <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <div class="abs pst-flow" style="--x:7;--y:7;--w:86;--g:1.8cqw"><div class="pst-flow" style=""><div class="pst-gang"><span class="em" style="--c:var(--pst-a)">🍔</span><div><b>The hamburger</b><small>Level 2 · look at the burger: what is different?</small></div></div><div class="pst-cols" style="--n:2;grid-template-columns:1fr 1.25fr;align-items:center">
+      <div class="abs pst-flow" style="--x:7;--y:7;--w:86;--g:1.8cqw"><div class="pst-flow"><div class="pst-gang"><span class="em" style="--c:var(--pst-a)">🍔</span><div><b>The hamburger</b><small>Level 2 · look at the burger: what is different?</small></div></div><div class="pst-cols" style="--n:2;grid-template-columns:1fr 1.25fr;align-items:center">
           <div class="pst-burger"><div class="bun-t">come <small>base form</small></div><div class="pat">came <small>past simple</small></div><div class="bun-b">come <small>past participle</small></div></div>
           <div class="pst-flow" style="--g:1cqw"><div class="pst-note"><p>Yesterday I <b>ran</b> to school.</p></div><div class="pst-note coral"><p>My dad <b>came</b> home late.</p></div><div class="pst-note blue"><p>My dog <b>became</b> my best friend.</p></div></div>
         </div>
-        <table class="pst-par" id="pst-p-t2"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td class="">become</td><td class="hot2">became</td><td class="">become</td><td class="it">diventare</td></tr><tr><td class="">come</td><td class="hot2 in"><input class="fill blank" id="pst-p-t2-2-1" data-given="" data-answer="came" autocomplete="off" aria-label="Past simple of come"></td><td class="">come</td><td class="it">venire</td></tr><tr><td class="">run</td><td class="hot2">ran</td><td class="in"><input class="fill blank" id="pst-p-t2-3-2" data-given="" data-answer="run" autocomplete="off" aria-label="Past participle of run"></td><td class="it">correre</td></tr></table><div class="pst-tchk"><button class="check" type="button" data-gaps="pst-p-t2">✓ Check</button></div></div>
-        <div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.20</i> Your rule <small>finish the sentence</small></div><button class="check" type="button" data-list="pst-p-r" data-tf="pst-p-r" data-gaps="pst-p-r">✓ Check</button></div><ol class="pst-list red" style="margin-top:1.4cqw;--lg:1.1cqw;--fs:1.8cqw" id="pst-p-r"><li>The base form and the participle are the <input class="fill blank" id="pst-p-3" data-given="" data-answer="same|identical" autocomplete="off" aria-label="Answer 3">.</li>
+        <table class="pst-par" id="pst-p-t2"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td>become</td><td class="hot2">became</td><td>become</td><td class="it">diventare</td></tr><tr><td>come</td><td class="hot2 in"><input class="fill blank" id="pst-p-t2-2-1" data-given="" data-answer="came" autocomplete="off" aria-label="Past simple of come"></td><td>come</td><td class="it">venire</td></tr><tr><td>run</td><td class="hot2">ran</td><td class="in"><input class="fill blank" id="pst-p-t2-3-2" data-given="" data-answer="run" autocomplete="off" aria-label="Past participle of run"></td><td class="it">correre</td></tr></table><div class="pst-tchk"><button class="check" type="button" data-gaps="pst-p-t2">✓ Check</button></div></div>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.20</i> Your rule <small>finish the sentence</small></div><button class="check" type="button" data-list="pst-p-r" data-tf="pst-p-r" data-gaps="pst-p-r">✓ Check</button></div><ol class="pst-list red" style="margin-top:1.4cqw;--lg:1.1cqw;--fs:1.8cqw" id="pst-p-r"><li>The base form and the participle are the <input class="fill blank" id="pst-p-3" data-given="" data-answer="same|identical" autocomplete="off" aria-label="Answer 3">.</li>
           <li>Only the past simple is <input class="fill blank w2" id="pst-p-4" data-given="" data-answer="different" autocomplete="off" aria-label="Answer 4">.</li></ol></div>
-        <div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.21</i> A robot story <small>write the past simple of the verbs in the box: the story tells you which one</small></div><button class="check" type="button" data-list="pst-p-cl" data-tf="pst-p-cl" data-gaps="pst-p-cl">✓ Check</button></div>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.21</i> A robot story <small>write the past simple of the verbs in the box: the story tells you which one</small></div><button class="check" type="button" data-list="pst-p-cl" data-tf="pst-p-cl" data-gaps="pst-p-cl">✓ Check</button></div>
         <div class="pst-bank" style="margin-top:1.2cqw;text-align:center">bet · become · come · cut · hit · hurt · put · read · run</div>
         <div class="pst-note white" id="pst-p-cl" style="margin-top:1.2cqw;line-height:2.2">Last Saturday my cousin Leo <input class="fill blank" id="pst-p-c1" data-given="" data-answer="came" autocomplete="off" aria-label="Past simple"> to my house with a big box. We <input class="fill blank" id="pst-p-c2" data-given="" data-answer="bet" autocomplete="off" aria-label="Past simple"> ten dollars that we could build a robot. Leo <input class="fill blank" id="pst-p-c3" data-given="" data-answer="cut" autocomplete="off" aria-label="Past simple"> the cardboard with scissors, and I <input class="fill blank" id="pst-p-c4" data-given="" data-answer="put" autocomplete="off" aria-label="Past simple"> the pieces together with glue. Then I <input class="fill blank" id="pst-p-c5" data-given="" data-answer="hit" autocomplete="off" aria-label="Past simple"> my thumb with the hammer! Ouch! It really <input class="fill blank" id="pst-p-c6" data-given="" data-answer="hurt" autocomplete="off" aria-label="Past simple">. Leo <input class="fill blank" id="pst-p-c7" data-given="" data-answer="ran" autocomplete="off" aria-label="Past simple"> to the kitchen to get some ice. While we waited, I <input class="fill blank" id="pst-p-c8" data-given="" data-answer="read" autocomplete="off" aria-label="Past simple"> the instructions again. In the end our box <input class="fill blank" id="pst-p-c9" data-given="" data-answer="became" autocomplete="off" aria-label="Past simple"> a real robot!</div></div>
-        <div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.22</i> Your own story <small>use at least 7 of the 9 verbs and tap the ones you used</small></div></div>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.22</i> Your own story <small>use at least 7 of the 9 verbs and tap the ones you used</small></div></div>
         <div class="pst-check" style="margin-top:1.1cqw"><button type="button" class="toggle" id="pst-p-v0">bet</button><button type="button" class="toggle" id="pst-p-v1">become</button><button type="button" class="toggle" id="pst-p-v2">come</button><button type="button" class="toggle" id="pst-p-v3">cut</button><button type="button" class="toggle" id="pst-p-v4">hit</button><button type="button" class="toggle" id="pst-p-v5">hurt</button><button type="button" class="toggle" id="pst-p-v6">put</button><button type="button" class="toggle" id="pst-p-v7">read</button><button type="button" class="toggle" id="pst-p-v8">run</button></div>
         <div style="margin-top:1.1cqw"><textarea class="fill pst-ta" id="pst-p-story" style="min-height:11cqw" aria-label="My story with the verbs of the peas and the hamburger" placeholder="Yesterday my dog…"></textarea></div></div></div>
       <span class="footer pst-foot abs" style="--x:46.5;--y:134.4;--w:40;text-align:right">Past simple</span><span class="pageno abs" style="--x:90;--y:134.2"></span>
@@ -16408,17 +16460,17 @@
     <section class="page page-left pst ">
       <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2.0L4 3.1L8 4.2L12 5.3L16 6.3L20 7.3L24 8.2L28 8.9L32 9.6L36 10.1L40 10.6L44 10.8L48 11.0L52 11.0L56 10.8L60 10.6L64 10.1L68 9.6L72 8.9L76 8.2L80 7.3L84 6.3L88 5.3L92 4.2L96 3.1L100 2.0L104 0.9L108 -0.2L112 -1.3L116 -2.3L120 -3.3L124 -4.2L128 -4.9L132 -5.6L136 -6.1L140 -6.6L144 -6.8L148 -7.0L152 -7.0L156 -6.8L160 -6.6L164 -6.1L168 -5.6L172 -4.9L176 -4.2L180 -3.3L184 -2.3L188 -1.3L192 -0.2L196 0.9L200 2.0" fill="none" style="stroke:var(--pal-charcoal)" stroke-width=".35"/><path d="M3 2.8L9 4.5L6 10.2Z" style="fill:var(--pal-coral)"/><path d="M11 5.0L17 6.6L14 12.3Z" style="fill:var(--pal-salmon)"/><path d="M19 7.1L25 8.4L22 14.2Z" style="fill:var(--pst-g)"/><path d="M27 8.8L33 9.7L30 15.8Z" style="fill:var(--pal-coral)"/><path d="M35 10.0L41 10.6L38 16.9Z" style="fill:var(--pal-salmon)"/><path d="M43 10.8L49 11.0L46 17.4Z" style="fill:var(--pst-g)"/><path d="M51 11.0L57 10.8L54 17.4Z" style="fill:var(--pal-coral)"/><path d="M59 10.6L65 10.0L62 16.9Z" style="fill:var(--pal-salmon)"/><path d="M67 9.7L73 8.8L70 15.8Z" style="fill:var(--pst-g)"/><path d="M75 8.4L81 7.1L78 14.2Z" style="fill:var(--pal-coral)"/><path d="M83 6.6L89 5.0L86 12.3Z" style="fill:var(--pal-salmon)"/><path d="M91 4.5L97 2.8L94 10.2Z" style="fill:var(--pst-g)"/><path d="M99 2.3L105 0.6L102 7.9Z" style="fill:var(--pal-coral)"/><path d="M107 0.0L113 -1.6L110 5.7Z" style="fill:var(--pal-salmon)"/><path d="M115 -2.1L121 -3.5L118 3.7Z" style="fill:var(--pst-g)"/><path d="M123 -4.0L129 -5.1L126 1.9Z" style="fill:var(--pal-coral)"/><path d="M131 -5.4L137 -6.3L134 0.6Z" style="fill:var(--pal-salmon)"/><path d="M139 -6.5L145 -6.9L142 -0.2Z" style="fill:var(--pst-g)"/><path d="M147 -7.0L153 -7.0L150 -0.5Z" style="fill:var(--pal-coral)"/><path d="M155 -6.9L161 -6.5L158 -0.2Z" style="fill:var(--pal-salmon)"/><path d="M163 -6.3L169 -5.4L166 0.6Z" style="fill:var(--pst-g)"/><path d="M171 -5.1L177 -4.0L174 1.9Z" style="fill:var(--pal-coral)"/><path d="M179 -3.5L185 -2.1L182 3.7Z" style="fill:var(--pal-salmon)"/><path d="M187 -1.6L193 0.0L190 5.7Z" style="fill:var(--pst-g)"/><path d="M195 0.6L201 2.3L198 7.9Z" style="fill:var(--pal-coral)"/></svg>
       <figure class="pst-fr soft abs" style="--x:7;--y:20;--w:86;height:12cqw;"><figcaption>Mom and her sons<small>draw them here</small></figcaption></figure>
-      <div class="abs pst-flow" style="--x:7;--y:35;--w:86;--g:2.2cqw"><div class="pst-flow" style=""><div><p class="pst-p" style="font:700 3cqw/1 'Fredoka',sans-serif;color:var(--pst-c);margin:0 0 .8cqw"><span style="display:inline-grid;place-items:center;width:5.8cqw;height:5.8cqw;border-radius:50%;vertical-align:middle;background:var(--pst-a);margin-right:1.2cqw;font-size:3.3cqw">👊</span>The “-ought” gang</p><table class="pst-par" id="pst-o-t1"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td class="">bring</td><td class="hot2">brought</td><td class="hot3">brought</td><td class="it">portare</td></tr><tr><td class="">buy</td><td class="hot2 in"><input class="fill blank" id="pst-o-t1-2-1" data-given="" data-answer="bought" autocomplete="off" aria-label="Past simple of buy"></td><td class="hot3">bought</td><td class="it">comprare</td></tr><tr><td class="">think</td><td class="hot2">thought</td><td class="hot3 in"><input class="fill blank" id="pst-o-t1-3-2" data-given="" data-answer="thought" autocomplete="off" aria-label="Past participle of think"></td><td class="it">pensare</td></tr><tr><td class="">teach</td><td class="hot2 in"><input class="fill blank" id="pst-o-t1-4-1" data-given="" data-answer="taught" autocomplete="off" aria-label="Past simple of teach"></td><td class="hot3 in"><input class="fill blank" id="pst-o-t1-4-2" data-given="" data-answer="taught" autocomplete="off" aria-label="Past participle of teach"></td><td class="it">insegnare</td></tr></table><div class="pst-tchk"><button class="check" type="button" data-gaps="pst-o-t1">✓ Check</button></div></div><div><p class="pst-p" style="font:700 3cqw/1 'Fredoka',sans-serif;color:var(--pst-c);margin:0 0 .8cqw"><span style="display:inline-grid;place-items:center;width:5.8cqw;height:5.8cqw;border-radius:50%;vertical-align:middle;background:var(--pst-b);margin-right:1.2cqw;font-size:3.3cqw">🔀</span>The short vowel switchers</p><table class="pst-par" id="pst-o-t2"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td class="">get</td><td class="hot2">got</td><td class="hot3">got</td><td class="it">ottenere</td></tr><tr><td class="">sit</td><td class="hot2 in"><input class="fill blank" id="pst-o-t2-2-1" data-given="" data-answer="sat" autocomplete="off" aria-label="Past simple of sit"></td><td class="hot3">sat</td><td class="it">sedersi</td></tr><tr><td class="">win</td><td class="hot2">won</td><td class="hot3 in"><input class="fill blank" id="pst-o-t2-3-2" data-given="" data-answer="won" autocomplete="off" aria-label="Past participle of win"></td><td class="it">vincere</td></tr><tr><td class="">stand</td><td class="hot2 in"><input class="fill blank" id="pst-o-t2-4-1" data-given="" data-answer="stood" autocomplete="off" aria-label="Past simple of stand"></td><td class="hot3 in"><input class="fill blank" id="pst-o-t2-4-2" data-given="" data-answer="stood" autocomplete="off" aria-label="Past participle of stand"></td><td class="it">stare in piedi</td></tr></table><div class="pst-tchk"><button class="check" type="button" data-gaps="pst-o-t2">✓ Check</button></div></div><div><p class="pst-p" style="font:700 3cqw/1 'Fredoka',sans-serif;color:var(--pst-c);margin:0 0 .8cqw"><span style="display:inline-grid;place-items:center;width:5.8cqw;height:5.8cqw;border-radius:50%;vertical-align:middle;background:var(--pst-c);margin-right:1.2cqw;font-size:3.3cqw">🔨</span>The “-d → -t” ending</p><table class="pst-par" id="pst-o-t3"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td class="">build</td><td class="hot2">built</td><td class="hot3">built</td><td class="it">costruire</td></tr><tr><td class="">lend</td><td class="hot2 in"><input class="fill blank" id="pst-o-t3-2-1" data-given="" data-answer="lent" autocomplete="off" aria-label="Past simple of lend"></td><td class="hot3">lent</td><td class="it">prestare</td></tr><tr><td class="">send</td><td class="hot2">sent</td><td class="hot3 in"><input class="fill blank" id="pst-o-t3-3-2" data-given="" data-answer="sent" autocomplete="off" aria-label="Past participle of send"></td><td class="it">mandare</td></tr><tr><td class="">spend</td><td class="hot2 in"><input class="fill blank" id="pst-o-t3-4-1" data-given="" data-answer="spent" autocomplete="off" aria-label="Past simple of spend"></td><td class="hot3 in"><input class="fill blank" id="pst-o-t3-4-2" data-given="" data-answer="spent" autocomplete="off" aria-label="Past participle of spend"></td><td class="it">spendere</td></tr></table><div class="pst-tchk"><button class="check" type="button" data-gaps="pst-o-t3">✓ Check</button></div></div></div></div>
+      <div class="abs pst-flow" style="--x:7;--y:35;--w:86;--g:2.2cqw"><div class="pst-flow"><div><p class="pst-p" style="font:700 3cqw/1 'Fredoka',sans-serif;color:var(--pst-c);margin:0 0 .8cqw"><span style="display:inline-grid;place-items:center;width:5.8cqw;height:5.8cqw;border-radius:50%;vertical-align:middle;background:var(--pst-a);margin-right:1.2cqw;font-size:3.3cqw">👊</span>The “-ought” gang</p><table class="pst-par" id="pst-o-t1"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td>bring</td><td class="hot2">brought</td><td class="hot3">brought</td><td class="it">portare</td></tr><tr><td>buy</td><td class="hot2 in"><input class="fill blank" id="pst-o-t1-2-1" data-given="" data-answer="bought" autocomplete="off" aria-label="Past simple of buy"></td><td class="hot3">bought</td><td class="it">comprare</td></tr><tr><td>think</td><td class="hot2">thought</td><td class="hot3 in"><input class="fill blank" id="pst-o-t1-3-2" data-given="" data-answer="thought" autocomplete="off" aria-label="Past participle of think"></td><td class="it">pensare</td></tr><tr><td>teach</td><td class="hot2 in"><input class="fill blank" id="pst-o-t1-4-1" data-given="" data-answer="taught" autocomplete="off" aria-label="Past simple of teach"></td><td class="hot3 in"><input class="fill blank" id="pst-o-t1-4-2" data-given="" data-answer="taught" autocomplete="off" aria-label="Past participle of teach"></td><td class="it">insegnare</td></tr></table><div class="pst-tchk"><button class="check" type="button" data-gaps="pst-o-t1">✓ Check</button></div></div><div><p class="pst-p" style="font:700 3cqw/1 'Fredoka',sans-serif;color:var(--pst-c);margin:0 0 .8cqw"><span style="display:inline-grid;place-items:center;width:5.8cqw;height:5.8cqw;border-radius:50%;vertical-align:middle;background:var(--pst-b);margin-right:1.2cqw;font-size:3.3cqw">🔀</span>The short vowel switchers</p><table class="pst-par" id="pst-o-t2"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td>get</td><td class="hot2">got</td><td class="hot3">got</td><td class="it">ottenere</td></tr><tr><td>sit</td><td class="hot2 in"><input class="fill blank" id="pst-o-t2-2-1" data-given="" data-answer="sat" autocomplete="off" aria-label="Past simple of sit"></td><td class="hot3">sat</td><td class="it">sedersi</td></tr><tr><td>win</td><td class="hot2">won</td><td class="hot3 in"><input class="fill blank" id="pst-o-t2-3-2" data-given="" data-answer="won" autocomplete="off" aria-label="Past participle of win"></td><td class="it">vincere</td></tr><tr><td>stand</td><td class="hot2 in"><input class="fill blank" id="pst-o-t2-4-1" data-given="" data-answer="stood" autocomplete="off" aria-label="Past simple of stand"></td><td class="hot3 in"><input class="fill blank" id="pst-o-t2-4-2" data-given="" data-answer="stood" autocomplete="off" aria-label="Past participle of stand"></td><td class="it">stare in piedi</td></tr></table><div class="pst-tchk"><button class="check" type="button" data-gaps="pst-o-t2">✓ Check</button></div></div><div><p class="pst-p" style="font:700 3cqw/1 'Fredoka',sans-serif;color:var(--pst-c);margin:0 0 .8cqw"><span style="display:inline-grid;place-items:center;width:5.8cqw;height:5.8cqw;border-radius:50%;vertical-align:middle;background:var(--pst-c);margin-right:1.2cqw;font-size:3.3cqw">🔨</span>The “-d → -t” ending</p><table class="pst-par" id="pst-o-t3"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td>build</td><td class="hot2">built</td><td class="hot3">built</td><td class="it">costruire</td></tr><tr><td>lend</td><td class="hot2 in"><input class="fill blank" id="pst-o-t3-2-1" data-given="" data-answer="lent" autocomplete="off" aria-label="Past simple of lend"></td><td class="hot3">lent</td><td class="it">prestare</td></tr><tr><td>send</td><td class="hot2">sent</td><td class="hot3 in"><input class="fill blank" id="pst-o-t3-3-2" data-given="" data-answer="sent" autocomplete="off" aria-label="Past participle of send"></td><td class="it">mandare</td></tr><tr><td>spend</td><td class="hot2 in"><input class="fill blank" id="pst-o-t3-4-1" data-given="" data-answer="spent" autocomplete="off" aria-label="Past simple of spend"></td><td class="hot3 in"><input class="fill blank" id="pst-o-t3-4-2" data-given="" data-answer="spent" autocomplete="off" aria-label="Past participle of spend"></td><td class="it">spendere</td></tr></table><div class="pst-tchk"><button class="check" type="button" data-gaps="pst-o-t3">✓ Check</button></div></div></div></div>
       <span class="pageno abs" style="--x:7;--y:134.2"></span><span class="footer pst-foot abs" style="--x:13.5;--y:134.4;--w:40">Past simple</span>
     </section>
     <section class="page page-right pst rose">
       <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(-100 0)"><path d="M0 2.0L4 3.1L8 4.2L12 5.3L16 6.3L20 7.3L24 8.2L28 8.9L32 9.6L36 10.1L40 10.6L44 10.8L48 11.0L52 11.0L56 10.8L60 10.6L64 10.1L68 9.6L72 8.9L76 8.2L80 7.3L84 6.3L88 5.3L92 4.2L96 3.1L100 2.0L104 0.9L108 -0.2L112 -1.3L116 -2.3L120 -3.3L124 -4.2L128 -4.9L132 -5.6L136 -6.1L140 -6.6L144 -6.8L148 -7.0L152 -7.0L156 -6.8L160 -6.6L164 -6.1L168 -5.6L172 -4.9L176 -4.2L180 -3.3L184 -2.3L188 -1.3L192 -0.2L196 0.9L200 2.0" fill="none" style="stroke:var(--pal-charcoal)" stroke-width=".35"/><path d="M3 2.8L9 4.5L6 10.2Z" style="fill:var(--pal-coral)"/><path d="M11 5.0L17 6.6L14 12.3Z" style="fill:var(--pal-salmon)"/><path d="M19 7.1L25 8.4L22 14.2Z" style="fill:var(--pst-g)"/><path d="M27 8.8L33 9.7L30 15.8Z" style="fill:var(--pal-coral)"/><path d="M35 10.0L41 10.6L38 16.9Z" style="fill:var(--pal-salmon)"/><path d="M43 10.8L49 11.0L46 17.4Z" style="fill:var(--pst-g)"/><path d="M51 11.0L57 10.8L54 17.4Z" style="fill:var(--pal-coral)"/><path d="M59 10.6L65 10.0L62 16.9Z" style="fill:var(--pal-salmon)"/><path d="M67 9.7L73 8.8L70 15.8Z" style="fill:var(--pst-g)"/><path d="M75 8.4L81 7.1L78 14.2Z" style="fill:var(--pal-coral)"/><path d="M83 6.6L89 5.0L86 12.3Z" style="fill:var(--pal-salmon)"/><path d="M91 4.5L97 2.8L94 10.2Z" style="fill:var(--pst-g)"/><path d="M99 2.3L105 0.6L102 7.9Z" style="fill:var(--pal-coral)"/><path d="M107 0.0L113 -1.6L110 5.7Z" style="fill:var(--pal-salmon)"/><path d="M115 -2.1L121 -3.5L118 3.7Z" style="fill:var(--pst-g)"/><path d="M123 -4.0L129 -5.1L126 1.9Z" style="fill:var(--pal-coral)"/><path d="M131 -5.4L137 -6.3L134 0.6Z" style="fill:var(--pal-salmon)"/><path d="M139 -6.5L145 -6.9L142 -0.2Z" style="fill:var(--pst-g)"/><path d="M147 -7.0L153 -7.0L150 -0.5Z" style="fill:var(--pal-coral)"/><path d="M155 -6.9L161 -6.5L158 -0.2Z" style="fill:var(--pal-salmon)"/><path d="M163 -6.3L169 -5.4L166 0.6Z" style="fill:var(--pst-g)"/><path d="M171 -5.1L177 -4.0L174 1.9Z" style="fill:var(--pal-coral)"/><path d="M179 -3.5L185 -2.1L182 3.7Z" style="fill:var(--pal-salmon)"/><path d="M187 -1.6L193 0.0L190 5.7Z" style="fill:var(--pst-g)"/><path d="M195 0.6L201 2.3L198 7.9Z" style="fill:var(--pal-coral)"/></g><g transform="translate(-100 0)"><path d="M100 126.0L103 127.4L106 128.6L109 129.7L112 130.5L115 130.9L118 131.0L121 130.7L124 130.0L127 129.0L130 127.8L133 126.5" fill="none" style="stroke:var(--pal-charcoal)" stroke-width=".35"/><path d="M102.4 127.1L107.6 129.2L105 133.7Z" style="fill:var(--pal-coral)"/><path d="M109.4 129.8L114.6 130.9L112 136.0Z" style="fill:var(--pal-salmon)"/><path d="M116.4 131.0L121.6 130.6L119 136.4Z" style="fill:var(--pst-g)"/><path d="M123.4 130.2L128.6 128.4L126 134.9Z" style="fill:var(--pal-coral)"/><path d="M129.4 128.1L134.6 125.7L132 132.4Z" style="fill:var(--pal-salmon)"/></g></svg>
 
-      <div class="abs pst-flow" style="--x:7;--y:22;--w:86;--g:3.4cqw"><div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.23</i> Notice <small>what is special about the twins?</small></div><button class="check" type="button" data-list="pst-o-n" data-tf="pst-o-n" data-gaps="pst-o-n">✓ Check</button></div><ol class="pst-list red" style="margin-top:1.4cqw;--lg:1.1cqw;--fs:1.8cqw" id="pst-o-n"><li>Look at the 3 gangs: the past simple and the participle are the <input class="fill blank" id="pst-o-1" data-given="" data-answer="same|identical" autocomplete="off" aria-label="Answer 1"> — like twins!</li>
+      <div class="abs pst-flow" style="--x:7;--y:22;--w:86;--g:3.4cqw"><div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.23</i> Notice <small>what is special about the twins?</small></div><button class="check" type="button" data-list="pst-o-n" data-tf="pst-o-n" data-gaps="pst-o-n">✓ Check</button></div><ol class="pst-list red" style="margin-top:1.4cqw;--lg:1.1cqw;--fs:1.8cqw" id="pst-o-n"><li>Look at the 3 gangs: the past simple and the participle are the <input class="fill blank" id="pst-o-1" data-given="" data-answer="same|identical" autocomplete="off" aria-label="Answer 1"> — like twins!</li>
           <li>The -ought gang: both forms end in <input class="fill blank" id="pst-o-2" data-given="" data-answer="ought" autocomplete="off" aria-label="Answer 2">. (but teach → <input class="fill blank" id="pst-o-3" data-given="" data-answer="taught" autocomplete="off" aria-label="Answer 3">)</li>
           <li>build → built: the final d becomes a <input class="fill blank w1" id="pst-o-4" data-given="" data-answer="t" autocomplete="off" aria-label="Answer 4">.</li></ol></div>
         
-        <div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.24</i> Your money <small>finish the sentences with true or funny ideas</small></div></div>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.24</i> Your money <small>finish the sentences with true or funny ideas</small></div></div>
         <ol class="pst-list red" style="margin-top:1.4cqw;--lg:1.2cqw;--fs:1.75cqw">
           <li><span>Last month I <b>bought</b></span><input class="fill long" id="pst-o-m1" autocomplete="off" aria-label="Last month I bought"></li>
           <li><span>Yesterday I <b>sent</b> a message to</span><input class="fill long" id="pst-o-m2" autocomplete="off" aria-label="Yesterday I sent a message to"></li>
@@ -16434,7 +16486,7 @@
     <!-- Levels 4–6: singers, eeewww, riders — music staff crossing the middle (ex. 9.25–9.28). -->
     <section class="page page-left pst ivory">
       <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(0 -22)"><path d="M0 28H200" style="stroke:var(--pst-c)" stroke-width=".3"/><path d="M0 30.2H200" style="stroke:var(--pst-c)" stroke-width=".3"/><path d="M0 32.4H200" style="stroke:var(--pst-c)" stroke-width=".3"/><path d="M0 34.6H200" style="stroke:var(--pst-c)" stroke-width=".3"/><path d="M0 36.8H200" style="stroke:var(--pst-c)" stroke-width=".3"/><ellipse cx="14" cy="34.6" rx="1.7" ry="1.2" transform="rotate(-20 14 34.6)" style="fill:var(--pal-coral)"/><path d="M15.5 34.2V27.6" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="30" cy="32.4" rx="1.7" ry="1.2" transform="rotate(-20 30 32.4)" style="fill:var(--pal-coral)"/><path d="M31.5 32V25.4" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="46" cy="30.2" rx="1.7" ry="1.2" transform="rotate(-20 46 30.2)" style="fill:var(--pal-coral)"/><path d="M47.5 29.8V23.2" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="64" cy="36.8" rx="1.7" ry="1.2" transform="rotate(-20 64 36.8)" style="fill:var(--pal-coral)"/><path d="M65.5 36.4V29.799999999999997" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="80" cy="33.5" rx="1.7" ry="1.2" transform="rotate(-20 80 33.5)" style="fill:var(--pal-coral)"/><path d="M81.5 33.1V26.5" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="118" cy="30.2" rx="1.7" ry="1.2" transform="rotate(-20 118 30.2)" style="fill:var(--pal-coral)"/><path d="M119.5 29.8V23.2" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="134" cy="34.6" rx="1.7" ry="1.2" transform="rotate(-20 134 34.6)" style="fill:var(--pal-coral)"/><path d="M135.5 34.2V27.6" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="152" cy="31.3" rx="1.7" ry="1.2" transform="rotate(-20 152 31.3)" style="fill:var(--pal-coral)"/><path d="M153.5 30.900000000000002V24.3" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="170" cy="36.8" rx="1.7" ry="1.2" transform="rotate(-20 170 36.8)" style="fill:var(--pal-coral)"/><path d="M171.5 36.4V29.799999999999997" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="186" cy="32.4" rx="1.7" ry="1.2" transform="rotate(-20 186 32.4)" style="fill:var(--pal-coral)"/><path d="M187.5 32V25.4" style="stroke:var(--pal-coral)" stroke-width=".35"/><path d="M96 27.5v10M104 27.5v10" style="stroke:var(--pst-c)" stroke-width=".4"/></g><path d="M0 121.5H100" style="stroke:var(--pst-c)" stroke-width=".3"/><path d="M0 123.5H100" style="stroke:var(--pst-c)" stroke-width=".3"/><path d="M0 125.5H100" style="stroke:var(--pst-c)" stroke-width=".3"/><path d="M0 127.5H100" style="stroke:var(--pst-c)" stroke-width=".3"/><path d="M0 129.5H100" style="stroke:var(--pst-c)" stroke-width=".3"/><ellipse cx="14" cy="127.5" rx="1.6" ry="1.1" transform="rotate(-20 14 127.5)" style="fill:var(--pal-coral)"/><path d="M15.4 127.1V121.5" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="30" cy="125.5" rx="1.6" ry="1.1" transform="rotate(-20 30 125.5)" style="fill:var(--pal-coral)"/><path d="M31.4 125.1V119.5" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="48" cy="123.5" rx="1.6" ry="1.1" transform="rotate(-20 48 123.5)" style="fill:var(--pal-coral)"/><path d="M49.4 123.1V117.5" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="66" cy="129.5" rx="1.6" ry="1.1" transform="rotate(-20 66 129.5)" style="fill:var(--pal-coral)"/><path d="M67.4 129.1V123.5" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="84" cy="126.5" rx="1.6" ry="1.1" transform="rotate(-20 84 126.5)" style="fill:var(--pal-coral)"/><path d="M85.4 126.1V120.5" style="stroke:var(--pal-coral)" stroke-width=".35"/></svg>
-      <div class="abs pst-flow" style="--x:7;--y:17;--w:86;--g:3.4cqw"><div class="pst-flow" style=""><div class="pst-gang"><span class="em" style="--c:var(--pst-a)">🎤</span><div><b>The singers</b><small>Level 4 · listen: the vowel travels!</small></div></div><table class="pst-par" id="pst-s-t1"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td class="">sing</td><td class="hot2">sang</td><td class="hot3">sung</td><td class="it">cantare</td></tr><tr><td class="">drink</td><td class="hot2 in"><input class="fill blank" id="pst-s-t1-2-1" data-given="" data-answer="drank" autocomplete="off" aria-label="Past simple of drink"></td><td class="hot3">drunk</td><td class="it">bere</td></tr><tr><td class="">swim</td><td class="hot2">swam</td><td class="hot3 in"><input class="fill blank" id="pst-s-t1-3-2" data-given="" data-answer="swum" autocomplete="off" aria-label="Past participle of swim"></td><td class="it">nuotare</td></tr><tr><td class="">begin</td><td class="hot2 in"><input class="fill blank" id="pst-s-t1-4-1" data-given="" data-answer="began" autocomplete="off" aria-label="Past simple of begin"></td><td class="hot3 in"><input class="fill blank" id="pst-s-t1-4-2" data-given="" data-answer="begun" autocomplete="off" aria-label="Past participle of begin"></td><td class="it">iniziare</td></tr></table><div class="pst-tchk"><button class="check" type="button" data-gaps="pst-s-t1">✓ Check</button></div>
+      <div class="abs pst-flow" style="--x:7;--y:17;--w:86;--g:3.4cqw"><div class="pst-flow"><div class="pst-gang"><span class="em" style="--c:var(--pst-a)">🎤</span><div><b>The singers</b><small>Level 4 · listen: the vowel travels!</small></div></div><table class="pst-par" id="pst-s-t1"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td>sing</td><td class="hot2">sang</td><td class="hot3">sung</td><td class="it">cantare</td></tr><tr><td>drink</td><td class="hot2 in"><input class="fill blank" id="pst-s-t1-2-1" data-given="" data-answer="drank" autocomplete="off" aria-label="Past simple of drink"></td><td class="hot3">drunk</td><td class="it">bere</td></tr><tr><td>swim</td><td class="hot2">swam</td><td class="hot3 in"><input class="fill blank" id="pst-s-t1-3-2" data-given="" data-answer="swum" autocomplete="off" aria-label="Past participle of swim"></td><td class="it">nuotare</td></tr><tr><td>begin</td><td class="hot2 in"><input class="fill blank" id="pst-s-t1-4-1" data-given="" data-answer="began" autocomplete="off" aria-label="Past simple of begin"></td><td class="hot3 in"><input class="fill blank" id="pst-s-t1-4-2" data-given="" data-answer="begun" autocomplete="off" aria-label="Past participle of begin"></td><td class="it">iniziare</td></tr></table><div class="pst-tchk"><button class="check" type="button" data-gaps="pst-s-t1">✓ Check</button></div>
         <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.25</i> Notice <small>follow the vowel</small></div><button class="check" type="button" data-list="pst-s-n1" data-tf="pst-s-n1" data-gaps="pst-s-n1">✓ Check</button></div><ol class="pst-list red" style="margin-top:1.4cqw;--lg:1.1cqw;--fs:1.8cqw" id="pst-s-n1"><li>The vowel travels: i → <input class="fill blank w1" id="pst-s-1" data-given="" data-answer="a" autocomplete="off" aria-label="Answer 1"> → <input class="fill blank w1" id="pst-s-2" data-given="" data-answer="u" autocomplete="off" aria-label="Answer 2">.</li>
           <li>The past simple has the vowel <input class="fill blank w1" id="pst-s-3" data-given="" data-answer="a" autocomplete="off" aria-label="Answer 3">, the participle has the vowel <input class="fill blank w1" id="pst-s-4" data-given="" data-answer="u" autocomplete="off" aria-label="Answer 4">.</li></ol></div>
         <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.26</i> The school concert <small>write the past simple</small></div><button class="check" type="button" data-list="pst-s-st" data-tf="pst-s-st" data-gaps="pst-s-st">✓ Check</button></div>
@@ -16443,9 +16495,9 @@
     </section>
     <section class="page page-right pst ">
       <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(-100 0)"><g transform="translate(0 -22)"><path d="M0 28H200" style="stroke:var(--pst-c)" stroke-width=".3"/><path d="M0 30.2H200" style="stroke:var(--pst-c)" stroke-width=".3"/><path d="M0 32.4H200" style="stroke:var(--pst-c)" stroke-width=".3"/><path d="M0 34.6H200" style="stroke:var(--pst-c)" stroke-width=".3"/><path d="M0 36.8H200" style="stroke:var(--pst-c)" stroke-width=".3"/><ellipse cx="14" cy="34.6" rx="1.7" ry="1.2" transform="rotate(-20 14 34.6)" style="fill:var(--pal-coral)"/><path d="M15.5 34.2V27.6" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="30" cy="32.4" rx="1.7" ry="1.2" transform="rotate(-20 30 32.4)" style="fill:var(--pal-coral)"/><path d="M31.5 32V25.4" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="46" cy="30.2" rx="1.7" ry="1.2" transform="rotate(-20 46 30.2)" style="fill:var(--pal-coral)"/><path d="M47.5 29.8V23.2" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="64" cy="36.8" rx="1.7" ry="1.2" transform="rotate(-20 64 36.8)" style="fill:var(--pal-coral)"/><path d="M65.5 36.4V29.799999999999997" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="80" cy="33.5" rx="1.7" ry="1.2" transform="rotate(-20 80 33.5)" style="fill:var(--pal-coral)"/><path d="M81.5 33.1V26.5" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="118" cy="30.2" rx="1.7" ry="1.2" transform="rotate(-20 118 30.2)" style="fill:var(--pal-coral)"/><path d="M119.5 29.8V23.2" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="134" cy="34.6" rx="1.7" ry="1.2" transform="rotate(-20 134 34.6)" style="fill:var(--pal-coral)"/><path d="M135.5 34.2V27.6" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="152" cy="31.3" rx="1.7" ry="1.2" transform="rotate(-20 152 31.3)" style="fill:var(--pal-coral)"/><path d="M153.5 30.900000000000002V24.3" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="170" cy="36.8" rx="1.7" ry="1.2" transform="rotate(-20 170 36.8)" style="fill:var(--pal-coral)"/><path d="M171.5 36.4V29.799999999999997" style="stroke:var(--pal-coral)" stroke-width=".35"/><ellipse cx="186" cy="32.4" rx="1.7" ry="1.2" transform="rotate(-20 186 32.4)" style="fill:var(--pal-coral)"/><path d="M187.5 32V25.4" style="stroke:var(--pal-coral)" stroke-width=".35"/><path d="M96 27.5v10M104 27.5v10" style="stroke:var(--pst-c)" stroke-width=".4"/></g></g></svg>
-      <div class="abs pst-flow" style="--x:7;--y:17;--w:86;--g:3.4cqw"><div class="pst-flow" style=""><div class="pst-gang"><span class="em" style="--c:var(--pst-c)">💨</span><div><b>The “eeewww” group</b><small>Level 5</small></div></div><table class="pst-par" id="pst-s-t2"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td class="">blow</td><td class="hot2">blew</td><td class="hot3">blown</td><td class="it">soffiare</td></tr><tr><td class="">grow</td><td class="hot2 in"><input class="fill blank" id="pst-s-t2-2-1" data-given="" data-answer="grew" autocomplete="off" aria-label="Past simple of grow"></td><td class="hot3">grown</td><td class="it">crescere</td></tr><tr><td class="">know</td><td class="hot2">knew</td><td class="hot3 in"><input class="fill blank" id="pst-s-t2-3-2" data-given="" data-answer="known" autocomplete="off" aria-label="Past participle of know"></td><td class="it">conoscere</td></tr><tr><td class="">throw</td><td class="hot2 in"><input class="fill blank" id="pst-s-t2-4-1" data-given="" data-answer="threw" autocomplete="off" aria-label="Past simple of throw"></td><td class="hot3 in"><input class="fill blank" id="pst-s-t2-4-2" data-given="" data-answer="thrown" autocomplete="off" aria-label="Past participle of throw"></td><td class="it">lanciare</td></tr><tr><td class="">fly</td><td class="hot2 in"><input class="fill blank" id="pst-s-t2-5-1" data-given="" data-answer="flew" autocomplete="off" aria-label="Past simple of fly"></td><td class="hot3">flown</td><td class="it">volare</td></tr></table><div class="pst-tchk"><button class="check" type="button" data-gaps="pst-s-t2">✓ Check</button></div>
+      <div class="abs pst-flow" style="--x:7;--y:17;--w:86;--g:3.4cqw"><div class="pst-flow"><div class="pst-gang"><span class="em" style="--c:var(--pst-c)">💨</span><div><b>The “eeewww” group</b><small>Level 5</small></div></div><table class="pst-par" id="pst-s-t2"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td>blow</td><td class="hot2">blew</td><td class="hot3">blown</td><td class="it">soffiare</td></tr><tr><td>grow</td><td class="hot2 in"><input class="fill blank" id="pst-s-t2-2-1" data-given="" data-answer="grew" autocomplete="off" aria-label="Past simple of grow"></td><td class="hot3">grown</td><td class="it">crescere</td></tr><tr><td>know</td><td class="hot2">knew</td><td class="hot3 in"><input class="fill blank" id="pst-s-t2-3-2" data-given="" data-answer="known" autocomplete="off" aria-label="Past participle of know"></td><td class="it">conoscere</td></tr><tr><td>throw</td><td class="hot2 in"><input class="fill blank" id="pst-s-t2-4-1" data-given="" data-answer="threw" autocomplete="off" aria-label="Past simple of throw"></td><td class="hot3 in"><input class="fill blank" id="pst-s-t2-4-2" data-given="" data-answer="thrown" autocomplete="off" aria-label="Past participle of throw"></td><td class="it">lanciare</td></tr><tr><td>fly</td><td class="hot2 in"><input class="fill blank" id="pst-s-t2-5-1" data-given="" data-answer="flew" autocomplete="off" aria-label="Past simple of fly"></td><td class="hot3">flown</td><td class="it">volare</td></tr></table><div class="pst-tchk"><button class="check" type="button" data-gaps="pst-s-t2">✓ Check</button></div>
         <div class="pst-gang"><span class="em" style="--c:var(--pst-b)">🚴</span><div><b>The riders</b><small>Level 6</small></div></div>
-        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.27</i> Complete <small>look at the other forms</small></div><button class="check" type="button" data-gaps="pst-s-t3">✓ Check</button></div><div style="margin-top:1.2cqw"><table class="pst-par" id="pst-s-t3"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td class="">ride</td><td class="">rode</td><td class="in"><input class="fill blank" id="pst-s-9" data-given="" data-answer="ridden" autocomplete="off" aria-label="Answer"></td><td class="it">cavalcare</td></tr><tr><td class="">write</td><td class="in"><input class="fill blank" id="pst-s-10" data-given="" data-answer="wrote" autocomplete="off" aria-label="Answer"></td><td class="">written</td><td class="it">scrivere</td></tr><tr><td class="in"><input class="fill blank" id="pst-s-11" data-given="" data-answer="drive" autocomplete="off" aria-label="Answer"></td><td class="">drove</td><td class="">driven</td><td class="it">guidare</td></tr></table></div></div>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.27</i> Complete <small>look at the other forms</small></div><button class="check" type="button" data-gaps="pst-s-t3">✓ Check</button></div><div style="margin-top:1.2cqw"><table class="pst-par" id="pst-s-t3"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td>ride</td><td>rode</td><td class="in"><input class="fill blank" id="pst-s-9" data-given="" data-answer="ridden" autocomplete="off" aria-label="Answer"></td><td class="it">cavalcare</td></tr><tr><td>write</td><td class="in"><input class="fill blank" id="pst-s-10" data-given="" data-answer="wrote" autocomplete="off" aria-label="Answer"></td><td>written</td><td class="it">scrivere</td></tr><tr><td class="in"><input class="fill blank" id="pst-s-11" data-given="" data-answer="drive" autocomplete="off" aria-label="Answer"></td><td>drove</td><td>driven</td><td class="it">guidare</td></tr></table></div></div>
         <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.28</i> Notice <small>finish the patterns</small></div><button class="check" type="button" data-list="pst-s-n2" data-tf="pst-s-n2" data-gaps="pst-s-n2">✓ Check</button></div><ol class="pst-list red" style="margin-top:1.4cqw;--lg:1.1cqw;--fs:1.8cqw" id="pst-s-n2"><li>Level 5: the past simple ends in -<input class="fill blank w1" id="pst-s-12" data-given="" data-answer="ew" autocomplete="off" aria-label="Answer 12">, the participle ends in -<input class="fill blank w1" id="pst-s-13" data-given="" data-answer="own" autocomplete="off" aria-label="Answer 13">.</li>
           <li>Level 6: the participle ends in -<input class="fill blank w1" id="pst-s-14" data-given="" data-answer="en" autocomplete="off" aria-label="Answer 14">: ridden, written, driven.</li></ol></div></div></div>
       <span class="footer pst-foot abs" style="--x:46.5;--y:134.4;--w:40;text-align:right">Past simple</span><span class="pageno abs" style="--x:90;--y:134.2"></span>
@@ -16456,7 +16508,7 @@
     <!-- Level 7 (-en) and Level 8 (loners): tables, notice, story gaps, memory-trick frames (ex. 9.29–9.31). Bottom torn band crosses the middle. -->
     <section class="page page-left pst rose">
       <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 122.9L5.0 123.7L10.0 125.1L15.0 126.0L20.0 125.8L25.0 125.5L30.0 125.5L35.0 126.5L40.0 126.0L45.0 125.2L50.0 125.2L55.0 124.7L60.0 122.2L65.0 123.1L70.0 121.3L75.0 120.9L80.0 121.4L85.0 120.9L90.0 122.6L95.0 122.5L100.0 123.2L100 141.42L0 141.42Z" style="fill:var(--pal-salmon)"/></svg>
-      <div class="abs pst-flow" style="--x:7;--y:7;--w:86;--g:3.4cqw"><div class="pst-flow" style=""><div class="pst-gang"><span class="em" style="--c:var(--pst-a)">🍽️</span><div><b>Past simple + en</b><small>Level 7</small></div></div><table class="pst-par" id="pst-n-t1"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td class="">eat</td><td class="">ate</td><td class="hot3">eaten</td><td class="it">mangiare</td></tr><tr><td class="">fall</td><td class="in"><input class="fill blank" id="pst-n-t1-2-1" data-given="" data-answer="fell" autocomplete="off" aria-label="Past simple of fall"></td><td class="hot3">fallen</td><td class="it">cadere</td></tr><tr><td class="">speak</td><td class="">spoke</td><td class="hot3 in"><input class="fill blank" id="pst-n-t1-3-2" data-given="" data-answer="spoken" autocomplete="off" aria-label="Past participle of speak"></td><td class="it">parlare</td></tr><tr><td class="">choose</td><td class="in"><input class="fill blank" id="pst-n-t1-4-1" data-given="" data-answer="chose" autocomplete="off" aria-label="Past simple of choose"></td><td class="hot3 in"><input class="fill blank" id="pst-n-t1-4-2" data-given="" data-answer="chosen" autocomplete="off" aria-label="Past participle of choose"></td><td class="it">scegliere</td></tr><tr><td class="">break</td><td class="in"><input class="fill blank" id="pst-n-t1-5-1" data-given="" data-answer="broke" autocomplete="off" aria-label="Past simple of break"></td><td class="hot3">broken</td><td class="it">rompere</td></tr><tr><td class="">steal</td><td class="">stole</td><td class="hot3 in"><input class="fill blank" id="pst-n-t1-6-2" data-given="" data-answer="stolen" autocomplete="off" aria-label="Past participle of steal"></td><td class="it">rubare</td></tr><tr><td class="">wake</td><td class="in"><input class="fill blank" id="pst-n-t1-7-1" data-given="" data-answer="woke" autocomplete="off" aria-label="Past simple of wake"></td><td class="hot3 in"><input class="fill blank" id="pst-n-t1-7-2" data-given="" data-answer="woken" autocomplete="off" aria-label="Past participle of wake"></td><td class="it">svegliarsi</td></tr></table><div class="pst-tchk"><button class="check" type="button" data-gaps="pst-n-t1">✓ Check</button></div>
+      <div class="abs pst-flow" style="--x:7;--y:7;--w:86;--g:3.4cqw"><div class="pst-flow"><div class="pst-gang"><span class="em" style="--c:var(--pst-a)">🍽️</span><div><b>Past simple + en</b><small>Level 7</small></div></div><table class="pst-par" id="pst-n-t1"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td>eat</td><td>ate</td><td class="hot3">eaten</td><td class="it">mangiare</td></tr><tr><td>fall</td><td class="in"><input class="fill blank" id="pst-n-t1-2-1" data-given="" data-answer="fell" autocomplete="off" aria-label="Past simple of fall"></td><td class="hot3">fallen</td><td class="it">cadere</td></tr><tr><td>speak</td><td>spoke</td><td class="hot3 in"><input class="fill blank" id="pst-n-t1-3-2" data-given="" data-answer="spoken" autocomplete="off" aria-label="Past participle of speak"></td><td class="it">parlare</td></tr><tr><td>choose</td><td class="in"><input class="fill blank" id="pst-n-t1-4-1" data-given="" data-answer="chose" autocomplete="off" aria-label="Past simple of choose"></td><td class="hot3 in"><input class="fill blank" id="pst-n-t1-4-2" data-given="" data-answer="chosen" autocomplete="off" aria-label="Past participle of choose"></td><td class="it">scegliere</td></tr><tr><td>break</td><td class="in"><input class="fill blank" id="pst-n-t1-5-1" data-given="" data-answer="broke" autocomplete="off" aria-label="Past simple of break"></td><td class="hot3">broken</td><td class="it">rompere</td></tr><tr><td>steal</td><td>stole</td><td class="hot3 in"><input class="fill blank" id="pst-n-t1-6-2" data-given="" data-answer="stolen" autocomplete="off" aria-label="Past participle of steal"></td><td class="it">rubare</td></tr><tr><td>wake</td><td class="in"><input class="fill blank" id="pst-n-t1-7-1" data-given="" data-answer="woke" autocomplete="off" aria-label="Past simple of wake"></td><td class="hot3 in"><input class="fill blank" id="pst-n-t1-7-2" data-given="" data-answer="woken" autocomplete="off" aria-label="Past participle of wake"></td><td class="it">svegliarsi</td></tr></table><div class="pst-tchk"><button class="check" type="button" data-gaps="pst-n-t1">✓ Check</button></div>
         <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.29</i> Notice <small>look at the last column</small></div><button class="check" type="button" data-list="pst-n-n" data-tf="pst-n-n" data-gaps="pst-n-n">✓ Check</button></div><ol class="pst-list red" style="margin-top:1.4cqw;--lg:1.1cqw;--fs:1.8cqw" id="pst-n-n"><li>The participle ends in -<input class="fill blank w1" id="pst-n-1" data-given="" data-answer="en" autocomplete="off" aria-label="Answer 1">: eaten, fallen, spoken…</li>
           <li>Look at chose → chosen and wake → woken: the past simple form + <input class="fill blank w1" id="pst-n-2" data-given="" data-answer="n|en" autocomplete="off" aria-label="Answer 2"> = the participle.</li></ol></div>
         <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.30</i> A terrible Monday <small>write the past simple</small></div><button class="check" type="button" data-list="pst-n-st" data-tf="pst-n-st" data-gaps="pst-n-st">✓ Check</button></div>
@@ -16465,7 +16517,7 @@
     </section>
     <section class="page page-right pst ">
       <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 123.2L5.0 124.4L10.0 124.6L15.0 124.9L20.0 125.7L25.0 125.4L30.0 125.6L35.0 125.5L40.0 126.5L45.0 125.1L50.0 126.4L55.0 124.8L60.0 123.0L65.0 122.4L70.0 123.6L75.0 122.2L80.0 121.8L85.0 121.3L90.0 122.2L95.0 121.6L100.0 122.6L100 141.42L0 141.42Z" style="fill:var(--pal-salmon)"/></svg>
-      <div class="abs pst-flow" style="--x:7;--y:7;--w:86;--g:3.4cqw"><div class="pst-flow" style=""><div class="pst-gang"><span class="em" style="--c:var(--pst-b)">⭐</span><div><b>Learn them by heart</b><small>Level 8 · no pattern</small></div></div><table class="pst-par" id="pst-n-t2"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td class="">be</td><td class="">was / were</td><td class="">been</td><td class="it">essere</td></tr><tr><td class="">go</td><td class="in"><input class="fill blank" id="pst-n-t2-2-1" data-given="" data-answer="went" autocomplete="off" aria-label="Past simple of go"></td><td class="">gone</td><td class="it">andare</td></tr><tr><td class="">do</td><td class="">did</td><td class="in"><input class="fill blank" id="pst-n-t2-3-2" data-given="" data-answer="done" autocomplete="off" aria-label="Past participle of do"></td><td class="it">fare</td></tr><tr><td class="">see</td><td class="in"><input class="fill blank" id="pst-n-t2-4-1" data-given="" data-answer="saw" autocomplete="off" aria-label="Past simple of see"></td><td class="in"><input class="fill blank" id="pst-n-t2-4-2" data-given="" data-answer="seen" autocomplete="off" aria-label="Past participle of see"></td><td class="it">vedere</td></tr><tr><td class="">take</td><td class="in"><input class="fill blank" id="pst-n-t2-5-1" data-given="" data-answer="took" autocomplete="off" aria-label="Past simple of take"></td><td class="">taken</td><td class="it">prendere</td></tr><tr><td class="">wear</td><td class="">wore</td><td class="in"><input class="fill blank" id="pst-n-t2-6-2" data-given="" data-answer="worn" autocomplete="off" aria-label="Past participle of wear"></td><td class="it">indossare</td></tr><tr><td class="">show</td><td class="in"><input class="fill blank" id="pst-n-t2-7-1" data-given="" data-answer="showed" autocomplete="off" aria-label="Past simple of show"></td><td class="in"><input class="fill blank" id="pst-n-t2-7-2" data-given="" data-answer="shown" autocomplete="off" aria-label="Past participle of show"></td><td class="it">mostrare</td></tr></table><div class="pst-tchk"><button class="check" type="button" data-gaps="pst-n-t2">✓ Check</button></div>
+      <div class="abs pst-flow" style="--x:7;--y:7;--w:86;--g:3.4cqw"><div class="pst-flow"><div class="pst-gang"><span class="em" style="--c:var(--pst-b)">⭐</span><div><b>Learn them by heart</b><small>Level 8 · no pattern</small></div></div><table class="pst-par" id="pst-n-t2"><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th>Italiano</th></tr><tr><td>be</td><td>was / were</td><td>been</td><td class="it">essere</td></tr><tr><td>go</td><td class="in"><input class="fill blank" id="pst-n-t2-2-1" data-given="" data-answer="went" autocomplete="off" aria-label="Past simple of go"></td><td>gone</td><td class="it">andare</td></tr><tr><td>do</td><td>did</td><td class="in"><input class="fill blank" id="pst-n-t2-3-2" data-given="" data-answer="done" autocomplete="off" aria-label="Past participle of do"></td><td class="it">fare</td></tr><tr><td>see</td><td class="in"><input class="fill blank" id="pst-n-t2-4-1" data-given="" data-answer="saw" autocomplete="off" aria-label="Past simple of see"></td><td class="in"><input class="fill blank" id="pst-n-t2-4-2" data-given="" data-answer="seen" autocomplete="off" aria-label="Past participle of see"></td><td class="it">vedere</td></tr><tr><td>take</td><td class="in"><input class="fill blank" id="pst-n-t2-5-1" data-given="" data-answer="took" autocomplete="off" aria-label="Past simple of take"></td><td>taken</td><td class="it">prendere</td></tr><tr><td>wear</td><td>wore</td><td class="in"><input class="fill blank" id="pst-n-t2-6-2" data-given="" data-answer="worn" autocomplete="off" aria-label="Past participle of wear"></td><td class="it">indossare</td></tr><tr><td>show</td><td class="in"><input class="fill blank" id="pst-n-t2-7-1" data-given="" data-answer="showed" autocomplete="off" aria-label="Past simple of show"></td><td class="in"><input class="fill blank" id="pst-n-t2-7-2" data-given="" data-answer="shown" autocomplete="off" aria-label="Past participle of show"></td><td class="it">mostrare</td></tr></table><div class="pst-tchk"><button class="check" type="button" data-gaps="pst-n-t2">✓ Check</button></div>
         <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.31</i> Memory tricks <small>draw or write a trick for each loner</small></div></div>
           <div class="pst-cols" style="--n:4;margin-top:1.4cqw"><figure class="pst-fr soft" style="position:relative;height:14cqw;margin:0"><figcaption>go · went · gone<small>draw a trick</small></figcaption></figure><figure class="pst-fr soft" style="position:relative;height:14cqw;margin:0"><figcaption>do · did · done<small>draw a trick</small></figcaption></figure><figure class="pst-fr soft" style="position:relative;height:14cqw;margin:0"><figcaption>see · saw · seen<small>draw a trick</small></figcaption></figure><figure class="pst-fr soft" style="position:relative;height:14cqw;margin:0"><figcaption>wear · wore · worn<small>draw a trick</small></figcaption></figure></div></div>
         </div></div>
@@ -16481,7 +16533,7 @@
       <p class="pst-k abs" style="--x:7;--y:5">Review</p>
       <h1 class="pst-h nw abs" style="--x:7;--y:8;font-size:6cqw">All the <em>gangs</em></h1>
       <p class="pst-p small abs" style="--x:7;--y:19;--w:70">Which gang does each verb belong to?</p>
-      <div class="abs pst-flow" style="--x:7;--y:27;--w:86;--g:3.4cqw"><div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.32</i> Sort the verbs <small>tap a card, then tap its gang</small></div></div>
+      <div class="abs pst-flow" style="--x:7;--y:27;--w:86;--g:3.4cqw"><div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.32</i> Sort the verbs <small>tap a card, then tap its gang</small></div></div>
         <div class="pst-sort" style="margin-top:1.6cqw">
           <div class="bins"><button class="bin" type="button" data-g="regular"><b><i>🌱</i>Regular</b><small>+ ed</small><span class="got"></span></button><button class="bin" type="button" data-g="peas"><b><i>🫛</i>Peas</b><small>all the same</small><span class="got"></span></button><button class="bin" type="button" data-g="burger"><b><i>🍔</i>Hamburger</b><small>base = participle</small><span class="got"></span></button><button class="bin" type="button" data-g="ought"><b><i>👊</i>The -ought gang</b><span class="got"></span></button><button class="bin" type="button" data-g="vowel"><b><i>🔀</i>Vowel switchers</b><span class="got"></span></button><button class="bin" type="button" data-g="dt"><b><i>🔨</i>d → t</b><span class="got"></span></button><button class="bin" type="button" data-g="sing"><b><i>🎤</i>The singers</b><small>i – a – u</small><span class="got"></span></button><button class="bin" type="button" data-g="eew"><b><i>💨</i>The “eeewww” group</b><span class="got"></span></button><button class="bin" type="button" data-g="ride"><b><i>🚴</i>The riders</b><span class="got"></span></button><button class="bin" type="button" data-g="en"><b><i>🍽️</i>The -en collection</b><span class="got"></span></button><button class="bin" type="button" data-g="loner"><b><i>⭐</i>The loners</b><small>no pattern</small><span class="got"></span></button>
             <div style="display:flex;flex-direction:column;justify-content:center;gap:.8cqw"><button class="check" type="button">✓ Check</button><div class="msg"></div></div></div>
@@ -16494,7 +16546,7 @@
 
       <p class="pst-k abs" style="--x:7;--y:5;--w:86;text-align:right">Which form?</p>
       <h1 class="pst-h nw abs" style="--x:7;--y:8;--w:86;text-align:right;font-size:6cqw">Base, past or <em>participle</em>?</h1>
-      <div class="abs pst-flow" style="--x:7;--y:22;--w:86;--g:3.4cqw"><div class="pst-flow" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.33</i> Which form is it? <small>look at the underlined verb</small></div><button class="check" type="button" data-list="pst-m-f" data-tf="pst-m-f" data-gaps="pst-m-f">✓ Check</button></div>
+      <div class="abs pst-flow" style="--x:7;--y:22;--w:86;--g:3.4cqw"><div class="pst-flow"><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.33</i> Which form is it? <small>look at the underlined verb</small></div><button class="check" type="button" data-list="pst-m-f" data-tf="pst-m-f" data-gaps="pst-m-f">✓ Check</button></div>
         <ol class="pst-list red" style="margin-top:1.4cqw;--lg:1.2cqw;--fs:1.7cqw" id="pst-m-f"><li>I usually <u>wake</u> up at seven. <span class="opt" id="pst-mo-1" data-answer="Base form"><button type="button">Base form</button><button type="button">Past simple</button><button type="button">Participle</button></span></li>
           <li>Yesterday we <u>went</u> to the beach. <span class="opt" id="pst-mo-2" data-answer="Past simple"><button type="button">Base form</button><button type="button">Past simple</button><button type="button">Participle</button></span></li>
           <li>You must <u>study</u> hard for the test. <span class="opt" id="pst-mo-3" data-answer="Base form"><button type="button">Base form</button><button type="button">Past simple</button><button type="button">Participle</button></span></li>
@@ -16523,8 +16575,8 @@
       <p class="pst-k abs" style="--x:7;--y:5">Step 5 · Your stories</p>
       <h1 class="pst-h nw abs" style="--x:7;--y:8;font-size:6cqw">Time <em>machine</em></h1>
       <p class="pst-p abs" style="--x:7;--y:19;--w:62">Travel back to the year you were five. Interview three classmates.</p>
-      <div class="abs pst-flow" style="--x:7;--y:38;--w:86;--g:3.4cqw"><div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.35</i> Interview three classmates <small>ask the questions, write short answers</small></div></div><div style="margin-top:1.6cqw"><table class="pst-grid"><tr><th style="width:31%">When you were five…</th><th><input class="fill" id="pst-a-nm1" placeholder="name 1" autocomplete="off" aria-label="Classmate 1" style="color:#fff"></th><th><input class="fill" id="pst-a-nm2" placeholder="name 2" autocomplete="off" aria-label="Classmate 2" style="color:#fff"></th><th><input class="fill" id="pst-a-nm3" placeholder="name 3" autocomplete="off" aria-label="Classmate 3" style="color:#fff"></th></tr><tr><td class="q">Where did you live?</td><td><input class="fill" id="pst-a-g01" autocomplete="off" aria-label="Where did you live? classmate 1"></td><td><input class="fill" id="pst-a-g02" autocomplete="off" aria-label="Where did you live? classmate 2"></td><td><input class="fill" id="pst-a-g03" autocomplete="off" aria-label="Where did you live? classmate 3"></td></tr><tr><td class="q">What did you eat for breakfast?</td><td><input class="fill" id="pst-a-g11" autocomplete="off" aria-label="What did you eat for breakfast? classmate 1"></td><td><input class="fill" id="pst-a-g12" autocomplete="off" aria-label="What did you eat for breakfast? classmate 2"></td><td><input class="fill" id="pst-a-g13" autocomplete="off" aria-label="What did you eat for breakfast? classmate 3"></td></tr><tr><td class="q">Did you have a pet?</td><td><input class="fill" id="pst-a-g21" autocomplete="off" aria-label="Did you have a pet? classmate 1"></td><td><input class="fill" id="pst-a-g22" autocomplete="off" aria-label="Did you have a pet? classmate 2"></td><td><input class="fill" id="pst-a-g23" autocomplete="off" aria-label="Did you have a pet? classmate 3"></td></tr><tr><td class="q">Were you afraid of the dark?</td><td><input class="fill" id="pst-a-g31" autocomplete="off" aria-label="Were you afraid of the dark? classmate 1"></td><td><input class="fill" id="pst-a-g32" autocomplete="off" aria-label="Were you afraid of the dark? classmate 2"></td><td><input class="fill" id="pst-a-g33" autocomplete="off" aria-label="Were you afraid of the dark? classmate 3"></td></tr><tr><td class="q">What was your favorite toy?</td><td><input class="fill" id="pst-a-g41" autocomplete="off" aria-label="What was your favorite toy? classmate 1"></td><td><input class="fill" id="pst-a-g42" autocomplete="off" aria-label="What was your favorite toy? classmate 2"></td><td><input class="fill" id="pst-a-g43" autocomplete="off" aria-label="What was your favorite toy? classmate 3"></td></tr></table></div></div>
-        <div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.36</i> Report to the class <small>use both / and / but</small></div></div>
+      <div class="abs pst-flow" style="--x:7;--y:38;--w:86;--g:3.4cqw"><div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.35</i> Interview three classmates <small>ask the questions, write short answers</small></div></div><div style="margin-top:1.6cqw"><table class="pst-grid"><tr><th style="width:31%">When you were five…</th><th><input class="fill" id="pst-a-nm1" placeholder="name 1" autocomplete="off" aria-label="Classmate 1" style="color:#fff"></th><th><input class="fill" id="pst-a-nm2" placeholder="name 2" autocomplete="off" aria-label="Classmate 2" style="color:#fff"></th><th><input class="fill" id="pst-a-nm3" placeholder="name 3" autocomplete="off" aria-label="Classmate 3" style="color:#fff"></th></tr><tr><td class="q">Where did you live?</td><td><input class="fill" id="pst-a-g01" autocomplete="off" aria-label="Where did you live? classmate 1"></td><td><input class="fill" id="pst-a-g02" autocomplete="off" aria-label="Where did you live? classmate 2"></td><td><input class="fill" id="pst-a-g03" autocomplete="off" aria-label="Where did you live? classmate 3"></td></tr><tr><td class="q">What did you eat for breakfast?</td><td><input class="fill" id="pst-a-g11" autocomplete="off" aria-label="What did you eat for breakfast? classmate 1"></td><td><input class="fill" id="pst-a-g12" autocomplete="off" aria-label="What did you eat for breakfast? classmate 2"></td><td><input class="fill" id="pst-a-g13" autocomplete="off" aria-label="What did you eat for breakfast? classmate 3"></td></tr><tr><td class="q">Did you have a pet?</td><td><input class="fill" id="pst-a-g21" autocomplete="off" aria-label="Did you have a pet? classmate 1"></td><td><input class="fill" id="pst-a-g22" autocomplete="off" aria-label="Did you have a pet? classmate 2"></td><td><input class="fill" id="pst-a-g23" autocomplete="off" aria-label="Did you have a pet? classmate 3"></td></tr><tr><td class="q">Were you afraid of the dark?</td><td><input class="fill" id="pst-a-g31" autocomplete="off" aria-label="Were you afraid of the dark? classmate 1"></td><td><input class="fill" id="pst-a-g32" autocomplete="off" aria-label="Were you afraid of the dark? classmate 2"></td><td><input class="fill" id="pst-a-g33" autocomplete="off" aria-label="Were you afraid of the dark? classmate 3"></td></tr><tr><td class="q">What was your favorite toy?</td><td><input class="fill" id="pst-a-g41" autocomplete="off" aria-label="What was your favorite toy? classmate 1"></td><td><input class="fill" id="pst-a-g42" autocomplete="off" aria-label="What was your favorite toy? classmate 2"></td><td><input class="fill" id="pst-a-g43" autocomplete="off" aria-label="What was your favorite toy? classmate 3"></td></tr></table></div></div>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.36</i> Report to the class <small>use both / and / but</small></div></div>
         <div class="pst-note white" style="margin-top:1.4cqw"><p>Example: <i>Marco and I both lived in Rome, but I didn't have a pet. Marco's favorite toy was a red truck.</i></p></div>
         <div style="margin-top:1.4cqw"><textarea style="min-height:12cqw" class="fill pst-ta sm" id="pst-a-rep" aria-label="Report to the class"></textarea></div></div></div>
       <span class="pageno abs" style="--x:7;--y:134.2"></span><span class="footer pst-foot abs" style="--x:13.5;--y:134.4;--w:40">Past simple</span>
@@ -16534,15 +16586,15 @@
 
       <p class="pst-k abs" style="--x:22;--y:5;--w:71;text-align:right">Famous lives</p>
       <h1 class="pst-h nw abs" style="--x:22;--y:8;--w:71;text-align:right;font-size:6cqw">Who was <em>it</em>?</h1>
-      <div class="abs pst-flow" style="--x:7;--y:38;--w:86;--g:3.4cqw"><div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.37</i> Who was it? <small>choose the right person</small></div><button class="check" type="button" data-list="pst-a-w" data-tf="pst-a-w" data-gaps="pst-a-w">✓ Check</button></div><ol class="pst-list red" style="margin-top:1.4cqw;--lg:1.2cqw;--fs:1.6cqw" id="pst-a-w"><li>He painted the Mona Lisa. <span class="opt" id="pst-ao-1" data-answer="Leonardo da Vinci"><button type="button">Picasso</button><button type="button">Leonardo da Vinci</button><button type="button">Van Gogh</button></span></li>
+      <div class="abs pst-flow" style="--x:7;--y:38;--w:86;--g:3.4cqw"><div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.37</i> Who was it? <small>choose the right person</small></div><button class="check" type="button" data-list="pst-a-w" data-tf="pst-a-w" data-gaps="pst-a-w">✓ Check</button></div><ol class="pst-list red" style="margin-top:1.4cqw;--lg:1.2cqw;--fs:1.6cqw" id="pst-a-w"><li>He painted the Mona Lisa. <span class="opt" id="pst-ao-1" data-answer="Leonardo da Vinci"><button type="button">Picasso</button><button type="button">Leonardo da Vinci</button><button type="button">Van Gogh</button></span></li>
           <li>She won two Nobel Prizes for science. <span class="opt" id="pst-ao-2" data-answer="Marie Curie"><button type="button">Marie Curie</button><button type="button">Rosa Parks</button><button type="button">Frida Kahlo</button></span></li>
           <li>He wrote Romeo and Juliet. <span class="opt" id="pst-ao-3" data-answer="Shakespeare"><button type="button">Dickens</button><button type="button">Shakespeare</button><button type="button">Homer</button></span></li>
           <li>They walked on the Moon in 1969. <span class="opt" id="pst-ao-4" data-answer="Armstrong and Aldrin"><button type="button">Wright brothers</button><button type="button">Armstrong and Aldrin</button><button type="button">Columbus</button></span></li>
           <li>He invented the light bulb. <span class="opt" id="pst-ao-5" data-answer="Edison"><button type="button">Edison</button><button type="button">Einstein</button><button type="button">Newton</button></span></li>
           <li>In 1955 she refused to give up her seat on a bus. <span class="opt" id="pst-ao-6" data-answer="Rosa Parks"><button type="button">Anne Frank</button><button type="button">Frida Kahlo</button><button type="button">Rosa Parks</button></span></li></ol></div>
-        <div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.38</i> Mystery person <small>three clues in the past simple, the class guesses</small></div></div>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.38</i> Mystery person <small>three clues in the past simple, the class guesses</small></div></div>
         <ol class="pst-list" style="margin-top:1.4cqw;--lg:1.1cqw;--fs:1.75cqw"><li><span>Clue 1:</span><input class="fill long" id="pst-a-c1" autocomplete="off" aria-label="Clue 1"></li><li><span>Clue 2:</span><input class="fill long" id="pst-a-c2" autocomplete="off" aria-label="Clue 2"></li><li><span>Clue 3:</span><input class="fill long" id="pst-a-c3" autocomplete="off" aria-label="Clue 3"></li></ol></div>
-        <div class="" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.39</i> Quiz for your partner <small>four sentences, each with a gap</small></div></div><div style="margin-top:1.2cqw"><textarea style="min-height:12cqw" class="fill pst-ta sm" id="pst-a-quiz" aria-label="Quiz for my partner"></textarea></div></div></div>
+        <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.39</i> Quiz for your partner <small>four sentences, each with a gap</small></div></div><div style="margin-top:1.2cqw"><textarea style="min-height:12cqw" class="fill pst-ta sm" id="pst-a-quiz" aria-label="Quiz for my partner"></textarea></div></div></div>
       <span class="footer pst-foot abs" style="--x:46.5;--y:134.4;--w:40;text-align:right">Past simple</span><span class="pageno abs" style="--x:90;--y:134.2"></span>
     </section>
   </div>
@@ -16555,7 +16607,7 @@
       <p class="pst-k light abs" style="--x:7;--y:5">The final story</p>
       <h1 class="pst-h light nw abs" style="--x:7;--y:8;font-size:7cqw">A strange <em>day</em></h1>
       <p class="pst-p light abs" style="--x:7;--y:19.5;--w:80">Choose: <b>A</b> · my last weekend (true) · <b>B</b> · a strange day (invented!)</p>
-      <div class="abs pst-flow" style="--x:7;--y:36;--w:86;--g:3.4cqw"><div class="pst-flow" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.40</i> Roll the dice <small>ideas for your story</small></div></div>
+      <div class="abs pst-flow" style="--x:7;--y:36;--w:86;--g:3.4cqw"><div class="pst-flow"><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.40</i> Roll the dice <small>ideas for your story</small></div></div>
         <div class="pst-dice" style="margin-top:1.6cqw"><div class="cells"><div><small>who</small><span>…</span></div><div><small>where</small><span>…</span></div><div><small>what</small><span>…</span></div><div><small>when</small><span>…</span></div></div>
         <button class="roll" type="button">🎲 Roll</button><div class="starter">Tap the dice and get your first sentence.</div></div>
         <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.41</i> Plan it <small>a few words in each box</small></div></div><div class="pst-plan" style="margin-top:1.4cqw"><label>Beginning · when and where, who<textarea class="fill" id="pst-t-p0" aria-label="Beginning"></textarea></label><label>Middle · what happened<textarea class="fill" id="pst-t-p1" aria-label="Middle"></textarea></label><label>Problem · what went wrong<textarea class="fill" id="pst-t-p2" aria-label="Problem"></textarea></label><label>End · how it finished<textarea class="fill" id="pst-t-p3" aria-label="End"></textarea></label></div></div></div></div>
@@ -16566,7 +16618,7 @@
 
       <p class="pst-k light abs" style="--x:7;--y:5;--w:86;text-align:right">Your turn</p>
       <h1 class="pst-h light nw abs" style="--x:7;--y:8;--w:86;text-align:right;font-size:7cqw">Write <em>it!</em></h1>
-      <div class="abs pst-flow" style="--x:7;--y:36;--w:86;--g:3.4cqw"><div class="pst-flow" style=""><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.42</i> My story <small>at least 10 sentences in the past simple</small></div></div>
+      <div class="abs pst-flow" style="--x:7;--y:36;--w:86;--g:3.4cqw"><div class="pst-flow"><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.42</i> My story <small>at least 10 sentences in the past simple</small></div></div>
         <div style="margin-top:1.4cqw"><textarea style="min-height:50cqw" class="fill pst-ta " id="pst-t-story" aria-label="My story"></textarea></div>
         <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-a)"><i class="n">9.43</i> Check it <small>tap what you used</small></div></div><div class="pst-check" style="margin-top:1.2cqw"><button type="button" class="toggle" id="pst-t-ck0">was / were</button><button type="button" class="toggle" id="pst-t-ck1">a negative (didn't)</button><button type="button" class="toggle" id="pst-t-ck2">a question (Did…?)</button><button type="button" class="toggle" id="pst-t-ck3">3 regular verbs</button><button type="button" class="toggle" id="pst-t-ck4">3 irregular verbs</button><button type="button" class="toggle" id="pst-t-ck5">3 time words</button><button type="button" class="toggle" id="pst-t-ck6">a good ending</button></div></div>
         <div><div class="pst-row between"><div class="pst-pill" style="--c:var(--pst-b)"><i class="n">9.44</i> Two stars and a wish <small>swap books with a partner</small></div></div><div class="pst-cols" style="--n:3;margin-top:1.2cqw"><label class="pst-field">⭐ I like…<input class="fill" id="pst-t-s1" autocomplete="off"></label><label class="pst-field">⭐ I like…<input class="fill" id="pst-t-s2" autocomplete="off"></label><label class="pst-field">🌠 I wish…<input class="fill" id="pst-t-s3" autocomplete="off"></label></div></div></div></div>
@@ -17471,8 +17523,70 @@
     </div></section>
   </div>
 
+  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = PDP codes + which sheet for whom. Shown under the 📝 test button. Style: style.css "scf-rub" -->
+  <div class="spread scaffold test" data-id="scaf-summer-grid" data-group="Tests A–C: summer homework" data-title="Summer holidays" data-name="Summer homework test · grading grid">
+
+    <section class="page page-left scf-page"><div class="scf-in">
+      <h1 class="scf-title sm">Summer <span>homework</span></h1>
+      <p class="scf-sub">Griglia di valutazione · summer (Standard)</p>
+      <ul class="scf-desc">
+        <li><b>The book</b>: write the plot (A), the comment (B) or about two characters (C): 6–8 sentences</li>
+        <li><b>About you</b>: one summer event</li>
+        <li><b>Verbs</b>: 5 regular (+ED) and 4 irregular verbs: present · past · translation. Un verbo è esatto se il passato e la traduzione sono giusti (voto = verbi esatti + 1, minimo 4)</li>
+      </ul>
+      <table class="scf-rub scf-rub-sm">
+        <thead>
+          <tr><th rowspan="2">Voto</th><th colspan="2">Book review</th><th colspan="2">Your summer</th><th colspan="1">Verbs</th></tr>
+          <tr class="sub"><th>content <i>/10</i></th><th>grammar <i>/10</i></th><th>content <i>/10</i></th><th>grammar <i>/10</i></th><th>both <i>/9</i></th></tr>
+        </thead>
+        <tbody>
+          <tr><th>4</th><td>meno di 3 frasi</td><td>errori gravi / mancanze</td><td>meno di 3 frasi</td><td>errori gravi / mancanze</td><td>fino a 3 verbi esatti</td></tr>
+          <tr><th>5</th><td>da 3 a 5 frasi</td><td>errori che compromettono la comprensione</td><td>da 3 a 5 frasi</td><td>errori che compromettono la comprensione</td><td>4 verbi esatti</td></tr>
+          <tr><th>6</th><td>almeno 6 frasi sul contenuto richiesto</td><td>molti errori nei tempi verbali (es. manca -ed), ma si capisce</td><td>almeno 6 frasi</td><td>molti errori nei tempi verbali, ma si capisce</td><td>5 verbi esatti</td></tr>
+          <tr><th>7</th><td>ci sono le informazioni principali richieste</td><td>errori poco gravi, lessico semplice</td><td>Una storia coerente</td><td>errori poco gravi, lessico semplice</td><td>6 verbi esatti</td></tr>
+          <tr><th>8</th><td>chiaro e completo, ma privo di dettagli</td><td>nessun errore, lessico semplice</td><td>Una storia chiara, ma priva di dettagli</td><td>nessun errore, lessico semplice</td><td>7 verbi esatti</td></tr>
+          <tr><th>9</th><td>chiaro e completo, con qualche dettaglio</td><td>nessun errore, lessico adeguato</td><td>Una storia completa, coerente e chiara</td><td>nessun errore, lessico adeguato</td><td>8 verbi esatti</td></tr>
+          <tr><th>10</th><td>completo, ricco di dettagli, coinvolgente</td><td>nessun errore, lessico complesso</td><td>Una storia avvincente, con molti dettagli</td><td>nessun errore, lessico complesso</td><td>tutti e 9 i verbi esatti</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+
+    <section class="page page-right scf-page"><div class="scf-in pdp">
+      <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
+      <h2 class="scf-h2">Who needs what?</h2>
+      <p class="scf-sub">Check the PDP of the pupils. <b>Orange lines</b> = they need a different sheet.</p>
+      <ul class="pdp-list">
+        <li><b>D7</b><span>No standard times → more time; plan the room.</span></li>
+        <li class="v"><b>D8</b><span>Fewer instructions → short instructions, one step each.</span></li>
+        <li><b>D11</b><span>Written counts less than oral → oral completes the test.</span></li>
+        <li><b>D13</b><span>Agree written tests → announce the date; a PC is allowed.</span></li>
+        <li class="v"><b>D15</b><span>Fewer exercises, same goals → reduced version.</span></li>
+        <li class="v"><b>D16</b><span>Multiple choice, few open questions → multiple-choice version.</span></li>
+        <li class="v"><b>D17</b><span>Instructions read aloud / speech synthesis → digital version.</span></li>
+        <li><b>D21</b><span>Content, not spelling → mark what they say, not how it is spelled.</span></li>
+        <li class="v"><b>C2</b><span>Spell-check and speech synthesis → typed test.</span></li>
+        <li class="v"><b>C6</b><span>Schemes, maps during written tests → attach the map to the test.</span></li>
+        <li class="v"><b>M9</b><span>Split the task into sub-goals → guide-box version.</span></li>
+        <li><b>M10</b><span>Give the graphic scheme in advance → study map before the test.</span></li>
+      </ul>
+      <h3 class="pdp-h">Who needs a different sheet?</h3>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <h3 class="pdp-h">Which sheet for whom</h3>
+      <table class="pdp-ver">
+        <thead><tr><th>Test</th><th>Give it to</th></tr></thead>
+        <tbody>
+          <tr><td>Test A (plot) · Test B (comment) · Test C (characters)</td><td>standard</td></tr>
+          <tr><td>Guide boxes and word box</td><td>D8 · D15 · M9</td></tr>
+          <tr><td>Map to keep on the desk</td><td>C6 · M10</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+  </div>
+
   <!-- the map to keep on the desk (no label) for the summer homework test: linkers, past forms and opinion words -->
-  <div class="spread scaffold print" data-id="scaf-summer-map" data-group="Tests A–C: summer homework" data-folder="tests-summer" data-title="Summer homework" data-name="Map to keep on the desk · summer homework">
+  <div class="spread scaffold test" data-id="scaf-summer-map" data-group="Tests A–C: summer homework" data-folder="tests-summer" data-title="Summer homework" data-name="Map to keep on the desk · summer homework">
 
     <section class="page page-left scf-page"><div class="scf-in pm">
       <h1 class="pm-title">Tell your <span>story</span></h1>
@@ -17506,61 +17620,6 @@
       <div class="pm-rules">
         <div><h3>About the book</h3><p><i>The main character is … · The story is in … · It is about … · I liked / didn’t like it because … · It is exciting / boring / funny / sad / scary · You should read it if …</i></p></div>
       </div>
-    </div></section>
-  </div>
-
-  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = who needs what (PDP). Style: style.css "scf-rub" -->
-  <div class="spread scaffold" data-id="scaf-summer-grid" data-group="Tests A–C: summer homework" data-title="Summer holidays" data-name="Summer homework test · grading grid">
-
-    <section class="page page-left scf-page"><div class="scf-in">
-      <h1 class="scf-title sm">Summer <span>homework</span></h1>
-      <p class="scf-sub">Griglia di valutazione · summer (Standard)</p>
-      <ul class="scf-desc">
-        <li><b>The book</b>: write the plot (A), the comment (B) or about two characters (C): 6–8 sentences</li>
-        <li><b>About you</b>: one summer event</li>
-        <li><b>Verbs</b>: 5 regular (+ED) and 4 irregular verbs: present · past · translation. Un verbo è esatto se il passato e la traduzione sono giusti (voto = verbi esatti + 1, minimo 4)</li>
-      </ul>
-      <table class="scf-rub scf-rub-sm">
-        <thead>
-          <tr><th rowspan="2">Voto</th><th colspan="2">Book review</th><th colspan="2">Your summer</th><th colspan="1">Verbs</th></tr>
-          <tr class="sub"><th>content <i>/10</i></th><th>grammar <i>/10</i></th><th>content <i>/10</i></th><th>grammar <i>/10</i></th><th>both <i>/9</i></th></tr>
-        </thead>
-        <tbody>
-          <tr><th>4</th><td>meno di 3 frasi</td><td>errori gravi / mancanze</td><td>meno di 3 frasi</td><td>errori gravi / mancanze</td><td>fino a 3 verbi esatti</td></tr>
-          <tr><th>5</th><td>da 3 a 5 frasi</td><td>errori che compromettono la comprensione</td><td>da 3 a 5 frasi</td><td>errori che compromettono la comprensione</td><td>4 verbi esatti</td></tr>
-          <tr><th>6</th><td>almeno 6 frasi sul contenuto richiesto</td><td>molti errori nei tempi verbali (es. manca -ed), ma si capisce</td><td>almeno 6 frasi</td><td>molti errori nei tempi verbali, ma si capisce</td><td>5 verbi esatti</td></tr>
-          <tr><th>7</th><td>ci sono le informazioni principali richieste</td><td>errori poco gravi, lessico semplice</td><td>Una storia coerente</td><td>errori poco gravi, lessico semplice</td><td>6 verbi esatti</td></tr>
-          <tr><th>8</th><td>chiaro e completo, ma privo di dettagli</td><td>nessun errore, lessico semplice</td><td>Una storia chiara, ma priva di dettagli</td><td>nessun errore, lessico semplice</td><td>7 verbi esatti</td></tr>
-          <tr><th>9</th><td>chiaro e completo, con qualche dettaglio</td><td>nessun errore, lessico adeguato</td><td>Una storia completa, coerente e chiara</td><td>nessun errore, lessico adeguato</td><td>8 verbi esatti</td></tr>
-          <tr><th>10</th><td>completo, ricco di dettagli, coinvolgente</td><td>nessun errore, lessico complesso</td><td>Una storia avvincente, con molti dettagli</td><td>nessun errore, lessico complesso</td><td>tutti e 9 i verbi esatti</td></tr>
-        </tbody>
-      </table>
-    </div></section>
-
-    <section class="page page-right scf-page"><div class="scf-in pdp">
-      <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
-      <h2 class="scf-h2">Who needs what?</h2>
-      <p class="scf-sub">Check the PDP of the pupils in the class. <b>Orange lines</b> = they need a different sheet: tell me who has which code and I build their version.</p>
-      <ul class="pdp-list one">
-        <li><b>D7</b><span>No standard times → more time; plan the room.</span></li>
-        <li class="v"><b>D8</b><span>Fewer instructions → short instructions, one step each.</span></li>
-        <li><b>D11</b><span>Written counts less than oral → oral completes the test.</span></li>
-        <li><b>D13</b><span>Agree written tests → announce the date; a PC is allowed.</span></li>
-        <li class="v"><b>D15</b><span>Fewer exercises, same goals → reduced version.</span></li>
-        <li class="v"><b>D16</b><span>Multiple choice, few open questions → multiple-choice version.</span></li>
-        <li class="v"><b>D17</b><span>Instructions read aloud / speech synthesis → digital version.</span></li>
-        <li><b>D21</b><span>Content, not spelling → mark what they say, not how it is spelled.</span></li>
-        <li class="v"><b>C2</b><span>Spell-check and speech synthesis → typed test.</span></li>
-        <li class="v"><b>C6</b><span>Schemes, maps during written tests → attach the map to the test.</span></li>
-        <li class="v"><b>M9</b><span>Split the task into sub-goals → guide-box version.</span></li>
-        <li><b>M10</b><span>Give the graphic scheme in advance → study map before the test.</span></li>
-      </ul>
-      <h2 class="scf-h2">Who needs a different sheet?</h2>
-      <p class="scf-sub">Name · code.</p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
     </div></section>
   </div>
 
@@ -18062,8 +18121,8 @@
   </div>
 
 
-  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = who needs what (PDP). Style: style.css "scf-rub" -->
-  <div class="spread scaffold" data-id="scaf-trip-grid" data-group="School trip" data-title="School trip" data-name="Your proposal · grading grid">
+  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = PDP codes + which sheet for whom. Shown under the 📝 test button. Style: style.css "scf-rub" -->
+  <div class="spread scaffold test" data-id="scaf-trip-grid" data-group="School trip" data-title="School trip" data-name="Your proposal · grading grid">
 
     <section class="page page-left scf-page"><div class="scf-in">
       <h1 class="scf-title sm">School <span>trip</span></h1>
@@ -18092,8 +18151,8 @@
     <section class="page page-right scf-page"><div class="scf-in pdp">
       <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
       <h2 class="scf-h2">Who needs what?</h2>
-      <p class="scf-sub">Check the PDP of the pupils in the class. <b>Orange lines</b> = they need a different sheet: tell me who has which code and I build their version.</p>
-      <ul class="pdp-list one">
+      <p class="scf-sub">Check the PDP of the pupils. <b>Orange lines</b> = they need a different sheet.</p>
+      <ul class="pdp-list">
         <li><b>D7</b><span>No standard times → more time; plan the room.</span></li>
         <li class="v"><b>D8</b><span>Fewer instructions → short instructions, one step each.</span></li>
         <li><b>D11</b><span>Written counts less than oral → oral completes the test.</span></li>
@@ -18107,12 +18166,48 @@
         <li class="v"><b>M9</b><span>Split the task into sub-goals → guide-box version.</span></li>
         <li><b>M10</b><span>Give the graphic scheme in advance → study map before the test.</span></li>
       </ul>
-      <h2 class="scf-h2">Who needs a different sheet?</h2>
-      <p class="scf-sub">Name · code.</p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
+      <h3 class="pdp-h">Who needs a different sheet?</h3>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <h3 class="pdp-h">Which sheet for whom</h3>
+      <table class="pdp-ver">
+        <thead><tr><th>Test</th><th>Give it to</th></tr></thead>
+        <tbody>
+          <tr><td>Your proposal (leaflet or slides)</td><td>standard</td></tr>
+          <tr><td>The summit ladder on the desk</td><td>C6 · M10</td></tr>
+          <tr><td>On the PC, spell-check</td><td>C1 · C2</td></tr>
+          <tr><td>More time</td><td>D7</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+  </div>
+
+  <!-- the map to keep on the desk (no label) for the school trip proposal: the summit ladder, polite phrases, linking words, times and prices -->
+  <div class="spread scaffold test" data-id="scaf-trip-map" data-group="School trip" data-title="School trip" data-name="Map to keep on the desk · your proposal">
+
+    <section class="page page-left scf-page"><div class="scf-in pm">
+      <h1 class="pm-title">The <span>summit</span></h1>
+      <p class="pm-sub">Tick each step when it is in your proposal.</p>
+      <div class="pm-rules">
+        <div><h3>Base camp</h3><p>where we go and how we travel</p></div>
+        <div><h3>The journey</h3><p>where we sleep (the nights) and at least one activity</p></div>
+        <div><h3>The money</h3><p>exact prices and at least three activities</p></div>
+        <div><h3>The program</h3><p>two things to do every day, with linking words</p></div>
+        <div><h3>Hour by hour</h3><p>everything explained with times</p></div>
+        <div><h3>The summit</h3><p>presented like a real travel agency proposal: a leaflet or slides</p></div>
+      </div>
+    </div></section>
+
+    <section class="page page-right scf-page"><div class="scf-in pm">
+      <h1 class="pm-title">Useful <span>phrases</span></h1>
+      <div class="pm-rules">
+        <div><h3>Linking words</h3><p><i>First · Then · After that · Later · Finally</i></p></div>
+        <div><h3>Times</h3><p><i>at 9:00 · from 9 to 10 · for two hours · until noon</i></p></div>
+        <div><h3>Prices</h3><p>The hostel costs <i>€25 per night</i>. · The trip is <i>€215 per student</i>. · Student ticket <i>€9</i>.</p></div>
+        <div><h3>Polite</h3><p><i>I’d like to book a tour. · Could you send me the price, please? · Could you tell me if breakfast is included?</i></p></div>
+        <div><h3>Email</h3><p>Dear Sir or Madam, … Yours faithfully</p></div>
+      </div>
     </div></section>
   </div>
 
@@ -19889,8 +19984,8 @@
     </div></section>
   </div>
 
-  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = who needs what (PDP). Style: style.css "scf-rub" -->
-  <div class="spread scaffold" data-id="scaf-jobs-grid" data-group="Jobs tests" data-title="Jobs &amp; CVs" data-name="Jobs test · grading grid">
+  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = PDP codes + which sheet for whom. Shown under the 📝 test button. Style: style.css "scf-rub" -->
+  <div class="spread scaffold test" data-id="scaf-jobs-grid" data-group="Jobs tests" data-title="Jobs &amp; CVs" data-name="Jobs test · grading grid">
 
     <section class="page page-left scf-page"><div class="scf-in">
       <h1 class="scf-title sm">Jobs <span>test</span></h1>
@@ -19920,8 +20015,8 @@
     <section class="page page-right scf-page"><div class="scf-in pdp">
       <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
       <h2 class="scf-h2">Who needs what?</h2>
-      <p class="scf-sub">Check the PDP of the pupils in the class. <b>Orange lines</b> = they need a different sheet: tell me who has which code and I build their version.</p>
-      <ul class="pdp-list one">
+      <p class="scf-sub">Check the PDP of the pupils. <b>Orange lines</b> = they need a different sheet.</p>
+      <ul class="pdp-list">
         <li><b>D7</b><span>No standard times → more time; plan the room.</span></li>
         <li class="v"><b>D8</b><span>Fewer instructions → short instructions, one step each.</span></li>
         <li><b>D11</b><span>Written counts less than oral → oral completes the test.</span></li>
@@ -19935,12 +20030,20 @@
         <li class="v"><b>M9</b><span>Split the task into sub-goals → guide-box version.</span></li>
         <li><b>M10</b><span>Give the graphic scheme in advance → study map before the test.</span></li>
       </ul>
-      <h2 class="scf-h2">Who needs a different sheet?</h2>
-      <p class="scf-sub">Name · code.</p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
+      <h3 class="pdp-h">Who needs a different sheet?</h3>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <h3 class="pdp-h">Which sheet for whom</h3>
+      <table class="pdp-ver">
+        <thead><tr><th>Test</th><th>Give it to</th></tr></thead>
+        <tbody>
+          <tr><td>Version 1 · 2 · 3: translate, job card, dream job</td><td>standard</td></tr>
+          <tr><td>With boxes (headings only)</td><td>D8 · M9</td></tr>
+          <tr><td>With guide boxes (versions 1 · 2 · 3)</td><td>D8 · D15 · M9</td></tr>
+          <tr><td>Pictures: cloze and true or false</td><td>D15 · D16 · M5</td></tr>
+        </tbody>
+      </table>
     </div></section>
   </div>
 
@@ -20144,8 +20247,8 @@
     </section>
   </div>
 
-  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = who needs what (PDP). Style: style.css "scf-rub" -->
-  <div class="spread scaffold" data-id="scaf-jobs-cv-grid" data-group="Writing a CV" data-title="Jobs &amp; CVs" data-name="My CV · grading grid">
+  <!-- grading grid (user's draft, 2026-12-05): left = test description + grid (printable for the pupils), right = PDP codes + which sheet for whom. Shown under the 📝 test button. Style: style.css "scf-rub" -->
+  <div class="spread scaffold test" data-id="scaf-jobs-cv-grid" data-group="Writing a CV" data-title="Jobs &amp; CVs" data-name="My CV · grading grid">
 
     <section class="page page-left scf-page"><div class="scf-in">
       <h1 class="scf-title sm">My <span>CV</span></h1>
@@ -20174,8 +20277,8 @@
     <section class="page page-right scf-page"><div class="scf-in pdp">
       <p class="scf-tape">🧱 Scaffolding · PDP reminder</p>
       <h2 class="scf-h2">Who needs what?</h2>
-      <p class="scf-sub">Check the PDP of the pupils in the class. <b>Orange lines</b> = they need a different sheet: tell me who has which code and I build their version.</p>
-      <ul class="pdp-list one">
+      <p class="scf-sub">Check the PDP of the pupils. <b>Orange lines</b> = they need a different sheet.</p>
+      <ul class="pdp-list">
         <li><b>D7</b><span>No standard times → more time; plan the room.</span></li>
         <li class="v"><b>D8</b><span>Fewer instructions → short instructions, one step each.</span></li>
         <li><b>D11</b><span>Written counts less than oral → oral completes the test.</span></li>
@@ -20189,12 +20292,19 @@
         <li class="v"><b>M9</b><span>Split the task into sub-goals → guide-box version.</span></li>
         <li><b>M10</b><span>Give the graphic scheme in advance → study map before the test.</span></li>
       </ul>
-      <h2 class="scf-h2">Who needs a different sheet?</h2>
-      <p class="scf-sub">Name · code.</p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
-      <p class="scf-why-line"><span></span></p>
+      <h3 class="pdp-h">Who needs a different sheet?</h3>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <p class="scf-why-line pdp-who"><span></span></p>
+      <h3 class="pdp-h">Which sheet for whom</h3>
+      <table class="pdp-ver">
+        <thead><tr><th>Test</th><th>Give it to</th></tr></thead>
+        <tbody>
+          <tr><td>My CV on Canva</td><td>standard</td></tr>
+          <tr><td>Spell-check, typed text</td><td>C2</td></tr>
+          <tr><td>More time</td><td>D7</td></tr>
+        </tbody>
+      </table>
     </div></section>
   </div>
 
