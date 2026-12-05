@@ -7,9 +7,10 @@
 /* Palette of the chapter (redrawn 2026-12-05): azure blues, greens and an accent of magenta. The names --pal-lemon / --pal-salmon are kept so the pages did not change:
    here lemon is a fresh green (highlighter, fills) and salmon is magenta (stamps, tape, accents). Only inside this chapter. */
 .spread[data-title="Experiences"], .xp-modal {
-  --pal-blue: #0a5f8a; --pal-sky: #5cc3ee; --pal-aqua: #a9e8ee;
-  --pal-lemon: #a5e06b; --pal-salmon: #de3796;
-  --pal-cream: #eef7f1; --pal-blush: #fbd9ea;
+  /* 2nd palette (2026-12-05): book green, lime, sky, aqua and an accent of magenta. --pal-blue is the ink/dark-page color: the book green darkened a little so white and small text stay readable */
+  --pal-blue: color-mix(in srgb, var(--pal-green) 72%, var(--pal-forest)); --pal-sky: #49acf0;
+  --pal-lemon: var(--pal-lime); --pal-salmon: var(--pal-magenta);
+  --pal-cream: color-mix(in srgb, var(--pal-aqua) 13%, var(--pal-white)); --pal-blush: color-mix(in srgb, var(--pal-magenta) 16%, var(--pal-white));
 }
 .xp, .xp-modal {
   --xp-a: var(--pal-blue);          /* blue: titles, outlines, buttons, dark pages */

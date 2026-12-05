@@ -74,7 +74,7 @@ const CONTENTS = {
         { title: 'Future', start: 'fut-intro', color: '#8e2de2', image: 'img/future-p120.svg' },
         { title: 'Tiny habits', start: 'hb-intro', color: '#073226' },
         { title: 'Literature: Macbeth', start: 'mb-intro', color: '#7a1f2b' },
-        { title: 'Experiences', start: 'xp-intro', key: 'present-perfect', color: '#0a5f8a' },
+        { title: 'Experiences', start: 'xp-intro', key: 'present-perfect', color: '#3a7a41' },
         { title: 'Relative clauses', color: '#c97df6' },
         { title: 'Literature: Renee Good', color: '#3d8f3d' },
         { title: 'Music', color: '#dc3394' },

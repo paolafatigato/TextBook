@@ -15,7 +15,7 @@ window.addEventListener('load', () => {
       ['🌹 The falling rose', 'rj-verona', () => window.RJ_GAMES?.open('rose')],
     ] },
     { title: 'School trip', color: '#f06054', games: [['✈️ Travel Agent', 'trip-budget', () => window.TRIP_AGENCY?.open()]] },
-    { title: 'Experiences', color: '#0a5f8a', games: [['🍻 Never have I ever', 'xp-never', () => window.XP_NEVER?.open()]] },
+    { title: 'Experiences', color: '#3a7a41', games: [['🍻 Never have I ever', 'xp-never', () => window.XP_NEVER?.open()]] },
     { title: 'Orwell', color: '#262626', games: [
       ['🎯 Who am I?', 'af-rules', () => window.ORWELL_GAMES?.open('who')],
       ['🃏 Memory: Farm &amp; history', 'af-rules', () => window.ORWELL_GAMES?.open('memory')],
