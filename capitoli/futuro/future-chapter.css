@@ -276,3 +276,4 @@
 .fu .rj-games span { font-size: 1.4cqw; } .fu .rj-games button { font-size: 1.55cqw; }
 .fu .check { font-size: 1.3cqw; }
 .fu .ft-ulbar output { font-size: 1.5cqw; }
+@media print { .fu .art ellipse.mid { display: none; } }   /* the blurred colour under exercises is for the screen: writing places print white */
