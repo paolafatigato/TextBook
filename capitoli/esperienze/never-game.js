@@ -1,4 +1,4 @@
-// Experiences: the pop-up game NEVER HAVE I EVER (button [data-xp-game] on [xp-never], also on the home page of the book).
+// Experiences: the pop-up game NEVER HAVE I EVER (button [data-xp-game] on [xp-find], also on the home page of the book).
 // A class game for 2–30 players on one screen (the projector or one computer). It improves the first sketch of the game:
 //   - the cards are chosen by topic and by level (regular / irregular participles), no card comes twice, the players take turns in order;
 //   - the card shows the infinitive in brackets, "hard mode" hides it;

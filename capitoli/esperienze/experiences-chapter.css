@@ -249,7 +249,7 @@
 .xp-ppl .txt { margin: .5cqw 0 0; font: 400 1.8cqw/1.4 'Nunito', sans-serif; }
 .xp-ppl.hide .txt { display: none; }
 .xp-ppl.hide .who::after { content: ""; }
-.xp-ppl .play { flex: none; width: 3.6cqw; height: 3.6cqw; border-radius: 50%; border: .22cqw solid var(--xp-a); background: var(--xp-b); color: var(--xp-a); cursor: pointer; font-size: 1.5cqw; display: grid; place-items: center; }
+.xp-ppl .play { flex: none; box-sizing: border-box; padding: 0; margin: 0; line-height: 1; width: 3.6cqw; height: 3.6cqw; min-width: 0; border-radius: 50%; border: .22cqw solid var(--xp-a); background: var(--xp-b); color: var(--xp-a); cursor: pointer; font-size: 1.5cqw; display: grid; place-items: center; }
 .xp-ppl .play:hover { background: var(--pal-white); }
 .xp-ppl .fr { position: relative; width: 12cqw; height: 13cqw; }
 
@@ -449,3 +449,29 @@ html.xp-open { overflow: hidden; }
 .xp-bet .pl.win { background: var(--xp-b); box-shadow: 0 0 0 .5cqw var(--xp-c); }
 .xp-bet .win { margin: 0; font: 800 1.8cqw/1 'Nunito', sans-serif; color: var(--xp-a); }
 @media print { .xp-bet .new, .xp-bet .sc button { display: none; } }
+
+/* the Never have I ever banner under the bingo (Find someone who, left page) */
+.xp-nv { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; padding: 1.6cqw 2.2cqw; border-radius: 2cqw; background: var(--xp-a); color: var(--pal-white); box-shadow: .5cqw .5cqw 0 var(--xp-c); }
+.xp-nv .t { display: flex; flex-direction: column; gap: .5cqw; }
+.xp-nv .t b { font: 700 3.2cqw/1 'Fredoka', sans-serif; }
+.xp-nv .t span { font: 600 1.5cqw/1.35 'Nunito', sans-serif; max-width: 46cqw; }
+.xp-nv .t i { font-style: normal; font-weight: 800; color: var(--xp-b); }
+.xp-nv .xp-play { flex: none; padding: 1.1cqw 2.6cqw; font-size: 2.6cqw; }
+
+/* Bet on it! with many cards (12): small cards in 3 columns, tap one to cross it out */
+.xp-bet[data-n="18"] .cards { gap: 1cqw 1.2cqw; }
+.xp-bet[data-n="18"] .cards > div { min-height: 0; flex-direction: row; align-items: center; gap: 1cqw; padding: .8cqw 1.1cqw; cursor: pointer; transform: none !important; box-shadow: .3cqw .3cqw 0 var(--xp-b); }
+.xp-bet[data-n="18"] .cards > div:nth-child(3n+2) { box-shadow: .3cqw .3cqw 0 var(--xp-c); }
+.xp-bet[data-n="18"] .cards > div:nth-child(3n) { box-shadow: .3cqw .3cqw 0 var(--pal-sky); }
+.xp-bet[data-n="18"] .cards .em { font-size: 2.8cqw; }
+.xp-bet[data-n="18"] .cards b { font-size: 1.45cqw; line-height: 1.15; }
+.xp-bet .cards > div.used { opacity: .35; }
+.xp-bet .cards > div.used b { text-decoration: line-through; }
+.xp-nv { margin: .4cqw 0; }
+
+/* Our bets: a record sheet under the game (who, my bet, true/false, details) */
+.xp-bets { display: flex; flex-direction: column; gap: .5cqw; }
+.xp-bets > div { display: grid; grid-template-columns: 1.1fr 2.5fr .9fr 2.6fr; gap: 1.2cqw; align-items: end; }
+.xp-bets > div input.fill { width: 100%; min-width: 0; font-size: 1.55cqw; padding: .5cqw .2cqw .2cqw; border-bottom: .2cqw solid var(--xp-a); }
+.xp-bets .h { font: 800 1.1cqw/1.1 'Nunito', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--xp-a); align-items: start; }
+.xp-bets .eg { font: 600 1.45cqw/1.3 'Nunito', sans-serif; color: var(--xp-mute); font-style: italic; padding: .4cqw .8cqw; border-radius: 1cqw; background: var(--xp-soft-b); }

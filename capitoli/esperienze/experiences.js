@@ -120,16 +120,17 @@
     const draw = () => {
       if (!pool.length) return;
       let left = pool.filter(c => !seen.has(c));
-      if (left.length < 3) { seen = new Set(); left = pool.slice(); }
-      const pick = [], topics = new Set();
-      while (pick.length < 3 && left.length) {
+      if (left.length < (+box.dataset.n || 3)) { seen = new Set(); left = pool.slice(); }
+      const N = +box.dataset.n || 3, pick = [], topics = new Set();
+      while (pick.length < N && left.length) {
         let i = Math.floor(Math.random() * left.length);
         const c = left[i];
-        if (topics.has(c.topic) && left.some(x => !topics.has(x.topic))) continue; // 3 different topics when possible
+        if (N <= 9 && topics.has(c.topic) && left.some(x => !topics.has(x.topic))) continue; // different topics when possible
         topics.add(c.topic); pick.push(c); seen.add(c); left.splice(i, 1);
       }
       cards.innerHTML = pick.map(c => `<div><span class="em" aria-hidden="true">${emoji[c.topic] || '⭐'}</span><b>…${c.pp} ${c.rest}</b></div>`).join('');
     };
+    cards.addEventListener('click', e => { const c = e.target.closest('.cards > div'); if (c) c.classList.toggle('used'); }); // tap a card to cross it out
     box.querySelector('.new').addEventListener('click', draw);
     draw();
     const players = $$('.pl', box), win = box.querySelector('p.win');
@@ -144,6 +145,37 @@
       p.querySelector('.m').addEventListener('click', () => { num.textContent = Math.max(0, +num.textContent - 1); refresh(); });
       $$('.sk i', p).forEach(i => i.addEventListener('click', () => i.classList.toggle('on')));
     });
+  });
+
+  /* ================= 8 · the plane on its route ([xp-gate]) =================
+     When the spread opens, the plane flies along the route and the dashed line appears behind it (a mask drawn by the plane). */
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('.spread').filter(sp => sp.querySelector('.xp-rt-mask')).forEach(sp => {
+    const masks = $$('.xp-rt-mask', sp), planes = $$('.xp-rt-plane', sp);
+    const fly = () => {
+      cancelAnimationFrame(sp._xpRaf);
+      const path = masks[0], len = path.getTotalLength();
+      if (!len || still) { masks.forEach(m => m.setAttribute('stroke-dashoffset', 0)); return; }
+      const t0 = performance.now(), dur = 16000;
+      let ang = 0;
+      masks.forEach(m => m.setAttribute('stroke-dashoffset', 1));
+      const step = now => {
+        const k = Math.min(1, (now - t0) / dur), e = .5 - Math.cos(Math.PI * k) / 2;
+        const p = path.getPointAtLength(e * len), q = path.getPointAtLength(Math.min(len, e * len + 1));
+        if (q.x !== p.x || q.y !== p.y) ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+        planes.forEach(g => { g.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${ang})`); g.setAttribute('opacity', k < 1 ? 1 : 0); });
+        masks.forEach(m => m.setAttribute('stroke-dashoffset', Math.max(0, 1 - e + .015)));
+        if (k < 1) sp._xpRaf = requestAnimationFrame(step); else masks.forEach(m => m.setAttribute('stroke-dashoffset', 0));
+      };
+      sp._xpRaf = requestAnimationFrame(step);
+    };
+    let was = false;
+    new MutationObserver(() => {
+      const now = sp.classList.contains('current');
+      if (now && !was) fly();
+      was = now;
+    }).observe(sp, { attributes: true, attributeFilter: ['class'] });
+    if (sp.classList.contains('current')) { was = true; fly(); }
   });
 
   /* ================= 6 · the passport strip ================= */
