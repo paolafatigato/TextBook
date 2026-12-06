@@ -69,6 +69,34 @@
   sprite.innerHTML = SPRITE;
   document.body.append(sprite);
 
+  /* eyes that follow the mouse: <svg data-eyes> faces (Act it out) get their own copy of the face, with the dark dots / pupils free to move */
+  const eyeFaces = [...document.querySelectorAll("svg[data-eyes]")].map(svg => {
+    const id = svg.querySelector("use")?.getAttribute("href")?.slice(1);
+    const sym = id && document.getElementById(id);
+    if (!sym) return null;
+    svg.innerHTML = sym.innerHTML.replace(/fill="currentColor"/, 'style="fill:currentColor"');
+    const eyes = [...svg.querySelectorAll("circle")].filter(c => (c.getAttribute("style") || "").includes("fill:var(--pal-forest)") && +c.getAttribute("r") <= 4.7);
+    const pupils = eyes.filter(c => c.previousElementSibling?.tagName === "circle" && +c.previousElementSibling.getAttribute("r") > 6);
+    eyes.forEach(c => c.classList.add("em-eye"));
+    return { svg, eyes, range: eyes.map(c => (pupils.includes(c) ? 2.4 : 3.2)) };
+  }).filter(Boolean);
+  if (eyeFaces.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    addEventListener("pointermove", ev => {
+      eyeFaces.forEach(f => {
+        const r = f.svg.getBoundingClientRect();
+        if (!r.width) return;
+        const dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2);
+        const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / (r.width * 1.6));
+        const over = d < r.width / 2; // the mouse is on the face: the eyes cross
+        f.eyes.forEach((c, i) => {
+          const x = over ? (+c.getAttribute("cx") < 50 ? 1 : -1) * f.range[i] * 1.15 : dx / d * k * f.range[i];
+          const y = over ? f.range[i] * 0.25 : dy / d * k * f.range[i];
+          c.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`;
+        });
+      });
+    }, { passive: true });
+  }
+
   /* ================= 2 · the pop-up ================= */
   const $ = id => document.getElementById(id);
   const shuffle = a => {
