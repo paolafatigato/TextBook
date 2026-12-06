@@ -217,6 +217,14 @@
       say.className = 'say'; say.textContent = 'Ask: “Can I take a … to the desert island?” Tap a thing!';
       rule.classList.remove('show'); rule.textContent = rule.dataset.hidden;
       grid.querySelectorAll('button').forEach(b => b.classList.remove('yes', 'no'));
+      // a first clue: one thing that is already on the island (it does not count as a question)
+      const ok = THINGS.map((t, i) => i).filter(i => cur[1](THINGS[i]));
+      const first = THINGS[pick(ok)];
+      const fb = grid.querySelector(`button[data-i="${THINGS.indexOf(first)}"]`);
+      fb.classList.add('yes');
+      yes.insertAdjacentHTML('beforeend', `<li>${first.e} ${first.n}</li>`);
+      say.className = 'say yes';
+      say.textContent = `🏝️ ${first.e} The ${first.n} is already on the island! What else can you take?`;
     };
     box.querySelector('.new').addEventListener('click', reset);
     box.querySelector('.peek').addEventListener('click', () => {
@@ -267,4 +275,106 @@
   };
   rows.forEach(r => new MutationObserver(show).observe(r, { attributes: true, subtree: true, attributeFilter: ['class'] }));
   show();
+})();
+
+// Ideal society [alice-society]: the 15 faces (😊 / 🤔 / 😨) give a result in a pop-up:
+// "money" axis (shared ↔ private) and "power" axis (one or few ↔ everyone), then a political system.
+(() => {
+  const go = document.getElementById('is-go');
+  if (!go) return;
+  // weight on the money axis: agree (+1) means more shared (+) or more private (−) money
+  const MONEY = { 1: 2, 2: -1, 3: -1, 4: 1, 6: -1, 10: 2, 12: -2, 13: 1, 15: -2 };
+  // weight on the power axis: agree means power is held by fewer people (+)
+  const POWER = { 7: 1, 8: .6, 9: -1 };
+  const value = n => {
+    const btns = [...document.querySelectorAll(`#is-${n} button`)];
+    const i = btns.findIndex(b => b.classList.contains('on'));
+    return i < 0 ? null : 1 - i; // agree +1 · not sure 0 · disagree −1
+  };
+  const TYPES = {
+    communist: { emo: '☭', name: 'a communist', lead: 'You want money and goods to belong to everybody, and almost no gap between people.',
+      same: 'You and Marx agree that nobody should get rich on other people’s work, that factories and land should belong to everyone, and that a child should not be poorer just because the parents are.',
+      diff: 'Marx imagined a classless society with no state in the end. Many people think that is hard to do: who decides what everybody gets? And you probably like to vote and to choose, not to be told.',
+      real: 'In the real world, “communist” countries (the USSR, China, Cuba, Vietnam) were ruled by ONE party, with state-owned companies and no free elections. Today China keeps the party but lets private companies work.' },
+    authsocial: { emo: '🚩', name: 'an authoritarian socialist', lead: 'You like sharing resources, but you trust a strong leader or a small group to organize it.',
+      same: 'You share with communists the idea that the state must look after everyone, with shared wealth and public services.',
+      diff: 'Communists want the people to rule in the end. You accept that a few decide for everybody, and that is exactly what made many socialist states of the 20th century very hard places to live in for people who disagreed.',
+      real: 'Real examples: one-party states with a planned economy, such as the USSR under Stalin or North Korea today. Opposition parties, free press and free elections are limited or forbidden.' },
+    socialist: { emo: '🌹', name: 'a democratic socialist', lead: 'You want a much fairer sharing of money, but you want everybody to vote and decide.',
+      same: 'You agree with communists that the gap between rich and poor is too big, and that health, school and basic needs must be for everyone.',
+      diff: 'You do not want to abolish private property or have one party: you want to change things by elections, laws and taxes.',
+      real: 'Real examples: socialist parties and governments in democracies, such as in Scandinavia, Spain or Portugal. Companies are mostly private, but they pay high taxes and the state runs big public services.' },
+    socdem: { emo: '⚖️', name: 'a social democrat', lead: 'You like a mix: people can earn and own, but the state helps who is in need.',
+      same: 'You like free hospitals and schools paid with taxes, and a gap between rich and poor that is small, not zero.',
+      diff: 'You think that some difference in pay is fair, because people work, study and take risks in different ways. The market works, but it needs rules.',
+      real: 'This is the system of most of Europe, including Italy: elections, private companies and a welfare state paid with taxes. It is called a “mixed economy”.' },
+    liberal: { emo: '🗽', name: 'a liberal capitalist', lead: 'You trust free markets and personal choice, with a government that does not do too much.',
+      same: 'You value freedom to start a business, to keep what you earn and to leave it to your family, and you also like voting.',
+      diff: 'You accept a bigger gap between rich and poor, and you think that charity and private choices can help people more than the state. Critics say the poorest are left behind.',
+      real: 'This is close to the USA: elections, mostly private health and school, low taxes compared to Europe, and big differences in income.' },
+    libertarian: { emo: '🦅', name: 'a libertarian', lead: 'You want the state to be very small and every person to be responsible for themselves.',
+      same: 'You agree with liberals about freedom and private property, and you want the government to stay out of most things.',
+      diff: 'You would let the market decide almost everything, even hospitals and schools. Critics say that sick or poor people would depend on the kindness of the rich.',
+      real: 'No country is fully libertarian. Some places, like Hong Kong in the past, had very low taxes and very little regulation, but they still had police, courts and rules.' },
+    autocrat: { emo: '👑', name: 'an absolutist', lead: 'You think that one leader (or a very small group) should decide, like the Queen of Hearts!',
+      same: 'You like order and quick decisions: nobody argues for years about a law.',
+      diff: 'Without elections or courts, one wrong decision hurts everybody and nobody can stop it. Remember: “Off with their heads!”',
+      real: 'Real examples: absolute monarchies (Saudi Arabia, Brunei) and dictatorships. The leader makes the rules, and the economy can be rich or poor.' },
+    technocrat: { emo: '🧪', name: 'a technocrat', lead: 'You trust experts: the people who know most should make the rules.',
+      same: 'You like good decisions based on knowledge, not on popularity.',
+      diff: 'Who chooses the experts, and who checks them? Experts can be wrong, and they can forget the people who are not in the room.',
+      real: 'In real countries, experts advise (central banks, scientists) but elected politicians decide. In history, some governments of experts were called “technocratic”, like Italy’s government of Mario Monti in 2011.' },
+  };
+  const pick = (m, p) => {
+    if (p > .45) return m > 40 ? 'authsocial' : 'autocrat';
+    if (p > .15 && m < 60 && m > -25) return 'technocrat';
+    if (m > 60) return 'communist';
+    if (m > 25) return 'socialist';
+    if (m > -25) return 'socdem';
+    if (m > -60) return 'liberal';
+    return 'libertarian';
+  };
+  const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const answered = () => { let k = 0; for (let n = 1; n <= 15; n++) if (value(n) !== null) k++; return k; };
+  const show = () => {
+    const miss = []; let ms = 0, mw = 0, ps = 0, pw = 0;
+    for (let n = 1; n <= 15; n++) {
+      const v = value(n);
+      if (v === null) { if (n !== 5 && n !== 11 && n !== 14) miss.push(n); continue; }
+      if (MONEY[n]) { ms += MONEY[n] * v; }
+      if (POWER[n]) { ps += POWER[n] * v; }
+    }
+    Object.keys(MONEY).forEach(n => { if (value(+n) !== null) mw += Math.abs(MONEY[n]); });
+    Object.keys(POWER).forEach(n => { if (value(+n) !== null) pw += Math.abs(POWER[n]); });
+    const old = document.querySelector('.is-pop'); if (old) old.remove();
+    const pop = document.createElement('div'); pop.className = 'is-pop';
+    const close = () => { pop.remove(); document.removeEventListener('keydown', esck); };
+    const esck = e => { if (e.key === 'Escape') close(); };
+    if (miss.length > 4 || mw < 4) {
+      pop.innerHTML = `<div class="is-card" role="dialog" aria-modal="true"><button class="is-x" aria-label="Close">✕</button><h2>Not yet…</h2><p class="is-lead">Tap a face (😊 🤔 😨) on most of the ideas, then come back. You still have ${miss.length} to answer.</p></div>`;
+    } else {
+      const m = ms / mw * 100, p = ps / (pw || 1);
+      const t = TYPES[pick(m, p)];
+      const mpos = Math.round(50 - m / 2);
+      pop.innerHTML = `<div class="is-card" role="dialog" aria-modal="true"><button class="is-x" aria-label="Close">✕</button>
+        <div class="is-emo">${t.emo}</div><h2>You are ${esc(t.name)}!</h2><p class="is-lead">${t.lead}</p>
+        <div class="is-axis">Money<i><b style="left:${mpos}%"></b></i><span><em>all shared</em><em>all private</em></span></div>
+        <div class="is-axis">Power<i><b style="left:${Math.max(4, Math.min(96, 50 + p * 40))}%"></b></i><span><em>everyone decides</em><em>one or few decide</em></span></div>
+        <h3>What you have in common</h3><p class="is-same">${t.same}</p>
+        <h3>What is different</h3><p class="is-diff">${t.diff}</p>
+        <h3>In the real world</h3><p class="is-real">${t.real}</p>
+        <p class="is-note">This is a game, not a test: real political ideas are more complex, and you can change your mind after a debate!</p></div>`;
+    }
+    pop.addEventListener('click', e => { if (e.target === pop || e.target.closest('.is-x')) close(); });
+    document.addEventListener('keydown', esck);
+    document.body.append(pop);
+  };
+  go.addEventListener('click', show);
+  // the pop-up opens by itself when the last face is chosen (it was 14 of 15 before the click)
+  let before = answered();
+  document.querySelectorAll('.is-react').forEach(r => r.addEventListener('click', () => {
+    const now = answered();
+    if (before < 15 && now === 15) setTimeout(show, 250);
+    before = now;
+  }));
 })();

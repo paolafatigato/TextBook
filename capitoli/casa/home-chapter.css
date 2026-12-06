@@ -436,3 +436,6 @@ body.print-job .hmc .hm-solo, body.print-job .hm-screen { display: none; }
   /* ink saver: every outline turns gray (the color bands are hidden by style.css) */
   body.eco-print .hmc *:not(img):not(svg):not(svg *) { border-color: #8a8a8a !important; }
 }
+
+/* soft gradient blobs: mid-page ones stay on screen only (writing places print white) */
+@media print { .hmc .page-bg ellipse.mid { display: none; } }

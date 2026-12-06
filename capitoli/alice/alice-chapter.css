@@ -368,7 +368,13 @@ textarea.fill.ac-write { width: 100%; resize: none; border: 0; outline: none; ba
 .spread[data-id="alice-society"] .is-sub { color: var(--pal-slate); font-size: 1.5cqw; }
 .spread[data-id="alice-society"] .is-label { color: var(--pal-plum); font-size: 1.6cqw; }
 .spread[data-id="alice-society"] .is-quote { color: var(--pal-charcoal); font-size: 1.65cqw; }
-.spread[data-id="alice-society"] .is-react button.on { background: var(--pal-lime); box-shadow: 0 0 0 .22cqw var(--pal-plum); }
+.spread[data-id="alice-society"] .is-react button { box-sizing: border-box; width: 3.4cqw; height: 3.4cqw; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; }
+.spread[data-id="alice-society"] .is-go { z-index: 3; background: var(--pal-plum); color: var(--pal-white); border: 0; border-radius: 999px; padding: .9cqw 2cqw; font: 800 1.6cqw/1.1 'Nunito', sans-serif; cursor: pointer; box-shadow: 0 .3cqw 0 var(--pal-lilac); }
+.spread[data-id="alice-society"] .is-go:hover { background: var(--pal-lilac); }
+.spread[data-id="alice-society"] .is-react button.on { background: var(--pal-lilac); box-shadow: 0 0 0 .22cqw var(--pal-plum); }
+.spread[data-id="alice-society"] .is-ex { display: flex; flex-direction: column; justify-content: center; }
+.spread[data-id="alice-society"] .is-ex .is-quote { font-size: 1.55cqw; line-height: 1.2; }
+.spread[data-id="alice-society"] .is-ex input.fill.is-line { height: 2.8cqw; font-size: 1.5cqw; }
 .spread[data-id="alice-society"] .is-own { background: color-mix(in srgb, var(--pal-lilac) 30%, var(--pal-white)); border: .3cqw solid var(--pal-plum); border-radius: 2.4cqw; }
 .spread[data-id="alice-society"] .is-own h3 { font: 400 2.6cqw/1 'Gloock', serif; color: var(--pal-plum); }
 .spread[data-id="alice-society"] .is-own label { color: var(--pal-plum); font-weight: 700; }
@@ -508,3 +514,21 @@ textarea.fill.ac-write { width: 100%; resize: none; border: 0; outline: none; ba
 .vc-word { display: flex; flex-wrap: wrap; gap: .7cqw; justify-content: center; }
 .vc-word span { padding: .5cqw 1.3cqw; border-radius: 999px; background: var(--vm); border: .18cqw solid var(--pal-night); font: 700 1.6cqw/1 'Nunito', sans-serif; color: var(--pal-night); }
 .vc-word span i { font-style: normal; font-weight: 400; }
+
+/* Ideal society: result pop-up (outside the page, so px instead of cqw) */
+.is-pop { position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; padding: 16px; background: rgba(43,26,46,.55); }
+.is-card { position: relative; box-sizing: border-box; width: min(100%, 560px); max-height: 92vh; overflow: auto; background: #fff; border: 6px solid var(--pal-plum); border-radius: 18px; padding: 26px 26px 20px; font: 600 16px/1.45 'Nunito', sans-serif; color: var(--pal-charcoal); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.is-card h2 { margin: 0 0 2px; font: 400 30px/1.05 'Gloock', serif; color: var(--pal-plum); }
+.is-card .is-emo { font-size: 44px; line-height: 1; }
+.is-card .is-lead { margin: 4px 0 12px; color: var(--pal-slate); }
+.is-card h3 { margin: 12px 0 3px; font: 800 14px/1 'Nunito', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--pal-plum); }
+.is-card p { margin: 0; }
+.is-card .is-same { background: color-mix(in srgb, var(--pal-lime) 45%, #fff); border-radius: 10px; padding: 8px 12px; }
+.is-card .is-diff { background: color-mix(in srgb, var(--pal-pink) 35%, #fff); border-radius: 10px; padding: 8px 12px; }
+.is-card .is-real { background: color-mix(in srgb, var(--pal-lilac) 22%, #fff); border-radius: 10px; padding: 8px 12px; }
+.is-axis { margin: 6px 0; font-size: 13px; }
+.is-axis i { display: block; position: relative; height: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--pal-pink), var(--pal-lilac)); margin: 3px 0 2px; }
+.is-axis i b { position: absolute; top: -4px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--pal-plum); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--pal-plum); }
+.is-axis span { display: flex; justify-content: space-between; color: var(--pal-slate); }
+.is-card .is-x { position: absolute; top: 8px; right: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--pal-lime); color: var(--pal-plum); font: 800 18px/1 'Nunito', sans-serif; cursor: pointer; }
+.is-card .is-note { margin-top: 12px; font-size: 13px; color: var(--pal-slate); }

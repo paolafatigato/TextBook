@@ -45,7 +45,8 @@
     try { const c = JSON.parse(localStorage.getItem(KEY)); if (c && c.fams) return c; } catch { /* nothing saved */ }
     return { women: { R: 'flee', L: 'fight' }, fams: { R: [], L: [] } };
   })();
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch { /* storage unavailable */ } };
+  let trial = null, realCfg = null;      // trial version: random families, nothing is saved
+  const save = () => { if (trial) return; try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch { /* storage unavailable */ } };
   const uid = () => rand(6);
   const job = (side, role, k) => D.JOBS[side][role].find(j => j.k === k) || D.JOBS[side][role][0];
   const randStats = () => {
@@ -123,6 +124,16 @@
     return `<details class="cl-pool"><summary>📥 ${pool.length} heroes received · 🏛️ ${n('R', 'man')} men, ${n('R', 'woman')} women · 🌲 ${n('L', 'man')} men, ${n('L', 'woman')} women</summary>
       <ul>${pool.map(p => `<li>${p.hero.people === 'R' ? '🏛️' : '🌲'} <b>${esc(p.hero.name)}</b> · ${esc(p.hero.jobName)} (${p.hero.role === 'man' ? '♂' : '♀'}) — ${esc(p.name || p.email)} <small>${esc((p.hero.adj || []).join(', '))}</small> ${window.book?.isAdmin?.() ? `<button type="button" class="cl-mini" data-act="delhero" data-id="${esc(p.id)}" title="Delete this hero">🗑</button>` : ''}</li>`).join('')}</ul></details>`;
   }
+  const trialBar = () => (trial ? `<div class="cl-trial"><span>🧪 <b>Trial version</b>: random families, nothing is saved.</span><label><input type="checkbox" id="clRobots"${trial.robots ? ' checked' : ''}> 🤖 the groups answer by themselves</label><button type="button" class="cl-btn light" id="clEndTrial">Leave the trial</button></div>` : '');
+  function startTrial() {
+    if (!trial) realCfg = cfg;
+    trial = { robots: true };
+    cfg = { women: { R: 'flee', L: 'fight' }, fams: { R: [], L: [] } };
+    ['R', 'L'].forEach(s => { while (cfg.fams[s].length < 3) cfg.fams[s].push(randFamily(s, cfg.fams[s].map(f => f.name))); });
+    war = { score: { R: 0, L: 0 }, done: {}, pts: {} }; bat = null; sel = { R: null, L: null };
+    open(); lobby();
+  }
+  function endTrial() { cfg = realCfg || cfg; realCfg = null; trial = null; war = null; bat = null; sel = { R: null, L: null }; setup(); }
   function setup(msg = '') {
     war = null; bat = null;
     paintScore(); paintCode();
@@ -131,9 +142,9 @@
       <div class="cl-rule">Women: <button type="button" class="cl-seg${cfg.women[side] === 'fight' ? ' on' : ''}" data-act="women" data-side="${side}" data-v="fight">⚔️ fight</button><button type="button" class="cl-seg${cfg.women[side] === 'flee' ? ' on' : ''}" data-act="women" data-side="${side}" data-v="flee">🏃 flee</button></div>
       ${cfg.fams[side].map(f => famCard(side, f)).join('') || '<p class="cl-empty">No families yet.</p>'}
       <button type="button" class="cl-btn ${side}" data-act="add" data-side="${side}">＋ Add a family</button></section>`;
-    area().innerHTML = `<div class="cl-setup">
+    area().innerHTML = `${trialBar()}<div class="cl-setup">
       <p class="cl-intro">The pupils send their heroes from the book. Press <b>Load the heroes</b>, then <b>Make the families</b> (or pick the heroes by hand, or type them). Every family has a man and a woman; 4 stats from 1 to 5, <b>12 points</b> in total.</p>
-      <div class="cl-actions top"><button type="button" class="cl-btn" data-act="load">📥 Load the heroes of the pupils</button><button type="button" class="cl-btn" data-act="auto">🪄 Make the families</button></div>
+      <div class="cl-actions top"><button type="button" class="cl-btn go" data-act="trial">🧪 Try the game now</button><button type="button" class="cl-btn" data-act="load">📥 Load the heroes of the pupils</button><button type="button" class="cl-btn" data-act="auto">🪄 Make the families</button></div>
       <p class="cl-msg" id="clMsg">${esc(msg)}</p>${poolSummary()}
       <div class="cl-cols">${col('R')}${col('L')}</div>
       <div class="cl-actions"><button type="button" class="cl-btn light" data-act="demo">🎲 Random families (3 + 3)</button><button type="button" class="cl-btn light" data-act="clear">🗑 Clear all</button>
@@ -178,6 +189,7 @@
       ['R', 'L'].forEach(s => { while (cfg.fams[s].length < 3) cfg.fams[s].push(randFamily(s, cfg.fams[s].map(f => f.name))); });
       save(); setup();
     } else if (act === 'clear') { if (confirm('Remove all the families?')) { cfg.fams = { R: [], L: [] }; save(); setup(); } }
+    else if (act === 'trial') startTrial();
     else if (act === 'load') loadHeroes();
     else if (act === 'auto') autoFamilies();
     else if (act === 'delhero') { if (confirm('Delete this hero from the database?')) hero$()?.deleteHero(b.dataset.id).then(() => { pool = pool.filter(p => p.id !== b.dataset.id); setup('Hero deleted.'); }).catch(err => say$(errorText(err))); }
@@ -213,7 +225,7 @@
     const col = s => `<section class="cl-col ${s}"><h3>${SIDE[s].icon} ${SIDE[s].name}</h3>
       ${cfg.fams[s].map(f => `<button type="button" class="cl-chip ${s}${sel[s] === f.id ? ' on' : ''}${war.done[f.id] ? ' done' : ''}" data-side="${s}" data-id="${f.id}"${war.done[f.id] ? ' disabled' : ''}>
         <b>${esc(f.name)}</b> <span>${job(s, 'man', f.man.job).e}${esc(f.man.name)} · ${job(s, 'woman', f.woman.job).e}${esc(f.woman.name)}</span>${war.done[f.id] ? `<em>+${war.pts[f.id] || 0}</em>` : ''}</button>`).join('')}</section>`;
-    area().innerHTML = `<div class="cl-lobby">${netBox()}<p class="cl-intro">Choose the two families of the next battle, then press the button.</p>
+    area().innerHTML = `${trialBar()}<div class="cl-lobby">${netBox()}<p class="cl-intro">Choose the two families of the next battle, then press the button.</p>
       <div class="cl-cols">${col('R')}${col('L')}</div>
       <div class="cl-actions"><button type="button" class="cl-btn light" id="clRandPair">🎲 Random families</button><button type="button" class="cl-btn go" id="clFight">⚔️ Start the battle</button><button type="button" class="cl-btn light" id="clStop">🏁 End the war</button></div></div>`;
     publish();
@@ -228,7 +240,7 @@
     const { R, L } = war.score, win = R === L ? null : R > L ? 'R' : 'L';
     const rows = s => cfg.fams[s].filter(f => war.done[f.id]).sort((a, b) => (war.pts[b.id] || 0) - (war.pts[a.id] || 0))
       .map(f => `<li><b>${esc(f.name)}</b> <span>${job(s, 'man', f.man.job).e} ${esc(f.man.name)} · ${job(s, 'woman', f.woman.job).e} ${esc(f.woman.name)}</span><em>${war.pts[f.id] || 0}</em></li>`).join('');
-    area().innerHTML = `<div class="cl-end ${win || ''}"><h2>${win ? `${SIDE[win].icon} The ${SIDE[win].name} win the war!` : '🤝 The war ends in a draw!'}</h2>
+    area().innerHTML = `${trialBar()}<div class="cl-end ${win || ''}"><h2>${win ? `${SIDE[win].icon} The ${SIDE[win].name} win the war!` : '🤝 The war ends in a draw!'}</h2>
       <p class="cl-big">${R} – ${L}</p><div class="cl-cols"><section class="cl-col R"><h3>${SIDE.R.icon} Romans</h3><ol class="cl-rank">${rows('R')}</ol></section><section class="cl-col L"><h3>${SIDE.L.icon} Longobards</h3><ol class="cl-rank">${rows('L')}</ol></section></div>
       <div class="cl-actions"><button type="button" class="cl-btn go" id="clAgain">↺ New war</button></div></div>`;
   }
@@ -314,7 +326,7 @@
     paintScore();
     // typed answers must survive a repaint of the arena
     const typed = { R: document.querySelector('.cl-gap.R')?.value, L: document.querySelector('.cl-gap.L')?.value };
-    area().innerHTML = `<div class="cl-arena">${side('R')}<div class="cl-mid">${stage()}</div>${side('L')}</div>${logHtml()}`;
+    area().innerHTML = `${trialBar()}<div class="cl-arena">${side('R')}<div class="cl-mid">${stage()}</div>${side('L')}</div>${logHtml()}`;
     ['R', 'L'].forEach(s => { const g = document.querySelector(`.cl-gap.${s}`); if (g && typed[s]) g.value = typed[s]; });
     publish();
   }
@@ -332,12 +344,16 @@
     const support = { R: 0, L: 0 };
     ['R', 'L'].forEach(s => {
       const online = latest[bat.fam[s].id];
-      if (online) ok[s] = isRight(q, online.a);
+      const typed = q.t === 'gap' ? (document.querySelector(`.cl-gap.${s}`)?.value || '') : '';
+      const none = q.t === 'gap' ? !typed : bat.ans[s] === null;
+      if (!online && trial?.robots && none) ok[s] = Math.random() < .6;
+      else if (online) ok[s] = isRight(q, online.a);
       else if (q.t === 'gap') ok[s] = isRight(q, document.querySelector(`.cl-gap.${s}`)?.value || '');
       else ok[s] = isRight(q, bat.ans[s]);
     });
     // the families that wait help their people: +1 boost for every right answer (max +2)
     Object.entries(latest).forEach(([fid, p]) => { const s = famOf(fid); if (s && fid !== bat.fam.R.id && fid !== bat.fam.L.id && isRight(q, p.a)) support[s]++; });
+    if (trial?.robots && !net) ['R', 'L'].forEach(s => { cfg.fams[s].forEach(f => { if (f.id !== bat.fam[s].id && Math.random() < .5) support[s]++; }); });
     const right = q.t === 'gap' ? q.a.split('|')[0] : q.o[q.a];
     bat.boost = { R: boost('R', ok.R) + Math.min(2, support.R), L: boost('L', ok.L) + Math.min(2, support.L) };
     bat.phase = 'fight'; bat.right = right; bat.ok = ok;
@@ -497,6 +513,7 @@
   /* ================= clicks ================= */
   document.addEventListener('click', e => {
     const j = e.target.closest('[data-clash="join"]'); if (j) { e.preventDefault(); return join(); }
+    const o = e.target.closest('[data-clash="open"]'); if (o) { e.preventDefault(); return open(); }
     if (!root || root.hidden || !root.contains(e.target)) return;
     const t = e.target;
     if (t.closest('.cl-setup')) return setupClick(e);
@@ -511,11 +528,13 @@
       case 'clNext': return nextRound();
       case 'clBack': bat = null; return lobby();
       case 'clMakeCode': return makeMatch();
+      case 'clEndTrial': return endTrial();
       default:
     }
   });
+  document.addEventListener('change', e => { if (e.target.id === 'clRobots' && trial) trial.robots = e.target.checked; });
   document.addEventListener('change', e => { if (root && !root.hidden && e.target.closest('.cl-setup')) setupChange(e); });
   document.addEventListener('input', e => { if (root && !root.hidden && e.target.closest('.cl-setup') && e.target.matches('input')) setupChange(e); });
 
-  window.CLASH = { open, join };
+  window.CLASH = { open, join, trial: startTrial };
 })();

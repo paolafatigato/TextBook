@@ -2419,6 +2419,7 @@ accountBtn.addEventListener('click', () => {
 
 // something about who is signed in or what is visible changed
 function refreshAccess() {
+  document.body.classList.toggle('is-teacher', isTeacher()); // pieces of a page that only the teacher sees (.teacher-btn)
   paintAccount();
   renderHome();
   if (home.hidden && !canSee(spreads[current])) showHome();

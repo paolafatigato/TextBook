@@ -558,3 +558,9 @@ input.fill.hp-name::placeholder { color: color-mix(in srgb, var(--c) 35%, transp
 .lr-qs li:has(.tf.ok, .tf.no) .lr-why { display: inline; }
 .lr-qs li > span:first-child:has(.lr-why) { flex: 1; }
 @media print { .lr-why { display: none !important; } }
+
+/* a button on a page that only the teacher sees (and never printed) */
+.teacher-btn { display: none; z-index: 6; align-items: center; gap: .8cqw; padding: .8cqw 1.8cqw; border: 0; border-radius: 999px; background: #1f2a6b; color: #fff; cursor: pointer; font: 800 1.35cqw/1 'Nunito', sans-serif; white-space: nowrap; box-shadow: 0 .3cqw .9cqw rgba(0,0,0,.2); }
+.teacher-btn:hover { background: #b23a48; }
+body.is-teacher .teacher-btn { display: inline-flex; }
+@media print { .teacher-btn { display: none !important; } }
