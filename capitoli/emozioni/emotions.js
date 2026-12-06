@@ -11,12 +11,13 @@
   const INK = 'var(--pal-forest)';
   const st = (w = 3.4) => `fill="none" style="stroke:${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
   const fi = c => `style="fill:${c}"`;
-  const dot = (x, y, r = 4.2) => `<circle cx="${x}" cy="${y}" r="${r}" ${fi(INK)}/>`;
-  const wide = (x, y, px = 0, py = 0) => `<circle cx="${x}" cy="${y}" r="8.2" style="fill:var(--pal-white);stroke:${INK}" stroke-width="2.2"/><circle cx="${x + px}" cy="${y + py}" r="3.6" ${fi(INK)}/>`;
-  const arcUp = x => `<path d="M${x - 8} 49 Q${x} 37 ${x + 8} 49" ${st()}/>`;
-  const arcDown = x => `<path d="M${x - 8} 43 Q${x} 52 ${x + 8} 43" ${st()}/>`;
+  const eyeG = (x, inner, k = 3.2) => `<g class="em-eye" data-x="${x}" data-k="${k}">${inner}</g>`; // eyes can follow the mouse (emotions.js, data-eyes)
+  const dot = (x, y, r = 4.2, eye = true) => { const c = `<circle cx="${x}" cy="${y}" r="${r}" ${fi(INK)}/>`; return eye ? eyeG(x, c) : c; };
+  const wide = (x, y, px = 0, py = 0) => `<circle cx="${x}" cy="${y}" r="8.2" style="fill:var(--pal-white);stroke:${INK}" stroke-width="2.2"/>${eyeG(x, `<circle cx="${x + px}" cy="${y + py}" r="3.6" ${fi(INK)}/>`, 2.4)}`;
+  const arcUp = x => eyeG(x, `<path d="M${x - 8} 49 Q${x} 37 ${x + 8} 49" ${st()}/>`);
+  const arcDown = x => eyeG(x, `<path d="M${x - 8} 43 Q${x} 52 ${x + 8} 43" ${st()}/>`);
   const spark = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -9C1 -3 3 -1 9 0C3 1 1 3 0 9C-1 3 -3 1 -9 0C-3 -1 -1 -3 0 -9Z" ${fi(INK)}/>`;
-  const lid = x => `<path d="M${x - 8} 47 A8 8 0 0 0 ${x + 8} 47Z" ${fi(INK)}/><path d="M${x - 9} 47 H${x + 9}" ${st(3)}/>`;
+  const lid = x => eyeG(x, `<path d="M${x - 8} 47 A8 8 0 0 0 ${x + 8} 47Z" ${fi(INK)}/><path d="M${x - 9} 47 H${x + 9}" ${st(3)}/>`);
   const brow = (a, b) => `<path d="M${a[0]} ${a[1]} L${a[2]} ${a[3]}" ${st(3.4)}/><path d="M${b[0]} ${b[1]} L${b[2]} ${b[3]}" ${st(3.4)}/>`;
   const blush = (c = 'var(--pal-salmon)', r = 6) => `<circle cx="22" cy="60" r="${r}" ${fi(c)}/><circle cx="78" cy="60" r="${r}" ${fi(c)}/>`;
   const drop = (x, y) => `<path d="M${x} ${y} Q${x - 6} ${y + 9} ${x} ${y + 14} Q${x + 6} ${y + 9} ${x} ${y}Z" style="fill:var(--pal-aqua);stroke:${INK}" stroke-width="1.8" stroke-linejoin="round"/>`;
@@ -29,15 +30,15 @@
     scared:    `${wide(34, 46, 0, 1)}${wide(66, 46, 0, 1)}<path d="M28 30Q34 24 40 29M60 29Q66 24 72 30" ${st(2.8)}/><path d="M33 70Q41 62 50 70T67 70" ${st(3)}/>${drop(80, 20)}`,
     surprised: `${wide(34, 45)}${wide(66, 45)}<path d="M26 28Q34 20 42 27M58 27Q66 20 74 28" ${st(3)}/><ellipse cx="50" cy="71" rx="7.5" ry="10" ${fi(INK)}/>`,
     bored:     `${lid(34)}${lid(66)}<path d="M38 70H62" ${st()}/>`,
-    excited:   `${spark(34, 44, 1.1)}${spark(66, 44, 1.1)}<path d="M28 58Q50 90 72 58Z" ${fi(INK)}/><path d="M40 73Q50 66 60 73Q50 81 40 73Z" ${fi('var(--pal-pink)')}/>${blush('var(--pal-pink)', 5.4)}`,
+    excited:   `${eyeG(34, spark(34, 44, 1.1))}${eyeG(66, spark(66, 44, 1.1))}<path d="M28 58Q50 90 72 58Z" ${fi(INK)}/><path d="M40 73Q50 66 60 73Q50 81 40 73Z" ${fi('var(--pal-pink)')}/>${blush('var(--pal-pink)', 5.4)}`,
     proud:     `${arcUp(34)}${arcUp(66)}<path d="M33 62Q50 76 68 58" ${st()}/>${blush()}<path d="M70 20 L72 14 L74 20 L80 22 L74 24 L72 30 L70 24 L64 22Z" ${fi(INK)}/>`,
-    tired:     `<path d="M26 47H42M58 47H74" ${st()}/><path d="M30 53Q34 57 38 53M62 53Q66 57 70 53" ${st(2.2)}/><ellipse cx="50" cy="71" rx="7" ry="8.5" ${fi(INK)}/><path d="M72 18H80L72 27H80" ${st(2.6)}/>`,
+    tired:     `${eyeG(34, `<path d="M26 47H42" ${st()}/>`)}${eyeG(66, `<path d="M58 47H74" ${st()}/>`)}<path d="M30 53Q34 57 38 53M62 53Q66 57 70 53" ${st(2.2)}/><ellipse cx="50" cy="71" rx="7" ry="8.5" ${fi(INK)}/><path d="M72 18H80L72 27H80" ${st(2.6)}/>`,
     nervous:   `${dot(38, 47)}${dot(70, 47)}<path d="M30 68L38 62L46 68L54 62L62 68L70 62" ${st(3)}/>${drop(80, 22)}`,
     worried:   `${dot(34, 48)}${dot(66, 48)}${brow([26, 40, 42, 33], [74, 40, 58, 33])}<path d="M36 70Q43 64 50 70T64 70" ${st(3)}/>`,
     embarrassed:`${dot(35, 46)}${dot(65, 46)}${blush('var(--pal-coral)', 8.5)}<path d="M36 70Q43 64 50 70T64 68" ${st(3)}/>${drop(80, 22)}`,
     calm:      `${arcDown(34)}${arcDown(66)}<path d="M36 64Q50 74 64 64" ${st()}/>${blush('var(--pal-pink)', 5)}`,
-    confused:  `${dot(34, 49, 3.8)}<circle cx="66" cy="46" r="6.4" style="fill:var(--pal-white);stroke:${INK}" stroke-width="2"/><circle cx="67" cy="46" r="2.6" ${fi(INK)}/><path d="M25 38Q34 33 43 38" ${st(3)}/><path d="M36 70Q44 62 50 69T66 66" ${st(3)}/><path d="M75 14Q75 6 83 6Q91 6 91 13Q91 18 83 20V24" ${st(2.8)}/>${dot(83, 29, 1.8)}`,
-    disgusted: `<path d="M27 38L42 46L27 54M73 38L58 46L73 54" ${st()}/><path d="M33 64Q50 56 67 64" ${st()}/>${tongue}`,
+    confused:  `${dot(34, 49, 3.8)}<circle cx="66" cy="46" r="6.4" style="fill:var(--pal-white);stroke:${INK}" stroke-width="2"/>${eyeG(66, `<circle cx="67" cy="46" r="2.6" ${fi(INK)}/>`, 1.8)}<path d="M25 38Q34 33 43 38" ${st(3)}/><path d="M36 70Q44 62 50 69T66 66" ${st(3)}/><path d="M75 14Q75 6 83 6Q91 6 91 13Q91 18 83 20V24" ${st(2.8)}/>${dot(83, 29, 1.8, false)}`,
+    disgusted: `${eyeG(34, `<path d="M27 38L42 46L27 54" ${st()}/>`)}${eyeG(66, `<path d="M73 38L58 46L73 54" ${st()}/>`)}<path d="M33 64Q50 56 67 64" ${st()}/>${tongue}`,
   };
 
   const blobPath = (seed = 0) => {
@@ -70,31 +71,37 @@
   document.body.append(sprite);
 
   /* eyes that follow the mouse: <svg data-eyes> faces (Act it out) get their own copy of the face, with the dark dots / pupils free to move */
-  const eyeFaces = [...document.querySelectorAll("svg[data-eyes]")].map(svg => {
+  const eyeFaces = [...document.querySelectorAll("svg[data-eyes], .page.emo svg.em-f")].map(svg => {
     const id = svg.querySelector("use")?.getAttribute("href")?.slice(1);
     const sym = id && document.getElementById(id);
     if (!sym) return null;
-    svg.innerHTML = sym.innerHTML.replace(/fill="currentColor"/, 'style="fill:currentColor"');
-    const eyes = [...svg.querySelectorAll("circle")].filter(c => (c.getAttribute("style") || "").includes("fill:var(--pal-forest)") && +c.getAttribute("r") <= 4.7);
-    const pupils = eyes.filter(c => c.previousElementSibling?.tagName === "circle" && +c.previousElementSibling.getAttribute("r") > 6);
-    eyes.forEach(c => c.classList.add("em-eye"));
-    return { svg, eyes, range: eyes.map(c => (pupils.includes(c) ? 2.4 : 3.2)) };
+    svg.dataset.eyes = ""; svg.innerHTML = sym.innerHTML.replace(/fill="currentColor"/, 'style="fill:currentColor"');
+    const eyes = [...svg.querySelectorAll(".em-eye")];
+    return { svg, eyes, range: eyes.map(c => +c.dataset.k || 3.2) };
   }).filter(Boolean);
   if (eyeFaces.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    addEventListener("pointermove", ev => {
+    let lastEv = null;
+    const look = () => { const ev = lastEv; lastEv = null; if (!ev) return;
       eyeFaces.forEach(f => {
+        if (!f.svg.offsetParent && !f.svg.closest(".spread.current")) return; // faces on pages that are not open
         const r = f.svg.getBoundingClientRect();
-        if (!r.width) return;
-        const dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2);
-        const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / (r.width * 1.6));
-        const over = d < r.width / 2; // the mouse is on the face: the eyes cross
+        if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
+        const u = r.width / 100;
+        // the mouse right on the nose (middle of the face): the eyes cross
+        const over = Math.hypot(ev.clientX - (r.left + 50 * u), ev.clientY - (r.top + 58 * u)) < 11 * u;
         f.eyes.forEach((c, i) => {
-          const x = over ? (+c.getAttribute("cx") < 50 ? 1 : -1) * f.range[i] * 1.15 : dx / d * k * f.range[i];
-          const y = over ? f.range[i] * 0.25 : dy / d * k * f.range[i];
+          let x, y;
+          if (over) { x = (+c.dataset.x < 50 ? 1 : -1) * f.range[i] * 1.15; y = f.range[i] * 0.25; }
+          else { // each eye looks at the mouse, wherever it is (also on the face)
+            const dx = ev.clientX - (r.left + +c.dataset.x * u), dy = ev.clientY - (r.top + 47 * u);
+            const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / (30 * u));
+            x = dx / d * k * f.range[i]; y = dy / d * k * f.range[i];
+          }
           c.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`;
         });
       });
-    }, { passive: true });
+    };
+    addEventListener("pointermove", ev => { if (!lastEv) requestAnimationFrame(look); lastEv = ev; }, { passive: true });
   }
 
   /* ================= 2 · the pop-up ================= */
