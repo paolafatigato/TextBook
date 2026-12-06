@@ -277,3 +277,13 @@
 .fu .check { font-size: 1.3cqw; }
 .fu .ft-ulbar output { font-size: 1.5cqw; }
 @media print { .fu .art ellipse.mid { display: none; } }   /* the blurred colour under exercises is for the screen: writing places print white */
+
+/* p. 152: the dialogue strip. A click on it stops the text (for pupils who get distracted), a second click starts it again. */
+.fu-tick.talk { cursor: pointer; }
+.fu-tick.talk span { padding: 0 1.2cqw; font: 700 1.7cqw/1 'Nunito', sans-serif; letter-spacing: 0; text-transform: none; }
+.fu-tick.talk span::after { margin-left: 2.4cqw; }
+.fu-tick .fu-pause { position: absolute; opacity: 0; pointer-events: none; }
+.fu-tick.talk:has(.fu-pause:checked) > div { animation-play-state: paused; }
+.fu-tick.talk::after { content: "⏸ click to pause"; position: absolute; right: .8cqw; top: 50%; transform: translateY(-50%); padding: .5cqw 1.2cqw; border-radius: 999px; background: var(--pal-night); color: var(--fu-c); font: 700 1cqw/1 'Space Mono', monospace; letter-spacing: .05em; }
+.fu-tick.talk:has(.fu-pause:checked)::after { content: "▶ click to play"; }
+.fu-tick.talk:focus-within { outline: .25cqw solid var(--pal-night); outline-offset: -.25cqw; }
