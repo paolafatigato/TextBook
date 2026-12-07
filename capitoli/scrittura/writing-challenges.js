@@ -99,6 +99,88 @@
   window.addEventListener('resize', palePass);
   window.addEventListener('load', () => { palePass(); setTimeout(palePass, 1500); });
 
+  // ---- Seven deadly sins (wc-3): touch a card, it opens; the right page shows the chosen sin. The choice is kept on this device ----
+  const sinPick = (sp, sin, anim) => {
+    const faces = [...sp.querySelectorAll('.sn-face')];
+    sp.querySelectorAll('.sn-thumb').forEach(b => b.classList.toggle('on', b.dataset.sin === sin));
+    faces.forEach(f => { f.hidden = f.dataset.for !== sin; if (!f.hidden && anim) { f.style.animation = 'none'; void f.offsetWidth; f.style.animation = ''; } });
+    const back = sp.querySelector('.sn-back'); if (back) back.hidden = !!sin;
+    sp.querySelectorAll('.sn-which > span, .sn-mini > span').forEach(s => { s.hidden = s.dataset.none !== undefined ? !!sin : s.dataset.for !== sin; });
+    const c = sin && sp.querySelector('.sn-thumb[data-sin="' + sin + '"]')?.style.getPropertyValue('--sc');
+    sp.querySelectorAll('.sn').forEach(p => (c ? p.style.setProperty('--sc', c) : p.style.removeProperty('--sc')));
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest?.('.sn-thumb');
+    if (!b) return;
+    const sp = b.closest('.spread');
+    sinPick(sp, b.dataset.sin, true);
+    try { localStorage.setItem('wc-sin', b.dataset.sin); } catch { /* private mode */ }
+  });
+  document.querySelectorAll('.spread').forEach(sp => {
+    if (!sp.querySelector('.sn-thumb')) return;
+    let saved = null; try { saved = localStorage.getItem('wc-sin'); } catch { /* ignore */ }
+    sinPick(sp, saved, false);
+  });
+
+  // ---- Two ghosts (wc-8): on this spread the mouse is a little ghost; a slower ghost follows the path it has walked, until it catches up ----
+  (() => {
+    const ID = 'wc-8', SVG = '<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 2C9 2 4 11 4 22V44L10 39L15 45L20 39L25 45L30 39L36 44V22C36 11 31 2 20 2Z" fill="currentColor" stroke="#0b0b0d" stroke-width="2.2" stroke-linejoin="round"/><circle cx="14" cy="21" r="3" fill="#0b0b0d"/><circle cx="26" cy="21" r="3" fill="#0b0b0d"/><ellipse cx="20" cy="30.5" rx="3" ry="4" fill="#0b0b0d"/></svg>';
+    // every time the page is loaded the ghost's room is a different one (img/ghosts/room1..5.jpg)
+    const room = document.getElementById('gh-room');
+    if (room) room.setAttribute('href', 'img/ghosts/room' + (1 + Math.floor(Math.random() * 5)) + '.jpg');
+    let on = false, mx = 0, my = 0, raf = 0, a, b, hist = [], dir = 1, px = 0;
+    const DELAY = 480, AMP = .22, SPAN = 900;   // the follower repeats the mouse's movements 0.48 s later, slightly exaggerated
+    const mk = cls => { const d = document.createElement('div'); d.className = 'gh-cur ' + cls; d.innerHTML = SVG; document.body.appendChild(d); return d; };
+    const inside = e => { const sp = e.target.closest?.('.spread'); return !!sp && sp.dataset.id === ID && sp.classList.contains('current'); };
+    const stop = () => { on = false; if (typeof light === 'function') light(null); cancelAnimationFrame(raf); document.body.classList.remove('gh-on'); a?.classList.remove('on'); b?.classList.remove('on'); };
+    // where the mouse was at time t (smooth: the history is sampled every frame and interpolated)
+    const at = t => {
+      if (hist[0][0] >= t) return hist[0];
+      for (let i = hist.length - 1; i > 0; i--) if (hist[i - 1][0] <= t) {
+        const p = hist[i - 1], q = hist[i], k = q[0] === p[0] ? 1 : (t - p[0]) / (q[0] - p[0]);
+        return [t, p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k];
+      }
+      return hist[hist.length - 1];
+    };
+    // the faint light of the ghost: the dark top of the left page (p. 414) lets the foggy photo show through around the mouse
+    const light = (x, y) => {
+      const g = document.getElementById('ghl'), pg = document.querySelector('.spread[data-id="wc-8"] .page-left');
+      if (!g || !pg) return;
+      const r = pg.getBoundingClientRect();
+      g.setAttribute('cx', x == null ? -100 : (x - r.left) / r.width * 100);
+      g.setAttribute('cy', y == null ? -100 : (y - r.top) / r.width * 100);
+    };
+    const loop = t => {
+      hist.push([t, mx, my]);
+      while (hist.length > 2 && hist[1][0] < t - SPAN - DELAY) hist.shift();
+      const d = at(t - DELAY), m = at(t - DELAY - SPAN / 2);
+      const fx = d[1] + (d[1] - m[1]) * AMP, fy = d[2] + (d[2] - m[2]) * AMP;   // the same path, a little wider
+      if (Math.abs(fx - px) > .4) dir = fx > px ? 1 : -1;
+      px = fx;
+      const gap = Math.hypot(mx - fx, my - fy), bob = Math.sin(t / 260) * 3;
+      light(mx, my);
+      a.style.transform = 'translate(' + mx + 'px,' + (my + bob) + 'px)';
+      b.style.transform = 'translate(' + fx + 'px,' + (fy - bob) + 'px) scaleX(' + dir + ')';
+      b.style.opacity = Math.max(0, Math.min(.85, (gap - 6) / 40));   // it melts into the mouse ghost when it catches up
+      raf = requestAnimationFrame(loop);
+    };
+    document.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      if (!inside(e)) { if (on) stop(); return; }
+      mx = e.clientX; my = e.clientY;
+      if (!on) {
+        a = a || mk('one'); b = b || mk('two');
+        const w = e.target.closest('.page').getBoundingClientRect().width, s = Math.max(26, w * .05) + 'px';
+        a.style.setProperty('--gs', s); b.style.setProperty('--gs', s);
+        hist = [[performance.now(), mx, my]]; px = mx; on = true;
+        a.classList.add('on'); b.classList.add('on'); document.body.classList.add('gh-on');
+        raf = requestAnimationFrame(loop);
+      }
+    });
+    document.documentElement.addEventListener('mouseleave', stop);
+    document.addEventListener('spreadchange', stop);
+  })();
+
   // ---- stickers: drag them anywhere on their page; where they were left is kept on this device ----
   const KEY = 'wc-stickers-v1';
   let store = {};

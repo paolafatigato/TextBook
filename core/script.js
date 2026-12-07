@@ -470,7 +470,9 @@ document.getElementById('gotoForm').addEventListener('submit', e => {
   e.preventDefault();
   const typed = parseFloat(pageInput.value);
   // a number from 1000 up is scaffolding or a test; any other number is a page of the year chosen in the box
-  goToPage(typed >= SCAFFOLD_FIRST || !Number.isFinite(typed) ? typed : PAGES.internal(+yearSel.value, typed));
+  // 400 up (below 1000) is the Writing challenges notebook, whatever year is chosen in the box
+  const chall = PAGES.years.length - 1, year = typed >= PAGES.years[chall].from && typed < SCAFFOLD_FIRST ? chall : +yearSel.value;
+  goToPage(typed >= SCAFFOLD_FIRST || !Number.isFinite(typed) ? typed : PAGES.internal(year, typed));
   pageInput.blur();
 });
 document.addEventListener('keydown', e => {
@@ -1718,7 +1720,7 @@ else {
   const chapter = document.getElementById('ppChapter');
   const ppYear = document.getElementById('ppYear'); // the numbers typed in "from … to" are in this year's book
   // the unique number of a typed page (scaffolding and tests, 1000 and up, have none of the years)
-  const typedPage = v => (v >= SCAFFOLD_FIRST ? v : PAGES.internal(+ppYear.value, v));
+  const typedPage = v => (v >= SCAFFOLD_FIRST ? v : PAGES.internal(v >= PAGES.years.at(-1).from ? PAGES.years.length - 1 : +ppYear.value, v));
   // the other way: a unique number in the boxes, as written on the page (and the year of that page)
   const fillRange = (a, z) => { if (a < SCAFFOLD_FIRST) ppYear.value = PAGES.yearOf(a); [from.value, to.value] = [sh(a), sh(z)]; };
   const radio = v => pp.querySelector(`[name="ppRange"][value="${v}"]`);

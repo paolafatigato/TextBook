@@ -35,7 +35,7 @@
   <meta name="theme-color" content="#f05f4b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,400;1,500&family=Fredoka:wght@600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Quicksand:wght@300;400&family=Space+Mono:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,400;1,500&family=Fredoka:wght@600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Quicksand:wght@300;400&family=Anton&family=Space+Mono:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="capitoli/personalita/personality-chapter.css">
   <link rel="stylesheet" href="capitoli/personalita/villain-battle.css">
@@ -99,7 +99,7 @@
       <label for="pageInput">Page</label>
       <input id="pageInput" type="number" inputmode="decimal" step="any" min="0">
       <select id="yearSel" aria-label="Which year's book" title="Each school year has its own page numbers">
-        <option value="0">1st year</option><option value="1">2nd year</option><option value="2">3rd year</option>
+        <option value="0">1st year</option><option value="1">2nd year</option><option value="2">3rd year</option><option value="3">Challenges</option>
       </select>
       <span>of <span id="pageTotal">–</span></span>
       <button type="submit">Go</button>
@@ -149,7 +149,7 @@
       <label><input type="radio" name="ppRange" value="range"> Pages
         <input type="number" id="ppFrom" min="0" aria-label="From page"> to
         <input type="number" id="ppTo" min="0" aria-label="To page">
-        <select id="ppYear" aria-label="Which year's book"><option value="0">1st year</option><option value="1">2nd year</option><option value="2">3rd year</option></select></label>
+        <select id="ppYear" aria-label="Which year's book"><option value="0">1st year</option><option value="1">2nd year</option><option value="2">3rd year</option><option value="3">Challenges</option></select></label>
       <select id="ppChapter" aria-label="Choose a chapter"><option value="">… or choose a chapter</option></select>
       <label><input type="radio" name="ppRange" value="all"> Whole book</label>
       <div class="pp-opts">
@@ -27867,29 +27867,66 @@
     </section>
   </div>
 
+  <!-- Seven deadly sins: the sins are cards (drawings generated from the teacher's style, dressed). Touch a card on the left: it opens with its hints, and the right page shows the chosen sin above the writing box (writing-challenges.js, sn-*) -->
   <div class="spread" data-id="wc-3" data-title="Writing challenges" data-name="Writing challenge 3: Seven deadly sins">
-    <section class="page page-left wc wc-L" data-skin="ticket" style="--wc-c:var(--pal-salmon);--wc-e:var(--pal-coral);--k:1.360">
-      <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="wcp3L" width="10" height="12" patternUnits="userSpaceOnUse" ><path d="M5,1 C7,4 8,5 8,7.5 A3,3 0 0 1 2,7.5 C2,6 3,5 3.5,3.5 C4,4.5 4.5,3 5,1Z" style="fill:var(--pal-coral);opacity:.3"/></pattern></defs><rect x="0" y="0" width="100" height="141.42" style="fill:var(--pal-ivory)"/><rect x="0" y="0" width="100" height="141.42" fill="url(#wcp3L)"/><path d="M0,0H100V26L95,28.8L90,26L85,28.8L80,26L75,28.8L70,26L65,28.8L60,26L55,28.8L50,26L45,28.8L40,26L35,28.8L30,26L25,28.8L20,26L15,28.8L10,26L5,28.8L0,26Z" style="fill:var(--pal-salmon)"/><path d="M0,0H100V26L95,28.8L90,26L85,28.8L80,26L75,28.8L70,26L65,28.8L60,26L55,28.8L50,26L45,28.8L40,26L35,28.8L30,26L25,28.8L20,26L15,28.8L10,26L5,28.8L0,26Z" style="fill:none;stroke:var(--pal-night);stroke-width:.35;opacity:.55"/><path d="M0,141.42 H100 V139 Q75,136.8 50,139 T0,139Z" style="fill:var(--pal-salmon);opacity:.85"/></svg>
-      <p class="wc-kick abs" style="--x:7;--y:4.6">Writing challenge 3</p>
-      <h1 class="wc-h abs" style="--x:7;--y:8.4;--w:70">Seven deadly sins</h1>
-      <span class="wc-emoji abs" style="--x:80;--y:5.2" aria-hidden="true">😈</span>
-      <p class="wc-use abs" style="--x:7;--y:19.2;--w:86">Try to use: <b>present simple · adjectives · he / she / they</b></p>
-      <div class="wc-flow abs" style="--x:7;--y:31;--w:86;--h:99">
-        <div class="wc-cmd"><small>Your challenge</small><p>Choose <b>one</b> of the seven deadly sins and describe it as a <b>person</b>: how they look, what they wear, what they do all day.</p></div>
-        <div class="wc-chips"><span>Pride</span><span>Greed</span><span>Envy</span><span>Wrath</span><span>Gluttony</span><span>Sloth</span><span>Lust</span></div>
-        <div class="wc-ex"><small>Look at this</small><p>“Greed is a tall man with twelve rings and a bag with a hole in it. Every night he counts his coins, and every night there is one coin less.”</p></div>
-        <div class="wc-q"><small>Ask yourself</small><ol><li>Which sin do you choose? Is it a man, a woman or something else?</li><li>What does the face look like? What does the person wear or carry?</li><li>What does the person do all day? And at night?</li><li>What do they say? What do the others think of them?</li></ol></div>
+    <section class="page page-left sn">
+      <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="snst" width="14" height="14" patternUnits="userSpaceOnUse"><polygon points="7,4.3 7.8,6.2 9.7,7 7.8,7.8 7,9.7 6.2,7.8 4.3,7 6.2,6.2" style="fill:var(--pal-mustard);opacity:.17"/></pattern></defs><rect width="100" height="141.42" style="fill:var(--pal-plum)"/><rect width="100" height="141.42" fill="url(#snst)"/><rect x="3.4" y="3.4" width="93.2" height="134.6" rx="1.2" style="fill:none;stroke:var(--pal-mustard);stroke-width:.35"/><rect x="4.8" y="4.8" width="90.4" height="131.8" rx=".8" style="fill:none;stroke:var(--pal-mustard);stroke-width:.14;opacity:.65"/></svg>
+      <p class="sn-kick abs" style="--x:9;--y:8">Writing challenge 3</p>
+      <h1 class="sn-title abs" style="--x:9;--y:11.2;--w:84">Seven deadly <em>sins</em></h1>
+      <p class="sn-use abs" style="--x:9;--y:25;--w:84">Try to use: <b>present simple · adjectives · he / she / they</b></p>
+      <div class="sn-cmd abs" style="--x:9;--y:31;--w:82"><small>Your challenge</small><p>Choose <b>one</b> of the seven deadly sins and describe it as a <b>person</b>: how they look, what they wear, what they do all day.</p></div>
+      <div class="sn-row abs" style="--x:9;--y:51;--w:82">
+          <button type="button" class="sn-thumb" data-sin="pride" style="--sc:var(--pal-lilac)" aria-label="Pride"><span class="sn-art"><img src="img/sins/pride.jpg" alt="" loading="lazy"></span><b>Pride</b></button>
+          <button type="button" class="sn-thumb" data-sin="greed" style="--sc:var(--pal-lime)" aria-label="Greed"><span class="sn-art"><img src="img/sins/greed.jpg" alt="" loading="lazy"></span><b>Greed</b></button>
+          <button type="button" class="sn-thumb" data-sin="envy" style="--sc:var(--pal-green)" aria-label="Envy"><span class="sn-art"><img src="img/sins/envy.jpg" alt="" loading="lazy"></span><b>Envy</b></button>
+          <button type="button" class="sn-thumb" data-sin="wrath" style="--sc:var(--pal-coral)" aria-label="Wrath"><span class="sn-art"><img src="img/sins/wrath.jpg" alt="" loading="lazy"></span><b>Wrath</b></button>
+          <button type="button" class="sn-thumb" data-sin="gluttony" style="--sc:var(--pal-aqua)" aria-label="Gluttony"><span class="sn-art"><img src="img/sins/gluttony.jpg" alt="" loading="lazy"></span><b>Gluttony</b></button>
+          <button type="button" class="sn-thumb" data-sin="sloth" style="--sc:var(--pal-sky)" aria-label="Sloth"><span class="sn-art"><img src="img/sins/sloth.jpg" alt="" loading="lazy"></span><b>Sloth</b></button>
+          <button type="button" class="sn-thumb" data-sin="lust" style="--sc:var(--pal-pink)" aria-label="Lust"><span class="sn-art"><img src="img/sins/lust.jpg" alt="" loading="lazy"></span><b>Lust</b></button>
       </div>
-      <span class="pageno abs" style="--x:7;--y:134.2"></span><span class="footer wc-foot abs" style="--x:13.5;--y:134.4;--w:40">Writing challenges</span>
+      <div class="sn-big abs" style="--x:9;--y:77;--w:82;--h:52">
+        <div class="sn-back"><i>✦</i><p>Pick a card</p><small>Touch one of the seven sins above</small></div>
+        <article class="sn-face" data-for="pride" style="--sc:var(--pal-lilac)" hidden>
+          <div class="sn-face-art"><img src="img/sins/pride.jpg" alt="Pride, drawn as a person"></div>
+          <div class="sn-face-txt"><h3>Pride</h3><small>Ask yourself</small><ol><li>What is Pride looking at all day: a mirror, a trophy, a crowd?</li><li>Who claps for Pride? What happens when nobody does?</li><li>What does Pride never say?</li></ol><p class="sn-ex">“Pride is a tall woman with a golden cup and no friends to show it to. Every morning she tells the mirror how great she is, and the mirror yawns.”</p></div>
+        </article>
+        <article class="sn-face" data-for="greed" style="--sc:var(--pal-lime)" hidden>
+          <div class="sn-face-art"><img src="img/sins/greed.jpg" alt="Greed, drawn as a person"></div>
+          <div class="sn-face-txt"><h3>Greed</h3><small>Ask yourself</small><ol><li>How many rings, coins or bags does Greed own?</li><li>Where does Greed keep the treasure?</li><li>What is the one thing Greed can never buy?</li></ol><p class="sn-ex">“Greed is a tall man with twelve rings and a bag with a hole in it. Every night he counts his coins, and every night there is one coin less.”</p></div>
+        </article>
+        <article class="sn-face" data-for="envy" style="--sc:var(--pal-green)" hidden>
+          <div class="sn-face-art"><img src="img/sins/envy.jpg" alt="Envy, drawn as a person"></div>
+          <div class="sn-face-txt"><h3>Envy</h3><small>Ask yourself</small><ol><li>What color are Envy’s hair and jacket?</li><li>What does Envy look at across the street?</li><li>What does Envy have, but never sees?</li></ol><p class="sn-ex">“Envy is a girl with green hair who always looks at the next window. Her own garden is beautiful, but she is too busy counting her neighbor’s flowers.”</p></div>
+        </article>
+        <article class="sn-face" data-for="wrath" style="--sc:var(--pal-coral)" hidden>
+          <div class="sn-face-art"><img src="img/sins/wrath.jpg" alt="Wrath, drawn as a person"></div>
+          <div class="sn-face-txt"><h3>Wrath</h3><small>Ask yourself</small><ol><li>What does Wrath wear when the day starts badly?</li><li>What small thing makes Wrath explode?</li><li>How does Wrath calm down, if ever?</li></ol><p class="sn-ex">“Wrath has hair like a campfire. Every time somebody says “calm down”, Wrath grows ten centimeters, and the whole street gets a little warmer.”</p></div>
+        </article>
+        <article class="sn-face" data-for="gluttony" style="--sc:var(--pal-aqua)" hidden>
+          <div class="sn-face-art"><img src="img/sins/gluttony.jpg" alt="Gluttony, drawn as a person"></div>
+          <div class="sn-face-txt"><h3>Gluttony</h3><small>Ask yourself</small><ol><li>What is in Gluttony’s pockets?</li><li>What is Gluttony eating right now?</li><li>What does Gluttony ask the fridge at midnight?</li></ol><p class="sn-ex">“Gluttony is a round, happy man with a fork in his pocket. At midnight he asks the fridge for just one more slice, and the fridge always says yes.”</p></div>
+        </article>
+        <article class="sn-face" data-for="sloth" style="--sc:var(--pal-sky)" hidden>
+          <div class="sn-face-art"><img src="img/sins/sloth.jpg" alt="Sloth, drawn as a person"></div>
+          <div class="sn-face-txt"><h3>Sloth</h3><small>Ask yourself</small><ol><li>What is Sloth wearing: pajamas, slippers, a blanket?</li><li>What is Sloth’s big plan for today?</li><li>Why is Sloth late for everything?</li></ol><p class="sn-ex">“Sloth has a plan to get out of bed. The plan is very good. It starts next Thursday.”</p></div>
+        </article>
+        <article class="sn-face" data-for="lust" style="--sc:var(--pal-pink)" hidden>
+          <div class="sn-face-art"><img src="img/sins/lust.jpg" alt="Lust, drawn as a person"></div>
+          <div class="sn-face-txt"><h3>Lust</h3><small>Ask yourself</small><ol><li>What does Lust fall in love with: a cake, a shoe, a cloud?</li><li>What does Lust write, draw or sing?</li><li>Who gets tired of listening?</li></ol><p class="sn-ex">“Lust is a woman in a long pink coat who falls in love with everything: a cake, a shoe, a cloud. Every night she writes it a letter, and every morning she has a new favorite.”</p></div>
+        </article>
+      </div>
+      <span class="pageno abs" style="--x:9;--y:132"></span><span class="footer wc-foot abs" style="--x:15.5;--y:132.2;--w:40">Writing challenges</span>
     </section>
-    <section class="page page-right wc wc-R" data-skin="ticket" style="--wc-c:var(--pal-salmon);--wc-e:var(--pal-coral)">
-      <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="wcp3R" width="10" height="12" patternUnits="userSpaceOnUse" ><path d="M5,1 C7,4 8,5 8,7.5 A3,3 0 0 1 2,7.5 C2,6 3,5 3.5,3.5 C4,4.5 4.5,3 5,1Z" style="fill:var(--pal-coral);opacity:.3"/></pattern></defs><rect x="0" y="0" width="100" height="141.42" style="fill:var(--pal-ivory)"/><rect x="0" y="0" width="100" height="141.42" fill="url(#wcp3R)"/><path d="M0,0H100V15.5L95,18.3L90,15.5L85,18.3L80,15.5L75,18.3L70,15.5L65,18.3L60,15.5L55,18.3L50,15.5L45,18.3L40,15.5L35,18.3L30,15.5L25,18.3L20,15.5L15,18.3L10,15.5L5,18.3L0,15.5Z" style="fill:var(--pal-salmon)"/><path d="M0,0H100V15.5L95,18.3L90,15.5L85,18.3L80,15.5L75,18.3L70,15.5L65,18.3L60,15.5L55,18.3L50,15.5L45,18.3L40,15.5L35,18.3L30,15.5L25,18.3L20,15.5L15,18.3L10,15.5L5,18.3L0,15.5Z" style="fill:none;stroke:var(--pal-night);stroke-width:.35;opacity:.55"/><path d="M0,141.42 H100 V139 Q75,141.2 50,139 T0,139Z" style="fill:var(--pal-salmon);opacity:.85"/></svg>
-      <p class="wc-kick abs" style="--x:7;--y:3.4">Writing challenge 3 · your turn</p>
-      <h2 class="wc-h2 abs" style="--x:7;--y:6.6;--w:72">Seven deadly sins</h2>
-      <div class="wc-flow abs" style="--x:7;--y:20.5;--w:86;--h:109">
+    <section class="page page-right sn sn-r">
+      <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="141.42" style="fill:var(--pal-ivory)"/><path d="M0,0H100V27 Q87.5,31 75,27 T50,27 T25,27 T0,27Z" style="fill:var(--pal-plum)"/><path d="M0,28.4 Q12.5,32.4 25,28.4 T50,28.4 T75,28.4 T100,28.4" style="fill:none;stroke:var(--pal-mustard);stroke-width:.4"/></svg>
+      <p class="sn-kick abs" style="--x:9;--y:7">Writing challenge 3 · your turn</p>
+      <h2 class="sn-t2 abs" style="--x:9;--y:10.4;--w:62">Meet your <em>sin</em></h2>
+      <p class="sn-which abs" style="--x:9;--y:22;--w:60"><span data-none>Pick a card on the left page first.</span><span data-for="pride" hidden>My sin is <b>Pride</b>.</span><span data-for="greed" hidden>My sin is <b>Greed</b>.</span><span data-for="envy" hidden>My sin is <b>Envy</b>.</span><span data-for="wrath" hidden>My sin is <b>Wrath</b>.</span><span data-for="gluttony" hidden>My sin is <b>Gluttony</b>.</span><span data-for="sloth" hidden>My sin is <b>Sloth</b>.</span><span data-for="lust" hidden>My sin is <b>Lust</b>.</span></p>
+      <div class="sn-mini abs" style="--x:73;--y:5;--w:19"><span class="sn-mini-q" data-none>?</span><span class="sn-mini-art" data-for="pride" style="--sc:var(--pal-lilac)" hidden><img src="img/sins/pride.jpg" alt=""></span><span class="sn-mini-art" data-for="greed" style="--sc:var(--pal-lime)" hidden><img src="img/sins/greed.jpg" alt=""></span><span class="sn-mini-art" data-for="envy" style="--sc:var(--pal-green)" hidden><img src="img/sins/envy.jpg" alt=""></span><span class="sn-mini-art" data-for="wrath" style="--sc:var(--pal-coral)" hidden><img src="img/sins/wrath.jpg" alt=""></span><span class="sn-mini-art" data-for="gluttony" style="--sc:var(--pal-aqua)" hidden><img src="img/sins/gluttony.jpg" alt=""></span><span class="sn-mini-art" data-for="sloth" style="--sc:var(--pal-sky)" hidden><img src="img/sins/sloth.jpg" alt=""></span><span class="sn-mini-art" data-for="lust" style="--sc:var(--pal-pink)" hidden><img src="img/sins/lust.jpg" alt=""></span></div>
+      <div class="sn-flow abs" style="--x:9;--y:39;--w:82;--h:91">
         <label class="wc-write"><span class="wc-bar"><small>Write here</small><span class="wc-count" data-goal="70"><b>0</b> / 70 words</span></span><textarea class="fill wc-ta" id="wc-ch3" aria-label="Writing challenge 3" placeholder="My sin is…"></textarea></label>
       </div>
-      <span class="footer wc-foot abs" style="--x:46.5;--y:134.4;--w:40;text-align:right">Writing challenges</span><span class="pageno abs" style="--x:90;--y:134.2"></span>
+      <span class="footer wc-foot abs" style="--x:44.5;--y:134.4;--w:40;text-align:right">Writing challenges</span><span class="pageno abs" style="--x:88;--y:134.2"></span>
     </section>
   </div>
 
@@ -27997,29 +28034,37 @@
     </section>
   </div>
 
+  <!-- Two ghosts: a gloomy black-and-white look (foggy photo, torn paper, polaroid, mono type). On this spread the mouse is a little ghost and a slower ghost follows its path until it catches up (writing-challenges.js, gh-*). Images: img/ghosts (generated) -->
   <div class="spread" data-id="wc-8" data-title="Writing challenges" data-name="Writing challenge 8: Two ghosts">
-    <section class="page page-left wc wc-L" data-skin="paper" style="--wc-c:var(--pal-lilac);--wc-e:var(--pal-lilac-light);--k:1.187">
-      <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="wcp8L" width="12" height="12" patternUnits="userSpaceOnUse" ><polygon points="6,2 7,5 10,6 7,7 6,10 5,7 2,6 5,5" style="fill:var(--pal-lilac-light);opacity:.3"/></pattern></defs><rect x="0" y="0" width="100" height="141.42" style="fill:var(--pal-ivory)"/><rect x="0" y="0" width="100" height="141.42" fill="url(#wcp8L)"/><path d="M0,0H100V26A5,5 0 0 1 90,26A5,5 0 0 1 80,26A5,5 0 0 1 70,26A5,5 0 0 1 60,26A5,5 0 0 1 50,26A5,5 0 0 1 40,26A5,5 0 0 1 30,26A5,5 0 0 1 20,26A5,5 0 0 1 10,26A5,5 0 0 1 0,26Z" style="fill:var(--pal-lilac)"/><path d="M0,0H100V26A5,5 0 0 1 90,26A5,5 0 0 1 80,26A5,5 0 0 1 70,26A5,5 0 0 1 60,26A5,5 0 0 1 50,26A5,5 0 0 1 40,26A5,5 0 0 1 30,26A5,5 0 0 1 20,26A5,5 0 0 1 10,26A5,5 0 0 1 0,26Z" style="fill:none;stroke:var(--pal-night);stroke-width:.35;opacity:.55"/><path d="M0,141.42 H100 V139 Q75,136.8 50,139 T0,139Z" style="fill:var(--pal-lilac);opacity:.85"/></svg>
-      <p class="wc-kick abs" style="--x:7;--y:4.6">Writing challenge 8</p>
-      <h1 class="wc-h abs" style="--x:7;--y:8.4;--w:70">Two ghosts</h1>
-      <span class="wc-emoji abs" style="--x:80;--y:5.2" aria-hidden="true">👻</span>
-      <p class="wc-use abs" style="--x:7;--y:19.2;--w:86">Try to use: <b>past simple · had to · but · in the end</b></p>
-      <div class="wc-flow abs" style="--x:7;--y:31;--w:86;--h:99">
-        <div class="wc-cmd"><small>Your challenge</small><p>Write the story of <b>two ghosts</b> who wake up in the afterlife and find out that their families <b>married them to each other</b>. What do they do? How does it end?</p></div>
-        <div class="wc-note"><b>Did you know?</b> In China there is a 3,000-year-old tradition called <b>Ghost Marriages</b>: the marriage of two people who died single, so that nobody is alone in the afterlife.</div>
-        <div class="wc-phone"><div class="wc-phone-in"><i class="wc-notch"></i><p>i really want to read the book of two ghosts who wake up in the afterlife only to find out they’ve been married to each other by their living families, and now they have to go and haunt their relatives for a ghostly divorce, but they end up becoming best friends in the process</p></div></div>
-        <div class="wc-q"><small>Ask yourself</small><ol><li>Who are the two ghosts? What are their names, and how are they different?</li><li>How do they feel when they find out?</li><li>What do they do to haunt their relatives?</li><li>What happens in the end?</li></ol></div>
-      </div>
-      <span class="pageno abs" style="--x:7;--y:134.2"></span><span class="footer wc-foot abs" style="--x:13.5;--y:134.4;--w:40">Writing challenges</span>
+    <section class="page page-left gh">
+      <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="ghn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/></filter><clipPath id="ghc"><path d="M0,0H100V52L100.00,51.98L98.57,52.16L97.14,51.00L95.71,51.33L94.29,51.85L92.86,52.02L91.43,50.90L90.00,52.99L88.57,52.23L87.14,51.77L85.71,51.44L84.29,52.73L82.86,52.41L81.43,50.90L80.00,52.00L78.57,51.31L77.14,52.45L75.71,51.11L74.29,52.16L72.86,51.97L71.43,51.16L70.00,50.83L68.57,53.14L67.14,53.22L65.71,51.01L64.29,51.85L62.86,53.18L61.43,51.19L60.00,51.79L58.57,52.13L57.14,52.45L55.71,51.43L54.29,51.14L52.86,53.26L51.43,51.86L50.00,51.30L48.57,52.12L47.14,51.56L45.71,51.10L44.29,52.71L42.86,51.61L41.43,51.61L40.00,50.91L38.57,53.11L37.14,51.32L35.71,53.00L34.29,51.92L32.86,51.31L31.43,52.27L30.00,51.74L28.57,52.67L27.14,52.40L25.71,51.05L24.29,51.28L22.86,51.87L21.43,50.93L20.00,50.82L18.57,51.77L17.14,52.47L15.71,52.38L14.29,53.18L12.86,51.54L11.43,51.84L10.00,51.99L8.57,51.84L7.14,52.88L5.71,51.87L4.29,51.84L2.86,51.39L1.43,51.32L0.00,52.63Z"/></clipPath><radialGradient id="ghl" gradientUnits="userSpaceOnUse" cx="-100" cy="-100" r="24"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset=".35" stop-color="#000" stop-opacity=".45"/><stop offset=".7" stop-color="#000" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="1"/></radialGradient><linearGradient id="ghg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0b0d" stop-opacity=".25"/><stop offset=".6" stop-color="#0b0b0d" stop-opacity=".1"/><stop offset="1" stop-color="#0b0b0d" stop-opacity=".78"/></linearGradient></defs>
+        <rect width="100" height="141.42" fill="#ececec"/>
+        <image id="gh-room" href="img/ghosts/room1.jpg" x="0" y="0" width="100" height="56" preserveAspectRatio="xMidYMid slice" clip-path="url(#ghc)"/>
+        <path d="M0,0H100V52L100.00,51.98L98.57,52.16L97.14,51.00L95.71,51.33L94.29,51.85L92.86,52.02L91.43,50.90L90.00,52.99L88.57,52.23L87.14,51.77L85.71,51.44L84.29,52.73L82.86,52.41L81.43,50.90L80.00,52.00L78.57,51.31L77.14,52.45L75.71,51.11L74.29,52.16L72.86,51.97L71.43,51.16L70.00,50.83L68.57,53.14L67.14,53.22L65.71,51.01L64.29,51.85L62.86,53.18L61.43,51.19L60.00,51.79L58.57,52.13L57.14,52.45L55.71,51.43L54.29,51.14L52.86,53.26L51.43,51.86L50.00,51.30L48.57,52.12L47.14,51.56L45.71,51.10L44.29,52.71L42.86,51.61L41.43,51.61L40.00,50.91L38.57,53.11L37.14,51.32L35.71,53.00L34.29,51.92L32.86,51.31L31.43,52.27L30.00,51.74L28.57,52.67L27.14,52.40L25.71,51.05L24.29,51.28L22.86,51.87L21.43,50.93L20.00,50.82L18.57,51.77L17.14,52.47L15.71,52.38L14.29,53.18L12.86,51.54L11.43,51.84L10.00,51.99L8.57,51.84L7.14,52.88L5.71,51.87L4.29,51.84L2.86,51.39L1.43,51.32L0.00,52.63Z" fill="url(#ghl)"/>
+        <rect width="100" height="141.42" filter="url(#ghn)" opacity=".16" style="mix-blend-mode:multiply"/></svg>
+      <p class="gh-nav abs" style="--x:7;--y:5;--w:86"><span>Writing challenge 8</span><span>Past simple · had to · but · in the end</span></p>
+      <h1 class="gh-title abs" style="--x:7;--y:33;--w:90">Two<br>ghosts</h1>
+      <div class="gh-cmd abs" style="--x:7;--y:58;--w:86"><small>[ Your challenge ]</small><p>Write the story of <b>two ghosts</b> who wake up in the afterlife and find out that their families <b>married them to each other</b>. What do they do? How does it end?</p></div>
+      <figure class="gh-polaroid abs" style="--x:7;--y:77;--w:38"><span class="gh-num">3000</span><figcaption><b>Ghost Marriages</b><br>a tradition in China, 3,000 years old: two people who died single are married, so nobody is alone in the afterlife.</figcaption></figure>
+      <div class="gh-phone abs" style="--x:49;--y:77;--w:44"><div class="wc-phone"><div class="wc-phone-in"><i class="wc-notch"></i><p>i really want to read the book of two ghosts who wake up in the afterlife only to find out they’ve been married to each other by their living families, and now they have to go and haunt their relatives for a ghostly divorce, but they end up becoming best friends in the process</p></div></div></div>
+      <ol class="gh-q abs" style="--x:7;--y:111;--w:86"><li>Who are the two ghosts? What are their names, and how are they different?</li><li>How do they feel when they find out?</li><li>What do they do to haunt their relatives?</li><li>What happens in the end?</li></ol>
+      <i class="gh-bar abs" style="--x:0;--y:132.2;--w:100;--h:9.22"></i>
+      <span class="pageno abs" style="--x:7;--y:134.4"></span>
     </section>
-    <section class="page page-right wc wc-R" data-skin="paper" style="--wc-c:var(--pal-lilac);--wc-e:var(--pal-lilac-light)">
-      <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="wcp8R" width="12" height="12" patternUnits="userSpaceOnUse" ><polygon points="6,2 7,5 10,6 7,7 6,10 5,7 2,6 5,5" style="fill:var(--pal-lilac-light);opacity:.3"/></pattern></defs><rect x="0" y="0" width="100" height="141.42" style="fill:var(--pal-ivory)"/><rect x="0" y="0" width="100" height="141.42" fill="url(#wcp8R)"/><path d="M0,0H100V15.5A5,5 0 0 1 90,15.5A5,5 0 0 1 80,15.5A5,5 0 0 1 70,15.5A5,5 0 0 1 60,15.5A5,5 0 0 1 50,15.5A5,5 0 0 1 40,15.5A5,5 0 0 1 30,15.5A5,5 0 0 1 20,15.5A5,5 0 0 1 10,15.5A5,5 0 0 1 0,15.5Z" style="fill:var(--pal-lilac)"/><path d="M0,0H100V15.5A5,5 0 0 1 90,15.5A5,5 0 0 1 80,15.5A5,5 0 0 1 70,15.5A5,5 0 0 1 60,15.5A5,5 0 0 1 50,15.5A5,5 0 0 1 40,15.5A5,5 0 0 1 30,15.5A5,5 0 0 1 20,15.5A5,5 0 0 1 10,15.5A5,5 0 0 1 0,15.5Z" style="fill:none;stroke:var(--pal-night);stroke-width:.35;opacity:.55"/><path d="M0,141.42 H100 V139 Q75,141.2 50,139 T0,139Z" style="fill:var(--pal-lilac);opacity:.85"/></svg>
-      <p class="wc-kick abs" style="--x:7;--y:3.4">Writing challenge 8 · your turn</p>
-      <h2 class="wc-h2 abs" style="--x:7;--y:6.6;--w:72">Two ghosts</h2>
-      <div class="wc-flow abs" style="--x:7;--y:20.5;--w:86;--h:109">
-        <label class="wc-write"><span class="wc-bar"><small>Write here</small><span class="wc-count" data-goal="80"><b>0</b> / 80 words</span></span><textarea class="fill wc-ta" id="wc-ch8" aria-label="Writing challenge 8" placeholder="One night, two ghosts woke up…"></textarea></label>
+    <section class="page page-right gh gh-r">
+      <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="ghn2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/></filter></defs>
+        <rect width="100" height="141.42" fill="#0b0b0d"/>
+        <image href="img/ghosts/grave.jpg" x="0" y="0" width="100" height="141.42" preserveAspectRatio="xMidYMid slice" opacity=".85"/>
+        <rect width="100" height="141.42" fill="#0b0b0d" opacity=".42"/>
+        <rect width="100" height="141.42" filter="url(#ghn2)" opacity=".2" style="mix-blend-mode:screen"/></svg>
+      <p class="gh-nav abs" style="--x:7;--y:5;--w:86"><span>Writing challenge 8</span><span>Your turn</span></p>
+      <h2 class="gh-t2 abs" style="--x:7;--y:10;--w:86">One night,<br>two ghosts<span>…</span></h2>
+      <div class="gh-flow abs" style="--x:7;--y:35;--w:86;--h:84">
+        <label class="wc-write"><span class="wc-bar"><small>[ Write here ]</small><span class="wc-count" data-goal="80"><b>0</b> / 80 words</span></span><textarea class="fill wc-ta" id="wc-ch8" aria-label="Writing challenge 8" placeholder="One night, two ghosts woke up…"></textarea></label>
       </div>
-      <span class="footer wc-foot abs" style="--x:46.5;--y:134.4;--w:40;text-align:right">Writing challenges</span><span class="pageno abs" style="--x:90;--y:134.2"></span>
+      <p class="gh-hint abs" style="--x:7;--y:121.5;--w:70">Move the mouse. Somebody is following you.</p>
+      <i class="gh-bar abs" style="--x:0;--y:132.2;--w:100;--h:9.22"></i>
+      <span class="pageno abs" style="--x:89;--y:134.4"></span>
     </section>
   </div>
 
