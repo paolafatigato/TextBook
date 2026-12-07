@@ -217,3 +217,71 @@
   document.addEventListener('pointerup', drop);
   document.addEventListener('pointercancel', drop);
 })();
+
+// ---- 74 by Khusrow (wc-4): the card turns to reveal the answer; the curtain over the last line opens at 25 words ----
+(() => {
+  const card = document.querySelector('.kh-card'), box = document.getElementById('kh-last'), ta = document.getElementById('wc-ch4');
+  if (card) card.addEventListener('click', () => card.classList.toggle('turned'));
+  if (!box || !ta) return;
+  const check = () => box.classList.toggle('open', (ta.value.trim().match(/\S+/g) || []).length >= 25);
+  ta.addEventListener('input', check);
+  document.addEventListener('spreadchange', check);
+  setTimeout(check, 800);
+})();
+
+// ---- The nicest person (wc-6): every "he" / "she" you write makes the narrator angrier: the page cracks a little more ----
+(() => {
+  const ta = document.getElementById('wc-ch6'), sec = ta && ta.closest('.page'), svg = document.getElementById('ni-cracks'), meter = document.getElementById('ni-meter');
+  if (!ta || !svg) return;
+  const gs = [...svg.querySelectorAll('g')], segs = meter ? [...meter.querySelectorAll('i')] : [];
+  let prev = 0, t = 0;
+  const show = n => {
+    gs.forEach((g, i) => g.classList.toggle('on', i < n));
+    segs.forEach((s, i) => s.classList.toggle('off', i < Math.ceil(n / 2)));
+  };
+  const check = hit => {
+    // the first pronoun written is the hero: only that one cracks the page (start with "he" → only "he" counts)
+    const all = ta.value.match(/\b(he|she)\b/gi) || [], first = all.length ? all[0].toLowerCase() : '';
+    const n = all.filter(w => w.toLowerCase() === first).length;
+    show(Math.min(n, gs.length));
+    if (hit && n > prev && n <= gs.length + 2) { sec.classList.remove('shake'); void sec.offsetWidth; sec.classList.add('shake'); clearTimeout(t); t = setTimeout(() => sec.classList.remove('shake'), 320); }
+    prev = n;
+  };
+  ta.addEventListener('input', () => check(true));
+  document.addEventListener('spreadchange', () => check(false));
+  setTimeout(() => check(false), 800);
+})();
+
+// ---- The nicest person (wc-6): the angel's halo leaves its head and chases the mouse, then flies back home when the mouse leaves ----
+(() => {
+  const ID = 'wc-6';
+  let el, on = false, raf = 0, x = 0, y = 0, tx = 0, ty = 0, over = false, w = 0, h = 0;
+  const hero = () => document.querySelector('.spread[data-id="' + ID + '"] .ni-hero');
+  const home = () => { const r = hero().getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * 5.8 / 48]; };
+  const inside = e => { const sp = e.target.closest?.('.spread'); return !!sp && sp.dataset.id === ID && sp.classList.contains('current'); };
+  const loop = () => {
+    const hm = home();
+    if (!over) { tx = hm[0]; ty = hm[1]; } else { tx = mx; ty = my - h * 3.2; }
+    x += (tx - x) * .13; y += (ty - y) * .13;
+    el.style.transform = 'translate(' + (x - w / 2) + 'px,' + (y - h / 2) + 'px)';
+    if (!over && Math.hypot(tx - x, ty - y) < 1.5) { stop(); return; }
+    raf = requestAnimationFrame(loop);
+  };
+  let mx = 0, my = 0;
+  const stop = () => { on = false; cancelAnimationFrame(raf); el && el.classList.remove('on'); document.body.classList.remove('ni-on'); };
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    if (!inside(e)) { if (on && over) over = false; return; }
+    mx = e.clientX; my = e.clientY; over = true;
+    if (!on) {
+      el = el || Object.assign(document.createElement('div'), { className: 'ni-fly' });
+      if (!el.parentNode) document.body.appendChild(el);
+      const r = hero().getBoundingClientRect(); w = r.width * .39; h = w * .26;
+      el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.setProperty('--hb', Math.max(2, w * .085) + 'px');
+      [x, y] = home(); on = true; el.classList.add('on'); document.body.classList.add('ni-on');
+      raf = requestAnimationFrame(loop);
+    }
+  });
+  document.documentElement.addEventListener('mouseleave', () => { over = false; });
+  document.addEventListener('spreadchange', () => { over = false; if (on) stop(); });
+})();
