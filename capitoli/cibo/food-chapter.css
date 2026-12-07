@@ -444,3 +444,142 @@ textarea.fill.fd-ta.sm { min-height: 10cqw; font-size: 1.8cqw; }
 .fd-own { background: var(--pal-white); color: var(--fd-ink); border: .22cqw solid var(--fd-forest); border-radius: 2cqw; padding: 1.2cqw 1.6cqw 1.4cqw; }
 .fd-own .fd-kick { position: static; margin: 0 0 .6cqw; color: var(--fd-mute); }
 .fd-own textarea.fill.fd-ta { border-color: transparent; padding-left: 0; padding-right: 0; }
+.fd-car .plate img { border-radius: 50%; }
+/* plates turn a little while they grow into the middle (and turn back while they shrink away) */
+.fd-car .plate[data-pos="0"] { transform: rotate(0deg); }
+.fd-car .plate[data-pos="-1"] { transform: rotate(-32deg); }
+.fd-car .plate[data-pos="1"] { transform: rotate(32deg); }
+.fd-car .plate[data-pos="out"] { transform: rotate(60deg); }
+@media (prefers-reduced-motion: reduce), print { .fd-car .plate { transform: none !important; } }
+/* the turn goes on in the same direction all the way: from the right (+) through the middle (0) to the left (-) */
+.fd-car .plate[data-pos="1"] { transform: rotate(75deg); }
+.fd-car .plate[data-pos="-1"] { transform: rotate(-75deg); }
+.fd-car .plate[data-pos="outr"], .fd-car .plate[data-pos="outl"] { top: 50cqw; width: 24cqw; height: 24cqw; opacity: 0; pointer-events: none; }
+.fd-car .plate[data-pos="outr"] { left: 104cqw; transform: rotate(150deg); }
+.fd-car .plate[data-pos="outl"] { left: -30cqw; transform: rotate(-150deg); }
+/* mirror plates on the right page (the right-hand plate continues there, under the white boxes) */
+.fd-ghosts { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.fd-ghosts .plate { pointer-events: none; }
+.fd-car .fd-ghosts .plate[data-pos="0"] { left: -76cqw; }
+.fd-car .fd-ghosts .plate[data-pos="1"] { left: -6cqw; }
+.fd-car .fd-ghosts .plate[data-pos="-1"] { left: -136cqw; }
+.fd-car .fd-ghosts .plate[data-pos="outr"] { left: 4cqw; }
+.fd-car .fd-ghosts .plate[data-pos="outl"] { left: -130cqw; }
+@media print { .fd-ghosts { display: none; } }
+/* team card: the answers are typed into the card */
+.fd-id.team dd input.fill { width: 100%; height: 3cqw; font: 1.6cqw/1.2 'Nunito', sans-serif; color: var(--fg); background: transparent; border: 0; border-bottom: .15cqw solid color-mix(in srgb, var(--fg) 60%, transparent); padding: 0 .2cqw; }
+.fd-id.team dd input.fill::placeholder { color: color-mix(in srgb, var(--fg) 55%, transparent); font-style: italic; }
+
+/* ================= arrivals (.fd-fx): ingredients and components that fly onto the page =================
+   Pictures (img/food/fx/<id>.png) or short loops (<id>.mp4) in a colored shape. They sit under the content, in the free
+   space of a page, and arrive when the spread opens (class .fd-fx-go is put on the spread by food.js).
+   Missing file: the item removes itself. Reduced motion: they are simply there. Print: hidden. */
+.fd-fx { position: absolute; z-index: 0; left: calc(var(--x) * 1cqw); top: calc(var(--y) * 1cqw); width: calc(var(--w) * 1cqw); aspect-ratio: 1; pointer-events: none; opacity: 0; --dx: 0cqw; --dy: 0cqw; --r0: 0deg; --s0: .6; }
+.fd-fx[data-from="left"]   { --dx: -70cqw; --r0: -50deg; }
+.fd-fx[data-from="right"]  { --dx: 70cqw; --r0: 50deg; }
+.fd-fx[data-from="top"]    { --dy: -70cqw; --r0: 30deg; }
+.fd-fx[data-from="bottom"] { --dy: 70cqw; --r0: -30deg; }
+.fd-fx[data-from="pop"]    { --s0: 0; --r0: -25deg; }
+.fd-fx .sh { position: absolute; inset: 0; display: block; overflow: hidden; background: var(--c, var(--fd-mustard)); border: .4cqw solid var(--fd-forest); box-shadow: .6cqw .6cqw 0 var(--fd-forest); }
+.fd-fx .sh img, .fd-fx .sh video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fd-fx .sh.circ { border-radius: 50%; }
+.fd-fx .sh.blob { border-radius: 58% 42% 55% 45% / 46% 56% 44% 54%; }
+.fd-fx .sh.arch { border-radius: 50% 50% 8% 8% / 42% 42% 8% 8%; }
+.fd-fx .sh.pill { border-radius: 999px; }
+@keyframes fd-arrive {
+  0%   { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r0)) scale(var(--s0)); }
+  55%  { opacity: 1; transform: translate(0, 0) rotate(calc(var(--rot, 0deg) * -.5)) scale(1.07); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(var(--rot, 0deg)) scale(1); }
+}
+@keyframes fd-bob { 50% { transform: translateY(-.8cqw) rotate(1.2deg); } }
+.fd-fx-go .fd-fx { animation: fd-arrive 1s cubic-bezier(.2, .85, .3, 1) var(--delay, 0s) both; }
+.fd-fx-go .fd-fx .sh { animation: fd-bob 6.5s ease-in-out calc(var(--delay, 0s) + 1.1s) infinite; }
+/* cover: the ingredients of the plate on screen (one set at a time; food.js turns .on and plays it again at every change) */
+.fd-dfx { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.fd-dfx .fd-fx { opacity: 0; animation: none; }
+.fd-fx-go .fd-dfx .fd-fx { animation: none; }
+.fd-fx-go .fd-dfx.on .fd-fx { animation: fd-arrive 1s cubic-bezier(.2, .85, .3, 1) var(--delay, 0s) both; }
+.fd-dfx:not(.on) .fd-fx .sh { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .fd-fx, .fd-fx-go .fd-fx, .fd-fx-go .fd-dfx.on .fd-fx { animation: none !important; opacity: 1; transform: rotate(var(--rot, 0deg)); }
+  .fd-fx .sh { animation: none !important; }
+  .fd-dfx:not(.on) .fd-fx { opacity: 0; }
+}
+@media print { .fd-fx, .fd-dfx { display: none !important; } }
+
+/* ================= team spreads: the big nutrient word + a round food that rolls in and stops in the middle ================= */
+.fd-bigword { text-align: center; line-height: .86; z-index: 0; pointer-events: none; }
+.fd-bigword span { display: inline-block; font-family: 'Gloock', serif; font-weight: 400; letter-spacing: -.01em; color: var(--fd-forest); }
+.fd-fx.fd-roll { z-index: 2; }
+.fd-fx.fd-roll[data-from="roll"] { --dx: -75cqw; --r0: 0deg; --s0: 1; }
+.fd-fx-go .fd-fx.fd-roll { animation: fd-rolling 1.9s cubic-bezier(.15, .75, .25, 1) var(--delay, 0s) both; }
+.fd-fx.fd-roll img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.fd-fx.fd-roll { filter: drop-shadow(0 .8cqw 1cqw rgba(60, 30, 20, .28)); } /* on the box that only slides, so the shadow does not turn with the rolling picture */
+.fd-fx-go .fd-fx.fd-roll img { animation: fd-spin 1.9s cubic-bezier(.15, .75, .25, 1) var(--delay, 0s) both; }
+.fd-fx-go .fd-bigword span { animation: fd-word 1.1s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes fd-rolling { 0% { opacity: 1; transform: translateX(-75cqw); } 100% { opacity: 1; transform: translateX(0); } }
+@keyframes fd-spin { 0% { transform: rotate(-430deg); } 100% { transform: rotate(0deg); } }
+@keyframes fd-word { 0% { opacity: 0; transform: scale(.7) translateY(4cqw); letter-spacing: .06em; } 100% { opacity: 1; transform: none; letter-spacing: -.01em; } }
+@media (prefers-reduced-motion: reduce) { .fd-fx-go .fd-fx.fd-roll, .fd-fx-go .fd-fx.fd-roll img, .fd-fx-go .fd-bigword span { animation: none !important; } .fd-fx.fd-roll { opacity: 1; transform: none; } }
+
+/* team pages: the titles follow the colors of the page (only chapter palette: terracotta = the chapter red, green) */
+.fd-bigword.t-fat span, .fd-h.t-fat, .fd-h.t-fat em { color: var(--fd-terra); }
+.fd-bigword.t-vit span, .fd-h.t-vit, .fd-h.t-vit em { color: var(--fd-terra); }
+.fd-bigword.t-fib span, .fd-h.t-fib, .fd-h.t-fib em { color: var(--fd-forest); }
+.fd-bigword.t-carb span, .fd-h.t-carb, .fd-h.t-carb em { color: var(--fd-brown); }
+
+/* ================= Cart rush (p. 203, cart-game.js): a canvas game at the bottom of the left page of fd-shoptalk ================= */
+.fd-cart { position: absolute; z-index: 3; left: calc(var(--x) * 1cqw); top: calc(var(--y) * 1cqw); width: calc(var(--w) * 1cqw); background: var(--pal-white); border: .3cqw solid var(--fd-forest); border-radius: 1.6cqw; box-shadow: .6cqw .6cqw 0 var(--fd-forest); overflow: hidden; }
+.fd-cart-head { display: flex; align-items: stretch; gap: 1cqw; padding: .8cqw 1cqw .6cqw; background: var(--fd-s-m); }
+.fd-cart-list { flex: 1; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: .6cqw; }
+.fd-cart-list li { display: flex; flex-direction: column; align-items: center; gap: .2cqw; padding: .4cqw .2cqw; border-radius: 1cqw; background: var(--pal-white); border: .18cqw solid var(--fd-forest); transition: background .2s, transform .2s; min-width: 0; }
+.fd-cart-list .pic { display: grid; place-items: center; width: 3.4cqw; height: 3.4cqw; font-size: 2.6cqw; line-height: 1; }
+.fd-cart-list .pic img { width: 100%; height: 100%; object-fit: cover; border-radius: .6cqw; }
+.fd-cart-list .nm { font: 700 1.1cqw/1.1 'Nunito', sans-serif; text-align: center; color: var(--fd-forest); overflow-wrap: anywhere; }
+.fd-cart-list li.got { background: var(--fd-lime); transform: scale(.95); }
+.fd-cart-list li.got .nm { text-decoration: line-through; }
+.fd-cart-list li.got::after { content: "✓"; position: absolute; }
+.fd-cart-list li { position: relative; }
+.fd-cart-list li.got::after { top: .1cqw; right: .5cqw; font: 800 1.4cqw/1 'Nunito', sans-serif; color: var(--fd-forest); }
+.fd-cart-stats { flex: none; width: 17cqw; display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: .3cqw .6cqw; font: 800 1.4cqw/1.2 'Fredoka', 'Nunito', sans-serif; color: var(--fd-forest); }
+.fd-cart-stats .ct-round { grid-column: 1 / 3; font: 800 1.15cqw/1 'Nunito', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--fd-terra-d); }
+.fd-cart-stats .ct-lives { letter-spacing: -.1em; font-size: 1.3cqw; }
+.fd-cart-stats .ct-sound { justify-self: end; padding: 0 .6cqw; font-size: 1.4cqw; line-height: 1.6; background: var(--pal-white); border: .18cqw solid var(--fd-forest); border-radius: 999px; box-shadow: none; cursor: pointer; }
+.ct-bar { height: .8cqw; background: color-mix(in srgb, var(--fd-forest) 18%, var(--pal-white)); }
+.ct-bar i { display: block; height: 100%; width: 100%; background: var(--fd-green); transition: width .25s linear; }
+.fd-cart.ct-x2 .ct-bar i { background: var(--fd-mustard); }
+.fd-cart.ct-big .fd-cart-stats .ct-round::after { content: " · XL"; color: var(--fd-green); }
+.fd-cart.ct-x2 .fd-cart-stats .ct-round::after { content: " · 2×"; color: var(--fd-terra-d); }
+.fd-cart.ct-safe .fd-cart-stats .ct-lives::after { content: " 🛡️"; }
+.fd-cart-stage { position: relative; line-height: 0; }
+.fd-cart-stage canvas { display: block; width: 100%; aspect-ratio: 860 / 300; cursor: none; touch-action: none; outline: none; }
+.fd-cart-stage canvas:focus-visible { box-shadow: inset 0 0 0 .4cqw var(--fd-mustard); }
+.fd-cart-ov { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: color-mix(in srgb, var(--fd-cream) 86%, transparent); line-height: 1.3; }
+.fd-cart-ov.on { display: flex; }
+.fd-cart-ov .box { display: grid; grid-template-columns: auto 1fr; gap: 2.4cqw; align-items: center; padding: 1.2cqw 2cqw; max-width: 100%; }
+.fd-cart-ov h3 { margin: 0 0 .6cqw; font: 400 4cqw/1 'Gloock', serif; color: var(--fd-forest); }
+.fd-cart-ov p { margin: 0 0 .8cqw; font: 400 1.6cqw/1.35 'Nunito', sans-serif; color: var(--fd-ink); }
+.fd-cart-ov p.big { font: 700 2cqw/1.2 'Fredoka', sans-serif; color: var(--fd-terra-d); }
+.fd-cart-ov p.big em { font-style: normal; color: var(--fd-green); }
+.fd-cart-ov small { display: block; margin-top: .6cqw; font: 700 1.3cqw/1 'Nunito', sans-serif; color: var(--fd-mute); }
+.fd-cart-ov .go { padding: .8cqw 2.6cqw; border-radius: 999px; border: .25cqw solid var(--fd-forest); background: var(--fd-terra); color: var(--pal-white); font: 700 2cqw/1 'Fredoka', sans-serif; box-shadow: .4cqw .4cqw 0 var(--fd-forest); cursor: pointer; }
+.fd-cart-ov .go:hover { background: var(--fd-forest); }
+.fd-cart-ov .cps { display: grid; grid-template-columns: 1fr 1fr; gap: .5cqw; margin: 0 0 1cqw; }
+.fd-cart-ov .cp { display: flex; align-items: center; gap: .6cqw; padding: .3cqw .8cqw .3cqw .3cqw; border-radius: .8cqw; background: var(--pal-white); border: .15cqw dashed var(--fd-forest); font: 700 1.15cqw/1.15 'Nunito', sans-serif; }
+.fd-cart-ov .cp b { flex: none; min-width: 4.2cqw; text-align: center; padding: .3cqw .4cqw; border-radius: .5cqw; background: var(--f); color: var(--i); font: 700 1.4cqw/1 'Fredoka', sans-serif; }
+.fd-cart-ov .rc { width: 21cqw; padding: 1.2cqw 1.6cqw 1.8cqw; background: var(--pal-white); border: .15cqw solid color-mix(in srgb, var(--fd-forest) 35%, transparent); font: 400 1.35cqw/1.5 'Space Mono', monospace; color: var(--fd-ink); box-shadow: .3cqw .3cqw 0 color-mix(in srgb, var(--fd-forest) 25%, transparent); }
+.fd-cart-ov .rc h4 { margin: 0 0 .5cqw; text-align: center; font: 700 1.3cqw/1.2 'Space Mono', monospace; letter-spacing: .1em; text-transform: uppercase; border-bottom: .15cqw dashed var(--fd-forest); padding-bottom: .5cqw; }
+.fd-cart-ov .rc p { display: flex; gap: .8cqw; margin: 0; font: inherit; color: inherit; }
+.fd-cart-ov .rc p .e { width: 2cqw; text-align: center; }
+.fd-cart-ov .rc p span:nth-child(2) { flex: 1; }
+.fd-cart-ov .rc p.y { color: var(--fd-green); } .fd-cart-ov .rc p.n { color: var(--fd-terra-d); text-decoration: line-through; }
+.fd-cart-ov .rc p.tot { margin-top: .5cqw; padding-top: .4cqw; border-top: .15cqw dashed var(--fd-forest); font-weight: 700; justify-content: space-between; color: var(--fd-ink); text-decoration: none; }
+/* the new list: a sheet of lined paper with a handwritten list, pinned */
+.fd-cart-ov .paper { position: relative; width: 21cqw; padding: 1.6cqw 1.6cqw 1.2cqw 3cqw; background: repeating-linear-gradient(var(--pal-white) 0 2.45cqw, color-mix(in srgb, var(--fd-aqua) 70%, var(--pal-white)) 2.45cqw 2.6cqw); border-left: .25cqw solid var(--fd-pink); transform: rotate(-2deg); box-shadow: .4cqw .5cqw 0 color-mix(in srgb, var(--fd-forest) 22%, transparent); }
+.fd-cart-ov .paper .pin { position: absolute; top: -.6cqw; left: 50%; width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: var(--fd-terra); border: .2cqw solid var(--fd-forest); }
+.fd-cart-ov .paper h4 { margin: 0; font: 400 2.2cqw/1.1 'Patrick Hand', cursive; color: var(--fd-terra-d); }
+.fd-cart-ov .paper .who { margin: 0 0 .4cqw; font: 400 1.5cqw/1.6 'Patrick Hand', cursive; color: var(--fd-mute); }
+.fd-cart-ov .paper ul { margin: 0; padding: 0; list-style: none; }
+.fd-cart-ov .paper li { font: 400 2cqw/2.6cqw 'Patrick Hand', cursive; color: var(--fd-forest); }
+.fd-cart-ov .paper li .e { display: inline-block; width: 2.6cqw; }
+@media print { .fd-cart { display: none !important; } }

@@ -33,10 +33,18 @@
     const live = spread.querySelector('.fd-car-live');
     let cur = 0;
 
-    plates.forEach(p => {
+    // the plate on the right edge goes on under the boxes of the right page: a mirror copy of every plate, shifted one page to the left
+    const rightPage = spread.querySelector('.page-right');
+    const ghostBox = document.createElement('div');
+    ghostBox.className = 'fd-ghosts';
+    ghostBox.setAttribute('aria-hidden', 'true');
+    const ghosts = plates.map(p => { const g = p.cloneNode(true); g.removeAttribute('aria-label'); g.tabIndex = -1; g.disabled = true; ghostBox.append(g); return g; });
+    if (rightPage) rightPage.insertBefore(ghostBox, rightPage.querySelector('.fd-flow') || null);
+
+    plates.forEach((p, k) => {
       const img = p.querySelector('img');
       if (!img) return;
-      const ok = () => p.classList.add('has');
+      const ok = () => { p.classList.add('has'); ghosts[k].classList.add('has'); };
       if (img.complete && img.naturalWidth) ok(); else img.addEventListener('load', ok);
     });
 
@@ -45,12 +53,18 @@
       const d = dishes[cur];
       spread.style.setProperty('--fd-stage', d.stage);
       spread.style.setProperty('--fd-on', d.on);
+      // the ribbons of the cover change color with the plate (default: translucent white)
+      spread.style.setProperty('--fd-line', d.line || 'rgba(255,255,255,.7)');
+      spread.style.setProperty('--fd-line2', d.line2 || 'rgba(255,255,255,.4)');
       plates.forEach((p, k) => {
         const dist = (k - cur + n) % n;
-        p.dataset.pos = dist === 0 ? '0' : dist === 1 ? '1' : dist === n - 1 ? '-1' : 'out';
+        p.dataset.pos = dist === 0 ? '0' : dist === 1 ? '1' : dist === n - 1 ? '-1' : dist <= (n - 1) / 2 ? 'outr' : 'outl'; // outr waits on the right, outl has left to the left
+        ghosts[k].dataset.pos = p.dataset.pos;
         p.tabIndex = dist === 0 ? 0 : -1;
         p.setAttribute('aria-hidden', dist === 0 ? 'false' : 'true');
       });
+      // the ingredients of this plate arrive again (turn the set off, let the browser see it, turn it on)
+      $$('.fd-dfx', spread).forEach(set => { const on = +set.dataset.dish === cur; if (!on) set.classList.remove('on'); else if (!set.classList.contains('on')) { void set.offsetWidth; set.classList.add('on'); } else { set.classList.remove('on'); void set.offsetWidth; set.classList.add('on'); } });
       dots.forEach((b, k) => b.setAttribute('aria-current', k === cur ? 'true' : 'false'));
       names.innerHTML = `${d.name}<em>${d.sub}</em>`;
       cards.forEach((c, k) => { c.hidden = k !== cur; });
@@ -85,6 +99,18 @@
     spread.querySelectorAll('.fd-car-card .say').forEach(b => b.addEventListener('click', () => speak(dishes[cur].say)));
 
     $$('.fd-car-set .toggle', spread).forEach(t => t.addEventListener('click', () => t.classList.remove('ok', 'no', 'miss')));
+  });
+
+  /* ================= arrivals: pictures that fly in when a spread opens ================= */
+  // food.js puts .fd-fx-go on a spread while it is the open one (the book marks it .current); the loops play only then.
+  $$('.spread').filter(sp => sp.querySelector('.fd-fx, .fd-bigword')).forEach(sp => {
+    const sync = () => {
+      const open = sp.classList.contains('current');
+      if (sp.classList.contains('fd-fx-go') !== open) sp.classList.toggle('fd-fx-go', open);
+      $$('video', sp).forEach(v => { if (open) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); });
+    };
+    new MutationObserver(sync).observe(sp, { attributes: true, attributeFilter: ['class'] });
+    sync();
   });
 
   /* ================= 2 · the speed-dating timer ================= */
