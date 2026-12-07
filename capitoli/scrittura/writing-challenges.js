@@ -285,3 +285,30 @@
   document.documentElement.addEventListener('mouseleave', () => { over = false; });
   document.addEventListener('spreadchange', () => { over = false; if (on) stop(); });
 })();
+
+// ---- 74 by Khusrow (wc-4): peel the mango with the mouse (the edge follows the pointer), tap / Enter to keep it peeled ----
+(() => {
+  const el = document.getElementById('kp');
+  if (!el) return;
+  let c = -12, target = -12, locked = false, raf = 0;
+  const OPEN = 112, SHUT = -12;
+  const loop = () => {
+    c += (target - c) * .16;
+    el.style.setProperty('--c', c.toFixed(2));
+    el.style.setProperty('--fo', (c > -6 && c < 106) ? 1 : 0);
+    if (Math.abs(target - c) < .15) { c = target; el.style.setProperty('--c', c); raf = 0; return; }
+    raf = requestAnimationFrame(loop);
+  };
+  const go = t => { target = t; if (!raf) raf = requestAnimationFrame(loop); };
+  const S = Math.sin(115 * Math.PI / 180), K = -Math.cos(115 * Math.PI / 180);   // gradient direction (css 115deg)
+  el.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || locked) return;
+    const r = el.getBoundingClientRect(), L = Math.abs(r.width * S) + Math.abs(r.height * K);
+    const t = (((e.clientX - r.left - r.width / 2) * S + (e.clientY - r.top - r.height / 2) * K) / L + .5) * 100;
+    go(Math.max(SHUT, Math.min(OPEN, t + 6)));
+  });
+  el.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch' && !locked) go(SHUT); });
+  const toggle = () => { locked = !locked; go(locked ? OPEN : SHUT); };
+  el.addEventListener('click', toggle);
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+})();
