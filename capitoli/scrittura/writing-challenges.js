@@ -619,3 +619,66 @@
   ta.addEventListener('scroll', sync); window.addEventListener('resize', render);
   document.addEventListener('spreadchange', render); setTimeout(render, 800);
 })();
+
+// ---- 20 Achievable Resolutions (wc-24): tick the resolutions you could do; your own two appear live on the right ----
+(() => {
+  const ts = [...document.querySelectorAll('.rs-t')]; if (!ts.length) return;
+  const KEY = 'wc-rs-ticks', $ = id => document.getElementById(id);
+  let on = []; try { on = JSON.parse(localStorage.getItem(KEY)) || []; } catch { on = []; }
+  const MSG = ['Click a resolution when you could do it.', 'A good start.', 'Very achievable.', 'Look at you!', 'Almost a hair-day expert.', 'Dangerously achievable.', 'All twenty. Suspiciously easy.'];
+  const upd = () => {
+    ts.forEach(t => t.classList.toggle('done', on.includes(t.dataset.n)));
+    const n = on.length; $('rs-fill').style.width = n * 5 + '%'; $('rs-n').textContent = n + ' / 20';
+    $('rs-msg').textContent = on.includes('19') ? 'You failed one, and that is okay. ✓' : MSG[Math.min(6, Math.ceil(n / 3.4))];
+  };
+  ts.forEach(t => t.addEventListener('click', () => { const n = t.dataset.n; on = on.includes(n) ? on.filter(x => x !== n) : [...on, n]; try { localStorage.setItem(KEY, JSON.stringify(on)); } catch {} upd(); }));
+  upd();
+  const a = $('wc-rd-8'), b = $('wc-rd-9'); if (!a || !b) return;
+  const show = () => {
+    $('rs-l1').textContent = a.value; $('rs-l2').textContent = b.value;
+    const v = [a.value, b.value].filter(x => x.trim()), f = $('rs-flag');
+    const good = v.length && v.every(x => /^\s*to\s+[a-z]+/i.test(x));
+    const big = v.some(x => x.trim().split(/\s+/).length > 14);
+    f.className = 'rs-flag' + (v.length ? (big ? ' big' : good ? ' ok' : '') : '');
+    f.textContent = !v.length ? 'Write “To …”' : big ? 'Too big!' : good ? 'Achievable!' : 'Start with “To” + verb';
+  };
+  a.addEventListener('input', show); b.addEventListener('input', show); document.addEventListener('spreadchange', show); setTimeout(show, 800);
+})();
+
+// ---- wc-24 fireworks: they go off when you arrive on the page, and wherever you click in the sky ----
+(() => {
+  const page = document.querySelector('.wc-L.rs'); if (!page) return;
+  const sp = page.closest('.spread'), cv = document.createElement('canvas'); cv.className = 'rs-fw'; cv.setAttribute('aria-hidden', 'true');
+  page.insertBefore(cv, page.children[1] || null);
+  const ctx = cv.getContext('2d'), COL = ['#c8f56b', '#92e5ee', '#fffa80', '#ffffff'];
+  let W = 0, H = 0, dpr = 1, rockets = [], parts = [], raf = 0, last = 0;
+  const size = () => { const r = cv.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; };
+  const launch = (x, y, delay = 0) => { rockets.push({ x, sy: H, x0: x + (Math.random() - .5) * W * .1, ty: y, t: -delay, col: COL[Math.random() * 3 | 0] }); go(); };
+  const burst = (x, y, col) => {
+    const n = 26 + (Math.random() * 10 | 0), v = W * (.16 + Math.random() * .1), twin = Math.random() < .4 ? COL[(COL.indexOf(col) + 1) % 3] : col;
+    for (let i = 0; i < n; i++) { const a = i / n * 6.283 + Math.random() * .1, s = v * (.75 + Math.random() * .35); parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0, max: 1.1 + Math.random() * .5, col: i % 2 ? twin : col }); }
+  };
+  const step = now => {
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineCap = 'round';
+    rockets = rockets.filter(r => {
+      r.t += dt; if (r.t < 0) return true;
+      const k = Math.min(1, r.t / .45), e = 1 - (1 - k) * (1 - k), x = r.x0 + (r.x - r.x0) * e, y = r.sy + (r.ty - r.sy) * e;
+      ctx.strokeStyle = r.col; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y + 12); ctx.lineTo(x, y); ctx.stroke();
+      if (k >= 1) { burst(r.x, r.ty, r.col); return false; } return true;
+    });
+    parts = parts.filter(p => {
+      p.life += dt; if (p.life > p.max) return false;
+      const px = p.x, py = p.y; p.vx *= .985; p.vy = p.vy * .985 + W * .12 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      ctx.globalAlpha = 1 - p.life / p.max; ctx.strokeStyle = p.col; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(p.x, p.y); ctx.stroke(); return true;
+    });
+    ctx.globalAlpha = 1;
+    raf = rockets.length || parts.length ? requestAnimationFrame(() => step(performance.now())) : 0;
+  };
+  const go = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(() => step(performance.now())); } };
+  const show = () => { size(); if (!W) return; [[.2, .3], [.62, .22], [.85, .45], [.42, .5]].forEach((p, i) => launch(p[0] * W, p[1] * H, i * .35)); };
+  cv.addEventListener('pointerdown', e => { size(); const r = cv.getBoundingClientRect(); launch(e.clientX - r.left, e.clientY - r.top); });
+  let was = false;
+  const chk = () => { const on = sp.classList.contains('current'); if (on && !was && !matchMedia('(prefers-reduced-motion: reduce)').matches) show(); was = on; };
+  document.addEventListener('spreadchange', () => setTimeout(chk, 50)); setTimeout(chk, 900); window.addEventListener('resize', size);
+})();
