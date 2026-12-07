@@ -820,3 +820,34 @@ textarea.cb5-fallen { color: transparent !important; }
 
 .rs-fw { position: absolute; left: 0; top: 0; width: 100%; height: 28%; cursor: pointer; touch-action: manipulation; }
 .wc-L.rs .rs-kick, .wc-L.rs .rs-h, .wc-L.rs .rs-meter, .wc-L.rs .rs-use { pointer-events: none; }
+
+/* ---- wc-25 A fun one: night sky, the mouse is a shooting star (canvas .fn-sky), seven stars light up as you write ---- */
+.spread[data-id="wc-25"] { position: relative; cursor: none; }
+.spread[data-id="wc-25"] textarea, .spread[data-id="wc-25"] .wc-chips span { cursor: text; }
+.fn-sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+.fn-kick { margin: 0; font: 800 1.25cqw/1 'Nunito', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--pal-lemon); }
+.fn-h { margin: 0; font: 700 8cqw/1 'Fredoka', 'Nunito', sans-serif; color: var(--pal-mustard); text-shadow: .5cqw .5cqw 0 var(--pal-coral); }
+.fn-h2 { margin: 0; font: 700 5cqw/1 'Fredoka', 'Nunito', sans-serif; color: var(--pal-mustard); text-shadow: .35cqw .35cqw 0 var(--pal-coral); }
+.fn-use { margin: 0; font: 600 1.6cqw/1.2 'Nunito', sans-serif; color: #fff; } .fn-use b { color: var(--pal-lemon); }
+.wc-L.fn .wc-flow { gap: 1.6cqw; }
+.wc-L.fn .wc-cmd { background: transparent; border: .2cqw solid var(--pal-mustard); border-left: .9cqw solid var(--pal-coral); border-radius: 1cqw; box-shadow: none; padding: 1.1cqw 1.8cqw; }
+.wc-L.fn .wc-cmd small, .wc-L.fn .wc-scaf small { color: var(--pal-lemon); }
+.wc-L.fn .wc-cmd p { color: #fff; } .wc-L.fn .wc-cmd p b { color: var(--pal-mustard); background: none; }
+.wc-L.fn .wc-scaf { background: rgba(255, 255, 255, .07); border: .2cqw dashed var(--pal-mustard); color: #fff; box-shadow: none; }
+.wc-L.fn .wc-scaf li, .wc-L.fn .wc-scaf b, .wc-L.fn .wc-scaf u { color: #fff; }
+.wc-L.fn .wc-scaf b { color: var(--pal-mustard); }
+.wc-L.fn .wc-chips span { background: var(--pal-coral); color: #fff; }
+.fn-track { display: flex; align-items: center; gap: 1.4cqw; }
+.fn-track span { font: 800 1.3cqw/1 'Nunito', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--pal-lemon); }
+.fn-track b { font: 400 4.2cqw/1 'Nunito', sans-serif; color: rgba(255, 255, 255, .22); transition: color .4s, transform .4s, text-shadow .4s; }
+.fn-track b.on { color: var(--pal-mustard); transform: scale(1.2) rotate(12deg); text-shadow: 0 0 1.6cqw var(--pal-mustard); }
+.fn-track em { margin-left: auto; font: 700 1.3cqw/1.2 'Nunito', sans-serif; font-style: normal; color: #fff; text-align: right; }
+.wc-R.fn .fn-paper { background: #fff; border-radius: 1.2cqw; padding: 1.4cqw 1.8cqw; box-shadow: 0 0 2.4cqw rgba(232, 197, 71, .35); }
+.wc-R.fn textarea.fill.wc-ta { font: 600 2.2cqw/3.7cqw 'Nunito', sans-serif; color: var(--pal-night); background: repeating-linear-gradient(transparent 0 3.58cqw, #e3d6a8 3.58cqw 3.7cqw) 0 .5cqw / 100% 100% local; border: 0; box-shadow: none; padding: 0 1cqw; }
+@media print { .fn-sky { display: none; } }
+
+/* the round * in the toolbar: book page <-> writing challenge (core/wc-links.js) */
+.star-links { display: flex; align-items: center; position: relative; margin: 0 4px; }
+.star-links[hidden] { display: none; }
+.toolbar button.aside-btn.star { background: #de3796; color: #fff; /* default; wc-links.js sets the colour of the challenge */ font-size: 26px; line-height: 1; padding-top: 8px; }
+@media print { .star-links { display: none; } }

@@ -37,7 +37,7 @@ const PAGES = (() => {
     { tag: '2nd year', start: 'people-body', from: 1 },
     { tag: '3rd year', start: 'summer-homework', from: 1 },
     // the Writing challenges notebook has its own numbers, from 400 (a small "Challenges" tag, like the years)
-    { tag: 'Challenges', start: 'wc-1', from: 400 },
+    { tag: 'Challenges', start: 'wc-2', from: 400 },
   ];
   const bases = [0, 0, 0, 0]; // the unique number of the first page of each year
 

@@ -682,3 +682,41 @@
   const chk = () => { const on = sp.classList.contains('current'); if (on && !was && !matchMedia('(prefers-reduced-motion: reduce)').matches) show(); was = on; };
   document.addEventListener('spreadchange', () => setTimeout(chk, 50)); setTimeout(chk, 900); window.addEventListener('resize', size);
 })();
+
+// ---- A fun one (wc-25): the mouse is a shooting star over the whole spread; seven stars light up as you write ----
+(() => {
+  const sp = document.querySelector('.spread[data-id="wc-25"]'); if (!sp) return;
+  const cv = document.createElement('canvas'); cv.className = 'fn-sky'; cv.setAttribute('aria-hidden', 'true'); sp.appendChild(cv);
+  const ctx = cv.getContext('2d'); let W = 0, H = 0, dpr = 1, trail = [], sparks = [], raf = 0, inside = false, mx = 0, my = 0, rot = 0, last = 0;
+  const size = () => { const r = sp.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; };
+  const star = (x, y, R, a) => { ctx.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? R * .45 : R, t = a + i * Math.PI / 5 - Math.PI / 2; ctx[i ? 'lineTo' : 'moveTo'](x + Math.cos(t) * r, y + Math.sin(t) * r); } ctx.closePath(); ctx.fill(); };
+  const draw = now => {
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; rot += dt * 3;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineCap = 'round';
+    trail = trail.filter(p => now - p.t < 650);
+    for (let i = 1; i < trail.length; i++) {
+      const a = trail[i - 1], b = trail[i], k = 1 - (now - b.t) / 650;
+      ctx.strokeStyle = `rgba(255, ${190 + 60 * k | 0}, ${90 + 90 * k | 0}, ${k * .9})`; ctx.lineWidth = 1 + k * 9; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    sparks = sparks.filter(s => { s.l += dt; if (s.l > s.m) return false; s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 40 * dt; ctx.globalAlpha = 1 - s.l / s.m; ctx.fillStyle = s.c; star(s.x, s.y, s.r, s.l * 4); return true; });
+    ctx.globalAlpha = 1;
+    if (inside) { ctx.shadowColor = '#fffa80'; ctx.shadowBlur = 24; ctx.fillStyle = '#fffa80'; star(mx, my, 17, rot); ctx.shadowBlur = 0; ctx.fillStyle = '#fff'; star(mx, my, 7, rot); }
+    raf = inside || trail.length || sparks.length ? requestAnimationFrame(() => draw(performance.now())) : 0;
+    if (!raf) ctx.clearRect(0, 0, W, H);
+  };
+  const go = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(() => draw(performance.now())); } };
+  sp.addEventListener('pointermove', e => {
+    if (!W) size(); const r = sp.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; inside = true;
+    const now = performance.now(), p = trail[trail.length - 1];
+    trail.push({ x: mx, y: my, t: now });
+    if (!p || Math.hypot(mx - p.x, my - p.y) > 6) sparks.push({ x: mx, y: my, vx: (Math.random() - .5) * 50, vy: (Math.random() - .3) * 40, l: 0, m: .6 + Math.random() * .6, r: 2 + Math.random() * 3, c: ['#fffa80', '#e8c547', '#ff9884', '#fff'][Math.random() * 4 | 0] });
+    go();
+  });
+  sp.addEventListener('pointerleave', () => { inside = false; });
+  window.addEventListener('resize', size);
+  // seven stars on the right page: one for every ten words
+  const ta = document.getElementById('wc-ch24'), MSG = ['Light the stars: 10 words each.', 'First star!', 'Keep going…', 'Halfway through the sky.', 'Almost there.', 'Five stars.', 'Six… one more!', 'The whole sky is lit. Quest complete!'];
+  const upd = () => { if (!ta) return; const n = (ta.value.trim().match(/\S+/g) || []).length, k = Math.min(7, Math.floor(n / 10));
+    document.querySelectorAll('#fn-track b').forEach((b, i) => b.classList.toggle('on', i < k)); const m = document.getElementById('fn-msg'); if (m) m.textContent = MSG[k]; };
+  if (ta) { ta.addEventListener('input', upd); document.addEventListener('spreadchange', upd); setTimeout(upd, 800); }
+})();
