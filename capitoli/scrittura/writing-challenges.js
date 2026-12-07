@@ -84,6 +84,21 @@
     }
   });
 
+  // the hearts behind a block of text are paler, so the text reads well; touched or typed on, they behave like the others
+  const palePass = () => document.querySelectorAll('.wcr').forEach(page => {
+    const hearts = [...page.querySelectorAll('.wcr-hearts i')];
+    if (!hearts.length || !page.clientWidth) return;
+    const pad = page.getBoundingClientRect().width * .012;
+    const boxes = [...page.querySelectorAll('.wcr-poem, .wcr-note, .wcr-three p, .wcr-cmd')].map(b => b.getBoundingClientRect());
+    hearts.forEach(h => {
+      const r = h.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      h.classList.toggle('pale', boxes.some(b => x > b.left - pad && x < b.right + pad && y > b.top - pad && y < b.bottom + pad));
+    });
+  });
+  document.addEventListener('spreadchange', () => setTimeout(palePass, 60));
+  window.addEventListener('resize', palePass);
+  window.addEventListener('load', () => { palePass(); setTimeout(palePass, 1500); });
+
   // ---- stickers: drag them anywhere on their page; where they were left is kept on this device ----
   const KEY = 'wc-stickers-v1';
   let store = {};

@@ -258,8 +258,8 @@ input.fill.wc-line { display: block; width: 100%; height: 4cqw; font: 2cqw 'Patr
 .wcr-note { margin: 0; font: 400 1.95cqw/1.6 'Nunito', sans-serif; color: #4a4043; }
 .wcr-note b { color: var(--sh); }
 .wcr-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6cqw; }
-.wcr-three p { position: relative; margin: 0; padding-top: 2.6cqw; border-top: .12cqw solid var(--hair); font: italic 600 2.5cqw/1.32 var(--serif2); color: #1f191b; }
-.wcr-three p::before { content: "“"; position: absolute; left: 0; top: -1.5cqw; padding-right: .8cqw; background: #fff; font: 600 5cqw/1 var(--serif2); color: var(--sh); }
+.wcr-three p { position: relative; margin: 0; padding-top: 4.6cqw; border-top: .12cqw solid var(--hair); font: italic 600 2.5cqw/1.32 var(--serif2); color: #1f191b; }
+.wcr-three p::before { content: "“"; position: absolute; left: 0; top: -1.5cqw; padding-right: .8cqw; background: #fff; font: 600 5cqw/.8 var(--serif2); height: 3cqw; color: var(--sh); }
 .wcr-cmd { margin: 0; font: 500 3.8cqw/1.32 var(--serif2); color: var(--ink); }
 .wcr-cmd em { color: var(--sh); }
 .wcr-cmd b { font-weight: 700; border-bottom: .22cqw solid var(--hair-red); }
@@ -280,7 +280,10 @@ input.fill.wc-line { display: block; width: 100%; height: 4cqw; font: 2cqw 'Patr
 .wcr-hearts i.beat { animation: wcr-beat 1.35s ease-in-out; }
 .wcr-hearts i.lub { animation: wcr-lub 1.9s ease-in-out var(--hd, 0s); }
 @keyframes wcr-beat { 0%, 36%, 100% { transform: rotate(var(--hr)) scale(1); } 6%, 24%, 42% { transform: rotate(var(--hr)) scale(1.9); color: #f08aa0; } 12%, 30% { transform: rotate(var(--hr)) scale(1.15); color: #f4a3b4; } 48% { transform: rotate(var(--hr)) scale(1); } }
-@keyframes wcr-lub { 0%, 100% { transform: rotate(var(--hr)) scale(1); color: #f8cdd6; } 10%, 38% { transform: rotate(var(--hr)) scale(1.9); color: #b3122f; } 24% { transform: rotate(var(--hr)) scale(1.2); color: #c2183d; } 55% { transform: rotate(var(--hr)) scale(1.1); color: #d6334f; } 80% { color: #ee9aab; } }
+@keyframes wcr-lub { 0%, 100% { transform: rotate(var(--hr)) scale(1); color: var(--hc, #f8cdd6); } 10%, 38% { transform: rotate(var(--hr)) scale(1.9); color: #b3122f; } 24% { transform: rotate(var(--hr)) scale(1.2); color: #c2183d; } 55% { transform: rotate(var(--hr)) scale(1.1); color: #d6334f; } 80% { color: #ee9aab; } }
 @media (prefers-reduced-motion: reduce) { .wcr-hearts i.beat, .wcr-hearts i.lub { animation: none; } }
 
 .wcr .pageno[data-yr]::before { content: none; }
+
+/* the hearts behind the text blocks are paler (writing-challenges.js marks them), but they beat and darken like the others */
+.wcr-hearts i.pale { --hc: #fdf1f4; color: var(--hc); }
