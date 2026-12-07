@@ -36,8 +36,10 @@ const PAGES = (() => {
     { tag: '1st year', start: null, from: 2 },
     { tag: '2nd year', start: 'people-body', from: 1 },
     { tag: '3rd year', start: 'summer-homework', from: 1 },
+    // the Writing challenges notebook has its own numbers, from 400 (a small "Challenges" tag, like the years)
+    { tag: 'Challenges', start: 'wc-1', from: 400 },
   ];
-  const bases = [0, 0, 0]; // the unique number of the first page of each year
+  const bases = [0, 0, 0, 0]; // the unique number of the first page of each year
 
   const byId = new Map();
 
@@ -45,7 +47,7 @@ const PAGES = (() => {
     byId.clear();
     let n = FIRST;
     let year = 0;
-    bases[0] = FIRST; bases[1] = bases[2] = Infinity;
+    bases[0] = FIRST; bases[1] = bases[2] = bases[3] = Infinity;
     for (const s of document.querySelectorAll('.spread')) {
       const id = s.dataset.id;
       if (!id) console.error('A spread has no data-id:', s);

@@ -442,7 +442,7 @@ async function route() {
         && right.getBoundingClientRect().top >= left.getBoundingClientRect().bottom - 1) right.scrollIntoView();
     return;
   }
-  const m = location.hash.match(/^#(?:y([23])-)?p(\d+(?:\.\d+)?)/);
+  const m = location.hash.match(/^#(?:y([234])-)?p(\d+(?:\.\d+)?)/);
   if (m) {
     // the exact page may be one only the teacher sees: wait for the sign-in before choosing the closest one
     const n = m[1] ? PAGES.internal(m[1] - 1, parseFloat(m[2])) : parseFloat(m[2]);

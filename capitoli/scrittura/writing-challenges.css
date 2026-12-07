@@ -1,4 +1,4 @@
-/* ---------- Writing challenges: [wc-intro, wc-1 … wc-9], at the very end of the pupils' part of the book ---------- */
+/* ---------- Writing challenges: [wc-1 … wc-27], at the very end of the pupils' part of the book (pages 400 and up) ---------- */
 /* Look: a writer's notebook. Ivory paper, ink (night), one highlighter color per page (mustard, aqua, salmon in turn),
    ruled writing boxes. One challenge = one page: the command, two examples, four guide questions, the space to write.
    Class prefix wc- (short names clash with style.css). Small text is always night/charcoal; the colors are only fills. */
@@ -135,3 +135,152 @@ input.fill.wc-line { display: block; width: 100%; height: 4cqw; font: 2cqw 'Patr
 .wc-ml { display: inline-flex; flex-direction: column; align-items: center; vertical-align: bottom; margin: 0 .5cqw; line-height: 1; }
 .wc-ml input.fill { width: 15cqw; height: 3.3cqw; text-align: center; font: 2.1cqw 'Patrick Hand', cursive; border-bottom: .15cqw solid var(--pal-night); padding: 0 .3cqw; }
 .wc-ml i { font: 700 1.1cqw/1.2 'Nunito', sans-serif; font-style: normal; text-transform: uppercase; letter-spacing: .1em; color: var(--pal-slate); margin-top: .2cqw; }
+
+/* ======================= NEW LAYOUT (2026-12): one challenge = one spread =======================
+   LEFT page = the prompt (command, examples, questions, a tray of movable stickers),
+   RIGHT page = the writing space. Every spread has its own colors, pattern, band shape and stickers (wc-L / wc-R). */
+.wc-h2 { margin: 0; font: 700 3.5cqw/1.05 'Fredoka', 'Nunito', sans-serif; color: var(--pal-night); }
+
+/* ---- left page: the prompt, bigger and calmer. --k scales the text so that the prompt fills the page (set per spread) ---- */
+.wc-L { --k: 1; }
+.wc-L .wc-flow { gap: calc(2.2cqw * var(--k)); }
+.wc-L .wc-use { font-size: 1.9cqw; }
+.wc-L .wc-small, .wc-L small { font-size: calc(1.15cqw * var(--k)); }
+.wc-L .wc-cmd { padding: calc(1.8cqw * var(--k)) calc(2.6cqw * var(--k)) calc(2cqw * var(--k)); border-width: .3cqw; box-shadow: .8cqw .8cqw 0 var(--wc-c); }
+.wc-L .wc-cmd p { font-size: calc(2.85cqw * var(--k)); line-height: 1.38; }
+.wc-L .wc-cmd p.wc-poem { font-size: calc(3.2cqw * var(--k)) !important; }
+.wc-L .wc-ex p { font-size: calc(2.25cqw * var(--k)); padding: calc(1.2cqw * var(--k)) calc(2cqw * var(--k)); }
+.wc-L .wc-q ol { grid-template-columns: 1fr; gap: calc(1.1cqw * var(--k)); }
+.wc-L .wc-q li { font-size: calc(2cqw * var(--k)); line-height: 1.3; padding-left: calc(4.6cqw * var(--k)); min-height: calc(3.4cqw * var(--k)); }
+.wc-L .wc-q li::before { width: calc(3.4cqw * var(--k)); height: calc(3.4cqw * var(--k)); font-size: calc(1.9cqw * var(--k)); top: -.2cqw; border: .2cqw solid var(--pal-night); }
+.wc-L .wc-note { font-size: calc(1.9cqw * var(--k)); }
+.wc-L .wc-two-col .wc-note { font-size: calc(1.6cqw * var(--k)); }
+.wc-L .wc-three p { font-size: calc(2cqw * var(--k)); }
+.wc-L .wc-chips span { font-size: calc(2cqw * var(--k)); padding: calc(.8cqw * var(--k)) calc(1.8cqw * var(--k)); }
+.wc-L .wc-scaf { padding: calc(1.4cqw * var(--k)) calc(2cqw * var(--k)) calc(1.6cqw * var(--k)); }
+.wc-L .wc-scaf ul { font-size: calc(1.85cqw * var(--k)); gap: calc(.8cqw * var(--k)); }
+.wc-L .wc-scaf .wc-chips span { font-size: calc(1.7cqw * var(--k)); }
+.wc-L .wc-phone-in p { font-size: calc(1.85cqw * var(--k)); }
+.wc-L .wc-res { font-size: calc(2.3cqw * var(--k)); gap: calc(.9cqw * var(--k)); }
+.wc-L .wc-res li::marker { font-size: calc(1.8cqw * var(--k)); }
+
+/* the tray with the movable stickers: it takes the space left under the prompt */
+.wc-shelf { position: relative; flex: 1 1 0; min-height: 17cqw; border: .25cqw dashed color-mix(in srgb, var(--pal-night) 45%, transparent); border-radius: 2.4cqw; background: color-mix(in srgb, var(--wc-e, var(--wc-c)) 24%, var(--pal-white)); }
+.wc-shelf::after { content: "move the stickers"; position: absolute; right: 2cqw; bottom: .8cqw; font: 800 1.05cqw/1 'Nunito', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: color-mix(in srgb, var(--pal-night) 55%, transparent); }
+.wc-shelf .wc-stk { left: min(calc(var(--px) * 1%), calc(100% - var(--s) * 1cqw)); top: min(calc(var(--py) * 1%), calc(100% - var(--s) * 1.15cqw)); }
+
+/* ---- stickers (writing-challenges.js moves them) ---- */
+.wc .wc-stk { position: absolute; z-index: 6; margin: 0; font-size: calc(var(--s, 9) * 1cqw); line-height: 1; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  transform: translate(calc(var(--dx, 0) * 1cqw), calc(var(--dy, 0) * 1cqw)) rotate(var(--r, 0deg));
+  filter: drop-shadow(.25cqw 0 0 #fff) drop-shadow(-.25cqw 0 0 #fff) drop-shadow(0 .25cqw 0 #fff) drop-shadow(0 -.25cqw 0 #fff) drop-shadow(.3cqw .55cqw .35cqw rgba(10, 0, 16, .28));
+  transition: transform .18s cubic-bezier(.3, 1.6, .5, 1); }
+.wc .wc-stk:hover { transform: translate(calc(var(--dx, 0) * 1cqw), calc(var(--dy, 0) * 1cqw)) rotate(calc(var(--r, 0deg) + 7deg)) scale(1.1); }
+.wc .wc-stk.drag { cursor: grabbing; z-index: 30; transition: none; transform: translate(calc(var(--dx, 0) * 1cqw), calc(var(--dy, 0) * 1cqw)) rotate(0deg) scale(1.18); }
+@media (prefers-reduced-motion: reduce) { .wc .wc-stk { transition: none; } }
+
+/* ---- right page: the writing space ---- */
+.wc-R .wc-flow { gap: 2cqw; }
+.wc-R .wc-write { position: relative; }
+.wc-R .wc-bar { margin-bottom: 1.5cqw; }
+.wc-R .wc-bar small { font-size: 1.3cqw; }
+.wc-R .wc-count { font-size: 1.8cqw; }
+.wc-R .wc-count b { font-size: 2.4cqw; }
+.wc-R textarea.fill.wc-ta { padding: .9cqw 2cqw; font: 2.7cqw/4.7cqw 'Patrick Hand', cursive; border: .3cqw solid var(--pal-night); border-radius: 2cqw; box-shadow: .9cqw .9cqw 0 var(--wc-c); }
+.wc-R textarea.fill.wc-ta { background: linear-gradient(transparent calc(100% - .16cqw), color-mix(in srgb, var(--pal-night) 22%, transparent) 0) 0 .7cqw / 100% 4.7cqw, var(--pal-white); background-attachment: local; }
+.wc-R .wc-pair { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; gap: 2.2cqw; }
+.wc-R .wc-pair textarea.fill.wc-ta { font-size: 2.5cqw; }
+/* the skin of the box (from the theme of the spread) */
+.wc-R[data-skin="paper"] .wc-write::before { content: ""; position: absolute; z-index: 3; top: 2.4cqw; left: 15cqw; width: 13cqw; height: 2.6cqw; background: color-mix(in srgb, var(--wc-c) 75%, #fff); opacity: .9; transform: rotate(-3deg); box-shadow: 0 .2cqw .4cqw rgba(10, 0, 16, .15); }
+.wc-R[data-skin="paper"] .wc-write::after { content: ""; position: absolute; z-index: 3; top: 2.4cqw; right: 15cqw; width: 13cqw; height: 2.6cqw; background: color-mix(in srgb, var(--wc-c) 75%, #fff); opacity: .9; transform: rotate(3deg); box-shadow: 0 .2cqw .4cqw rgba(10, 0, 16, .15); }
+.wc-R[data-skin="bubble"] textarea.fill.wc-ta { border-radius: 6cqw; padding: 1.4cqw 3.4cqw; }
+.wc-R[data-skin="ticket"] textarea.fill.wc-ta { border-style: dashed; border-width: .38cqw; border-radius: .8cqw; box-shadow: .9cqw .9cqw 0 var(--wc-c), 0 0 0 .9cqw var(--pal-white); }
+.wc-R[data-skin="card"] textarea.fill.wc-ta { outline: .55cqw solid var(--wc-c); outline-offset: .6cqw; }
+.wc-R[data-skin="card"] .wc-write { padding: 0 1cqw; }
+/* forms and stories on the right page get the whole page */
+.wc-R .wc-dcv { flex: 1 1 0; justify-content: space-between; border-width: .3cqw; box-shadow: .9cqw .9cqw 0 var(--wc-c); }
+.wc-R .wc-story { flex: 1 1 0; min-height: 0; display: block; font-size: 3.4cqw; line-height: 6cqw; padding: 2.2cqw 2.8cqw; box-shadow: .9cqw .9cqw 0 var(--wc-c); overflow: hidden; }
+.wc-R .wc-ml input.fill { width: 17cqw; height: 4cqw; font-size: 2.5cqw; }
+.wc-R .wc-ml i { font-size: 1.15cqw; }
+.wc-R .wc-rd { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-around; background: var(--pal-white); border: .25cqw solid var(--pal-night); border-radius: 2cqw; padding: 1.4cqw 2cqw 1.6cqw; box-shadow: .6cqw .6cqw 0 var(--wc-c); }
+.wc-R .wc-rd small { font-size: 1.2cqw; }
+.wc-R .wc-rd p { font-size: 1.95cqw; }
+.wc-R .wc-rd li { font-size: 1.95cqw; }
+.wc-R .wc-rd li input.wc-line { width: 7cqw; }
+.wc-R input.fill.wc-line { height: 4.8cqw; font-size: 2.4cqw; }
+.wc-R .wc-hint { font-size: 1.8cqw !important; }
+.wc-R .wc-dcv textarea.fill.wc-dcv-ta { height: 18cqw; }
+.wc-R .wc-dcv.big input.fill { height: 7.2cqw; }
+
+@media print {
+  .wc .wc-stk { filter: none; }
+  .wc-shelf { background: none; }
+}
+
+/* the notebook's pages are just 400, 401…: no tag before the number */
+.wc .pageno[data-yr]::before { content: none; }
+
+/* ---- "Dangerous, but why?" (wc-ch9): a typewriter. The line you type on stays at the bottom, the older lines scroll up
+   and fade, and a little lamp under the typing point lights the text (writing-challenges.js moves the lamp) ---- */
+.wc-type { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; border: .3cqw solid var(--pal-night); border-radius: 2cqw; box-shadow: .9cqw .9cqw 0 var(--wc-c); background: #fff; }
+/* the shade: the whole sheet is dark grey, except a soft cone of light that goes UP from the lamp (white paper, black text) */
+.wc-type::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; background: rgba(96, 100, 118, .72);
+  -webkit-mask-image: conic-gradient(from -54deg at var(--lx, 30%) var(--ly, 90%), #000 0deg, rgba(0, 0, 0, 0) 20deg, rgba(0, 0, 0, 0) 88deg, #000 108deg), radial-gradient(circle at var(--lx, 30%) var(--ly, 90%), rgba(0, 0, 0, 0) 20cqw, rgba(0, 0, 0, .5) 52cqw, #000 80cqw);
+  mask-image: conic-gradient(from -54deg at var(--lx, 30%) var(--ly, 90%), #000 0deg, rgba(0, 0, 0, 0) 20deg, rgba(0, 0, 0, 0) 88deg, #000 108deg), radial-gradient(circle at var(--lx, 30%) var(--ly, 90%), rgba(0, 0, 0, 0) 20cqw, rgba(0, 0, 0, .5) 52cqw, #000 80cqw); }
+.wc-type::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4.6cqw; height: .45cqw; background: linear-gradient(var(--pal-slate), var(--pal-night)); z-index: 4; pointer-events: none; }
+.wc-R .wc-type textarea.fill.wc-ta { position: relative; z-index: 2; box-sizing: border-box; width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; outline: 0; background: transparent; padding: 0 3cqw 7cqw;
+  font: 400 2.7cqw/4.6cqw 'Courier Prime', 'Special Elite', 'Courier New', Courier, monospace; letter-spacing: .02em; color: var(--pal-night); caret-color: var(--pal-night); scrollbar-width: none;
+  }
+.wc-type textarea::-webkit-scrollbar { display: none; }
+.wc-R .wc-type textarea.fill.wc-ta::placeholder { font: italic 2.2cqw 'Courier Prime', 'Courier New', monospace; }
+.wc-lamp { position: absolute; z-index: 4; left: var(--lx, 30%); top: var(--lb, 88%); width: 5.4cqw; height: 2cqw; margin-left: -2.7cqw; border-radius: 999px; background: #fff; border: .2cqw solid #b9bcc8; pointer-events: none;
+  box-shadow: 0 -.5cqw 2cqw .6cqw rgba(255, 244, 180, .95); transition: left .08s linear, top .08s linear; }
+.wc-lamp::after { content: ""; position: absolute; left: 50%; top: .55cqw; width: 1cqw; height: .7cqw; margin-left: -.5cqw; border-radius: 50%; background: #8f93a3; }
+
+/* ======= Roses are red (wc-2): the look of the Romeo & Juliet pages, with a background of tiny hearts ======= */
+.wcr { --sh: #d6334f; --ink: #2b2326; --hair: rgba(43, 35, 38, .15); --hair-red: rgba(214, 51, 79, .4); --serif2: 'Cormorant Garamond', 'Playfair Display', Georgia, serif; background: #fff; color: var(--ink); }
+.wcr-glow { position: absolute; z-index: 0; left: 0; right: 0; top: 0; height: 36%; pointer-events: none; background: radial-gradient(ellipse 80% 100% at 15% 0, rgba(240, 96, 120, .3), rgba(240, 96, 120, 0) 72%); }
+.wcr-r .wcr-glow { background: radial-gradient(ellipse 80% 100% at 85% 0, rgba(240, 96, 120, .3), rgba(240, 96, 120, 0) 72%); }
+.wcr-kick { font: 800 1.05cqw/1 'Nunito', sans-serif; letter-spacing: .34em; text-transform: uppercase; color: var(--sh); }
+.wcr-title { margin: 0; font: 300 8cqw/.95 var(--serif2); color: var(--ink); letter-spacing: .01em; }
+.wcr-title em { font-weight: 400; font-style: italic; color: var(--sh); }
+.wcr-t2 { font-size: 6.4cqw; }
+.wcr-sub { margin: 0; font: 700 1.1cqw/1 'Nunito', sans-serif; letter-spacing: .34em; color: var(--ink); }
+.wcr-rule { display: block; height: 0; border-top: .14cqw solid var(--hair); }
+.wcr-rule::after { content: "◆"; position: absolute; right: -.4cqw; top: -1.2cqw; font-size: 1.6cqw; line-height: 1; color: var(--sh); }
+.wcr .pageno { font: italic 500 2.6cqw/1 var(--serif2); color: #6d6366; }
+/* the text never blocks the hearts under it: only the writing box takes the mouse */
+.wcr-flow { display: flex; flex-direction: column; gap: 5.2cqw; min-height: 0; pointer-events: none; }
+.wcr-flow .wc-write, .wcr-flow textarea { pointer-events: auto; }
+.wcr-lab { margin: 0 0 1.8cqw; font: 800 1.3cqw/1 'Nunito', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--ink); }
+.wcr-lab::after { content: " ✦"; color: var(--sh); }
+.wcr-two { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3cqw; }
+.wcr-poem { margin: 0; font: italic 500 4.7cqw/1.28 var(--serif2); color: var(--ink); }
+.wcr-note { margin: 0; font: 400 1.95cqw/1.6 'Nunito', sans-serif; color: #4a4043; }
+.wcr-note b { color: var(--sh); }
+.wcr-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6cqw; }
+.wcr-three p { position: relative; margin: 0; padding-top: 2.6cqw; border-top: .12cqw solid var(--hair); font: italic 600 2.5cqw/1.32 var(--serif2); color: #1f191b; }
+.wcr-three p::before { content: "“"; position: absolute; left: 0; top: -1.5cqw; padding-right: .8cqw; background: #fff; font: 600 5cqw/1 var(--serif2); color: var(--sh); }
+.wcr-cmd { margin: 0; font: 500 3.8cqw/1.32 var(--serif2); color: var(--ink); }
+.wcr-cmd em { color: var(--sh); }
+.wcr-cmd b { font-weight: 700; border-bottom: .22cqw solid var(--hair-red); }
+.wcr .wc-write { flex: 1 1 0; min-height: 0; }
+.wcr small { display: block; font: 800 1.15cqw/1 'Nunito', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--ink); margin: 0; }
+.wcr .wc-count { font: 700 1.6cqw/1 'Nunito', sans-serif; color: #6d6366; }
+.wcr .wc-count b { font-size: 2.2cqw; color: var(--ink); }
+.wcr .wc-bar { margin-bottom: 1.4cqw; }
+.wcr textarea.fill.wc-ta { padding: 0 2.4cqw; border: .14cqw solid var(--hair-red); border-radius: 2cqw; font: italic 500 3.7cqw/6.6cqw var(--serif2); color: var(--ink);
+  background: linear-gradient(transparent calc(100% - .14cqw), var(--hair-red) 0) 0 .3cqw / 100% 6.6cqw, rgba(255, 255, 255, .9); background-attachment: local; }
+.wcr textarea.fill.wc-ta::placeholder { font: italic 500 3.2cqw var(--serif2); color: #b9a9ac; }
+.wcr-hint { margin: 1.6cqw 0 0; font: 400 1.6cqw/1.4 'Nunito', sans-serif; color: #6d6366; }
+.wcr-hint em { color: var(--sh); font: italic 600 2cqw var(--serif2); }
+
+/* the hearts */
+.wcr-hearts { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.wcr-hearts i { position: absolute; left: var(--hx); top: var(--hy); font-style: normal; font-size: calc(var(--hs) * 1cqw); line-height: 1; color: #f8cdd6; transform: rotate(var(--hr)); pointer-events: auto; cursor: default; user-select: none; }
+.wcr-hearts i.beat { animation: wcr-beat 1.35s ease-in-out; }
+.wcr-hearts i.lub { animation: wcr-lub 1.9s ease-in-out var(--hd, 0s); }
+@keyframes wcr-beat { 0%, 36%, 100% { transform: rotate(var(--hr)) scale(1); } 6%, 24%, 42% { transform: rotate(var(--hr)) scale(1.9); color: #f08aa0; } 12%, 30% { transform: rotate(var(--hr)) scale(1.15); color: #f4a3b4; } 48% { transform: rotate(var(--hr)) scale(1); } }
+@keyframes wcr-lub { 0%, 100% { transform: rotate(var(--hr)) scale(1); color: #f8cdd6; } 10%, 38% { transform: rotate(var(--hr)) scale(1.9); color: #b3122f; } 24% { transform: rotate(var(--hr)) scale(1.2); color: #c2183d; } 55% { transform: rotate(var(--hr)) scale(1.1); color: #d6334f; } 80% { color: #ee9aab; } }
+@media (prefers-reduced-motion: reduce) { .wcr-hearts i.beat, .wcr-hearts i.lub { animation: none; } }
+
+.wcr .pageno[data-yr]::before { content: none; }

@@ -89,7 +89,7 @@ const CONTENTS = {
       gradient: true, // lilac → fuchsia → lime (book palette): heading and chapter covers
       chapters: [
         // the last pages of the pupils' book: writing challenges, one per page (writing-challenges.css)
-        { title: 'Writing challenges', start: 'wc-intro', color: '#de3796' },
+        { title: 'Writing challenges', start: 'wc-1', color: '#de3796' },
       ],
     },
     {
@@ -364,7 +364,7 @@ const CONTENTS = {
     { title: 'Fate or choices: victim or responsible? The three themes', color: '#7a1f2b', pages: ['mb-fate'] },
     { title: 'Language for acting: commands, adverbs & mini-scripts', color: '#e8c547', pages: ['mb-drama'] },
     { title: 'Macbeth: rehearse, perform, poster & what did we learn', color: '#7a1f2b', pages: ['mb-stage'] },
-    { title: 'Writing challenges: a chaotic notebook (random person, Roses are red, seven deadly sins…)', color: '#e8c547', pages: [['wc-intro', 'wc-17']] },
+    { title: 'Writing challenges: a chaotic notebook (random person, Roses are red, seven deadly sins…)', color: '#e8c547', pages: [['wc-1', 'wc-27']] },
     { title: 'Clothes vocabulary: tops, bottoms & outfits', color: '#dc3394', pages: ['clothes-vocab'] },
     { title: 'Accessories, shoes & fabrics', color: '#f5a53b', pages: ['clothes-accessories:L'] },
     { title: 'The alphabet game (clothes)', color: '#dc3394', pages: ['clothes-accessories:L'] },

@@ -1,5 +1,5 @@
-// Writing challenges ([wc-1 … wc-9]): the word counter under each writing box.
-// Nothing else: the text itself is saved by script.js like every other answer (textarea.fill with an id).
+// Writing challenges: the word counter under each writing box, and the movable stickers (small emoji the pupils can drag).
+// The text itself is saved by script.js like every other answer (textarea.fill with an id).
 (() => {
   const count = ta => {
     const out = ta.closest('.wc-write')?.querySelector('.wc-count');
@@ -14,4 +14,109 @@
   const refresh = () => all().forEach(count);
   document.addEventListener('spreadchange', refresh);
   window.addEventListener('load', () => { refresh(); setTimeout(refresh, 1500); });
+
+  // ---- typewriter (wc-ch9): the typing line stays at the bottom, the text scrolls up, a lamp follows the typing point ----
+  const typers = () => [...document.querySelectorAll('.wc-type')];
+  const mirrors = new WeakMap();
+  const typeFit = box => {
+    const ta = box.querySelector('textarea'), lamp = box.querySelector('.wc-lamp');
+    if (!ta || !box.clientHeight) return;
+    const u = box.closest('.page').getBoundingClientRect().width / 100;
+    const cs = getComputedStyle(ta), line = parseFloat(cs.lineHeight);
+    ta.style.paddingTop = Math.max(0, box.clientHeight - line - 7 * u) + 'px';
+    let mir = mirrors.get(box);
+    if (!mir) { mir = document.createElement('div'); mir.setAttribute('aria-hidden', 'true'); box.appendChild(mir); mirrors.set(box, mir); }
+    Object.assign(mir.style, { position: 'absolute', visibility: 'hidden', left: '0', top: '0', width: ta.clientWidth + 'px', boxSizing: 'border-box', whiteSpace: 'pre-wrap', overflowWrap: 'break-word',
+      font: cs.font, letterSpacing: cs.letterSpacing, padding: cs.padding });
+    mir.textContent = ta.value.slice(0, ta.selectionStart);
+    const mark = document.createElement('span'); mark.textContent = '​'; mir.appendChild(mark);
+    const x = Math.min(box.clientWidth - 4 * u, Math.max(4 * u, mark.offsetLeft));
+    const y = Math.min(box.clientHeight - 2 * u, Math.max(0, mark.offsetTop - ta.scrollTop));
+    box.style.setProperty('--lx', x + 'px');
+    box.style.setProperty('--ly', y + line * 1.05 + 'px');
+    lamp.style.setProperty('--lb', y + line + 'px');
+    lamp.style.setProperty('--lx', x + 'px');
+  };
+  const typeAll = () => typers().forEach(typeFit);
+  document.addEventListener('input', e => {
+    const box = e.target.closest?.('.wc-type');
+    if (!box) return;
+    if (e.target.selectionStart === e.target.value.length) e.target.scrollTop = e.target.scrollHeight;
+    typeFit(box);
+  });
+  ['keyup', 'click', 'focusin', 'scroll'].forEach(ev => document.addEventListener(ev, e => { const b = e.target.closest?.('.wc-type'); if (b) typeFit(b); }, true));
+  document.addEventListener('spreadchange', () => setTimeout(typeAll, 50));
+  window.addEventListener('resize', typeAll);
+  window.addEventListener('load', () => { typeAll(); setTimeout(() => { typeAll(); typers().forEach(b => { const ta = b.querySelector('textarea'); ta.scrollTop = ta.scrollHeight; typeFit(b); }); }, 1500); });
+
+  // ---- Roses are red: tiny hearts in the background. Under the mouse a heart beats 3 times; typing an L makes some hearts beat and go dark ----
+  const heartLayers = () => [...document.querySelectorAll('.wcr-hearts')];
+  const makeHearts = layer => {
+    if (layer.childElementCount) return;
+    const cols = 15, rows = 21, frag = document.createDocumentFragment();
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const i = document.createElement('i');
+      i.textContent = '\u2665';
+      const x = (c + (r % 2 ? .5 : 0) + (Math.random() - .5) * .5) / cols * 100, y = (r + (Math.random() - .5) * .5) / rows * 100;
+      i.style.cssText = '--hx:' + x.toFixed(1) + '%;--hy:' + y.toFixed(1) + '%;--hs:' + (1.3 + Math.random() * 1.1).toFixed(2) + ';--hr:' + Math.round(Math.random() * 50 - 25) + 'deg';
+      frag.appendChild(i);
+    }
+    layer.appendChild(frag);
+  };
+  heartLayers().forEach(makeHearts);
+  document.addEventListener('animationend', e => { if (e.target.matches?.('.wcr-hearts i')) e.target.classList.remove('beat', 'lub'); });
+  document.addEventListener('mouseover', e => {
+    const h = e.target.closest?.('.wcr-hearts i');
+    if (!h || h.classList.contains('beat') || h.classList.contains('lub')) return;
+    h.classList.add('beat');
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'l' && e.key !== 'L') return;
+    const sp = e.target.closest?.('.wcr') && e.target.closest('.spread');
+    if (!sp || e.ctrlKey || e.metaKey || e.altKey) return;
+    const free = [...sp.querySelectorAll('.wcr-hearts i:not(.lub)')];
+    for (let n = 0; n < 16 && free.length; n++) {
+      const h = free.splice(Math.floor(Math.random() * free.length), 1)[0];
+      h.classList.remove('beat');
+      h.style.setProperty('--hd', (Math.random() * .35).toFixed(2) + 's');
+      void h.offsetWidth;
+      h.classList.add('lub');
+    }
+  });
+
+  // ---- stickers: drag them anywhere on their page; where they were left is kept on this device ----
+  const KEY = 'wc-stickers-v1';
+  let store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { store = {}; }
+  const keyOf = el => { const sp = el.closest('.spread'); return sp.dataset.id + ':' + [...sp.querySelectorAll('.wc-stk')].indexOf(el); };
+  const put = (el, dx, dy) => { el.style.setProperty('--dx', dx.toFixed(2)); el.style.setProperty('--dy', dy.toFixed(2)); };
+  const restore = () => document.querySelectorAll('.wc-stk').forEach(el => { const p = store[keyOf(el)]; if (p) put(el, p[0], p[1]); });
+  restore();
+  let g = null;
+  document.addEventListener('pointerdown', e => {
+    const el = e.target.closest?.('.wc-stk');
+    if (!el || e.button > 0) return;
+    const page = el.closest('.page'), pr = page.getBoundingClientRect(), r = el.getBoundingClientRect();
+    g = { el, id: e.pointerId, sx: e.clientX, sy: e.clientY, dx0: parseFloat(el.style.getPropertyValue('--dx')) || 0, dy0: parseFloat(el.style.getPropertyValue('--dy')) || 0,
+      u: pr.width / 100, pr, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+    el.setPointerCapture(e.pointerId);
+    el.classList.add('drag');
+    e.preventDefault();
+  });
+  document.addEventListener('pointermove', e => {
+    if (!g || e.pointerId !== g.id) return;
+    // the middle of the sticker stays inside its page
+    const x = Math.min(g.pr.right - 8, Math.max(g.pr.left + 8, g.cx + e.clientX - g.sx));
+    const y = Math.min(g.pr.bottom - 8, Math.max(g.pr.top + 8, g.cy + e.clientY - g.sy));
+    put(g.el, g.dx0 + (x - g.cx) / g.u, g.dy0 + (y - g.cy) / g.u);
+  });
+  const drop = e => {
+    if (!g || e.pointerId !== g.id) return;
+    g.el.classList.remove('drag');
+    store[keyOf(g.el)] = [parseFloat(g.el.style.getPropertyValue('--dx')) || 0, parseFloat(g.el.style.getPropertyValue('--dy')) || 0];
+    try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* full or private mode: the stickers just go back next time */ }
+    g = null;
+  };
+  document.addEventListener('pointerup', drop);
+  document.addEventListener('pointercancel', drop);
 })();
