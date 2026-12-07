@@ -541,3 +541,81 @@
   document.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (!queued) { queued = true; requestAnimationFrame(look); } });
   look();
 })();
+
+// ---- Dangerous, but why? (wc-9): the height chart plates turn from "looks like" to "is actually" (hover on a computer, tap on a phone) ----
+(() => {
+  const c = document.getElementById('dg-chart'); if (!c) return;
+  const flip = () => c.classList.toggle('flip');
+  c.addEventListener('click', flip);
+  c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+})();
+
+// ---- One-star review (wc-12): pick a product; the stars go out as you write; "too + adjective" gets a reply from the owner ----
+(() => {
+  const ta = document.getElementById('wc-ch12'); if (!ta) return;
+  const $ = id => document.getElementById(id);
+  let prod = 'The sun';
+  document.querySelectorAll('.rv-chip').forEach(c => c.addEventListener('click', () => {
+    document.querySelectorAll('.rv-chip').forEach(x => x.classList.toggle('on', x === c));
+    prod = c.dataset.n; $('rv-emoji').textContent = c.dataset.e; $('rv-name').textContent = prod; $('rv-prod2').textContent = prod;
+    ta.placeholder = prod + ': 1 star.'; upd();
+  }));
+  const LAB = ['Excellent!', 'Good', 'Okay…', 'Bad', 'Terrible!'];
+  const upd = () => {
+    const n = (ta.value.trim().match(/\S+/g) || []).length, lit = Math.max(1, 5 - Math.floor(n / 10));
+    [...$('rv-stars').children].forEach((b, i) => b.classList.toggle('off', i >= lit));
+    $('rv-lab').textContent = LAB[5 - lit];
+    $('rv-help').textContent = (n * 17 + (n ? 3 : 0)).toLocaleString('en-US');
+    const m = ta.value.match(/\btoo\s+([a-z]+)/i), r = $('rv-reply');
+    if (m) { const a = m[1].toLowerCase(); $('rv-reply-t').textContent = 'We are sorry you found ' + prod.toLowerCase().replace(/^the /, 'the ') + ' too ' + a + '. We will try to be less ' + a + ' next time.'; r.hidden = false; } else r.hidden = true;
+  };
+  ta.addEventListener('input', upd); document.addEventListener('spreadchange', upd); setTimeout(upd, 800);
+})();
+
+// ---- The villain's diary (wc-10): the evil plan drops each time a "but / then / later / suddenly" appears ----
+(() => {
+  const ta = document.getElementById('wc-ch10'); if (!ta) return;
+  const $ = id => document.getElementById(id);
+  const MSG = ['Almost ready.', 'A small problem…', 'Hmm. Delays.', 'This is going badly.', 'Plan collapsing!', 'Back to the drawing board.'];
+  const upd = () => {
+    const t = ta.value.toLowerCase(), hits = (t.match(/\b(but|then|later|suddenly|however|unfortunately|forgot|forgotten|refused|broke|wrong)\b/g) || []).length;
+    const p = Math.max(4, 98 - hits * 16);
+    $('vd-fill').style.width = p + '%'; $('vd-pct').textContent = p + '%';
+    $('vd-fill').style.background = p < 35 ? 'var(--pal-coral)' : p < 65 ? 'var(--pal-lemon)' : 'var(--pal-lilac)';
+    $('vd-msg').textContent = MSG[Math.min(hits, 5)];
+    $('vd-seal').classList.toggle('open', t.trim().length > 0);
+  };
+  ta.addEventListener('input', upd); document.addEventListener('spreadchange', upd); setTimeout(upd, 800);
+})();
+
+// ---- If I were invisible (wc-18): the outline figure shows itself on click; sentences fade out of the sheet while you write; click the sheet to see them again ----
+(() => {
+  const fig = document.getElementById('iv-fig');
+  if (fig) fig.addEventListener('click', () => { fig.classList.add('seen'); setTimeout(() => fig.classList.remove('seen'), 1200); });
+  const ta = document.getElementById('wc-ch18'); if (!ta) return;
+  const cs0 = getComputedStyle(ta), box = ta.parentElement; if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+  const mir = document.createElement('div'); mir.className = 'iv-mirror'; box.appendChild(mir);
+  let t0 = [], shown = false, timer = 0;
+  const sync = () => {
+    const cs = getComputedStyle(ta);
+    Object.assign(mir.style, { left: ta.offsetLeft + 'px', top: ta.offsetTop + 'px', width: ta.offsetWidth + 'px', height: ta.offsetHeight + 'px', font: cs.font, lineHeight: cs.lineHeight, padding: cs.padding, border: cs.borderWidth + ' solid transparent', boxSizing: 'border-box' });
+    mir.scrollTop = ta.scrollTop;
+  };
+  const render = () => {
+    sync();
+    const parts = ta.value.split(/(?<=[.!?])\s+/), now = performance.now();
+    mir.innerHTML = '';
+    let pos = 0;
+    parts.forEach((p, i) => {
+      const sp = document.createElement('span'); sp.textContent = p + ' ';
+      const idle = i < parts.length - 1 || now - (t0[i] || now) > 4000;
+      sp.style.opacity = shown ? 1 : (i < parts.length - 1 ? 0 : 1);
+      mir.appendChild(sp);
+    });
+  };
+  ta.classList.add('iv-fade');
+  ta.addEventListener('input', () => { shown = false; t0[ta.value.split(/(?<=[.!?])\s+/).length - 1] = performance.now(); render(); });
+  ta.addEventListener('click', () => { shown = true; render(); clearTimeout(timer); timer = setTimeout(() => { shown = false; render(); }, 2500); });
+  ta.addEventListener('scroll', sync); window.addEventListener('resize', render);
+  document.addEventListener('spreadchange', render); setTimeout(render, 800);
+})();
