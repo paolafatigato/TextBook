@@ -312,3 +312,135 @@
   el.addEventListener('click', toggle);
   el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
 })();
+
+// ---- Short story, 1st person (wc-5): the "Contains NO" label fills with what you deny; after 30 s without typing the letters of the denials
+//      fall like objects (they hit the other letters and the bottom of the box); click the sheet and they float slowly back ----
+(() => {
+  const ta = document.getElementById('wc-ch5'), list = document.getElementById('cb-list'), empty = document.getElementById('cb-empty');
+  if (!ta || !list) return;
+  const IDLE = () => (typeof window.__cbIdle === 'number' ? window.__cbIdle : 30000);
+  const TRIG = /^(no|not|never|without|none|nothing|nobody|nor|neither|nowhere)$/i, NT = /n['’]t$/i;
+  const STOP = new Set('a an the any my his her their our your its of in on at to it i he she they we you been be was were have had has do did does ever really even very that this those these one more single'.split(' '));
+  const DET = new Set('a an the any my his her their your our'.split(' '));
+  const isNeg = w => TRIG.test(w) || NT.test(w);
+  // the denials in the text: [{ s, e, item }]  (the negation word + up to 3 following words, until punctuation; "with no" counts together)
+  const negs = t => {
+    const ws = [...t.matchAll(/[A-Za-z]+(?:['’][A-Za-z]+)?/g)].map(m => ({ w: m[0], s: m.index, e: m.index + m[0].length })), out = [];
+    for (let i = 0; i < ws.length; i++) {
+      if (!isNeg(ws[i].w)) continue;
+      let s = ws[i].s, j = i, item = '';
+      const soft = NT.test(ws[i].w) || /^not$/i.test(ws[i].w); let det = false;
+      if (/^no$/i.test(ws[i].w) && i > 0 && /^with$/i.test(ws[i - 1].w) && /^[ \t]+$/.test(t.slice(ws[i - 1].e, ws[i].s))) s = ws[i - 1].s;
+      while (j + 1 < ws.length && j - i < 3 && /^[ \t]+$/.test(t.slice(ws[j].e, ws[j + 1].s)) && !isNeg(ws[j + 1].w)) {
+        j++; const lw = ws[j].w.toLowerCase();
+        if (DET.has(lw)) det = true;
+        else if (!item && !STOP.has(lw) && (det || !soft)) item = lw;   // "did not see anything": no item; "not a wolf": wolf
+      }
+      out.push({ s, e: ws[j].e, item }); i = j;
+    }
+    return out;
+  };
+  // ---- the label ----
+  let shown = '';
+  const paint = () => {
+    const items = [...new Set(negs(ta.value).map(n => n.item).filter(Boolean))].slice(0, 12), key = items.join('|');
+    if (key === shown) return; shown = key;
+    list.innerHTML = items.map(i => '<li><b>' + i.replace(/[<>&]/g, '') + '</b><span>0%</span></li>').join('');
+    if (empty) empty.style.display = items.length ? 'none' : '';
+  };
+  // ---- falling letters ----
+  let mir = null, bodies = [], raf = 0, timer = 0, fallen = false, back = 0;
+  const px = v => parseFloat(v) || 0;
+  const restore = instant => {
+    clearTimeout(back); cancelAnimationFrame(raf);
+    const done = () => { if (mir) mir.remove(); mir = null; bodies = []; fallen = false; ta.classList.remove('cb5-fallen'); };
+    if (!mir) { done(); return; }
+    if (instant) { done(); return; }
+    bodies.forEach(b => { b.el.style.transition = 'transform 1.7s cubic-bezier(.4,0,.2,1) ' + (Math.random() * .5).toFixed(2) + 's'; b.el.style.transform = 'translate(0px,0px) rotate(0deg)'; });
+    back = setTimeout(done, 2500);
+  };
+  const fall = () => {
+    if (fallen || !ta.value) return;
+    const ranges = negs(ta.value); if (!ranges.length) return;
+    const cs = getComputedStyle(ta), bw = px(cs.borderLeftWidth), bt = px(cs.borderTopWidth);
+    mir = document.createElement('div'); mir.className = 'cb5-mir';
+    const sb = ta.offsetWidth - ta.clientWidth - bw - px(cs.borderRightWidth);
+    Object.assign(mir.style, { left: ta.offsetLeft + 'px', top: ta.offsetTop + 'px', width: ta.offsetWidth + 'px', height: ta.offsetHeight + 'px' });
+    ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'letterSpacing', 'wordSpacing', 'paddingTop', 'paddingBottom', 'paddingLeft', 'borderTopWidth', 'borderBottomWidth', 'borderLeftWidth', 'borderRightWidth'].forEach(k => { mir.style[k] = cs[k]; });
+    mir.style.paddingRight = (px(cs.paddingRight) + sb) + 'px'; mir.style.color = cs.color;
+    const inn = document.createElement('div'); inn.className = 'in'; inn.style.transform = 'translateY(' + (-ta.scrollTop) + 'px)'; mir.appendChild(inn);
+    const falls = new Set(); ranges.forEach(r => { for (let i = r.s; i < r.e; i++) falls.add(i); });
+    const chars = [], t = ta.value;
+    for (let i = 0; i < t.length; i++) {
+      if (t[i] === '\n') { inn.appendChild(document.createTextNode('\n')); continue; }
+      const sp = document.createElement('span'); sp.textContent = t[i]; inn.appendChild(sp); chars.push({ sp, i });
+    }
+    ta.parentNode.appendChild(mir);
+    const m = mir.getBoundingClientRect(), ox = m.left + mir.clientLeft, oy = m.top + mir.clientTop;
+    const statics = [], fs = [];
+    chars.forEach(c => {
+      const r = c.sp.getBoundingClientRect(); if (!r.width || !t[c.i].trim()) return;
+      const box = { x: r.left - ox, y: r.top - oy, w: r.width, h: r.height };
+      if (falls.has(c.i)) fs.push({ c, box }); else statics.push(box);
+    });
+    if (!fs.length) { mir.remove(); mir = null; return; }
+    bodies = fs.map(({ c, box }) => {
+      c.sp.style.visibility = 'hidden';
+      const el = document.createElement('span'); el.className = 'f'; el.textContent = c.sp.textContent;
+      Object.assign(el.style, { left: box.x + 'px', top: box.y + 'px', width: box.w + 'px', height: box.h + 'px', lineHeight: box.h + 'px' });
+      inn.appendChild(el);
+      return { el, x0: box.x + box.w / 2, y0: box.y + box.h / 2, x: box.x + box.w / 2, y: box.y + box.h / 2, vx: (Math.random() - .5) * 90, vy: Math.random() * 40, a: 0, va: (Math.random() - .5) * 5, r: Math.max(box.h * .3, 3), rest: 0 };
+    });
+    fallen = true; ta.classList.add('cb5-fallen');
+    const W = mir.clientWidth, H = mir.clientHeight - 4, G = 2400, DT = 1 / 120;
+    const cell = 40, grid = new Map(), key = (cx, cy) => cx * 4096 + cy;
+    statics.forEach(s => { for (let cx = Math.floor(s.x / cell); cx <= Math.floor((s.x + s.w) / cell); cx++) for (let cy = Math.floor(s.y / cell); cy <= Math.floor((s.y + s.h) / cell); cy++) { const k = key(cx, cy); (grid.get(k) || grid.set(k, []).get(k)).push(s); } });
+    const step = () => {
+      for (const b of bodies) {
+        if (b.rest > 40) continue;
+        b.vy += G * DT; b.x += b.vx * DT; b.y += b.vy * DT; b.a += b.va * DT; b.va *= .995;
+        let hit = false;
+        if (b.y + b.r > H) { b.y = H - b.r; b.vy = Math.abs(b.vy) > 160 ? b.vy * -.25 : 0; b.vx *= .7; b.va *= .6; hit = true; }
+        if (b.x - b.r < 0) { b.x = b.r; b.vx *= -.4; hit = true; } else if (b.x + b.r > W) { b.x = W - b.r; b.vx *= -.4; hit = true; }
+        const cx0 = Math.floor((b.x - b.r) / cell), cx1 = Math.floor((b.x + b.r) / cell), cy0 = Math.floor((b.y - b.r) / cell), cy1 = Math.floor((b.y + b.r) / cell);
+        for (let cx = cx0; cx <= cx1; cx++) for (let cy = cy0; cy <= cy1; cy++) {
+          const g = grid.get(key(cx, cy)); if (!g) continue;
+          for (const s of g) {
+            const nx = Math.max(s.x, Math.min(b.x, s.x + s.w)), ny = Math.max(s.y, Math.min(b.y, s.y + s.h));
+            let dx = b.x - nx, dy = b.y - ny, d = Math.hypot(dx, dy);
+            if (d >= b.r) continue;
+            if (d < .01) { dx = 0; dy = -1; d = 1; }
+            const ux = dx / d, uy = dy / d, pen = b.r - d; b.x += ux * pen; b.y += uy * pen;
+            const vn = b.vx * ux + b.vy * uy; if (vn < 0) { const e = Math.abs(vn) > 160 ? 1.25 : 1; b.vx -= e * vn * ux; b.vy -= e * vn * uy; b.vx *= .8; b.va *= .6; if (Math.abs(vn) > 160) b.va += (Math.random() - .5) * 3; hit = true; }
+          }
+        }
+        if (hit && Math.hypot(b.vx, b.vy) < 70) { if (++b.rest > 40) { b.vx = b.vy = b.va = 0; } } else if (!hit) b.rest = 0;
+      }
+      for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) {
+        const p = bodies[i], q = bodies[j], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy), mn = p.r + q.r;
+        if (d >= mn || d < .01) continue;
+        const ux = dx / d, uy = dy / d, pen = Math.max(0, mn - d - .4), ps = p.rest > 40, qs = q.rest > 40;
+        if (ps && qs) continue;
+        const wp = ps ? 0 : qs ? 1 : .5, wq = 1 - wp;
+        p.x -= ux * pen * wp; p.y -= uy * pen * wp; q.x += ux * pen * wq; q.y += uy * pen * wq;
+        const rv = (q.vx - p.vx) * ux + (q.vy - p.vy) * uy;
+        if (rv < 0) { const j2 = Math.abs(rv) > 160 ? -rv * .65 : -rv; if (!ps) { p.vx -= j2 * ux * wp * 2; p.vy -= j2 * uy * wp * 2; } if (!qs) { q.vx += j2 * ux * wq * 2; q.vy += j2 * uy * wq * 2; } if (Math.abs(rv) > 160) { p.va += (Math.random() - .5) * 2; q.va += (Math.random() - .5) * 2; } }
+      }
+    };
+    const t0 = performance.now(); let last = t0, acc = 0;
+    const loop = () => {
+      const now = performance.now();
+      acc += Math.min(now - last, 50) / 1000; last = now;
+      while (acc >= DT) { step(); acc -= DT; }
+      bodies.forEach(b => { b.el.style.transform = 'translate(' + (b.x - b.x0).toFixed(1) + 'px,' + (b.y - b.y0).toFixed(1) + 'px) rotate(' + (b.a * 57.3).toFixed(0) + 'deg)'; });
+      if (bodies.some(b => b.rest <= 40) && now - t0 < 9000) raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+  };
+  const arm = () => { clearTimeout(timer); timer = setTimeout(fall, IDLE()); };
+  ta.addEventListener('input', () => { paint(); if (fallen) restore(true); arm(); });
+  ta.addEventListener('keydown', () => { if (fallen) restore(true); });
+  ta.addEventListener('pointerdown', () => { if (fallen) restore(false); arm(); });
+  document.addEventListener('spreadchange', () => { restore(true); clearTimeout(timer); paint(); });
+  setTimeout(paint, 800);
+})();

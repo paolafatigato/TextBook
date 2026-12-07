@@ -508,3 +508,46 @@ body.ni-on .ni-h0 { opacity: 0; }
 .kp-fold { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent calc(var(--c) * 1% - 8%), rgba(60, 25, 0, .34) calc(var(--c) * 1%), rgba(255, 255, 255, .85) calc(var(--c) * 1% + .6%), rgba(255, 255, 255, 0) calc(var(--c) * 1% + 9%)); opacity: var(--fo, 1); }
 .kp:focus-visible { outline: .4cqw solid var(--pal-night); outline-offset: .6cqw; }
 @media print { .kp { --c: 112 !important; } .kp-fold { display: none; } }
+
+/* ---- wc-5 Short story, 1st person: a cereal box ("NO cockroaches*") + a "Contains NO" nutrition label that fills with what you deny.
+        After 30 s without typing, the letters of your denials fall like objects (cb-*, writing-challenges.js) ---- */
+.cb-kick { margin: 0; font: 700 1.25cqw/1 'Space Mono', monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--pal-night); }
+.cb-title { margin: 0; font: 400 9.4cqw/.98 'Anton', Impact, sans-serif; text-transform: uppercase; color: var(--pal-lemon); -webkit-text-stroke: .5cqw var(--pal-night); paint-order: stroke fill; text-shadow: .55cqw .55cqw 0 var(--pal-night); letter-spacing: .01em; }
+.cb-title span { display: block; color: var(--pal-ivory); font-size: 7.4cqw; }
+.cb-badge { height: 27cqw; transform: rotate(8deg); overflow: visible; }
+.cb-foot { margin: 0; font: 700 1.2cqw/1.2 'Space Mono', monospace; text-align: center; color: var(--pal-night); }
+.cb-use { margin: 0; font: 400 1.4cqw/1.7 'Space Mono', monospace; color: var(--pal-night); }
+.cb-use b { font-weight: 700; background: var(--pal-ivory); border: .25cqw solid var(--pal-night); padding: .2cqw .8cqw; }
+.wc-L.cb .wc-flow { gap: 1.8cqw; }
+.wc-L.cb .wc-cmd { background: var(--pal-ivory); border: .4cqw solid var(--pal-night); border-radius: 1.4cqw; box-shadow: .7cqw .7cqw 0 var(--pal-night); }
+.wc-L.cb .wc-cmd p { font: 700 calc(2.5cqw * var(--k))/1.3 'Nunito', sans-serif; }
+.wc-L.cb .wc-cmd p b { background: linear-gradient(transparent 58%, var(--pal-lemon) 58%); }
+.wc-L.cb small { font: 700 1.1cqw/1 'Space Mono', monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--pal-night); }
+.wc-L.cb .wc-ex { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2cqw 1.6cqw; }
+.wc-L.cb .wc-ex small { grid-column: 1 / -1; }
+.wc-L.cb .wc-ex p { margin: 0 !important; transform: none !important; padding: 1cqw 1.4cqw; background: #fff; border: .3cqw solid var(--pal-night); border-radius: 1cqw; font: 400 calc(1.7cqw * var(--k))/1.28 'Patrick Hand', cursive; color: var(--pal-night); }
+.wc-L.cb .wc-ex p:first-of-type b, .wc-L.cb .wc-ex p:nth-of-type(1) { background: color-mix(in srgb, var(--pal-salmon) 45%, #fff); }
+.wc-L.cb .wc-q li { font: 600 calc(1.6cqw * var(--k))/1.25 'Nunito', sans-serif; }
+.wc-L.cb .wc-q li::before { background: var(--pal-night); color: var(--pal-lemon); border-radius: 0; }
+/* right page */
+.cb-t2 { margin: 0; font: 400 6.4cqw/1 'Anton', Impact, sans-serif; text-transform: uppercase; color: var(--pal-ivory); -webkit-text-stroke: .35cqw var(--pal-night); paint-order: stroke fill; text-shadow: .4cqw .4cqw 0 var(--pal-night); }
+.cb-label { box-sizing: border-box; height: 108cqw; padding: 1.4cqw 1.6cqw; background: #fff; border: .5cqw solid var(--pal-night); color: var(--pal-night); font-family: 'Nunito', sans-serif; display: flex; flex-direction: column; overflow: hidden; }
+.cb-label h3 { margin: 0; font: 400 4.6cqw/1 'Anton', Impact, sans-serif; text-transform: uppercase; border-bottom: 1.1cqw solid var(--pal-night); padding-bottom: .8cqw; }
+.cb-label h3 b { color: #b3261e; font-weight: 400; }
+.cb-serv { margin: .8cqw 0; font: 700 1.2cqw/1.2 'Space Mono', monospace; border-bottom: .6cqw solid var(--pal-night); padding-bottom: .8cqw; }
+.cb-label ul { list-style: none; margin: 0; padding: 0; }
+.cb-label li { display: flex; justify-content: space-between; gap: 1cqw; padding: .7cqw 0; border-bottom: .15cqw solid var(--pal-night); font: 700 1.75cqw/1.15 'Nunito', sans-serif; animation: cb-pop .35s ease-out; }
+.cb-label li b::before { content: "no "; font-weight: 400; color: #b3261e; }
+.cb-label li span { font: 400 1.5cqw/1.2 'Space Mono', monospace; }
+@keyframes cb-pop { from { background: var(--pal-lemon); transform: scale(1.06); } }
+.cb-empty { margin: 1.4cqw 0 0; font: italic 400 1.5cqw/1.3 'Nunito', sans-serif; color: #6b6b73; }
+.cb-note { margin: auto 0 0; font: 400 1.1cqw/1.3 'Space Mono', monospace; padding-top: 1cqw; border-top: .4cqw solid var(--pal-night); }
+.wc-R.cb .wc-write { position: relative; }
+.wc-R.cb textarea.fill.wc-ta { color: #000; caret-color: #000; border: .45cqw solid var(--pal-night); border-radius: 0; box-shadow: .8cqw .8cqw 0 var(--pal-night); }
+.wc-R.cb .wc-bar small, .wc-R.cb .wc-count, .wc-R.cb .wc-count b { color: var(--pal-night); }
+/* falling letters */
+.cb5-mir { position: absolute; z-index: 3; box-sizing: border-box; border-style: solid; border-color: transparent; overflow: hidden; pointer-events: none; white-space: pre-wrap; overflow-wrap: break-word; }
+.cb5-mir .in { position: relative; }
+.cb5-mir .f { position: absolute; display: block; white-space: pre; text-align: center; will-change: transform; color: #000; }
+textarea.cb5-fallen { color: transparent !important; }
+@media print { .cb5-mir { display: none; } textarea.cb5-fallen { color: #000 !important; } }
