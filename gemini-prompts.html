@@ -362,20 +362,22 @@ FX_DISHES.forEach(([dish, ing, what]) =>
   add('Food · ingredienti dei piatti per Gemini (arrivano attorno al piatto, p. 177)', `img/food/fx/${dish}-${ing}.png`, `p. 177 · ${dish} · ${ing}`, what + '.', FX_IMG, 'THE ITEMS'));
 */
 
-/* ---------- CLIL: Food · Cart rush (p. 203, capitoli/cibo/cart-game.js) ----------
+/* ---------- CLIL: Food · Cart rush (p. 204, capitoli/cibo/cart-game.js) ----------
    40 foods that fall in the game: the first 6 are the Green Market receipt (round 1), then 7 shopping lists, then 6 "junk" foods that are never on a list.
-   The game puts each picture on a WHITE rounded tile of about 50 px, so: ONE subject, big, centred, very easy to recognise when small,
-   pure white background. A missing file is replaced by an emoji. Same look for all 40, so the game looks like one set. */
-const CART_IMG = `Create a small REALISTIC photo icon of a grocery item for a school game:
-- ONE subject only (the item below), centred, filling about 80% of a SQUARE image, seen slightly from above or from the front, on a PURE WHITE seamless background;
-- soft natural daylight, a very soft shadow under the item, sharp focus, honest bright colours, simple clear shapes (it will be seen very small, about 50 pixels, so it must be recognisable at a glance);
-- the SAME photo style, light and size for every item of the set;
+   Style: flat EMOJI-LIKE icons (colourful cartoon icons like an emoji set), the same style for all 40.
+   The game puts each picture on a WHITE rounded tile of about 50 px, so: ONE object, big, centred, simple shapes, pure white background.
+   A missing file is replaced by a real emoji. The list on the page is written words only: the pupils must know what the drawing is. */
+const CART_IMG = `Create a flat EMOJI-STYLE icon of a food or grocery item, for a children's school game:
+- cartoon style like a modern emoji set: smooth flat colours with a little soft shading, bold simple shapes, a thin darker outline, friendly and cute but NOT babyish, NO face, NO eyes, NO mouth on the object;
+- ONE object only (the item below), centred, filling about 80% of a SQUARE image, front view or slightly from above, on a PURE WHITE background;
+- bright, clean, saturated colours; it will be seen very small (about 50 pixels), so it must be recognisable at a glance;
+- exactly the SAME style, outline thickness, shading and colour richness for every item of the set;
 - packages and jars have a plain generic label: no brand, no logo, no text, no letters, no numbers, no watermark;
-- no people, no hands, no frame, no border.
+- no background scenery, no table, no hands, no people, no frame, no border, no cast shadow.
 Square format (1:1).`;
 const CART_FOODS = [["spaghetti","a package of whole-wheat spaghetti: a clear bag with long raw spaghetti inside and a plain paper label"],["tomato-sauce","a glass jar of red tomato sauce with a plain cream label and a red lid"],["eggs","a carton of 12 brown eggs, open, seen at a three-quarter angle"],["milk","a carton of milk with a plain blue-and-white label and a cap, standing"],["bananas","a bunch of three ripe yellow bananas"],["olive-oil","a tall glass bottle of golden-green olive oil with a plain cream label and a cork"],["bread","a loaf of crusty bread, a few slices cut off and leaning on it"],["butter","a block of butter, half-unwrapped from its paper"],["jam","a glass jar of strawberry jam with a plain cloth lid tied with string"],["orange-juice","a carton of orange juice with a plain orange label and a straw"],["cereal","a box of breakfast cereal with a plain label, a bowl of cereal in front"],["yogurt","a white plastic cup of plain yogurt with a foil lid half open and a spoon"],["lettuce","a whole fresh green lettuce head"],["tomatoes","three ripe red tomatoes on the vine, one cut in half"],["cucumber","one whole green cucumber and two round slices"],["cheese","a wedge of yellow cheese with holes, a small slice cut off"],["tuna","an open can of tuna, the pink fish visible inside"],["lemon","two yellow lemons, one cut in half, a green leaf"],["flour","a paper bag of white flour with a plain label, a little flour spilled in front"],["mozzarella","a white ball of fresh mozzarella in a small bowl of water, with two basil leaves"],["mushrooms","four fresh white button mushrooms"],["olives","a small glass jar of green olives with a plain label"],["basil","a small bunch of fresh green basil leaves"],["apples","two shiny red apples and one green apple, with a leaf"],["carrots","a bunch of three orange carrots with their green tops"],["nuts","a small pile of mixed nuts (walnuts, almonds, hazelnuts) in their shells"],["hummus","a small bowl of beige hummus with a swirl, a drop of olive oil and a pinch of paprika"],["water","a plastic bottle of water with a plain blue label and a blue cap"],["strawberries","a small basket of fresh red strawberries"],["lentils","a small clear bag of brown lentils, a few lentils spilled in front"],["onions","two golden-brown onions and one red onion cut in half"],["potatoes","three brown potatoes, one cut in half"],["celery","a bunch of green celery stalks with leaves"],["rice","a paper bag of white rice with a plain label, some rice grains spilled in front"],["chips","a bag of potato chips, shiny, with a plain label, three chips in front"],["candy","a small pile of colourful wrapped candies and one lollipop"],["soda","a can of soda with a plain red label, drops of water on it"],["cookies","three chocolate chip cookies"],["ice-cream","a two-scoop ice-cream cone, pink and brown scoops"],["donut","one pink glazed donut with colourful sprinkles"]];
 CART_FOODS.forEach(([id, what], i) =>
-  add('Food · cibo del gioco “Cart rush” (p. 203, carrello)', `img/food/game/${id}.png`, `p. 203 · gioco del carrello · ${id}${i < 6 ? ' (scontrino Green Market)' : i >= 34 ? ' (cibo da scansare, mai in lista)' : ''}`, what + '.', CART_IMG, 'THE ITEM'));
+  add('Food · cibo del gioco “Cart rush” (p. 204, disegni stile emoji)', `img/food/game/${id}.png`, `p. 204 · gioco del carrello · ${id}${i < 6 ? ' (scontrino Green Market)' : i >= 34 ? ' (cibo da scansare, mai in lista)' : ''}`, what + '.', CART_IMG, 'THE ITEM'));
 
 
 /* ---------- render ---------- */

@@ -70,8 +70,8 @@
   };
 
   /* ---------- screen ---------- */
-  const cv = $('canvas'), ctx = cv.getContext('2d');
-  const W = 860, H = 300;
+  const cv = $('canvas'); let ctx = cv.getContext('2d');
+  const W = 860, H = 500;
   const ov = $('.fd-cart-ov');
   const elTime = $('.ct-time b'), elBar = $('.ct-bar i'), elLives = $('.ct-lives'), elScore = $('.ct-score b'), elRound = $('.ct-round');
   const listBox = $('.fd-cart-list');
@@ -105,7 +105,7 @@
   const newGame = list => {
     st = {
       list, need: list.foods.slice(), got: new Set(), time: ROUND_TIME, lives: LIVES, score: 0, combo: 0,
-      cart: { x: W / 2, vx: 0, w: 112, tilt: 0, flash: 0 }, items: [], fx: [], spawn: .6, couponIn: 7 + Math.random() * 3,
+      cart: { x: W / 2, vx: 0, w: 124, tilt: 0, flash: 0 }, items: [], fx: [], spawn: .6, couponIn: 7 + Math.random() * 3,
       x2: 0, big: 0, safe: false, msg: '', msgT: 0, shake: 0, elapsed: 0, count: 3, bonus: 0
     };
     buildList();
@@ -117,10 +117,7 @@
     st.list.foods.forEach(id => {
       const li = document.createElement('li');
       li.dataset.id = id;
-      li.innerHTML = `<span class="pic"><b>${FOOD[id][0]}</b></span><span class="nm">${FOOD[id][1]}</span>`;
-      const p = picOf(id);
-      const put = () => { if (!li.querySelector('img')) { const im = new Image(); im.src = p.img.src; im.alt = ''; li.querySelector('.pic').prepend(im); li.querySelector('.pic b').hidden = true; } };
-      if (p.ok) put(); else p.subs.push(put);
+      li.textContent = FOOD[id][1];
       listBox.append(li);
     });
   };
@@ -139,7 +136,7 @@
 
   /* ---------- overlays ---------- */
   const couponLegend = COUPONS.map(c => `<span class="cp" style="--f:${c.fill};--i:${c.ink}"><b>${c.label}</b>${c.text}</span>`).join('');
-  const receiptHTML = list => `<div class="rc"><h4>${list.name}</h4>${list.foods.map(id => `<p><span class="e">${FOOD[id][0]}</span><span>${FOOD[id][1]}</span></p>`).join('')}</div>`;
+  const receiptHTML = list => `<div class="rc"><h4>${list.name}</h4>${list.foods.map(id => `<p><span>${FOOD[id][1]}</span></p>`).join('')}</div>`;
   const show = (html, cls) => { ov.className = 'fd-cart-ov on ' + (cls || ''); ov.innerHTML = html; };
   const hide = () => { ov.className = 'fd-cart-ov'; ov.innerHTML = ''; };
 
@@ -148,7 +145,7 @@
     show(`<div class="box start">
       <div class="l">${receiptHTML(st.list)}</div>
       <div class="r"><h3>Cart rush</h3>
-        <p>Move the <b>mouse</b> to move the cart. Catch the foods <b>on the receipt</b>. Dodge all the others!</p>
+        <p>Move the <b>mouse</b> to move the cart. Catch the foods <b>on the receipt</b>. The list stays in the corner: read the words! Dodge all the others!</p>
         <p class="cps">${couponLegend}</p>
         <button type="button" class="go">Start</button>
         ${best ? `<small>Best score: ${best}</small>` : '<small>3 lives · 50 seconds</small>'}</div></div>`);
@@ -159,8 +156,8 @@
     mode = 'newlist'; round++; newGame(listFor(round));
     show(`<div class="box note">
       <div class="paper"><span class="pin"></span><h4>Shopping list #${round + 1}</h4><p class="who">${st.list.name}</p>
-        <ul>${st.list.foods.map(id => `<li><span class="e">${FOOD[id][0]}</span>${FOOD[id][1]}</li>`).join('')}</ul></div>
-      <div class="r"><h3>A new list!</h3><p>Read it. Remember it. The foods fall faster now.</p>
+        <ul>${st.list.foods.map(id => `<li>${FOOD[id][1]}</li>`).join('')}</ul></div>
+      <div class="r"><h3>A new list!</h3><p>Read it. Remember it. The foods fall a bit faster now.</p>
         <button type="button" class="go">Let’s go!</button></div></div>`, 'newlist');
     ov.querySelector('.go').addEventListener('click', screenCount);
   }
@@ -207,7 +204,7 @@
   new MutationObserver(wake).observe(spread, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', wake);
 
-  const speedK = () => 1 + .18 * round;
+  const speedK = () => 1 + .12 * round;
   function spawn() {
     const remain = st.need.filter(id => !st.got.has(id));
     const r = Math.random();
@@ -216,8 +213,8 @@
     else if (r < .5 && remain.length) id = remain[Math.random() * remain.length | 0];
     else if (r < .58) id = st.need[Math.random() * st.need.length | 0];           // a food we already have: harmless
     else { const others = IDS.filter(x => !st.need.includes(x)); id = others[Math.random() * others.length | 0]; }
-    const s = kind === 'coupon' ? 54 : 50 + Math.random() * 6;
-    st.items.push({ kind, id, x: 40 + Math.random() * (W - 80), y: -s, s, vy: (95 + Math.random() * 45) * speedK(), sway: Math.random() * 6.28, amp: kind === 'coupon' ? 26 : 8 + Math.random() * 10, rot: (Math.random() - .5) * .4, vr: (Math.random() - .5) * .8 });
+    const s = kind === 'coupon' ? 62 : 58 + Math.random() * 6;
+    st.items.push({ kind, id, x: 40 + Math.random() * (W - 80), y: -s, s, vy: (58 + Math.random() * 28) * speedK(), sway: Math.random() * 6.28, amp: kind === 'coupon' ? 26 : 8 + Math.random() * 10, rot: (Math.random() - .5) * .4, vr: (Math.random() - .5) * .8 });
   }
 
   const pop = (x, y, text, color) => st.fx.push({ t: 0, x, y, text, color });
@@ -235,8 +232,8 @@
     if (mode !== 'play') { moveCart(dt); return; }
     st.elapsed += dt; st.time -= dt; st.couponIn -= dt; st.spawn -= dt;
     if (st.x2 > 0) st.x2 -= dt; if (st.big > 0) st.big -= dt; if (st.msgT > 0) st.msgT -= dt; if (st.shake > 0) st.shake -= dt;
-    st.cart.w = st.big > 0 ? 176 : 112;
-    if (st.spawn <= 0) { spawn(); st.spawn = (.62 + Math.random() * .3) / Math.sqrt(speedK()); }
+    st.cart.w = st.big > 0 ? 196 : 124;
+    if (st.spawn <= 0) { spawn(); st.spawn = (.85 + Math.random() * .35) / Math.sqrt(speedK()); }
     moveCart(dt);
     const c = st.cart, cy = H - 40;
     for (const it of st.items) {
@@ -291,7 +288,7 @@
     ctx.fillStyle = '#fbf3e6'; ctx.fillRect(0, 0, W, H);
     // shelves with colored boxes (the store behind)
     const cols = ['#ffd7d3', '#f3dfad', '#e2ebb2', '#92e5ee', '#ffa59d', '#f8eddc'];
-    for (let row = 0; row < 2; row++) {
+    for (let row = 0; row < 3; row++) {
       const y = 34 + row * 62;
       for (let i = 0; i < 26; i++) { ctx.fillStyle = cols[(i * 3 + row * 2) % cols.length]; const h = 22 + ((i * 7 + row * 5) % 4) * 6; ctx.fillRect(8 + i * 33, y - h, 26, h); }
       ctx.fillStyle = '#e8c547'; ctx.fillRect(0, y, W, 6); ctx.fillStyle = 'rgba(122,82,68,.35)'; ctx.fillRect(0, y + 6, W, 3);
@@ -326,8 +323,8 @@
     ctx.restore();
   }
 
-  function drawCart() {
-    const c = st.cart, y = H - 40, w = c.w, k = w / 112;
+  function drawCart(cart) {
+    const c = cart || st.cart, y = H - 40, w = c.w, k = w / 112;
     ctx.save(); ctx.translate(c.x, y); ctx.rotate(c.tilt);
     ctx.shadowColor = 'rgba(60,30,20,.25)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3;
     // handle
@@ -387,6 +384,40 @@
     if (e.key === 'ArrowRight') { targetX = Math.min(W, targetX + 70); e.stopPropagation(); e.preventDefault(); }
   });
   soundBtn.addEventListener('click', () => { muted = !muted; soundBtn.textContent = muted ? '🔇' : '🔊'; soundBtn.setAttribute('aria-pressed', String(muted)); });
+
+
+  /* ---------- the paper version: the same scene, painted once (a fixed picture with many foods, a cart at the bottom) ---------- */
+  const pcv = document.querySelector('.fd-cart-print canvas');
+  if (pcv) {
+    const PRINT_LIST = ['bread', 'butter', 'jam', 'orange-juice', 'cereal', 'yogurt'];
+    let seed = 20261207;
+    const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+    const rest = IDS.filter(x => !PRINT_LIST.includes(x));
+    for (let i = rest.length - 1; i > 0; i--) { const j = rnd() * (i + 1) | 0; [rest[i], rest[j]] = [rest[j], rest[i]]; }
+    // every food of the list twice, plus 20 others, then shuffled
+    const ids = PRINT_LIST.concat(PRINT_LIST, rest.slice(0, 20));
+    for (let i = ids.length - 1; i > 0; i--) { const j = rnd() * (i + 1) | 0; [ids[i], ids[j]] = [ids[j], ids[i]]; }
+    const pts = [];
+    ids.forEach(id => {
+      for (let tries = 0; tries < 400; tries++) {
+        const x = 50 + rnd() * (W - 100), y = 40 + rnd() * 340;
+        if (x < 235 && y < 250) continue;                       // the list sits in this corner
+        if (pts.every(p => Math.hypot(p.x - x, p.y - y) > 84)) { pts.push({ id, x, y, r: (rnd() - .5) * .7 }); return; }
+      }
+    });
+    const paintPrint = () => {
+      const keep = { ctx, st };
+      try {
+        ctx = pcv.getContext('2d'); ctx.setTransform(pcv.width / W, 0, 0, pcv.height / H, 0, 0);
+        st = { cart: { x: W * .5, w: 124, tilt: 0, flash: 0 } };
+        drawBg();
+        pts.forEach(p => drawItem({ kind: 'food', id: p.id, x: p.x, y: p.y, s: 64, rot: p.r, dx: 0 }));
+        drawCart(st.cart);
+      } finally { ctx = keep.ctx; st = keep.st; }
+    };
+    PRINT_LIST.concat(rest.slice(0, 20)).forEach(id => picOf(id).subs.push(paintPrint)); // paint again when a picture arrives
+    paintPrint();
+  }
 
   /* ---------- first screen: the receipt of the page, a picture of the empty store behind it ---------- */
   screenStart();
