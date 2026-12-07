@@ -1,23 +1,23 @@
 /* ---------- Past simple (2nd year): [pst-intro … pst-strange], the tests [test-past-a/b/c], the printout [print-pst-cards] and the teacher's page [scaf-pst-lessons] ---------- */
 /* Look: a scrapbook / photo album of memories (references: the torn-paper pink-grid site, the candy-cart site, the lemon invitation, the red 80s portfolio).
-   The main colors of the chapter: coral (--pst-a), salmon (--pst-b, with pink as its soft tint) and blue (--pst-g titles, a deeper blue --pst-c for small text and lines; to try another color change these two variables).
-   Steel blue (--pst-s) and mustard (--pst-m) only appear in small details and decorations (crime tape, sun, buns, tape).
-   Everything else is a neutral of the book palette (cream, rose-white, ivory, white, charcoal). Small text is always charcoal or deep blue.
+   The main colors of the chapter (a faded photo album): coral (--pst-a), mustard (--pst-b) and sepia brown (--pst-g titles, a darker brown --pst-c for small text and lines;
+   to try another palette change these variables). Wheat, cream and rose-white are the paper. Everything else is a neutral of the book palette.
+   Small text is always charcoal or dark brown.
    Pieces that come back now and then, never all on one page: torn paper edges, a dashed "stitch" that crosses the middle of the book,
    masking tape, polaroid frames, notebook lines, sticky notes, a hamburger, a ruler timeline. Class prefix pst- (short names clash with style.css). */
 .pst, .pst-modal, .pst-test {
   --pst-a: var(--pal-coral);
-  --pst-b: var(--pal-salmon);
-  --pst-c: color-mix(in srgb, var(--pal-blue) 80%, var(--pal-night)); /* deep blue: small text, lines, dark pages */
-  --pst-g: var(--pal-blue);          /* blue: titles */
+  --pst-b: var(--pal-mustard);
+  --pst-c: color-mix(in srgb, var(--pal-brown) 62%, var(--pal-night)); /* dark sepia: small text, lines, dark pages */
+  --pst-g: var(--pal-brown);         /* sepia brown: titles */
   --pst-m: var(--pal-mustard);
   --pst-s: var(--pal-steel-blue);
   --pst-paper: var(--pal-cream);
   --pst-ink: var(--pal-charcoal);
   --pst-mute: var(--pal-slate);
   --pst-soft-a: color-mix(in srgb, var(--pal-coral) 16%, var(--pal-white));
-  --pst-soft-b: color-mix(in srgb, var(--pal-salmon) 32%, var(--pal-white));
-  --pst-soft-c: color-mix(in srgb, var(--pal-sky) 22%, var(--pal-white));
+  --pst-soft-b: color-mix(in srgb, var(--pal-mustard) 30%, var(--pal-white));
+  --pst-soft-c: color-mix(in srgb, var(--pal-wheat) 75%, var(--pal-white));
 }
 .pst { background: var(--pst-paper); color: var(--pst-ink); }
 .pst.rose { background: var(--pal-rose-white); }

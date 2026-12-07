@@ -225,3 +225,10 @@ textarea.fill.dp-ta.dp-wta { border: 0; background: repeating-linear-gradient(tr
 .dp-wsent li { counter-increment: ws; position: relative; padding-left: 3.6cqw; }
 .dp-wsent li::before { content: counter(ws); position: absolute; left: 0; top: .2cqw; width: 2.8cqw; height: 2.8cqw; border-radius: 50%; background: var(--pal-plum); color: var(--pal-white); display: grid; place-items: center; font: 700 1.5cqw/1 'Fredoka', sans-serif; }
 .dp-wsent input.fill { width: 100%; height: 3.2cqw; font-size: 1.9cqw; border-bottom: .15cqw solid var(--pal-plum); text-align: left; }
+
+/* lavender details (pal-lavender): soft gradient corners in the page art, plus these small touches */
+.dp { --dp-d: var(--pal-lavender); --dp-soft-d: color-mix(in srgb, var(--pal-lavender) 30%, var(--pal-white)); }
+.dp-h:not(.light) { background-image: linear-gradient(transparent 70%, color-mix(in srgb, var(--dp-d) 60%, transparent) 70%); background-repeat: no-repeat; background-size: 100% 100%; }
+.dp-note { border-left-color: var(--dp-d); }
+.dp-note.coral { border-left-color: var(--dp-c); }
+.dp-note.dark { border-left-color: var(--dp-d); }

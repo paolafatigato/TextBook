@@ -7,12 +7,36 @@
 <title>Prompt Gemini</title>
 <!-- Teacher-only checklist: every empty picture box of the book (missing img/... files, data-pic placeholders, dress-up pieces,
      farm-cards art) with a prompt for Gemini. Ticks are saved in this browser (localStorage). Not linked from the book. -->
+<script src="core/contents.js"></script>
 <style>
   :root { --bg:#fbfaf7; --card:#fff; --ink:#222; --soft:#6b6b6b; --line:#e3e0d8; --gem:#4aa8ec; --pen:#fa6e5f; --ok:#dff2d8; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1c1c1c; --card:#262626; --ink:#eee; --soft:#aaa; --line:#3a3a3a; --ok:#24361f; } }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, sans-serif; }
   main { max-width:960px; margin:0 auto; padding:16px; }
+  @media (min-width:900px) { main { margin-left:280px; margin-right:auto; max-width:1000px; } }
+  /* side index: same order and colors as the book's index (core/contents.js) */
+  #side { position:fixed; top:0; left:0; bottom:0; width:270px; overflow:auto; background:var(--card); border-right:1px solid var(--line); padding:12px 10px 40px; z-index:6; font-size:.88em; }
+  #side .st { font-weight:700; font-size:1.05em; margin:0 4px 6px; }
+  #side .yr { margin:14px 4px 4px; font-size:.78em; text-transform:uppercase; letter-spacing:.05em; color:var(--soft); font-weight:700; }
+  #side a { display:flex; align-items:center; gap:8px; padding:5px 8px; margin:1px 0; border-radius:8px; color:var(--ink); text-decoration:none; border-left:5px solid var(--c); }
+  #side a:hover { background:rgba(0,0,0,.06); }
+  #side a.act { background:var(--c); color:var(--ink2,#fff); font-weight:700; }
+  #side a.act.pale { --ink2:#222; }
+  #side a span { flex:1; line-height:1.25; }
+  #side a small { font-size:.85em; opacity:.8; font-variant-numeric:tabular-nums; }
+  #side a.empty { opacity:.35; }
+  #sideBtn { display:none; }
+  @media (max-width:899px) {
+    #side { display:none; width:min(300px,85vw); box-shadow:4px 0 16px rgba(0,0,0,.25); }
+    #side.open { display:block; }
+    #sideBtn { display:inline-block; }
+  }
+  .grp { scroll-margin-top:60px; }
+  .grp h2 { border-bottom:3px solid var(--c); display:flex; align-items:center; gap:8px; }
+  .grp h2::before { content:''; width:14px; height:14px; border-radius:50%; background:var(--c); flex:none; }
+  .grp h3 { margin:1em 0 .2em; font-size:.95em; color:var(--soft); font-weight:600; }
+  .card { border-left:6px solid var(--c); }
   h1 { margin:.2em 0; font-size:1.6em; }
   h2 { margin:1.6em 0 .4em; font-size:1.15em; border-bottom:2px solid var(--line); padding-bottom:.2em; }
   .note { color:var(--soft); font-size:.92em; }
@@ -37,6 +61,7 @@
 </style>
 </head>
 <body>
+<nav id="side" aria-label="Indice per capitolo"></nav>
 <main>
   <h1>Prompt per Gemini · riquadri vuoti del libro</h1>
   <p class="note">Tutti i riquadri immagine del libro che sono ancora vuoti (file che mancano in <code>img/…</code>). Per ognuno: dove salvarlo, il prompt e due spunte — <b style="color:var(--gem)">Gemini</b> se l’hai fatta fare a Gemini, <b style="color:var(--pen)">a matita</b> se l’hai ricopiata e ridisegnata tu. Le spunte restano salvate in questo browser. Il bottone “Copia prompt” copia già la parte comune + la parte specifica: allega a Gemini uno dei tuoi disegni (il topo con la matita, il cervo col teschio o il gruppo di ragazzi) e incolla.</p>
@@ -44,6 +69,7 @@
   <details><summary><b>Parte comune (già inclusa in ogni “Copia prompt”)</b></summary><div class="base" id="base"></div></details>
 
   <div class="bar">
+    <button type="button" id="sideBtn">☰ Capitoli</button>
     <input type="search" id="q" placeholder="🔍 Cerca argomento: romeo, habits, clothes, volpe…" aria-label="Cerca per argomento">
     <button data-f="all" class="on">Tutti</button>
     <button data-f="todo">Da fare</button>
@@ -76,7 +102,7 @@ const garment = (name) => obj(`A single ${name}, drawn alone, flat front view as
 const deco = (name) => obj(`A decorative drawing of a ${name}, alone, seen slightly from three-quarters, with a few folds and hatching, like an illustration in a fashion sketchbook.`);
 
 const G = [];
-const add = (group, file, where, prompt, base) => G.push({ group, file, where, prompt, base });
+const add = (group, file, where, prompt, base, label) => G.push({ group, file, where, prompt, base, label });
 
 /* ---------- Present simple / extra reading / CLIL ---------- */
 add('Present simple · extra reading e CLIL', 'img/auggie-face.png', 'ps-extra-reading · cerchio “Auggie’s face”',
@@ -275,6 +301,39 @@ OUTFITS.forEach(([id, title, d], i) =>
   add('Verifica Clothes · foto realistiche con teste animali (non allegare il disegno a matita)', `img/clothes/test-outfit-${i + 1}.jpg`, `${title} · per “Describe the outfit” (verifiche A–C, pratica)`,
     `${d}\nThe whole outfit must read clearly as one style: ${title.split(' · ')[0].toLowerCase()}.`, PHOTO));
 
+/* ---------- CLIL: Food (the seven plates of the carousel on the first page, capitoli/cibo) ----------
+   Two sets, same seven dishes: realistic PHOTOS (top view) and PENCIL LINE DRAWINGS to colour.
+   The carousel shows the picture inside a round plate (about 52% of the page width), so everything must sit
+   inside a central circle: nothing important near the corners. Pupils' own B/W drawings can replace the files. */
+const FOOD_PHOTO = `Create a REALISTIC food PHOTOGRAPH, like a good magazine or school-cookbook photo:
+- seen from directly ABOVE (flat lay), the dish on a plain round white plate or bowl that fills about 85% of a SQUARE image, centred, on a plain light surface;
+- soft natural daylight, sharp focus, honest colours, real textures, simple home cooking (not a restaurant, not fancy, no tiny garnish tricks);
+- everything important stays inside the central circle (the image will be cropped to a circle): nothing important near the corners;
+- no hands, no people, no cutlery in the picture, no logos, no text, no letters, no numbers, no watermark;
+- every ingredient listed below must be clearly visible and easy to name by a 12-year-old describing the photo in English.
+Square format (1:1).`;
+const FOOD_DRAW = `I am attaching one of my own pencil drawings (use only its STYLE). Create a NEW image of a dish, in the same style, made to be COLOURED by pupils:
+- black outlines only, a soft graphite pencil, slightly wobbly hand-drawn lines, a little hatching for shadows, NO grey fills, NO colour, NO gradients, NO digital or vector look;
+- big clear closed shapes with enough white space inside, so pupils can colour every ingredient with coloured pencils;
+- the dish seen from above on a round plate or bowl, filling about 85% of a SQUARE image and centred; everything important stays inside the central circle (the image will be cropped to a circle);
+- pure white background, no frame, no text, no letters, no numbers, no signature, no people, no hands, no cutlery.
+Square format (1:1).`;
+const DISHES = [
+  ['omelette', 'Mushroom omelette', 'a folded golden omelette made with 3 eggs, with sliced mushrooms inside and a few on top, chopped green parsley scattered on it', 'a little pan-fried egg and mushroom'],
+  ['spaghetti', 'Spaghetti with tomato sauce', 'a nest of whole-wheat spaghetti (brownish, not pale) with a bright red tomato sauce on top, two fresh basil leaves, a few small pieces of tomato', ''],
+  ['lentil-soup', 'Lentil soup', 'a deep bowl of thick lentil soup (small brown-orange lentils), visible small cubes of carrot, a little chopped celery and onion, a thin thread of olive oil on the surface, seen from above', ''],
+  ['salmon', 'Salmon with spinach and rice', 'a pink salmon fillet with a lemon slice on top, a bed of fresh green spinach leaves on one side and brown rice on the other, so the plate has three clear colours', ''],
+  ['egg-toast', 'Egg and peas on toast', 'a thick slice of whole-grain toast with a poached egg on top (the yolk is visible), green peas scattered over the toast and on the plate, a little black pepper', ''],
+  ['chickpea-salad', 'Chickpea salad', 'a bowl of chickpea salad: round beige chickpeas, red cherry tomatoes cut in halves, thin cucumber slices, a lemon wedge on the edge, a shine of olive oil', ''],
+  ['yogurt', 'Yogurt with oats and berries', 'a bowl of white plain yogurt topped with crunchy oats, fresh strawberries cut in halves and a handful of blueberries', ''],
+];
+DISHES.forEach(([id, name, d]) => {
+  add('Food · fotografie dei piatti (carosello della prima pagina)', `img/food/photo-${id}.jpg`, `p. 177 carosello · ${name} · fotografia (alternativa al disegno, per la lezione o per confronto)`,
+    `${name}: ${d}.`, FOOD_PHOTO, 'THE DISH');
+  add('Food · disegni a matita da colorare (carosello e versione stampabile)', `img/food/dish-${id}.png`, `p. 177 carosello · ${name} · disegno a matita (da colorare)`,
+    `${name}: ${d}. Draw it as clean outlines to colour.`, FOOD_DRAW, 'THE DISH');
+});
+
 /* ---------- render ---------- */
 const KEY = 'gemini-prompts-v1';
 let state = {};
@@ -284,10 +343,38 @@ const esc = s => s.replace(/[&<>]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;'
 document.getElementById('base').textContent = BASE;
 
 const list = document.getElementById('list');
-let html = '', last = '';
-G.forEach((it, i) => {
-  if (it.group !== last) { html += `${last ? '</section>' : ''}<section class="grp" data-o="${i}"><h2>${esc(it.group)}</h2>`; last = it.group; }
-  html += `<div class="card" data-i="${i}" data-g="${esc(it.group)}">
+// chapter of each picture box -> the chapter of the book (same titles as core/contents.js)
+function chapOf(it) {
+  const g = it.group;
+  if (g.startsWith('Present simple')) return /clil/.test(it.file) ? 'CLIL: Romans & Longobards' : 'Present Simple';
+  if (g.startsWith('Tiny habits')) return 'Tiny habits';
+  if (g.startsWith('Personality')) return 'Personality';
+  if (g.startsWith('Jobs') || g.startsWith('Busy Town')) return 'Jobs & CVs';
+  if (g.startsWith('Dating')) return 'Dating';
+  if (g.startsWith('Describing photos')) return 'Describing photos';
+  if (g.startsWith('Orwell') || g.startsWith('Animal Farm')) return 'Literature: Orwell';
+  if (g.startsWith('Romeo')) return 'Literature: Romeo & Juliet';
+  if (g.startsWith('Shakespeare')) return 'Literature: Shakespeare';
+  if (g.includes('Clothes')) return 'Clothes & Fashion show';
+  if (g.startsWith('Food')) return 'CLIL: Food';
+  return 'Altro';
+}
+const fixColor = c => (c || '#999').replace('var(--pal-lilac-light)', '#d8b2f0');
+const isPale = c => { const m = /^#([0-9a-f]{6})$/i.exec(c); if (!m) return true; const n = parseInt(m[1], 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) > 150; };
+const slug = t => 'c-' + t.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+// book order: years and chapters from CONTENTS
+const ORDER = [];
+(typeof CONTENTS !== 'undefined' ? CONTENTS.parts : []).forEach(p => p.chapters.forEach(c => ORDER.push({ year: p.title, title: c.title, color: fixColor(c.color) })));
+G.forEach(it => { it.ch = chapOf(it); if (!ORDER.some(o => o.title === it.ch)) ORDER.push({ year: 'Altro', title: it.ch, color: '#999' }); });
+const used = ORDER.filter(o => G.some(it => it.ch === o.title));
+let html = '', sideHtml = '', lastYear = '';
+used.forEach((o, n) => {
+  const items = G.map((it, i) => [it, i]).filter(([it]) => it.ch === o.title);
+  html += `<section class="grp" id="${slug(o.title)}" data-o="${n}" data-ch="${esc(o.title)}" style="--c:${o.color}"><h2>${esc(o.title)}</h2>`;
+  let lg = null;
+  items.forEach(([it, i]) => {
+    if (it.group !== lg) { html += `${lg !== null ? '</div>' : ''}<div class="sub">${items.some(([x]) => x.group !== it.group) ? '<h3>' + esc(it.group) + '</h3>' : ''}`; lg = it.group; }
+    html += `<div class="card" data-i="${i}" data-g="${esc(it.group)}">
     <div class="head"><b>${esc(it.file.split('/').pop())}</b><code>${esc(it.file)}</code></div>
     <div class="where">${esc(it.where)}</div>
     <div class="p">${esc(it.prompt).replace(/\n/g, '<br>')}</div>
@@ -296,8 +383,16 @@ G.forEach((it, i) => {
       <label class="g"><input type="checkbox" data-k="g"> Gemini</label>
       <label class="m"><input type="checkbox" data-k="m"> Ridisegnato a matita</label>
     </div></div>`;
+  });
+  html += '</div></section>';
+  if (o.year !== lastYear) { sideHtml += `<div class="yr">${esc(o.year)}</div>`; lastYear = o.year; }
+  sideHtml += `<a href="#${slug(o.title)}" data-t="${esc(o.title)}" class="${isPale(o.color) ? 'pale' : ''}" style="--c:${o.color}"><span>${esc(o.title)}</span><small></small></a>`;
 });
-list.innerHTML = html + '</section>';
+list.innerHTML = html;
+const side = document.getElementById('side');
+side.innerHTML = '<div class="st">Capitoli del libro</div>' + sideHtml;
+document.getElementById('sideBtn').addEventListener('click', () => side.classList.toggle('open'));
+side.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView({ behavior: 'smooth' }); side.classList.remove('open'); });
 
 let filter = 'all';
 // search: every word typed must appear in the group, file, place or prompt (accents and case ignored).
@@ -323,9 +418,15 @@ function refresh() {
   });
   const secs = [...list.querySelectorAll('.grp')].map(sec => {
     const cards = [...sec.querySelectorAll('.card')];
-    cards.sort((a, b) => a.dataset.r - b.dataset.r || a.dataset.i - b.dataset.i).forEach(c => sec.append(c));
+    sec.querySelectorAll('.sub').forEach(sub => {
+      const cs = [...sub.querySelectorAll('.card')];
+      cs.sort((a, b) => a.dataset.r - b.dataset.r || a.dataset.i - b.dataset.i).forEach(c => sub.append(c));
+      sub.classList.toggle('hide', cs.every(c => c.classList.contains('hide')));
+    });
     const vis = cards.filter(c => !c.classList.contains('hide'));
     sec.classList.toggle('hide', !vis.length);
+    const a = side.querySelector('a[data-t="' + sec.dataset.ch.replace(/"/g, '&quot;') + '"]');
+    if (a) { a.querySelector('small').textContent = vis.length + '/' + cards.length; a.classList.toggle('empty', !vis.length); }
     return { sec, r: vis.length ? Math.min(...vis.map(c => +c.dataset.r)) : 9 };
   });
   secs.sort((a, b) => a.r - b.r || a.sec.dataset.o - b.sec.dataset.o).forEach(x => list.append(x.sec));
@@ -341,7 +442,7 @@ list.addEventListener('change', e => {
 list.addEventListener('click', async e => {
   if (!e.target.classList.contains('copy')) return;
   const it = G[e.target.closest('.card').dataset.i];
-  const text = `${it.base || BASE}\n\n${it.base ? 'THE PERSON' : 'WHAT TO DRAW'}:\n${it.prompt}`;
+  const text = `${it.base || BASE}\n\n${it.base ? (it.label || 'THE PERSON') : 'WHAT TO DRAW'}:\n${it.prompt}`;
   try { await navigator.clipboard.writeText(text); }
   catch (err) { const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
   e.target.textContent = '✓ Copiato'; setTimeout(() => e.target.textContent = '📋 Copia prompt', 1200);
@@ -353,6 +454,12 @@ document.querySelector('.bar').addEventListener('click', e => {
   refresh();
 });
 refresh();
+const spy = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  side.querySelectorAll('a').forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + en.target.id));
+  const act = side.querySelector('a.act'); if (act) act.scrollIntoView({ block: 'nearest' });
+}), { rootMargin: '-60px 0px -75% 0px' });
+list.querySelectorAll('.grp').forEach(sec => spy.observe(sec));
 </script>
 </body>
 </html>
