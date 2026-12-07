@@ -551,3 +551,57 @@ body.ni-on .ni-h0 { opacity: 0; }
 .cb5-mir .f { position: absolute; display: block; white-space: pre; text-align: center; will-change: transform; color: #000; }
 textarea.cb5-fallen { color: transparent !important; }
 @media print { .cb5-mir { display: none; } textarea.cb5-fallen { color: #000 !important; } }
+/* a tiny cockroach lives behind the boxes of p. 408 (wc-5): it peeks out and runs away when the mouse comes close */
+.cb-roach { position: absolute; left: 0; top: 0; z-index: 1; width: 2.3cqw; height: 4.2cqw; margin: -2.1cqw 0 0 -1.15cqw; pointer-events: none; will-change: transform; display: none; }
+.cb-roach.on { display: block; }
+.cb-roach svg { width: 100%; height: 100%; overflow: visible; }
+.cb-roach .ant { transform-box: fill-box; transform-origin: 50% 100%; animation: cb-ant .9s ease-in-out infinite alternate; }
+.cb-roach .ant.b { animation-delay: -.45s; }
+.cb-roach .legs { transform-box: fill-box; transform-origin: 50% 50%; }
+.cb-roach.run .legs { animation: cb-legs .1s linear infinite alternate; }
+.cb-roach.run .ant { animation-duration: .12s; }
+@keyframes cb-ant { to { transform: rotate(16deg); } }
+@keyframes cb-legs { to { transform: scale(1.16, .9); } }
+@media print, (prefers-reduced-motion: reduce) { .cb-roach { display: none !important; } }
+
+/* ---- wc-7 A strange situation: a school notebook (ruled paper, red margin, teacher's red pen) + a little squid in the corner whose eyes follow the mouse ---- */
+.sc-kick { margin: 0; font: 800 1.25cqw/1 'Nunito', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--pal-slate); }
+.sc-name { margin: 0; font: 600 2.1cqw/1 'Patrick Hand', cursive; color: var(--pal-blue); }
+.sc-name i { display: inline-block; width: 22cqw; border-bottom: .2cqw solid var(--pal-blue); margin: 0 3cqw 0 1cqw; }
+.sc-name i + i, .sc-name i:last-child { width: 14cqw; }
+.sc-title, .sc-t2 { margin: 0; font: 500 10.4cqw/1 'Caveat', cursive; color: var(--pal-blue); text-decoration: underline wavy var(--pal-coral) .3cqw; text-underline-offset: 1.2cqw; }
+.sc-t2 { font-size: 7.4cqw; }
+.sc-note { margin: 0; font: 500 3cqw/1.1 'Caveat', cursive; color: var(--pal-coral); transform: rotate(-1.2deg); transform-origin: left; }
+.sc-note b { font-weight: 700; border-bottom: .25cqw solid var(--pal-coral); }
+.wc-L.sc .wc-cmd { position: relative; background: #fff; border: .25cqw solid var(--pal-blue); border-radius: .6cqw; box-shadow: .5cqw .6cqw 0 color-mix(in srgb, var(--pal-aqua) 80%, transparent); transform: rotate(.4deg); }
+.wc-L.sc .wc-cmd::before { content: ""; position: absolute; left: 50%; top: -1.6cqw; width: 12cqw; height: 3.2cqw; margin-left: -6cqw; background: color-mix(in srgb, var(--pal-lemon) 78%, transparent); transform: rotate(-2deg); }
+.wc-L.sc .wc-cmd p { font: 600 calc(2.3cqw * var(--k))/1.3 'Nunito', sans-serif; color: var(--pal-night); }
+.wc-L.sc .wc-cmd p b { background: none; color: var(--pal-coral); text-decoration: underline wavy .2cqw; }
+.wc-L.sc .wc-phone { width: 100%; padding: 0; border-radius: 0; background: none; align-self: stretch; }
+.wc-L.sc .wc-notch { display: none; }
+.wc-L.sc .wc-phone-in { padding: 1.8cqw 2.2cqw; background: #fff; border-radius: .6cqw; box-shadow: .3cqw .5cqw 1.4cqw rgba(10, 0, 16, .22); transform: rotate(-.8deg); border-top: .9cqw solid var(--pal-aqua); }
+.wc-L.sc .wc-phone-in p { font: 400 calc(1.65cqw * var(--k))/1.4 'Patrick Hand', cursive; color: var(--pal-blue); }
+.wc-L.sc small { font: 800 1.15cqw/1 'Nunito', sans-serif; letter-spacing: .18em; color: var(--pal-slate); }
+.wc-L.sc .wc-q li { font: 600 calc(1.6cqw * var(--k))/1.3 'Nunito', sans-serif; }
+.wc-L.sc .wc-q li::before { background: var(--pal-coral); color: #fff; }
+/* right page: two sheets one over the other, teacher's marks in red */
+.wc-R.sc .wc-pair { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; gap: 2.8cqw; }
+.wc-R.sc textarea.fill.wc-ta { font: 2.3cqw/4.4cqw 'Patrick Hand', cursive; color: var(--pal-blue); caret-color: var(--pal-blue); padding: .9cqw 2cqw .9cqw 3cqw; border: .2cqw solid color-mix(in srgb, var(--pal-sky) 70%, #fff); border-radius: .5cqw; box-shadow: .5cqw .6cqw 0 color-mix(in srgb, var(--pal-aqua) 80%, transparent);
+  background: linear-gradient(90deg, transparent 1.8cqw, color-mix(in srgb, var(--pal-coral) 70%, transparent) 1.8cqw 2cqw, transparent 2cqw) 0 0 / 100% 100% no-repeat scroll, linear-gradient(transparent calc(100% - .14cqw), color-mix(in srgb, var(--pal-sky) 60%, transparent) 0) 0 .7cqw / 100% 4.4cqw local, #fffefa; }
+.wc-R.sc .wc-bar { align-items: center; gap: 2cqw; }
+.wc-R.sc .wc-bar small { font: 800 1.35cqw/1 'Nunito', sans-serif; letter-spacing: .16em; color: var(--pal-slate); }
+.sc-mark { flex: 1; min-height: 3.6cqw; font: 600 3cqw/1 'Caveat', cursive; color: var(--pal-coral); transform: rotate(-2deg); white-space: nowrap; }
+.sc-mark b { display: inline-block; margin-left: 1cqw; padding: 0 1.2cqw; border: .3cqw solid var(--pal-coral); border-radius: 50%; font-weight: 700; font-size: 3.4cqw; animation: sc-pop .3s ease-out; }
+@keyframes sc-pop { from { transform: scale(1.5); opacity: 0; } }
+/* the squid */
+.sq { width: 24cqw; height: 28cqw; transform: rotate(-16deg); transform-origin: 50% 90%; z-index: 3; }
+.sq-svg { width: 100%; height: 100%; overflow: visible; }
+.sq-body { animation: sq-bob 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 60%; }
+@keyframes sq-bob { 50% { transform: translateY(-2.4px) rotate(2deg); } }
+.sq-tents path { transform-box: fill-box; transform-origin: 50% 0; animation: sq-sway 2.6s ease-in-out infinite alternate; }
+.sq-tents .t2 { animation-delay: -.5s; } .sq-tents .t3 { animation-delay: -1s; } .sq-tents .t4 { animation-delay: -1.5s; } .sq-tents .t5 { animation-delay: -2s; }
+@keyframes sq-sway { to { transform: rotate(9deg); } }
+.sq-lid { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); animation: sq-blink 5.5s infinite; }
+.sq-eye:nth-of-type(2) .sq-lid { animation-delay: .04s; }
+@keyframes sq-blink { 0%, 94%, 100% { transform: scaleY(0); } 96%, 98% { transform: scaleY(1); } }
+@media print, (prefers-reduced-motion: reduce) { .sq-body, .sq-tents path, .sq-lid { animation: none; } }

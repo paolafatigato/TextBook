@@ -444,3 +444,100 @@
   document.addEventListener('spreadchange', () => { restore(true); clearTimeout(timer); paint(); });
   setTimeout(paint, 800);
 })();
+
+// ---- p. 408 (wc-5): a tiny cockroach peeks out from behind the boxes / corners / sides of the page, and scurries away when the mouse gets close ----
+(() => {
+  const sp = document.querySelector('.spread[data-id="wc-5"]'), page = sp && sp.querySelector('.page-left');
+  if (!page || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const SVG = '<svg viewBox="0 0 24 44" aria-hidden="true"><g class="legs" stroke="#2a160a" stroke-width="1.5" stroke-linecap="round" fill="none"><path d="M6,20L0,15M6,27L-1,28M7,34L1,42M18,20L24,15M18,27L25,28M17,34L23,42"/></g><path class="ant" d="M10.5,8Q6,2 1,3" stroke="#2a160a" stroke-width="1" fill="none"/><path class="ant b" d="M13.5,8Q18,2 23,3" stroke="#2a160a" stroke-width="1" fill="none"/><ellipse cx="12" cy="27" rx="7.6" ry="14" fill="#5b3515" stroke="#2a160a" stroke-width="1.2"/><path d="M12,20V40" stroke="#2a160a" stroke-width="1" opacity=".7"/><ellipse cx="12" cy="17" rx="6.6" ry="4.4" fill="#7a4a1f" stroke="#2a160a" stroke-width="1"/><ellipse cx="12" cy="10.5" rx="4" ry="4.2" fill="#3a200c" stroke="#2a160a" stroke-width="1"/><ellipse cx="9.5" cy="24" rx="2" ry="6" fill="#fff" opacity=".18"/></svg>';
+  const el = document.createElement('div'); el.className = 'cb-roach'; el.innerHTML = SVG; page.appendChild(el);
+  let u = 1, spots = [], x = 0, y = 0, ang = 0, st = 'hide', t = 0, target = null, hidden = null, raf = 0, last = 0, mx = -9999, my = -9999, home = null;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const build = () => {
+    const pr = page.getBoundingClientRect(); u = pr.width / 100; spots = [];
+    const L = 4.2 * u, W = pr.width, H = pr.height;
+    const add = (px, py, nx, ny) => spots.push({ px, py, nx, ny, hx: px - nx * L * .75, hy: py - ny * L * .75 });
+    page.querySelectorAll('.wc-cmd, .wc-ex p, .wc-q li').forEach(n => {
+      const r = n.getBoundingClientRect(), a = r.left - pr.left, b = r.top - pr.top, c = r.right - pr.left, d = r.bottom - pr.top;
+      for (let i = 0; i < 2; i++) {
+        add(rnd(a + r.width * .12, c - r.width * .12), b, 0, -1); add(rnd(a + r.width * .12, c - r.width * .12), d, 0, 1);
+        add(a, rnd(b + r.height * .2, d - r.height * .2), -1, 0); add(c, rnd(b + r.height * .2, d - r.height * .2), 1, 0);
+      }
+    });
+    for (let i = 0; i < 9; i++) { const yy = rnd(.28 * H, .95 * H); add(0, yy, 1, 0); add(W, yy, -1, 0); }
+    for (let i = 0; i < 5; i++) add(rnd(.05 * W, .95 * W), H, 0, -1);
+    add(0, H, 1, -1); add(W, H, -1, -1);   // corners: it comes in diagonally
+    spots.forEach(s => { if (s.nx && s.ny) { const k = Math.SQRT1_2; s.nx *= k; s.ny *= k; s.hx = s.px - s.nx * L * .75; s.hy = s.py - s.ny * L * .75; } });
+  };
+  const place = () => { el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + (ang * 57.2958 + 90).toFixed(1) + 'deg)'; };
+  const pick = (far, from) => {
+    const pool = spots.filter(s => Math.hypot(s.px - mx, s.py - my) > far && (!from || Math.hypot(s.hx - from.x, s.hy - from.y) > 12 * u));
+    return pool[Math.floor(Math.random() * pool.length)] || spots[0];
+  };
+  const goHide = s => { hidden = s; x = s.hx; y = s.hy; ang = Math.atan2(s.ny, s.nx); st = 'hide'; t = rnd(1.5, 4.5); el.classList.remove('run'); place(); };
+  const dist = () => Math.hypot(x - mx, y - my);
+  const loop = () => {
+    const now = performance.now(), dt = Math.max(0, Math.min((now - last) / 1000, .05)); last = now;
+    if (st === 'hide') { t -= dt; if (t <= 0) { const s = pick(24 * u); if (s) { target = s; hidden = s; x = s.hx; y = s.hy; ang = Math.atan2(s.ny, s.nx); st = 'out'; el.classList.remove('run'); } } }
+    else if (st === 'out' || st === 'back') {
+      const tx = st === 'out' ? target.px + target.nx * 1.5 * u : target.hx, ty = st === 'out' ? target.py + target.ny * 1.5 * u : target.hy;
+      const d = Math.hypot(tx - x, ty - y), sp = 13 * u * dt;
+      if (st === 'back') ang = Math.atan2(ty - y, tx - x);
+      if (d <= sp) { x = tx; y = ty; if (st === 'out') { st = 'look'; t = rnd(.9, 2.2); el.classList.remove('run'); } else goHide(target); }
+      else { x += (tx - x) / d * sp; y += (ty - y) / d * sp; el.classList.add('run'); }
+    }
+    else if (st === 'look') { t -= dt; ang += Math.sin(now / 240) * .004; if (t <= 0) { st = 'back'; } }
+    else if (st === 'flee') {
+      const tx = target.hx, ty = target.hy, d = Math.hypot(tx - x, ty - y), sp = 120 * u * dt;
+      ang = Math.atan2(ty - y, tx - x);
+      if (d <= sp) goHide(target); else { x += (tx - x) / d * sp; y += (ty - y) / d * sp; }
+    }
+    if ((st === 'out' || st === 'look' || st === 'back') && dist() < 17 * u) { target = pick(30 * u, { x, y }); st = 'flee'; el.classList.add('run'); }
+    place(); raf = requestAnimationFrame(loop);
+  };
+  const start = () => {
+    if (raf) return; build(); if (!spots.length) return;
+    goHide(pick(24 * u)); el.classList.add('on'); last = performance.now(); raf = requestAnimationFrame(loop);
+  };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; el.classList.remove('on'); };
+  const sync = () => { if (sp.classList.contains('current')) start(); else stop(); };
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return; const r = page.getBoundingClientRect();
+    mx = e.clientX - r.left; my = e.clientY - r.top;
+  });
+  document.documentElement.addEventListener('mouseleave', () => { mx = my = -9999; });
+  window.addEventListener('resize', () => { if (raf) { stop(); sync(); } });
+  document.addEventListener('spreadchange', () => { stop(); setTimeout(sync, 60); });
+  setTimeout(sync, 900);
+})();
+
+// ---- A strange situation (wc-7): the teacher marks your two versions in red as you write; a little squid watches the mouse ----
+(() => {
+  const sets = [['wc-ch7a', 'sc-ma', [[0, ''], [1, 'Hmm?'], [10, 'A squid?!', '5'], [25, 'Creative, but…', '6'], [40, 'See me after class.', '7½']]],
+                ['wc-ch7b', 'sc-mb', [[0, ''], [1, 'Go on…'], [10, 'Good start!', '6'], [25, 'Nice and neat.', '7'], [40, 'Exactly what I asked!', '10']]]];
+  sets.forEach(([id, mk, steps]) => {
+    const ta = document.getElementById(id), mark = document.getElementById(mk); if (!ta || !mark) return;
+    let cur = -1;
+    const upd = () => {
+      const n = (ta.value.trim().match(/\S+/g) || []).length; let i = 0;
+      steps.forEach((s, k) => { if (n >= s[0]) i = k; });
+      if (i === cur) return; cur = i;
+      const s = steps[i]; mark.innerHTML = s[1] ? s[1] + (s[2] ? '<b>' + s[2] + '</b>' : '') : '';
+    };
+    ta.addEventListener('input', upd); document.addEventListener('spreadchange', upd); setTimeout(upd, 800);
+  });
+  // squid eyes
+  const sq = document.getElementById('sq'); if (!sq) return;
+  const eyes = [...sq.querySelectorAll('.sq-eye')].map(e => ({ p: e.querySelector('.sq-pupil'), c: e.querySelector('circle') }));
+  let px = innerWidth / 2, py = innerHeight / 2, queued = false;
+  const look = () => {
+    queued = false;
+    eyes.forEach(e => {
+      const r = e.c.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy) || 1, k = Math.min(3.1, d / 14);
+      e.p.setAttribute('transform', 'translate(' + (dx / d * k).toFixed(2) + ' ' + (dy / d * k).toFixed(2) + ')');
+    });
+  };
+  document.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (!queued) { queued = true; requestAnimationFrame(look); } });
+  look();
+})();
