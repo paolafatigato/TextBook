@@ -78,7 +78,8 @@ const CONTENTS = {
         { title: 'Experiences', start: 'xp-intro', key: 'present-perfect', color: '#3a7a41' },
         { title: 'Relative clauses', start: 'rcl-intro', color: '#c97df6' },
         { title: 'Literature: Renee Good', color: '#3d8f3d' },
-        { title: 'Music', color: '#dc3394' },
+        // listening, songs, feelings, memories, traditional songs, a festival, a joy song, a guessing competition, playlists (music-chapter.css, music.js, music-game.js)
+        { title: 'Music', start: 'mus-intro', color: '#dc3394' },
         { title: 'INVALSI practice', color: '#e3b505' },
         { title: 'Exam practice', color: '#262626' },
       ],

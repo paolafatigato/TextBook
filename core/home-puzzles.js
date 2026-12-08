@@ -16,6 +16,7 @@ window.addEventListener('load', () => {
     ] },
     { title: 'School trip', color: '#f06054', games: [['✈️ Travel Agent', 'trip-budget', () => window.TRIP_AGENCY?.open()]] },
     { title: 'Experiences', color: '#3a7a41', games: [['🍻 Never have I ever', 'xp-find', () => window.XP_NEVER?.open()]] },
+    { title: 'Music', color: '#c43a8f', games: [['🎵 Name that tune', 'mus-guess', () => window.MUS_GAME?.open()]] },
     { title: 'Orwell', color: '#262626', games: [
       ['🎯 Who am I?', 'af-rules', () => window.ORWELL_GAMES?.open('who')],
       ['🃏 Memory: Farm &amp; history', 'af-rules', () => window.ORWELL_GAMES?.open('memory')],
