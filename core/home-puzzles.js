@@ -52,11 +52,16 @@ window.addEventListener('load', () => {
       });
     });
   });
-  // Story Solitaire (folder story-solitaire/): a solitaire where the cards are sentences of stories; a link to the page, in a new tab, no page of its own
+  // Soliterary (the standalone site, repo Soliterary): the story solitaire with login, conquered stories, trophies and theme rooms (Greek myths, Alice, Shakespeare...); a link to its home, in a new tab.
+  // The old in-book copy (folder story-solitaire/) is still there for the teacher's class game, but the home button goes to the site.
   const solitaire = document.createElement('details');
   solitaire.className = 'game-topic';
   solitaire.style.setProperty('--c', '#3e8e4b');
-  solitaire.innerHTML = '<summary>Story Solitaire <small>1</small></summary><div class="topic-pages"><a href="story-solitaire/index.html" target="_blank" rel="noopener">🃏 Story Solitaire</a></div>';
+  // a drop-down: Play (the public site) or one of the story rooms, which open inside the book (core/pupil-links.js has the list)
+  const SOL = window.SOLITERARY;
+  solitaire.innerHTML = '<summary>Soliterary <small>' + (SOL.rooms.length + 1) + '</small></summary><div class="topic-pages"><a href="' + SOL.site + '" target="_blank" rel="noopener">▶ Play</a>' +
+    SOL.rooms.map(r => '<a href="#" data-story-room="' + r.id + '">' + r.emoji + ' ' + r.name + '</a>').join('') + '</div>';
+  solitaire.addEventListener('click', e => { const a = e.target.closest('[data-story-room]'); if (!a) return; e.preventDefault(); solitaire.open = false; window.openStoryRoom(a.dataset.storyRoom); });
   list.append(solitaire);
   document.addEventListener('click', e => { if (!e.target.closest('#gameList')) solitaire.open = false; });
   // Error Breaker (folder error-breaker/): sentences fall, shoot the mistake and fix it; the mistakes are the folders of auction-data.js (Jobs, Summer, ...)

@@ -42,6 +42,9 @@ window.book = {
   printCopy: isPrintCopy, // cloud.js does not sync a print copy
   isAdmin: () => isAdmin(),
   getSaved: () => saved,
+  // the story rooms (story-rooms/, in a frame of this page) keep their lists here: they go to the account like any answer
+  setKey(k, v) { if (isPrintCopy) return; saved[k] = v; persist(); },
+  signedIn: () => !!account,
   replaceSaved(data) {
     if (isPrintCopy) return;
     saved = data;

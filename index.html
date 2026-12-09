@@ -98,6 +98,8 @@
     <button id="tocBtn" type="button" title="Show or hide the index" aria-controls="toc">☰<span class="lbl"> Index</span></button>
     <span class="toolbar-title" id="spreadTitle">Unit 1 · Lesson 1</span>
     <span class="aside-btns" id="asideBtns" hidden></span>
+    <!-- buttons for PUPILS: just left of the Page box, on the right half of the bar (the teacher's are on the left, next to the chapter name) -->
+    <span class="pupil-btns" id="pupilBtns" hidden></span>
     <span class="star-links" id="starLinks" hidden></span>
     <form class="goto" id="gotoForm">
       <label for="pageInput">Page</label>
@@ -2932,18 +2934,17 @@
 
     <!-- ============ LEFT PAGE ============ -->
     <section class="page page-left an-page">
-      <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0H100V30C88 36 76 36 64 30S40 24 28 30 8 36 0 30Z" fill="#ebdcfb"/>
-        <path d="M0 0H100V27C88 33 76 33 64 27S40 21 28 27 8 33 0 27Z" fill="#dfee6a"/>
+      <svg class="page-bg an-wave" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H100V22a6 6 0 0 1-9 6a9 9 0 0 1-16 3a5 5 0 0 1-10-2a8 8 0 0 1-15 4a6 6 0 0 1-12-3a9 9 0 0 1-17 4a5 5 0 0 1-9-4a7 7 0 0 1-12 2Z" style="fill:var(--pal-lime)"/>
       </svg>
       <span class="an-kick abs" style="--x:6;--y:5">🐾 Unit 3 · Lesson 3</span>
       <h1 class="an-hero abs" style="--x:5.4;--y:8.4">Animals</h1>
       <p class="an-script abs" style="--x:6.4;--y:22;--w:30">Do you have a pet?</p>
 
-      <span class="an-sticker abs" style="--x:64;--y:3.4;--s:12;--r:-8deg;--bg:#fff">🦒</span>
-      <span class="an-sticker abs" style="--x:79.4;--y:6.2;--s:10;--r:7deg;--bg:#fdeeec">🐢</span>
-      <span class="an-sticker abs" style="--x:68.6;--y:15.4;--s:10;--r:5deg;--bg:#f6edfd">🦜</span>
-      <span class="an-sticker abs" style="--x:82;--y:17.2;--s:8;--r:-10deg;--bg:#fff">🐘</span>
+      <span class="an-sticker an-pic abs" data-gag="🦒" style="--x:62;--y:2.4;--s:15;--r:-8deg"><img src="img/animals/giraffe.png" alt="" draggable="false"></span>
+      <span class="an-sticker an-pic abs" data-gag="🐢" data-alt="img/animals/turtle-hide.png" style="--x:79;--y:4.4;--s:14;--r:7deg"><img src="img/animals/turtle.png" alt="" draggable="false"></span>
+      <span class="an-sticker an-pic abs" data-gag="🦜" style="--x:68;--y:14;--s:13;--r:5deg"><img src="img/animals/parrot.png" alt="" draggable="false"></span>
+      <span class="an-sticker an-pic abs" data-gag="🐘" style="--x:82.5;--y:16.4;--s:14;--r:-6deg"><img src="img/animals/elephant.png" alt="" draggable="false"></span>
 
       <div class="an-task abs" style="--x:6;--y:34.4"><b>4.18</b> Animals and their body parts</div>
       <div class="an-groups abs" style="--x:6;--y:40;--w:88">
@@ -3112,8 +3113,9 @@
 
     <!-- ============ LEFT PAGE ============ -->
     <section class="page page-left an-page">
-      <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0H100V20C86 26 72 26 58 20S30 14 0 22Z" fill="#f6edfd"/>
+      <svg class="page-bg an-deco" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><path d="M0 89C12 84 25 94 37.5 89S62.5 84 75 89S100 94 100 89V141.42H0Z" style="fill:var(--pal-lime)"/></svg>
+      <svg class="page-bg an-wave" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H100V31L0 24Z" style="fill:var(--pal-lavender)"/>
       </svg>
       <span class="an-kick abs" style="--x:6;--y:5">🎲 Game 1 · in class</span>
       <h1 class="an-hero small abs" style="--x:5.6;--y:9">What am <em>I</em>?</h1>
@@ -3149,8 +3151,9 @@
 
     <!-- ============ RIGHT PAGE ============ -->
     <section class="page page-right an-page">
-      <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0H100V25C86 31 72 31 58 25S30 19 0 27Z" fill="#dfee6a"/>
+      <svg class="page-bg an-deco" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><rect x="4" y="53.4" width="92" height="38.4" rx="3.5" style="fill:var(--pal-aqua)"/></svg>
+      <svg class="page-bg an-wave" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H100V38L0 31Z" style="fill:var(--pal-lavender)"/>
       </svg>
       <span class="an-kick abs" style="--x:6;--y:5">✏️ Game 2 · everyone</span>
       <h1 class="an-hero small two abs" style="--x:5.6;--y:9">Draw it <em>from memory</em></h1>
@@ -3207,13 +3210,14 @@
 
     <!-- ============ LEFT PAGE ============ -->
     <section class="page page-left an-page">
-      <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0H100V20C86 26 72 26 58 20S30 14 0 22Z" fill="#f6edfd"/>
+      <svg class="page-bg an-deco" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><path d="M70 141.42V138.42A5 5 0 0 1 80 138.42V141.42Z" style="fill:var(--pal-aqua)"/><path d="M82 141.42V136.92A5.5 5.5 0 0 1 93 136.92V141.42Z" style="fill:var(--pal-lemon)"/><path d="M95 141.42V137.92A2.5 2.5 0 0 1 100 137.92V141.42Z" style="fill:var(--pal-lilac-light)"/></svg>
+      <svg class="page-bg an-wave" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H100V21a3.125 3.125 0 0 1-6.25 0a3.125 3.125 0 0 1-6.25 0a3.125 3.125 0 0 1-6.25 0a3.125 3.125 0 0 1-6.25 0a3.125 3.125 0 0 1-6.25 0a3.125 3.125 0 0 1-6.25 0a3.125 3.125 0 0 1-6.25 0a3.125 3.125 0 0 1-6.25 0a3.125 3.125 0 0 1-6.25 0a3.125 3.125 0 0 1-6.25 0a3.125 3.125 0 0 1-6.25 0a3.125 3.125 0 0 1-6.25 0a3.125 3.125 0 0 1-6.25 0a3.125 3.125 0 0 1-6.25 0a3.125 3.125 0 0 1-6.25 0a3.125 3.125 0 0 1-6.25 0Z" style="fill:var(--pal-salmon)"/>
       </svg>
       <span class="an-kick abs" style="--x:6;--y:5">🐔 Verbs with animals</span>
       <h1 class="an-hero small abs" style="--x:5.6;--y:9">Animal <em>verbs</em></h1>
       <p class="an-script abs" style="--x:6.4;--y:20.4;--w:62">Look at the pictures. What can they mean?</p>
-      <span class="an-sticker abs" style="--x:75;--y:3.4;--s:15;--r:8deg;--bg:#dfee6a">🐿️</span>
+      <span class="an-sticker an-pic abs" data-gag="🐿️" style="--x:74;--y:2.8;--s:17;--r:8deg"><img src="img/animals/squirrel.png" alt="" draggable="false"></span>
       <span class="an-sticker abs" style="--x:68;--y:14;--s:8;--r:-8deg;--bg:#fff">🤔</span>
 
       <div class="an-task abs" style="--x:6;--y:26.4"><b>4.27</b> Guess! Connect each picture to its meaning.</div>
@@ -3272,12 +3276,13 @@
 
     <!-- ============ RIGHT PAGE ============ -->
     <section class="page page-right an-page">
-      <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0H100V22C86 28 72 28 58 22S30 16 0 24Z" fill="#dfee6a"/>
+      <svg class="page-bg an-deco" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><path d="M0 130C12 125 25 135 37.5 130S62.5 125 75 130S100 135 100 130V141.42H0Z" style="fill:var(--pal-sky)"/></svg>
+      <svg class="page-bg an-wave" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H100V17H75V21H50V25H25V28H0Z" style="fill:var(--pal-lilac)"/>
       </svg>
       <span class="an-kick abs" style="--x:6;--y:5">🐷 Not what the words say</span>
       <h1 class="an-hero small two abs" style="--x:5.6;--y:9">Animal <em>idioms</em></h1>
-      <span class="an-sticker abs" style="--x:80;--y:3.6;--s:12;--r:9deg;--bg:#fff">🐑</span>
+      <span class="an-sticker an-pic abs" data-gag="🐑" style="--x:79;--y:3.4;--s:15;--r:9deg"><img src="img/animals/sheep.png" alt="" draggable="false"></span>
 
       <div class="an-task abs" style="--x:6;--y:29.4"><b>4.29</b> Complete the animal idioms. <small>(an idiom has a hidden meaning!)</small></div>
       <button class="check abs" type="button" style="--x:81;--y:29.2" data-list="an-idg2">✓ Check</button>
@@ -3311,13 +3316,16 @@
 
     <!-- ============ LEFT PAGE ============ -->
     <section class="page page-left an-page">
-      <svg class="page-bg" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0H100V22C86 28 72 28 58 22S30 16 0 24Z" fill="#f6edfd"/>
+      <svg class="page-bg an-deco" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 54C9 49 22 59 34 54S59 49 72 54 97 59 103 54" fill="none" stroke="var(--pal-lime)" stroke-width="2.4"/><rect x="0" y="137.6" width="60" height="14" rx="2.2" style="fill:var(--pal-sky)"/><rect x="61.2" y="134.2" width="19.6" height="14" rx="2.2" style="fill:var(--pal-coral)"/><rect x="82" y="130.2" width="18" height="14" rx="2.2" style="fill:var(--pal-purple)"/></svg>
+      <svg class="page-bg an-wave" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="0" y="-6" width="60" height="30" rx="2.2" style="fill:var(--pal-sky)"/>
+        <rect x="61.2" y="-6" width="19.6" height="27" rx="2.2" style="fill:var(--pal-coral)"/>
+        <rect x="82" y="-6" width="18" height="33" rx="2.2" style="fill:var(--pal-purple)"/>
       </svg>
       <span class="an-kick abs" style="--x:6;--y:5">🔎 Be careful</span>
       <h1 class="an-hero small abs" style="--x:5.6;--y:9">The three <em>’s</em></h1>
-      <p class="an-script abs" style="--x:6.4;--y:21.2;--w:70">Same shape, three different roles!</p>
-      <span class="an-sticker abs" style="--x:78;--y:4.4;--s:14;--r:8deg;--bg:#dfee6a;font-family:'Fredoka',sans-serif;font-weight:700;color:#1f2a6b">’s</span>
+      <p class="an-script abs" style="--x:6.4;--y:26;--w:70">Same shape, three different roles!</p>
+      <span class="an-sticker abs" style="--x:84;--y:5.4;--s:13;--r:8deg;--bg:#dfee6a;font-family:'Fredoka',sans-serif;font-weight:700;color:#1f2a6b">’s</span>
 
       <div class="an-three abs" style="--x:6;--y:28.6;--w:88">
         <div class="is" style="--c:#4aa8ec">
@@ -3369,6 +3377,7 @@
 
     <!-- ============ RIGHT PAGE ============ -->
     <section class="page page-right an-page">
+      <svg class="page-bg an-deco" viewBox="0 0 100 141.42" preserveAspectRatio="none" aria-hidden="true"><rect x="40" y="137.6" width="60" height="14" rx="2.2" style="fill:var(--pal-sky)"/><rect x="19.199999999999996" y="134.2" width="19.6" height="14" rx="2.2" style="fill:var(--pal-coral)"/><rect x="0" y="130.2" width="18" height="14" rx="2.2" style="fill:var(--pal-purple)"/></svg>
       <div class="an-task abs" style="--x:8;--y:7"><b>4.32</b> Say it in full: <u>is</u>, <u>has</u>… or <u>no</u>!</div>
       <button class="check abs" type="button" style="--x:81;--y:6.8" data-list="an-x">✓ Check</button>
       <p class="an-hint abs" style="--x:8;--y:12.6;--w:85">Replace ’s with the full form. If you can’t (it is possessive), write <b>no</b>.</p>
@@ -31404,6 +31413,7 @@ The report <b style="background:var(--ce-mark)">confirms</b> that the bridge was
   <script src="core/contents.js"></script>
   <script src="core/page-turn.js"></script>
   <script src="core/script.js"></script>
+  <script src="core/pupil-links.js"></script>
   <script src="core/wc-links.js"></script>
   <script src="capitoli/shakespeare/rhyme-machine.js"></script>
   <script src="capitoli/shakespeare/rj-games.js"></script>
@@ -31498,6 +31508,7 @@ The report <b style="background:var(--ce-mark)">confirms</b> that the bridge was
   <script src="core/sheet.js"></script>
   <script src="core/marquee.js"></script>
   <script src="capitoli/proprietari/owners-fx.js" defer></script>
+  <script src="capitoli/animali/animals-fx.js" defer></script>
   <script src="capitoli/mitologia/play-voice.js"></script>
   <script src="core/scaffold.js"></script>
   <script type="module" src="core/cloud.js"></script>

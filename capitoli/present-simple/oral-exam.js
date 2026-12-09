@@ -141,10 +141,21 @@
 
     /* saved pupils (teacher only) */
     const KEY = 'ps-oral';
-    const load = () => { try { return JSON.parse(saved[KEY] || '[]'); } catch { return []; } };
+    // every pupil is its own entry saved['ps-oral:<id>'] (one big list was overwritten by the device that saved last).
+    // A deleted pupil stays as {"del":1} so that the other devices do not bring it back. 'ps-oral' = the old single list.
+    const PK = KEY + ':';
+    const read = v => { try { return JSON.parse(v); } catch { return null; } };
+    const load = () => {
+      const old = read(saved[KEY]); // old list: moved into single entries
+      if (Array.isArray(old) && old.length) { old.forEach(s => { if (saved[PK + s.id] === undefined) saved[PK + s.id] = JSON.stringify(s); }); saved[KEY] = ''; persist(); }
+      return Object.keys(saved).filter(k => k.startsWith(PK)).map(k => read(saved[k])).filter(s => s && !s.del && s.name)
+        .sort((x, y) => String(x.date).localeCompare(String(y.date)) || x.id - y.id);
+    };
     let list = o.teacher ? load() : [];
-    const store = () => { saved[KEY] = JSON.stringify(list); persist(); renderList(); };
-    if (o.teacher) document.getElementById('clearBtn')?.addEventListener('click', () => setTimeout(() => { if (list.length) store(); }));
+    const putOne = s => { saved[PK + s.id] = JSON.stringify(s); };
+    const delOne = id => { saved[PK + id] = JSON.stringify({ del: 1 }); };
+    const store = () => { persist(); list = load(); renderList(); };
+    if (o.teacher) document.getElementById('clearBtn')?.addEventListener('click', () => setTimeout(() => { if (list.length) { list.forEach(putOne); store(); } }));
 
     /* the session in progress (kept in this browser if the page is reloaded) */
     const fresh = () => ({ names: Array(N).fill('').map(() => (o.single ? 'Tu' : '')), log: [], cur: -1, usedP: [], usedO: [], usedC: [], ov: Array.from({ length: N }, () => ({})) });
@@ -312,7 +323,7 @@
       const when = new Date().toISOString();
       ids.forEach(i => {
         const st = stats(i);
-        list.push({ id: Date.now() + i, date: when, name: S.names[i].trim(), orange: st.o, card: st.c, ans: st.p,
+        putOne({ id: Date.now() + i, date: when, name: S.names[i].trim(), orange: st.o, card: st.c, ans: st.p,
           m: { g: eff(i, 'g'), t: eff(i, 't'), f: eff(i, 'f') }, notes: autoNotes(i), final: finalOf(i) });
       });
       store();
@@ -359,8 +370,8 @@
       const b = e.target.closest('[data-oe-x]');
       if (!b) return;
       if (b.dataset.oeX === 'csv') return exportCsv();
-      if (b.dataset.oeX === 'del-all') { if (confirm('Delete all saved pupils? Export first!')) { list = []; store(); } return; }
-      if (b.dataset.oeX === 'del') { list = list.filter(s => String(s.id) !== b.dataset.id); store(); }
+      if (b.dataset.oeX === 'del-all') { if (confirm('Delete all saved pupils? Export first!')) { list.forEach(s => delOne(s.id)); store(); } return; }
+      if (b.dataset.oeX === 'del') { delOne(b.dataset.id); store(); }
     });
     renderList();
     drawAll();

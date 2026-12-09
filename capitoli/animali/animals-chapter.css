@@ -7,16 +7,20 @@
    Loaded after style.css, scoped to the "Animals" spreads.
    ====================================================================== */
 .spread[data-title="Animals"] {
-  --an-navy: #1f2a6b;
-  --an-ink: #2a2a30;
-  --an-coral: #f05f4b;
+  /* the book palette (style.css --pal-*) plus three chapter-only washes, defined here and nowhere else */
+  --an-navy: var(--pal-blue);
+  --an-ink: #2b2540;               /* new: warm ink for text */
+  --an-coral: var(--pal-coral);
   --an-pink: #fdeeec;
-  --an-lilac: #f6edfd;
-  --an-lilac-mid: #c08be8;
+  --an-lilac: #f3e8ff;             /* new: lilac wash */
+  --an-lilac-mid: var(--pal-lilac);
   --an-purple: #8e2de2;
-  --an-lime: #dfee6a;
+  --an-lime: var(--pal-lime);
   --an-lime-d: #c9de3c;
+  --an-lime-wash: #f6fad2;         /* new: lime wash */
+  --an-em: var(--pal-coral);       /* colour of the second word in the title (per spread below) */
   --an-line: #b9b6d3;
+  --an-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .12 0 0 0 0 .35 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --an-emoji: 'Nunito', 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
   --an-shadow: 0 .4cqw 1.3cqw rgba(31, 42, 107, .13);
 }
@@ -301,24 +305,184 @@
 .hs-box p { margin: 0; font-size: 2.5cqw; }
 .hs-ans { display: grid; grid-template-columns: 1fr 1fr; gap: .8cqw 2cqw; }
 .hs-ans p { display: flex; gap: 1.6cqw; flex-wrap: wrap; }
-.hs-ans .no { color: #1f2a6b; }
+.hs-ans .no { color: var(--an-navy); }
 .hs-ans i { color: #777; }
 .hs-note { margin: 0; padding: 1.4cqw 2cqw; border-radius: 1.4cqw; background: #fff4d6; font-size: 2.2cqw; }
 .hs-steps { margin: 0 0 2cqw; padding-left: 3.4cqw; font-size: 2cqw; }
 .hs-steps li { margin-bottom: .7cqw; }
 .hs-steps li::marker { font: 700 2.2cqw 'Fredoka', sans-serif; color: #e8820c; }
-.hs-wheel { display: grid; justify-items: center; gap: 1cqw; padding: 2cqw 2cqw 2.4cqw; border: .35cqw solid #1f2a6b; border-radius: 3cqw; background: #f6edfd; box-shadow: .6cqw .6cqw 0 #1f2a6b; min-height: 42cqw; align-content: start; }
+.hs-wheel { display: grid; justify-items: center; gap: 1cqw; padding: 2cqw 2cqw 2.4cqw; border: .35cqw solid var(--an-navy); border-radius: 3cqw; background: #f6edfd; box-shadow: .6cqw .6cqw 0 var(--an-navy); min-height: 42cqw; align-content: start; }
 .hs-emoji { font-size: 16cqw; line-height: 1.1; }
-.hs-name { font: 700 4.6cqw/1.1 'Fredoka', 'Nunito', sans-serif; color: #1f2a6b; text-align: center; }
+.hs-name { font: 700 4.6cqw/1.1 'Fredoka', 'Nunito', sans-serif; color: var(--an-navy); text-align: center; }
 .hs-name.hidden { color: #b9a6d8; letter-spacing: .3em; }
 .hs-ask { min-height: 5cqw; }
 .hs-ask span { display: inline-block; padding: .8cqw 2.2cqw; border-radius: 999px; background: #4aa8ec; color: #fff; font: 800 2.6cqw/1.2 'Nunito', sans-serif; }
 .hs-ask span.is { background: #3aa04a; } .hs-ask span.can { background: #e8820c; } .hs-ask span.have { background: #8e2de2; } .hs-ask span.live { background: #f05f4b; } .hs-ask span.eat { background: #dc3394; }
 .hs-facts { max-width: 100%; text-align: center; font: 600 1.9cqw/1.4 'Nunito', sans-serif; color: #333; }
 .hs-facts:empty { display: none; }
-.hs-facts b { color: #1f2a6b; }
+.hs-facts b { color: var(--an-navy); }
 .hs-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2cqw; margin-top: 2.2cqw; }
-.hs-small { cursor: pointer; border: .3cqw solid #1f2a6b; border-radius: 999px; padding: .9cqw 1.8cqw; background: #fff; color: #1f2a6b; font: 800 1.8cqw/1 'Nunito', sans-serif; }
+.hs-small { cursor: pointer; border: .3cqw solid var(--an-navy); border-radius: 999px; padding: .9cqw 1.8cqw; background: #fff; color: var(--an-navy); font: 800 1.8cqw/1 'Nunito', sans-serif; }
 .hs-small:hover { background: #dfee6a; }
 .hs-count { margin: 1.2cqw 0 0; text-align: center; font-size: 1.5cqw; color: #888; }
 @media print { .hs-btns { display: none; } }
+
+/* =====================================================================
+   v2 · "Zoo field notes" look (2026-12-09)
+   Sticker-album style: die-cut sticker tiles, stamped numbers, ribbon lines under cards,
+   gradient headers with a little grain. One big colour block per page (the header).
+   Everything digital (cursor, glow, eyes, bubbles, drag) is in animals-fx.js and is switched off in print.
+   ===================================================================== */
+.spread[data-id="own-animals-guess"] { --an-em: var(--pal-magenta); }
+.spread[data-id="own-idioms"]        { --an-em: var(--pal-plum); }
+.spread[data-id="own-animals-guess"], .spread[data-id="own-idioms"] { --an-script: var(--pal-plum); }
+.an-script { color: var(--an-script, var(--an-coral)); }
+.spread[data-id="own-three-s"] .an-hero { color: #fff; text-shadow: .35cqw .35cqw 0 var(--an-navy); }
+.spread[data-id="own-three-s"] .an-hero em { color: var(--pal-lemon); }
+.spread[data-id="own-idioms"] .an-hero.small.two em { color: var(--pal-plum); }
+
+.an-kick { background: linear-gradient(100deg, var(--an-navy), color-mix(in srgb, var(--an-navy) 60%, var(--pal-purple))); box-shadow: .3cqw .3cqw 0 rgba(11, 78, 135, .2); }
+.an-hero em { color: var(--an-em); }
+@media screen {
+  .spread[data-id="own-animals-guess"] .an-hero em { background: linear-gradient(100deg, var(--pal-coral), var(--pal-magenta)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+}
+
+/* sticker: the outer box carries the shadow, the face is the white-edged paper that peels at the corner */
+@property --a { syntax: '<number>'; inherits: true; initial-value: 0; }
+.an-sticker {
+  --a: 0; background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible;
+  filter: drop-shadow(0 .4cqw .55cqw rgba(11, 78, 135, .26));
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
+  transition: --a .3s cubic-bezier(.3, 1.3, .5, 1), filter .25s, scale .25s cubic-bezier(.3, 1.4, .5, 1);
+}
+.an-face {
+  position: absolute; inset: 0; display: grid; place-items: center; box-sizing: border-box; border-radius: 30%;
+  border: .6cqw solid #fff; background: linear-gradient(145deg, #fff 5%, var(--bg, #fff));
+  font: inherit; color: inherit;
+  -webkit-mask-image: linear-gradient(135deg, #000 calc(100% - var(--a) * 50%), transparent 0);
+  mask-image: linear-gradient(135deg, #000 calc(100% - var(--a) * 50%), transparent 0);
+}
+/* the folded-back corner: the back of the paper, reflected across the cut */
+.an-sticker::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: calc(var(--a) * 100%); height: calc(var(--a) * 100%);
+  background: linear-gradient(135deg, #fff 35%, #d8d3e4); clip-path: polygon(0 100%, 100% 0, 0 0);
+  opacity: min(1, calc(var(--a) * 12)); pointer-events: none;
+}
+.an-sticker.peel, .an-sticker.drag { --a: .5; scale: 1.07; filter: drop-shadow(0 1cqw 1.1cqw rgba(11, 78, 135, .32)); }
+.an-sticker.drag { z-index: 30; cursor: grabbing; }
+
+/* exercise number: a stamped label */
+.an-task b { border-radius: .9cqw; background: linear-gradient(135deg, var(--pal-coral), var(--pal-salmon)); transform: rotate(-4deg); box-shadow: .2cqw .2cqw 0 var(--an-navy); }
+
+/* DO / GOT: two cards with a ribbon line under them (no ring around the "=") */
+.an-card.do { border: 0; border-bottom: .9cqw solid var(--an-lilac-mid); background: linear-gradient(170deg, #fff 55%, var(--an-lilac)); }
+.an-card.got { border: 0; border-bottom: .9cqw solid var(--an-lime-d); background: linear-gradient(170deg, #fff 55%, var(--an-lime-wash)); }
+.an-eq { width: 3.6cqw; height: 3.6cqw; margin: 0 -1.8cqw; border-radius: 1cqw; box-shadow: none; transform: rotate(-8deg); background: linear-gradient(135deg, var(--an-navy), var(--pal-steel-blue)); }
+
+/* riddles, steps, three roles: cards pick up a wash of their own colour */
+.an-riddles li, .an-steps li, .an-three > div { background: linear-gradient(180deg, #fff 50%, color-mix(in srgb, var(--c) 11%, #fff)); }
+.an-riddles li > i { border-radius: .9cqw; transform: rotate(-4deg); }
+.an-gaps i, .an-swap i, .an-kind li i { border-radius: .7cqw; }
+.an-test, .an-bank, .id-bank { background: linear-gradient(160deg, var(--an-lilac), #fff 130%); }
+.an-notes .ok { background: linear-gradient(100deg, var(--an-lime-wash), #fff); }
+.an-notes .no { background: linear-gradient(100deg, var(--an-pink), #fff); }
+.an-game { background: linear-gradient(120deg, var(--an-lime-wash), #fff); }
+
+/* photos: numbers become stamped tabs, hover lights the photo up */
+.an-scatter b { border-radius: .9cqw; background: linear-gradient(135deg, var(--pal-coral), var(--pal-salmon)); transform: rotate(-5deg); }
+.an-scatter .ph { transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s; }
+
+/* animal verbs: each picture pair is a big sticker card */
+.match.an-idiom .match-words button { background: linear-gradient(110deg, #fff 45%, var(--an-lilac)); border-bottom: .5cqw solid var(--an-lilac-mid); }
+.match.an-idiom .match-words li:nth-child(odd) button { transform: rotate(-.6deg); }
+.match.an-idiom .match-words li:nth-child(even) button { transform: rotate(.5deg); }
+.match.an-idiom .match-words em { filter: drop-shadow(0 .3cqw .4cqw rgba(11, 78, 135, .2)); display: inline-block; }
+
+/* the three ’s: the active one lights up (an-fx) */
+.an-three > div { transition: box-shadow .25s, transform .25s; }
+.an-three > div.an-lit { box-shadow: 0 0 0 .35cqw var(--c), 0 1.4cqw 2.6cqw color-mix(in srgb, var(--c) 35%, transparent); transform: translateY(-.5cqw); }
+
+/* roulette card (teacher): same family, a little grain */
+.hs-wheel { position: relative; z-index: 1; margin-top: 3.2cqw; background: linear-gradient(160deg, var(--an-lilac) 30%, #fff 110%); box-shadow: .6cqw .6cqw 0 var(--an-lime-d); }
+.hs-wheel::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background-image: var(--an-grain); opacity: .12; pointer-events: none; }
+.hs-peek { position: relative; z-index: 0; height: 0; }
+.hs-peek .an-eyes { position: absolute; left: 62%; bottom: -.3cqw; }
+
+/* sticker made of a drawing (Gemini sticker, white die-cut edge): no paper tile, it tilts up like a peeling sticker */
+.an-pic .an-face { background: none; border: 0; border-radius: 0; -webkit-mask-image: none; mask-image: none; transform-origin: 0 0; transition: transform .3s cubic-bezier(.3, 1.3, .5, 1); }
+.an-pic::after { display: none; }
+.an-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; transition: opacity .2s; }
+.an-pic .an-alt { opacity: 0; }
+.an-pic.hid .an-main { opacity: 0; }
+.an-pic.hid .an-alt { opacity: 1; }
+.an-pic.peel .an-face, .an-pic.drag .an-face { transform: perspective(44cqw) rotateX(20deg) rotateY(-16deg) scale(1.04); }
+@media (hover: hover) and (pointer: fine) { .an-pic:hover:not(.peel):not(.drag) .an-face { transform: perspective(44cqw) rotateX(9deg) rotateY(-7deg); } }
+
+/* ============ digital only (animals-fx.js): hidden in print ============ */
+
+
+@media (hover: hover) and (pointer: fine) {
+  .an-page, .scf-page { cursor: url(../../img/animals/mouse-cursor.png) 6 15, auto; }   /* a tiny mouse sticker, nose = click point */
+  .an-page :is(input, textarea), .scf-page :is(input, textarea) { cursor: text; }
+  .an-page :is(button, .check, a, label), .scf-page :is(button, a), .an-page .match-words button, .an-page .match-defs button { cursor: pointer; }
+  .an-page .an-sticker { cursor: grab; }
+  .an-page .an-sticker.drag { cursor: grabbing; }
+  .an-sticker:hover:not(.peel):not(.drag) { --a: .3; }
+  .an-scatter .ph:hover { transform: scale(1.07) rotate(-2deg); box-shadow: 0 0 2.6cqw var(--pal-lemon), 0 .6cqw 1.6cqw rgba(11, 78, 135, .3); }
+}
+
+.an-bubble {
+  z-index: 40; padding: 1cqw 1.6cqw; border-radius: 1.4cqw; background: #fff; color: var(--an-navy);
+  font: 800 1.55cqw/1.3 'Nunito', sans-serif; box-shadow: .35cqw .35cqw 0 var(--an-navy); border: .25cqw solid var(--an-navy);
+  pointer-events: none; animation: an-bub .25s cubic-bezier(.2, 1.5, .4, 1) backwards;
+}
+.an-bubble::after { content: ""; position: absolute; left: var(--tail, 2.4cqw); top: -1.1cqw; border: .6cqw solid transparent; border-bottom: .85cqw solid var(--an-navy); border-top: 0; }
+@keyframes an-bub { from { opacity: 0; translate: 0 1cqw; scale: .85; } }
+
+.an-eyes { display: inline-flex; gap: .5cqw; z-index: 1; }
+.an-eyes i { position: relative; display: block; width: 3.2cqw; height: 3.6cqw; border-radius: 50% 50% 40% 40%; background: #fff; border: .25cqw solid var(--an-navy); overflow: hidden; }
+.an-eyes b { position: absolute; left: 50%; top: 50%; width: 1.4cqw; height: 1.6cqw; margin: -.8cqw 0 0 -.7cqw; border-radius: 50%; background: var(--an-navy); translate: var(--ex, 0) var(--ey, 0); }
+.an-eyes.abs { z-index: 1; }
+
+.an-burst { position: absolute; z-index: 50; pointer-events: none; font: 400 3cqw/1 'Nunito', 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .an-a-stick { animation: an-stick .55s cubic-bezier(.3, 1.2, .5, 1); }
+  .an-a-stretch { animation: an-stretch .7s ease-out; }
+  .an-a-hop { animation: an-hop .6s cubic-bezier(.3, 1.4, .5, 1); }
+  .an-a-squish { animation: an-squish .8s ease-in-out; }
+  .an-a-shrink { animation: an-shrink .35s ease-out; }
+  .an-a-wiggle { animation: an-wiggle .6s ease-in-out; }
+  .an-a-spin { animation: an-spin .7s cubic-bezier(.3, 1.2, .5, 1); }
+  .an-a-shake { animation: an-shake .5s linear; }
+  .an-a-run { animation: an-run .8s ease-in-out; }
+  .an-eyes i { animation: an-blink 5.5s infinite; }
+  .an-eyes i + i { animation-delay: .04s; }
+  .an-burst { animation: an-burst .95s cubic-bezier(.2, .8, .3, 1) forwards; }
+  .hs-emoji.an-pop { animation: an-pop .55s cubic-bezier(.3, 1.5, .5, 1); }
+  .an-scatter figure.an-pop .ph { animation: an-pop .5s cubic-bezier(.3, 1.5, .5, 1); }
+}
+@keyframes an-stick { 0% { scale: 1.14; filter: drop-shadow(0 1.2cqw 1.2cqw rgba(11, 78, 135, .3)); } 45% { scale: .92; filter: drop-shadow(0 .1cqw .15cqw rgba(11, 78, 135, .35)); } 100% { scale: 1; } }
+@keyframes an-stretch { 30% { scale: .85 1.3; } 60% { scale: 1.1 .92; } }
+@keyframes an-hop { 40% { translate: 0 -2.4cqw; } }
+@keyframes an-shrink { 45% { scale: .84; } }
+@keyframes an-squish { 35%, 65% { scale: .72 .72; rotate: -14deg; } }
+@keyframes an-wiggle { 20% { rotate: 12deg; } 50% { rotate: -12deg; } 80% { rotate: 6deg; } }
+@keyframes an-spin { to { rotate: 360deg; } }
+@keyframes an-shake { 10%, 50%, 90% { translate: -.4cqw 0; rotate: -6deg; } 30%, 70% { translate: .4cqw 0; rotate: 6deg; } }
+@keyframes an-run { 40% { translate: 3.5cqw 0; } 60% { translate: 3.5cqw 0; scale: .9; } }
+@keyframes an-blink { 0%, 94%, 100% { scale: 1 1; } 97% { scale: 1 .1; } }
+@keyframes an-burst { to { translate: var(--dx) var(--dy); opacity: 0; rotate: var(--rot); scale: .5; } }
+@keyframes an-pop { 40% { scale: 1.18; rotate: -6deg; } }
+/* picture pairs of the verbs match: play when you tap one */
+.an-idiom em.an-a-stretch, .an-idiom em.an-a-hop, .an-idiom em.an-a-squish, .an-idiom em.an-a-wiggle, .an-idiom em.an-a-shake, .an-idiom em.an-a-run { transform-origin: 50% 80%; }
+
+@media print { .an-bubble, .an-eyes, .an-burst, .hs-peek { display: none !important; } }
+
+/* ---- pages 48-53: colour also under the exercises (decor SVGs .an-deco), writing places print white ---- */
+.an-deco { z-index: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.spread[data-id="own-idioms"] .page-right .footer { color: var(--an-navy); }
+.spread[data-id="own-three-s"] .pageno { position: relative; z-index: 2; }
+.an-riddles li:nth-child(odd), .an-steps li:nth-child(odd) { transform: rotate(-.35deg); }
+.an-riddles li:nth-child(even), .an-steps li:nth-child(even) { transform: rotate(.3deg); }
+@media print { .an-paper, .an-draw { background-color: #fff !important; } }
