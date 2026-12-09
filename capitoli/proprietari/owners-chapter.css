@@ -1,0 +1,179 @@
+/* ---------- Owners: [own-adjectives, own-saxon, own-mistakes, own-circe] ----------
+   Palette of the chapter: lemon-lime (#dfee6a), lime (#8fb82e), lilac (#c97df6), pale lilac (#f6edfd) and sky blue (#4aa8ec, kept: Saxon and Mistakes use it).
+   One colour added: "forest ink" (#2f4a12), lime darkened. It is only for titles and small text, because white on lemon-lime
+   and light lilac on pale lilac were hard to read. Lilac stays the accent of the "mistakes" boxes (IT'S, YOU'RE).
+   Print: nothing here adds colour to the drawings; writing places print white. */
+.own-ch {
+  --oc-sky: #4aa8ec;
+  --oc-lime: #8fb82e;
+  --oc-lemon: #dfee6a;
+  --oc-lilac: #c97df6;
+  --oc-pale: #f6edfd;
+  --oc-ink: #2f4a12;       /* forest ink: titles and small text on light grounds */
+  --oc-lilac-ink: #5b2a99; /* lilac darkened: small text on pale lilac */
+}
+
+/* title and unit tag: forest ink on lemon-lime */
+.own-ch .big-title { color: var(--oc-ink) !important; font-size: 7.4cqw !important; }
+.own-ch .unit-pill { background: var(--oc-ink); color: var(--oc-lemon); }
+
+/* table: bigger type, the possessive adjective is the star of the row */
+.own-ch .tb-card { box-shadow: .5cqw .5cqw 0 var(--oc-lime); }
+.own-ch .tb-card h3 b { color: var(--oc-ink); }
+.own-ch .tb-card table { font-size: 1.85cqw; line-height: 1.25; }
+.own-ch .tb-card th { background: var(--oc-ink); color: var(--oc-lemon); font-size: 1.45cqw; padding: .7cqw 1cqw; vertical-align: bottom; }
+.own-ch .tb-card td { padding: .75cqw 1cqw; }
+.own-ch .tb-card tbody tr:nth-child(odd) { background: #f4f9d3; }
+.own-ch .tb-card td:nth-child(2) { font: 800 2.1cqw/1.2 'Fredoka', 'Nunito', sans-serif; color: var(--oc-lilac-ink); }
+.own-ch .tb-card td i { color: #555; font-size: 1.55cqw; }
+.own-ch .tb-card th:nth-child(1), .own-ch .tb-card td:nth-child(1) { width: 16%; }
+.own-ch .tb-card th:nth-child(2), .own-ch .tb-card td:nth-child(2) { width: 22%; }
+.own-ch .tb-card th:nth-child(3), .own-ch .tb-card td:nth-child(3) { width: auto; }
+
+/* mistakes boxes: same lilac, more readable */
+.own-ch .vs-box h3 { font-size: 2.1cqw; color: var(--oc-lilac-ink); }
+.own-ch .vs-box p { font-size: 1.7cqw; line-height: 2; }
+.own-ch .vs-box.white h3 { color: #fff; }
+
+/* small pills (4.1, 4.3) and the page head (4.2): darker small text */
+.own-ch .lt-pill { color: var(--oc-lilac-ink); background: #ead3fb; font-size: 1.55cqw; }
+.own-ch .lt-pill b { color: #b04a1c; }
+.own-ch .tb-head { color: var(--oc-ink); font-size: 1.7cqw; }
+.own-ch .tb-head b { color: #b04a1c; }
+
+
+
+/* ---- sky blue stays in the palette: ribbon under the table title, small touches ---- */
+.own-ch .tb-card h3 { border-bottom: .35cqw solid var(--oc-sky); padding-bottom: .9cqw; }
+
+/* ---- Saxon genitive + Common mistakes (sky blue pages) ---- */
+.own-ch .wave-text { color: var(--oc-ink); }                  /* white on lemon-lime was unreadable */
+.own-ch .sg-list { color: #4b4b55; }
+.own-ch .ex-heading { color: #1b6fb0; }                        /* sky darkened for the big heading on white */
+.own-ch .hint-line { color: #5d5d6b; }
+
+/* ---- Circe (coral and peach reading): same darker small text ---- */
+.own-ch .cc-pill { color: #7a2f22; }
+.own-ch .cc-pill b { color: #c2432f; }
+.own-ch .pk-num.beige { color: #a8402f; }
+.own-ch .sg-bar { background: var(--oc-lilac); color: var(--oc-ink); }
+.own-ch .tick-note { color: var(--oc-ink); }
+.own-ch .rule-box.lime, .own-ch .rule-box.lime h4, .own-ch .rule-box.lime p { color: var(--oc-ink); }
+.own-ch .rule-box.lime p.small { color: #4a5f26; }
+.own-ch .rule-box.lime :not(s):not(del) { color: var(--oc-ink); }
+.own-ch .rule-box.lime p.big { color: var(--oc-ink); }
+.own-ch .rule-box.lime p.wrong { color: #55662a; }
+
+/* =====================================================================
+   PENCIL DETAILS (print + screen). Only vector lines and soft tints: no new drawings, no colour on the author's PNGs.
+   ===================================================================== */
+/* paper grain on the coloured left pages (screen only: it would waste ink in print) */
+.own-ch:not([data-id="own-circe"]) .page-left::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: multiply; opacity: .09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* washi tape on the table card: sky blue and lime */
+.own-ch .tb-card { position: absolute; }
+.own-ch .tb-card::before, .own-ch .tb-card::after {
+  content: ""; position: absolute; top: -1.5cqw; width: 9cqw; height: 3cqw; z-index: 3;
+  clip-path: polygon(0 0, 4% 25%, 0 50%, 4% 75%, 0 100%, 100% 100%, 96% 75%, 100% 50%, 96% 25%, 100% 0);
+}
+.own-ch .tb-card::before { left: 3cqw; background: rgba(74,168,236,.62); transform: rotate(-5deg); }
+.own-ch .tb-card::after { right: 3cqw; background: rgba(143,184,46,.62); transform: rotate(4deg); }
+/* handwritten margin note */
+.own-ch .oc-note { font: 400 1.75cqw/1.05 'Scritturapaola', 'Caveat', cursive; color: var(--oc-ink); transform: rotate(-5deg); text-align: left; }
+.own-ch .oc-note svg { display: block; width: 3.6cqw; margin: .2cqw 0 0 .6cqw; }
+.own-ch .oc-sparks { height: auto; }
+
+/* =====================================================================
+   DIGITAL ONLY: entrance, easter eggs (owners-fx.js). Nothing here shows in print.
+   ===================================================================== */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .own-ch.current .tb-card tbody tr { animation: oc-row .5s cubic-bezier(.2,.8,.2,1) backwards; }
+  .own-ch.current .tb-card tbody tr:nth-child(2) { animation-delay: .08s; }
+  .own-ch.current .tb-card tbody tr:nth-child(3) { animation-delay: .16s; }
+  .own-ch.current .tb-card tbody tr:nth-child(4) { animation-delay: .24s; }
+  .own-ch.current .tb-card tbody tr:nth-child(5) { animation-delay: .32s; }
+  .own-ch.current .tb-card tbody tr:nth-child(6) { animation-delay: .40s; }
+  .own-ch.current .tb-card tbody tr:nth-child(7) { animation-delay: .48s; }
+  .own-ch.current .tb-card tbody tr:nth-child(8) { animation-delay: .56s; }
+  @keyframes oc-row { from { opacity: 0; transform: translateX(-1.6cqw); } }
+  .own-ch.current .oc-sparks path { animation: oc-twinkle 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .own-ch.current .oc-sparks path:nth-child(2) { animation-delay: .9s; }
+  .own-ch.current .oc-sparks path:nth-child(3) { animation-delay: 1.8s; }
+  @keyframes oc-twinkle { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(.7) rotate(12deg); } }
+  .own-ch .oc-pippi, .own-ch .oc-table { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  .own-ch .oc-pippi.oc-jump { animation: oc-jump .55s cubic-bezier(.3,1.4,.5,1); }
+  .own-ch .oc-table.oc-wobble { animation: oc-wobble .6s ease-in-out; }
+  .own-ch .oc-shake { animation: oc-shake .55s ease-in-out; }
+  .own-ch .oc-bubble { animation: oc-pop .3s cubic-bezier(.3,1.5,.5,1); }
+  @keyframes oc-jump { 0% { transform: none; } 35% { transform: translateY(-1.6cqw) rotate(-3deg); } 70% { transform: translateY(0) rotate(2deg); } 100% { transform: none; } }
+  @keyframes oc-wobble { 0%, 100% { transform: none; } 20% { transform: rotate(-2.2deg); } 40% { transform: rotate(2deg); } 60% { transform: rotate(-1.4deg); } 80% { transform: rotate(1deg); } }
+  @keyframes oc-shake { 0%, 100% { transform: none; } 25% { transform: translateX(-.8cqw); } 50% { transform: translateX(.8cqw); } 75% { transform: translateX(-.4cqw); } }
+  @keyframes oc-pop { from { opacity: 0; transform: scale(.6); } }
+}
+@media screen and (hover: hover) {
+  .own-ch .oc-pippi:hover { transform: rotate(-1.5deg) scale(1.015); }
+}
+.own-ch .oc-pippi, .own-ch .oc-table { pointer-events: auto !important; cursor: pointer; }
+.own-ch .tb-card tbody tr:has(td:nth-child(2)) { cursor: default; }
+.own-ch .tb-card td.oc-its { cursor: help; }
+.own-ch .oc-bubble {
+  z-index: 6; background: #fff; color: var(--oc-ink); border: .25cqw solid var(--oc-ink); border-radius: 1.6cqw;
+  padding: 1cqw 1.4cqw; font: 800 1.7cqw/1.25 'Nunito', sans-serif; pointer-events: none; box-shadow: .4cqw .4cqw 0 var(--oc-sky);
+}
+@media print { .own-ch .oc-bubble { display: none; } .own-ch .page-left::after { display: none; } }
+
+/* =====================================================================
+   NOTEBOOK SHEET (4.3 on own-adjectives): a sheet of lined paper taped to the page, with a sticker.
+   Paper is white and the lines are pale, so the writing place prints clean. Lines match the textarea (5.4cqw).
+   ===================================================================== */
+.own-ch .oc-sheet { z-index: 1; height: calc(var(--h) * 1cqw); filter: drop-shadow(.2cqw .5cqw .7cqw rgba(60,40,90,.28)); }
+.own-ch .oc-sheet::before {            /* the paper: torn top edge, red margin line */
+  content: ""; position: absolute; inset: 0; background:
+    linear-gradient(90deg, transparent 1.9cqw, rgba(226,92,92,.5) 1.9cqw 2.08cqw, transparent 2.08cqw),
+    #fff;
+  clip-path: polygon(0 1.1cqw, 4% .4cqw, 9% 1.2cqw, 15% .3cqw, 22% 1cqw, 29% .2cqw, 36% 1.1cqw, 44% .4cqw, 51% 1.2cqw, 58% .3cqw, 66% 1cqw, 73% .2cqw, 81% 1.1cqw, 88% .4cqw, 94% 1.2cqw, 100% .3cqw, 100% 100%, 0 100%);
+}
+.own-ch .oc-sheet::after {             /* blue rules, same rhythm as the writing box (starts where the textarea starts) */
+  content: ""; position: absolute; left: 2.7cqw; right: 2.7cqw; top: var(--rt, 3cqw); bottom: 2.4cqw;
+  background: repeating-linear-gradient(transparent 0 5.25cqw, rgba(110,170,225,.55) 5.25cqw 5.4cqw);
+}
+.own-ch .oc-tape { position: absolute; top: .6cqw; width: 11cqw; height: 3.2cqw; z-index: 2;
+  clip-path: polygon(0 0, 3% 25%, 0 50%, 3% 75%, 0 100%, 100% 100%, 97% 75%, 100% 50%, 97% 25%, 100% 0); }
+.own-ch .oc-tape.t1 { left: -3.8cqw; background: rgba(74,168,236,.68); transform: rotate(-38deg); }
+.own-ch .oc-tape.t2 { right: -3.8cqw; background: rgba(223,238,106,.88); transform: rotate(38deg); }
+.own-ch .oc-sticker {                  /* star sticker, lilac with a white edge */
+  position: absolute; left: -3cqw; bottom: -3.4cqw; z-index: 2; width: 9.5cqw; height: 9.5cqw; display: grid; place-items: center; text-align: center;
+  font: 800 1.7cqw/1.05 'Fredoka', 'Nunito', sans-serif; color: #fff; transform: rotate(-9deg); filter: drop-shadow(.15cqw .2cqw .3cqw rgba(0,0,0,.25));
+}
+.own-ch .oc-sticker::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--oc-lilac);
+  clip-path: polygon(50% 0, 61% 18%, 82% 12%, 80% 34%, 100% 45%, 82% 58%, 88% 80%, 66% 78%, 50% 100%, 36% 78%, 12% 82%, 18% 60%, 0 46%, 18% 34%, 16% 12%, 38% 18%); }
+.own-ch .oc-sheet ~ .lined-box { background: transparent; }
+.own-ch .oc-sheet ~ .lined-box textarea.fill { background: repeating-linear-gradient(transparent 0 5.25cqw, transparent 5.25cqw 5.4cqw); }
+@media print { .own-ch .oc-sheet { filter: none; } }
+
+
+/* light lilac panel behind 4.3 (page 39); two sheets on it: the model (plain, pale lemon) and the lined sheet. In print the panel is white with a thin line. */
+.own-ch .oc-panel { z-index: 0; height: calc(var(--h) * 1cqw); background: #f5ecfd; border-radius: 3cqw; }
+.own-ch .oc-model::before { background: #fffdf0; }
+.own-ch .oc-model::after { display: none; }
+.own-ch .oc-tape.t3 { left: 33cqw; top: -1.2cqw; width: 14cqw; background: rgba(74,168,236,.68); transform: rotate(-1.5deg); }
+@media print { .own-ch .oc-panel { background: #fff; border: .15cqw solid #e6c9fb; } }
+
+/* ---- the rest of the chapter, same family of details ---- */
+.own-ch .oc-write.s2::after { bottom: 0; }
+.own-ch .oc-tape.t4 { left: auto; right: 10cqw; top: -1.3cqw; width: 12cqw; background: rgba(223,238,106,.9); transform: rotate(1.5deg); }
+.own-ch .oc-wave { z-index: 0; height: 141.42cqw; display: block; pointer-events: none; }
+@media print { .own-ch .oc-wave path { fill: #fff; } }
+/* washi tape on the white cards: mistakes cards, Saxon card, Circe family tree */
+.own-ch .mk-card::before, .own-ch .sg-card::before, .own-ch .sg-card::after, .own-ch .circe-tree-box::before, .own-ch .circe-tree-box::after {
+  content: ""; position: absolute; z-index: 3; width: 8cqw; height: 2.6cqw; pointer-events: none;
+  clip-path: polygon(0 0, 4% 25%, 0 50%, 4% 75%, 0 100%, 100% 100%, 96% 75%, 100% 50%, 96% 25%, 100% 0);
+}
+.own-ch .mk-card::before { top: -1.5cqw; right: 3cqw; width: 7cqw; height: 2.3cqw; background: rgba(223,238,106,.9); transform: rotate(3deg); }
+.own-ch .sg-card::before, .own-ch .circe-tree-box::before { top: -1cqw; left: 3cqw; background: rgba(74,168,236,.62); transform: rotate(-5deg); }
+.own-ch .sg-card::after { top: -1cqw; right: 3cqw; background: rgba(143,184,46,.62); transform: rotate(4deg); }
+.own-ch .circe-tree-box { position: absolute; }
+.own-ch .circe-tree-box::before { background: rgba(254,115,102,.55); }
+.own-ch .circe-tree-box::after { top: -1cqw; right: 3cqw; background: rgba(223,238,106,.85); transform: rotate(4deg); }
