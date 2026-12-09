@@ -77,7 +77,8 @@ const CONTENTS = {
         { title: 'Literature: Macbeth', start: 'mb-intro', color: '#7a1f2b' },
         { title: 'Experiences', start: 'xp-intro', key: 'present-perfect', color: '#3a7a41' },
         { title: 'Relative clauses', start: 'rcl-intro', color: '#c97df6' },
-        { title: 'Literature: Renee Good', color: '#3d8f3d' },
+        // news tools (5W+H, who says what, fact / claim / opinion, headlines, pictures and posts), a newsroom, then a poet and a poem (current-events.css)
+        { title: 'Current events', start: 'ce-intro', color: '#232323' },
         // listening, songs, feelings, memories, traditional songs, a festival, a joy song, a guessing competition, playlists (music-chapter.css, music.js, music-game.js)
         { title: 'Music', start: 'mus-intro', color: '#dc3394' },
         { title: 'INVALSI practice', color: '#e3b505' },
@@ -116,6 +117,7 @@ const CONTENTS = {
     { title: 'Yes/no questions', color: '#f05f4b', pages: ['gk-guess'] },
     { title: 'Money vocabulary', color: '#3aa04a', pages: ['bank-intro'] },
     { title: 'Writing a weekly email', color: '#4a6cf0', pages: ['bank-email'] },
+    { title: 'Articles: a, an, the (with the Classroom Bank)', color: '#8e2de2', pages: ['bank-articles'] },
     { title: 'Test practice: pronouns & to be', color: '#e3b505', pages: ['tobe-test'] },
     { title: 'Possessive adjectives', color: '#8e2de2', pages: ['own-adjectives', 'greek-persephone:L'] },
     { title: 'Saxon genitive', color: '#4aa8ec', pages: ['own-saxon', 'own-three-s', 'ps-practice:L'] },
