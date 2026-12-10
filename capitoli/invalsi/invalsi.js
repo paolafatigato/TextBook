@@ -303,7 +303,50 @@
       g.textContent = '👻 Ghost station “Not Given”: it is not on any map.';
     });
   });
-  // the golden tickets
+  // the golden tickets: one per double page. Every time the book is opened each one goes to another kind of
+  // hiding place, and two double pages never use the same kind. (.inv-nook has no size: the page does not move)
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+  const shuffled = list => list.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const TEXTS = '.inv-phone p:last-child, .inv-leaflet p:last-child, .inv-news p:last-child, .inv-mail p:last-child, .inv-legend li:last-child, .inv-bank';
+  const HIDES = { // kind → the elements of a double page it can hide in
+    rules: sp => $$('.inv-rules li:last-child', sp),
+    title: sp => $$('.inv-ex b', sp),
+    corner: sp => $$('.inv-card', sp),
+    under: sp => $$('.inv-card', sp),
+    sign: sp => $$('.inv-sign', sp),
+    button: sp => $$('.inv-actions', sp),
+    rail: sp => $$('.inv-track', sp),
+    number: sp => $$('.pageno', sp),
+    edge: sp => $$(':scope > .page', sp),
+    text: sp => $$(TEXTS, sp),
+  };
+  const used = new Set();
+  shuffled(spreads).forEach(sp => {
+    const btn = sp.querySelector('.inv-gold');
+    if (!btn) return;
+    const kind = shuffled(Object.keys(HIDES)).find(k => !used.has(k) && HIDES[k](sp).length);
+    if (!kind) return;
+    used.add(kind);
+    const target = pick(HIDES[kind](sp));
+    const nook = document.createElement('span');
+    nook.className = `inv-nook ${kind}`;
+    if (kind === 'edge') {
+      nook.classList.add(target.classList.contains('page-left') ? 'at-left' : 'at-right');
+      nook.style.top = `${25 + Math.random() * 55}%`;
+    }
+    btn.classList.remove('abs');
+    btn.removeAttribute('style');
+    btn.style.setProperty('--r', `${Math.round(Math.random() * 60 - 30)}deg`);
+    nook.append(btn);
+    if (kind === 'number') target.after(nook); // the number itself is rewritten by pages.js
+    else if (kind === 'button') target.prepend(nook); // the score stays right after "Validate"
+    else target.append(nook);
+    if (kind === 'number') {
+      nook.style.left = `calc(${target.style.getPropertyValue('--x')} * 1cqw ${target.closest('.page-left') ? '+ 6.5cqw' : '- 3.5cqw'})`;
+      nook.style.top = `calc(${target.style.getPropertyValue('--y')} * 1cqw - .4cqw)`;
+    }
+  });
+
   const got = new Set(store('inv-gold'));
   const paintGold = () => {
     $$('.inv-gold').forEach(b => b.classList.toggle('got', got.has(b.dataset.gold)));
