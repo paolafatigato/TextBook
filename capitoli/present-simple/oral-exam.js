@@ -1,6 +1,6 @@
 // Oral exam on the Conversation Game, after p.63 ([scaf-ps-oral], teacher only): a conversation with up to 6 pupils together.
 // The teacher types the names, then draws an ORANGE question (random verb, affirmative / negative / interrogative), a PURPLE
-// question (from the board) or a ❓ card (the first one of a group is always a Saxon genitive card). Each question shows at the
+// question (from the board) or a ❓ card (only Saxon genitive cards). Each question shows at the
 // top: ✓ / ✗ for every pupil who answers and a comment. Three criteria: GRAMMAR = the orange and ❓ questions, CONTENT = the
 // purple questions, FLUENCY = on the purple questions: only answered, or 💬 expanded and argued. After a purple ✓ the marks C and
 // F can be typed (4–10, double click = 10; 🇮🇹 = answered in Italian first and then translated: Fluency 5–6). The same question can go to
@@ -189,12 +189,10 @@
       S.cur = S.log.length - 1;
     };
     const addCard = () => {
-      const all = cards();
+      const all = cards().filter(isSaxon);                   // the ❓ cards of the exam are only on the Saxon genitive
       if (!all.length) return;
       const free = all.filter(c => !S.usedC.includes(cardText(c)));
-      const first = !S.log.some(x => x.t === 'c');           // the first ❓ card of a group is a Saxon genitive
-      const pool = first ? all.filter(isSaxon) : (free.length ? free : all);
-      const c = pick(pool.length ? pool : all);
+      const c = pick(free.length ? free : all);
       S.usedC = free.length > 1 ? [...S.usedC, cardText(c)] : [cardText(c)];
       S.log.push({ t: 'c', q: cardText(c), opts: typeof c === 'string' ? [] : c.options, key: typeof c === 'string' ? (CKEY[c] || '') : c.answer, r: emptyRes() });
       S.cur = S.log.length - 1;
@@ -206,7 +204,7 @@
       const oc = [...ex('o'), ...ex('c')], p = ex('p');
       const pYes = p.filter(x => x.r[i].ok === 'y');
       const yes = x => x.r[i].ok === 'y';
-      // Grammar (orange and ❓): right 10, wrong 5.
+      // Grammar (orange and ❓): right 10, wrong 5; if not every orange one is right, between 5 and 6 (more right = nearer 6).
       // Content (purple): the mark typed, else right 10, wrong 5.
       // Fluency (purple): the mark typed, else 🇮🇹 5.5, 💬 expanded and argued 9, only answered 7, no answer 5.
       const sug = {
@@ -214,6 +212,7 @@
         t: avg(p.map(x => (yes(x) ? (num(x.r[i].t) ?? 10) : 5))),
         f: avg(p.map(x => (yes(x) ? (num(x.r[i].f) ?? (x.r[i].it ? 5.5 : x.r[i].ex ? 9 : 7)) : 5))),
       };
+      if (ex('o').some(x => !yes(x))) sug.g = 5 + oc.filter(yes).length / oc.length;
       CRIT.forEach(([k]) => { sug[k] = sug[k] !== null ? String(half(sug[k])) : ''; });
       const cnt = t => { const l = ex(t); return [l.filter(yes).length, l.length]; };
       return { o: cnt('o'), c: cnt('c'), p: [pYes.length, p.length], ex: pYes.filter(x => x.r[i].ex).length, sug, it: p.some(x => x.r[i].it) };
@@ -230,11 +229,11 @@
       S.log.forEach(x => {
         const r = x.r[i];
         if (!r.ok) return;
-        const ans = r.ok === 'y' ? '✓ answered' : '✗ no answer';
+        const ans = r.ok === 'y' ? '✓' : '✗';
         const line = `${x.q.slice(0, 60)}: ${ans}${r.c ? ` (${r.c})` : ''}`;
         if (x.t === 'p') {
           t.push(line);
-          f.push(`${x.q.slice(0, 60)}: ${r.ok !== 'y' ? 'no answer' : r.ex ? 'expanded and argued' : 'answered only'}${r.it ? ' (in Italian first, then translated)' : ''}`);
+          f.push(`${x.q.slice(0, 60)}: ${r.ok !== 'y' ? '✗' : r.ex ? 'expanded and argued' : 'answered only'}${r.it ? ' (in Italian first, then translated)' : ''}`);
         } else g.push(`${x.t === 'o' ? 'orange' : 'card'} ${line}`);
       });
       return { g: g.join(' · '), t: t.join(' · '), f: f.join(' · ') };
@@ -266,7 +265,7 @@
       q('sum').innerHTML = `<table><thead><tr><th>Pupil</th><th>🟠</th><th>❓</th><th>🟣</th><th title="💬 expanded and argued">💬</th>${CRIT.map(([, n]) => `<th>${n}</th>`).join('')}<th>${o.teacher ? 'Final' : 'Voto'}</th></tr></thead><tbody>
         ${used.map(i => { const st = stats(i); return `<tr data-i="${i}"><td>${esc(name(i))}</td><td>${fr(st.o)}</td><td>${fr(st.c)}</td><td>${fr(st.p)}</td><td>${st.p[0] ? `${st.ex}/${st.p[0]}` : '–'}</td>
           ${CRIT.map(([k]) => `<td><input type="text" inputmode="decimal" class="mk" data-oe-ov="${k}" value="${esc(eff(i, k))}" aria-label="${k}"></td>`).join('')}<td><b data-oe-fin>${finalOf(i) || '–'}</b></td></tr>`; }).join('')}</tbody></table>
-        <div class="oe-end"><small>${o.teacher ? 'Marks are suggested: Grammar = orange and ❓ (✓ = 10, ✗ = 5); Content = purple (✓ = 10, ✗ = 5, or your number); Fluency = purple (only answered 7, 💬 expanded 9, no answer 5, or your number). You can type over them. Final = average, to .5.' : 'I voti sono suggeriti: Grammar = arancioni e ❓ (✓ = 10, ✗ = 5); Content = viola (✓ = 10, ✗ = 5 o il tuo numero); Fluency = viola (solo risposto 7, 💬 ampliato 9, nessuna risposta 5 o il tuo numero). Puoi cambiarli. Voto = media, a .5.'}</small>${o.teacher ? '<button type="button" data-r="save">💾 Save these pupils</button>' : ''}<button type="button" data-r="new" class="ghost">${o.teacher ? 'New group' : (o.single ? 'Ricomincia' : 'Nuovo gruppo')}</button></div>`;
+        <div class="oe-end"><small>${o.teacher ? 'Marks are suggested: Grammar = orange and ❓ (✓ = 10, ✗ = 5; an orange ✗ = between 5 and 6); Content = purple (✓ = 10, ✗ = 5, or your number); Fluency = purple (only answered 7, 💬 expanded 9, no answer 5, or your number). You can type over them. Final = average, to .5.' : 'I voti sono suggeriti: Grammar = arancioni e ❓ (✓ = 10, ✗ = 5; con un’arancione sbagliata tra 5 e 6); Content = viola (✓ = 10, ✗ = 5 o il tuo numero); Fluency = viola (solo risposto 7, 💬 ampliato 9, nessuna risposta 5 o il tuo numero). Puoi cambiarli. Voto = media, a .5.'}</small>${o.teacher ? '<button type="button" data-r="save">💾 Save these pupils</button>' : ''}<button type="button" data-r="new" class="ghost">${o.teacher ? 'New group' : (o.single ? 'Ricomincia' : 'Nuovo gruppo')}</button></div>`;
     }
     const drawAll = () => { root.querySelectorAll('[data-oe-name]').forEach(inp => { if (document.activeElement !== inp) inp.value = S.names[+inp.dataset.oeName]; }); drawCur(); drawHist(); drawSum(); keep(); };
 
@@ -338,7 +337,7 @@
       box.innerHTML = list.length ? `<div class="oe-lt"><b>Saved pupils</b><small>${list.length} · saved in your account</small>
         <button type="button" data-oe-x="csv">⬇ Export CSV for the register</button><button type="button" data-oe-x="del-all">🗑 Delete all</button></div>
         <table><thead><tr><th>Pupil</th><th>🟠</th><th>❓</th><th>🟣</th><th>G</th><th>C</th><th>F</th><th>Final</th><th></th></tr></thead><tbody>
-        ${list.map(s => `<tr><td>${esc(s.name)}<small>${DATE(s.date)}</small></td><td>${fr(s.orange)}</td><td>${fr(s.card)}</td><td>${fr(s.ans)}</td><td>${esc(s.m.g) || '–'}</td><td>${esc(s.m.t) || '–'}</td><td>${esc(s.m.f) || '–'}</td><td><b>${s.final || '–'}</b></td><td><button type="button" data-oe-x="del" data-id="${s.id}" aria-label="Delete">🗑</button></td></tr>`).join('')}
+        ${list.map(s => `<tr><td>${esc(s.name)}<small>${DATE(s.date)}</small></td><td>${fr(s.orange)}</td><td>${fr(s.card)}</td><td>${fr(s.ans)}</td><td>${esc(s.m.g) || '–'}</td><td>${esc(s.m.t) || '–'}</td><td>${esc(s.m.f) || '–'}</td><td><b>${s.final || '–'}</b></td><td style="white-space:nowrap"><button type="button" data-oe-x="edit" data-id="${s.id}" aria-label="Change the name" title="Change the name">✏️</button><button type="button" data-oe-x="del" data-id="${s.id}" aria-label="Delete">🗑</button></td></tr>`).join('')}
         </tbody></table>` : '';
     }
     // pupils saved before 2026-12-03 have all the comments in Grammar: the purple questions ("Where do you live?: …")
@@ -355,11 +354,12 @@
       });
       return { g: g.join(' · '), t: t.join(' · '), f: n.f || '' };
     }
+    const short = v => String(v || '').replace(/✓ answered/g, '✓').replace(/✗ no answer/g, '✗').replace(/: no answer/g, ': ✗');
     function exportCsv() {
       const cell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
       const dec = v => String(v ?? '').replace('.', ',');
       const lines = [['Student', ...CRIT.flatMap(([, n]) => [n, `${n} - commento`])].map(cell).join(';')];
-      list.forEach(s => { const notes = oldNotes(s); lines.push([s.name, ...CRIT.flatMap(([k]) => [dec(s.m[k]), notes[k] || ''])].map(cell).join(';')); });
+      list.forEach(s => { const notes = oldNotes(s); lines.push([s.name, ...CRIT.flatMap(([k]) => [dec(s.m[k]), short(notes[k])])].map(cell).join(';')); });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
       a.download = `present-simple-conversation-${new Date().toISOString().slice(0, 10)}.csv`;
@@ -371,6 +371,12 @@
       if (!b) return;
       if (b.dataset.oeX === 'csv') return exportCsv();
       if (b.dataset.oeX === 'del-all') { if (confirm('Delete all saved pupils? Export first!')) { list.forEach(s => delOne(s.id)); store(); } return; }
+      if (b.dataset.oeX === 'edit') {
+        const p = list.find(s => String(s.id) === b.dataset.id);
+        const n = p && prompt('Name of the pupil:', p.name)?.trim();
+        if (n) { putOne({ ...p, name: n }); store(); }
+        return;
+      }
       if (b.dataset.oeX === 'del') { delOne(b.dataset.id); store(); }
     });
     renderList();

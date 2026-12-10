@@ -6,7 +6,7 @@ window.addEventListener('load', () => {
   const list = document.getElementById('gameList');
   if (!list || typeof PAGES === 'undefined') return;
   const pills = [
-    { title: 'Owners', color: '#8fb82e', games: [['🧭 Possessive maze', 'own-mistakes:R']] },
+    { title: 'Owners & animals', color: '#8fb82e', games: [['🧭 Possessive maze', 'own-mistakes:R']] },
     { title: 'Home', color: '#c9de3c', games: [['🛋️ Decorate the house', 'home-vocab:R']] },
     { title: 'Romeo &amp; Juliet', color: '#d6334f', games: [
       ['⚡ Speed round', 'rj-verona', () => window.RJ_GAMES?.open('speed')],

@@ -24,7 +24,7 @@ const CONTENTS = {
         { title: 'Classroom Bank', start: 'bank-intro', color: '#8e2de2', image: 'img/bank-bird.png' },
         { title: 'Pronouns & To Be', start: 'tobe-intro', color: '#0b4e87', image: 'img/tobe-p18.png' },
         { title: 'Literature: Greek mythology', start: 'greek-gods', color: '#fe7366', image: 'img/hades-p34.png' },
-        { title: 'Owners', start: 'own-adjectives', color: '#8fb82e', image: 'img/goat-p28.png' },
+        { title: 'Owners & animals', start: 'own-adjectives', color: '#8fb82e', image: 'img/goat-p28.png' },
         { title: 'Present Simple', start: 'ps-affirmative', color: '#c97df6', image: 'img/game-p34.png', zoom: 1.8 },
         { title: 'Daily routine', start: 'ps-routine-pictures', color: 'var(--pal-lilac-light)' },
         // the history lessons that used to be at the end of Daily routine: Wulf, Aemilia, the Clash (history-chapter.css)
@@ -112,6 +112,8 @@ const CONTENTS = {
   ],
 
   topics: [
+    { title: 'INVALSI practice: reading', color: '#e3b505', pages: ['inv-animals:L', 'inv-clubs', 'inv-race', 'inv-maze', 'inv-plans:L', 'inv-library'] },
+    { title: 'INVALSI practice: listening', color: '#e3b505', pages: ['inv-animals:R', 'inv-voice', 'inv-radio:L', 'inv-station:L', 'inv-plans:R'] },
     { title: 'Verb to be', color: '#7b3fc4', pages: ['gk-guess', 'tobe-verb', ['tobe-rules', 'tobe-test'], 'own-adjectives'] },
     { title: 'Subject pronouns', color: '#4aa8ec', pages: [['tobe-intro', 'tobe-pronouns']] },
     { title: 'Yes/no questions', color: '#f05f4b', pages: ['gk-guess'] },

@@ -4,9 +4,9 @@
    Same palette as the book (navy, coral, lilac, purple, lime, pink, blue);
    modern look: Fredoka titles (as the rest of the chapter), round emoji
    stickers, white cards with soft shadows, pill labels, wavy bands.
-   Loaded after style.css, scoped to the "Animals" spreads.
+   Loaded after style.css, scoped to the animals spreads (class an-ch).
    ====================================================================== */
-.spread[data-title="Animals"] {
+.spread.an-ch {
   /* the book palette (style.css --pal-*) plus three chapter-only washes, defined here and nowhere else */
   --an-navy: var(--pal-blue);
   --an-ink: #2b2540;               /* new: warm ink for text */
@@ -189,7 +189,7 @@
 @media print { .an-draw .pd-tools { display: none !important; } }
 
 /* ---------- [own-three-s]: the three ’s ---------- */
-.spread[data-title="Animals"] { --is: #4aa8ec; --has: #f05f4b; --gen: #8e2de2; }
+.spread.an-ch { --is: #4aa8ec; --has: #f05f4b; --gen: #8e2de2; }
 .an-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5cqw; }
 .an-three > div {
   padding: 1.5cqw 1.6cqw 1.4cqw; border-radius: 1.6cqw; background: #fff; box-shadow: var(--an-shadow); border-top: .7cqw solid var(--c);
@@ -422,9 +422,9 @@
 
 
 @media (hover: hover) and (pointer: fine) {
-  .an-page, .scf-page { cursor: url(../../img/animals/mouse-cursor.png) 6 15, auto; }   /* a tiny mouse sticker, nose = click point */
-  .an-page :is(input, textarea), .scf-page :is(input, textarea) { cursor: text; }
-  .an-page :is(button, .check, a, label), .scf-page :is(button, a), .an-page .match-words button, .an-page .match-defs button { cursor: pointer; }
+  .an-page, .an-ch .scf-page { cursor: url(../../img/animals/mouse-cursor.png) 6 15, auto; }   /* a tiny mouse sticker, nose = click point */
+  .an-page :is(input, textarea), .an-ch .scf-page :is(input, textarea) { cursor: text; }
+  .an-page :is(button, .check, a, label), .an-ch .scf-page :is(button, a), .an-page .match-words button, .an-page .match-defs button { cursor: pointer; }
   .an-page .an-sticker { cursor: grab; }
   .an-page .an-sticker.drag { cursor: grabbing; }
   .an-sticker:hover:not(.peel):not(.drag) { --a: .3; }
@@ -486,3 +486,18 @@
 .an-riddles li:nth-child(odd), .an-steps li:nth-child(odd) { transform: rotate(-.35deg); }
 .an-riddles li:nth-child(even), .an-steps li:nth-child(even) { transform: rotate(.3deg); }
 @media print { .an-paper, .an-draw { background-color: #fff !important; } }
+
+/* ---------- p. Animal idioms: centered title, the kitten that pushes "idioms" down (animals-cat.js) ---------- */
+.an-hero.small.two.an-mid { text-align: center; }
+.an-catspot { display: block; width: max-content; margin: 0 auto; position: relative; }
+.spread[data-id="own-idioms"] .an-hero.small.two .an-push { display: inline-block; font-size: inherit; }
+/* demo proportions: the word starts 238 units from the left of the 207.68-unit drawing; the cat is 2.5em wide */
+.an-cat { display: none; position: absolute; bottom: .1em; right: calc(100% + .42em); width: 2.5em; height: 1.97em; overflow: visible; pointer-events: none; fill: var(--an-navy); z-index: 5; }
+.an-cat.on { display: block; }
+.an-cat .eye { fill: #fff; }
+.an-cat [data-k] { transform-box: fill-box; transform-origin: 0 0; }
+.an-push { position: relative; transform-origin: 50% 50%; }
+@media print {
+  .an-cat { display: none !important; }
+  .an-push { transform: none !important; opacity: 1 !important; }
+}

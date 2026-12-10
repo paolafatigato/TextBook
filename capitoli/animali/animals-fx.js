@@ -9,7 +9,7 @@
    - Animal roulette (teacher): a burst of the new animal
    Reduced motion: no glow, no moving eyes, no bursts, no gags (the bubbles still show). */
 (() => {
-  const SP = '.spread[data-title="Animals"]';
+  const SP = '.spread.an-ch';
   const spreads = [...document.querySelectorAll(SP)];
   if (!spreads.length) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');

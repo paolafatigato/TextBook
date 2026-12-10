@@ -308,3 +308,138 @@
 .psx-read .who .av.psx-photo.has { border: .8cqw solid #fff; box-shadow: 0 0 0 .4cqw #c97df6; }
 .psx-photo.frame { border-radius: 1.4cqw; transform: rotate(3deg); box-shadow: 0 .6cqw 1.6cqw rgba(60, 30, 100, .2); }
 .psx-photo.frame.has { border: .8cqw solid #fff; }
+
+/* ============================================================
+   PRESENT SIMPLE v2 — graphic kit (psk-) and digital effects (psfx-)
+   KIT (5 pieces, each page uses 2–3 in different places and strengths; one big flat color per page):
+     psk-band    flat color band (straight / slanted / teeth edge)
+     psk-ticks   a ruler of tick marks (clock / planner feeling)
+     psk-rules   faint planner lines (never behind small text)
+     psk-ribbon  a thin line under a box or a title
+     psk-stamp   a small tilted label
+   Dominant color goes round the chapter: lime → purple → coral → lilac.
+   Secondary colors come from the book palette (--pal-*). Only one new token, for this chapter: --psk-dusk (evening / night).
+   Print: the kit prints (flat colors, no gradients on shapes); the economy-ink mode hides it. Effects (psfx-) never print,
+   stop for "reduce motion" and never save anything.
+   ============================================================ */
+.ps-page {
+  --psk-dusk: color-mix(in srgb, var(--pal-plum) 72%, var(--pal-night));
+  --psk-pale: color-mix(in srgb, var(--pal-lilac-light) 50%, var(--pal-white));
+  --psk-ink: #3a2a4d;
+  --psk-c: var(--psx-lilac);
+}
+.psk { position: absolute; z-index: 0; pointer-events: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.psk-band { background: var(--psk-c); left: 0; top: 0; width: 100%; }
+.psk-band.slant { clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%); }
+.psk-band.slant-r { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 84%); }
+.psk-band.teeth { overflow: visible; }
+.psk-band.teeth::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 1.6cqw;
+  background: conic-gradient(from 135deg at 50% 0, var(--psk-c) 0 90deg, transparent 0) 0 0 / 3.2cqw 100%; }
+.psk-band.pale { --psk-c: var(--psk-pale); }
+.psk-band.lime { --psk-c: var(--psx-lime); }
+.psk-band.coral { --psk-c: var(--psx-coral); }
+.psk-band.purple { --psk-c: var(--psx-purple); }
+.psk-band.strip { left: 0; top: 0; width: 4cqw; height: 100%; }
+/* ticks: a short tick every 1.2cqw, a long one every 6cqw */
+.psk-ticks { height: 2.6cqw; color: var(--tk, var(--psx-lilac)); }
+.psk-ticks::before, .psk-ticks::after { content: ""; position: absolute; left: 0; right: 0; top: 0; }
+.psk-ticks::before { height: 1.2cqw; background: repeating-linear-gradient(90deg, currentColor 0 .2cqw, transparent .2cqw 1.2cqw); }
+.psk-ticks::after { height: 2.4cqw; background: repeating-linear-gradient(90deg, currentColor 0 .3cqw, transparent .3cqw 6cqw); }
+.psk-ticks.up::before, .psk-ticks.up::after { top: auto; bottom: 0; }
+.psk-ticks.v { height: auto; width: 2.6cqw; }
+.psk-ticks.v::before { top: 0; bottom: 0; right: auto; width: 1.2cqw; height: auto; background: repeating-linear-gradient(180deg, currentColor 0 .2cqw, transparent .2cqw 1.2cqw); }
+.psk-ticks.v::after { top: 0; bottom: 0; right: auto; width: 2.4cqw; height: auto; background: repeating-linear-gradient(180deg, currentColor 0 .3cqw, transparent .3cqw 6cqw); }
+.psk-rules { background: repeating-linear-gradient(180deg, transparent 0 2.7cqw, color-mix(in srgb, var(--psx-lilac) 26%, transparent) 2.7cqw 2.85cqw); }
+.psk-ribbon { height: .9cqw; border-radius: 1cqw; background: var(--psk-c); }
+.psk-stamp { display: grid; place-items: center; box-sizing: border-box; border: .35cqw dashed currentColor; border-radius: 1.6cqw;
+  font: 700 3.2cqw/1 'Fredoka', 'Nunito', sans-serif; background: var(--psk-c); color: var(--psk-ink); transform: rotate(var(--r, -7deg)); }
+@media print { .psk-grain { display: none; } }
+body.eco-print .page .psk { display: none !important; }
+
+/* page-specific pieces */
+.psk-head-pale em { color: inherit; text-decoration: underline var(--psx-lime) .9cqw; text-underline-offset: .2cqw; text-decoration-skip-ink: none; }
+.psk-sky-page .psx-title { color: var(--psk-t, var(--psk-ink)); }
+.psk-sky-page .psx-sub { color: var(--psk-t, var(--psk-ink)); }
+.psk-sky-page .psx-title, .psk-sky-page .psx-sub { opacity: 1; }
+
+/* ============================================================
+   DIGITAL EFFECTS (psfx-) — screen only
+   ============================================================ */
+.psfx { position: absolute; z-index: 5; font-family: 'Nunito', sans-serif; }
+@media print { .psfx, .psfx-bubble, .psfx-float, .psfx-hot { display: none !important; } }
+
+/* bubble / stamp that shows for a moment */
+.psfx-bubble { position: absolute; z-index: 20; pointer-events: none; box-sizing: border-box; padding: .9cqw 1.6cqw; border-radius: 1.4cqw;
+  font: 700 1.7cqw/1.25 'Fredoka', 'Nunito', sans-serif; color: var(--psk-ink); background: var(--psx-lime); border: .3cqw dashed var(--psk-ink);
+  box-shadow: 0 .5cqw 1.2cqw rgba(60, 30, 100, .2); transform: rotate(-3deg); }
+.psfx-bubble.lilac { background: #efdcfb; } .psfx-bubble.coral { background: #fdd3cc; }
+.psfx-float { position: absolute; z-index: 20; pointer-events: none; font: 700 3cqw/1 'Fredoka', 'Nunito', sans-serif; }
+@media (prefers-reduced-motion: no-preference) {
+  .psfx-bubble { animation: psfxStamp .38s cubic-bezier(.3, 1.6, .5, 1); }
+  .psfx-float { animation: psfxFloat 1.1s ease-out forwards; }
+  .psfx-hop { animation: psfxHop .55s cubic-bezier(.3, 1.4, .5, 1); }
+  .psfx-walk > * { animation: psfxLight .7s ease-out both; animation-delay: calc(var(--i, 0) * 28ms); }
+  .psfx-band-t, .psk-sky { transition: background-color .5s ease, color .5s ease; }
+  .psfx-bar i { transition: width .45s cubic-bezier(.3, 1.2, .5, 1); }
+  .psfx-drop { animation: psfxDrop .5s cubic-bezier(.3, 1.5, .5, 1); }
+}
+@keyframes psfxStamp { from { opacity: 0; scale: 1.5; } }
+@keyframes psfxFloat { 0% { opacity: 0; translate: 0 0; } 15% { opacity: 1; } 100% { opacity: 0; translate: 0 -5cqw; } }
+@keyframes psfxHop { 40% { translate: 0 -1.2cqw; } }
+@keyframes psfxLight { 40% { filter: brightness(1.25) saturate(1.2); } }
+@keyframes psfxDrop { from { opacity: 0; translate: 0 -3cqw; scale: 1.6; } }
+
+/* affirmative: the clock */
+.psfx-clock { width: 8.4cqw; height: 8.4cqw; cursor: grab; touch-action: none; border-radius: 50%; background: #fff;
+  box-shadow: 0 .5cqw 1.3cqw rgba(60, 30, 100, .18), inset 0 0 0 .5cqw var(--psx-lilac); }
+.psfx-clock:active { cursor: grabbing; }
+.psfx-clock svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.psfx-clock:focus-visible, .psfx-knob:focus-visible { outline: .4cqw solid var(--psx-purple); outline-offset: .3cqw; }
+/* affirmative: the frequency knob */
+.psfx-knob { width: 4.6cqw; height: 4.6cqw; margin: -2.3cqw 0 0 -2.3cqw; border-radius: 50%; background: #fff; cursor: grab; touch-action: none;
+  box-shadow: 0 .4cqw 1cqw rgba(60, 30, 100, .3), inset 0 0 0 .4cqw var(--psx-purple); display: grid; place-items: center; font: 800 1.15cqw/1 'Nunito', sans-serif; color: var(--psx-purple); }
+.psfx-track { width: .5cqw; border-radius: 1cqw; background: rgba(255, 255, 255, .85); }
+/* negative: switch */
+.psfx-switch { display: inline-flex; gap: .4cqw; padding: .35cqw; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 .2cqw rgba(142, 45, 226, .35); }
+.psfx-switch button { all: unset; cursor: pointer; padding: .55cqw 1.5cqw; border-radius: 999px; font: 800 1.35cqw/1 'Nunito', sans-serif; color: var(--psx-purple); }
+.psfx-switch button[aria-pressed="true"] { background: var(--psx-purple); color: #fff; }
+.psfx-switch button:focus-visible { outline: .3cqw solid var(--psx-coral); }
+@media screen { .ps-card.psfx-full td:nth-child(3), .ps-card.psfx-short td:nth-child(2) { opacity: .28; } }
+.ps-card.psfx-short td:nth-child(3) b, .ps-card.psfx-full td:nth-child(2) b { text-decoration: underline var(--psx-lime) .5cqw; text-underline-offset: .15cqw; text-decoration-skip-ink: none; }
+.ps-card td { transition: opacity .3s; }
+.ps-card tr.hl-purple td b, .ps-card tr.hl-coral td b { text-decoration-color: #fff !important; }
+/* extra-spelling counter and planner meter */
+.psfx-count { display: inline-flex; align-items: center; gap: .8cqw; padding: .8cqw 1.6cqw; border-radius: 999px; background: #fff; box-shadow: 0 .4cqw 1cqw rgba(60, 30, 100, .14);
+  font: 700 2cqw/1 'Fredoka', 'Nunito', sans-serif; color: var(--psx-purple); }
+.psfx-count b { color: var(--psx-coral); font-size: 2.6cqw; }
+.psfx-bar { display: flex; align-items: center; gap: 1.2cqw; font: 800 1.4cqw/1 'Nunito', sans-serif; color: var(--psx-purple); }
+.psfx-bar span { flex: 1; height: 1.4cqw; border-radius: 1cqw; background: #efe3fb; overflow: hidden; }
+.psfx-bar i { display: block; height: 100%; width: 0; border-radius: 1cqw; background: var(--psx-purple); }
+.psfx-bar.lime i { background: var(--psx-lime-dk); }
+@media screen {
+.psfx-planner .psx-time li b { background: #fff !important; color: var(--psx-purple) !important; box-shadow: inset 0 0 0 .25cqw var(--psx-lilac); transition: background-color .3s, color .3s; }
+.psfx-planner .psx-time li.psfx-done b { background: var(--psx-purple) !important; color: #fff !important; box-shadow: none; }
+.psfx-planner .psx-time li:nth-child(3n) b { color: #6f8200 !important; box-shadow: inset 0 0 0 .25cqw var(--psx-lime-dk); }
+.psfx-planner .psx-time li.psfx-done:nth-child(3n) b { background: var(--psx-lime-dk) !important; color: #38470a !important; }
+.psfx-planner .psx-time li.psfx-done:nth-child(3n+2) b { background: var(--psx-lilac) !important; color: #fff !important; }
+}
+/* sky phases of the band on "My perfect day" */
+.psk-sky-page { --psk-c: var(--psx-coral); }
+.psk-sky-page[data-phase="dawn"] { --psk-c: var(--pal-salmon); }
+.psk-sky-page[data-phase="morning"] { --psk-c: var(--pal-lemon); }
+.psk-sky-page[data-phase="midday"] { --psk-c: var(--pal-aqua); }
+.psk-sky-page[data-phase="afternoon"] { --psk-c: var(--pal-sky); }
+.psk-sky-page[data-phase="golden"] { --psk-c: var(--pal-mustard); }
+.psk-sky-page[data-phase="sunset"] { --psk-c: var(--psx-coral); }
+.psk-sky-page[data-phase="evening"] { --psk-c: var(--pal-plum); --psk-t: #fff; }
+.psk-sky-page[data-phase="night"] { --psk-c: var(--psk-dusk); --psk-t: #fff; }
+/* conversation game: hot spots on the drawings (transparent, the drawings are not touched) */
+.psfx-hot { position: absolute; z-index: 6; cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+.psfx-hot:focus-visible { outline: .4cqw dashed var(--psx-purple); }
+/* practice: the readiness bar */
+.psfx-ready { left: 11.9cqw; width: 75.6cqw; }
+.psfx-ready .psfx-bar { color: var(--psk-ink); }
+.psfx-ready .psfx-bar span { background: rgba(255, 255, 255, .55); }
+.psfx-ready .psfx-bar i { background: var(--psx-purple); }
+/* 5.2: the highlighter uses the chapter lime */
+.ps-page .hl-list li.on { background: linear-gradient(transparent 22%, var(--psx-lime) 22% 82%, transparent 82%); }
