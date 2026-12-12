@@ -206,6 +206,14 @@ textarea.fill.ce-ta.sm { min-height: 9.6cqw; } textarea.fill.ce-ta.xs { min-heig
 .ce-toc li { display: flex; justify-content: space-between; gap: 1cqw; padding: .55cqw 0; border-bottom: .1cqw dotted currentColor; break-inside: avoid; }
 .ce-toc li b { font: 800 1.4cqw/1.25 var(--ce-mono); }
 
+/* ---- news sphere (news-globe.js): a night band to the bottom of the page; drag to spin, a finger can still scroll up and down ---- */
+.ce-globe { margin: 0; z-index: 2; bottom: 0; text-align: center; background: radial-gradient(rgba(255,255,255,.035) .12cqw, transparent .14cqw) 0 0 / .9cqw .9cqw, var(--ce-ink); /* same charcoal and dots as the cover on the left */ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ce-globe canvas { display: block; width: 32cqw; height: 32cqw; margin: 1.2cqw auto 0; touch-action: pan-y; cursor: grab; }
+.ce-globe canvas:active { cursor: grabbing; }
+.ce-globe figcaption { margin-top: .9cqw; color: var(--pal-white); }
+.ce-globe figcaption b { display: block; font: 400 3.4cqw/1 var(--ce-big); text-transform: uppercase; letter-spacing: .06em; }
+.ce .ce-globe ~ .footer, .ce .ce-globe ~ .pageno { color: var(--pal-white); }
+
 /* ---- the poem: quiet ---- */
 .ce.quiet .ce-poemtext { margin: 0; font: 500 2.15cqw/1.62 var(--ce-poem); color: #2b2b2b; }
 .ce.quiet .ce-poemtext p { margin: 0 0 2.5cqw; }
