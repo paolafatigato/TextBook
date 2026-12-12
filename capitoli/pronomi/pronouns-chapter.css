@@ -174,6 +174,39 @@
 .pb .tb-card td b { color: var(--pb-b-ink); }
 .pb .tb-card td i { color: var(--pb-a); }
 
+/* ---- tight rule cards (page 26) ---- */
+.pb .tb-card.tight { padding: 1.1cqw 2.6cqw 1cqw; border-radius: 1.5cqw; }
+.pb .tb-card.tight h3 { margin-bottom: .8cqw; font-size: 1.75cqw; }
+.pb .tb-card.tight h3 b { font-size: 1.9cqw; }
+.pb .tb-card.tight table { font-size: 1.2cqw; }
+.pb .tb-card.tight th { padding: .3cqw .9cqw; }
+.pb .tb-card.tight td { padding: .22cqw .9cqw; }
+
+/* ---- jackpot vending machine: pronoun / verb / adjective reels ---- */
+.pb-vending { aspect-ratio: 700 / 500; z-index: 5; }
+.pb-vending .vm-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(.5cqw .6cqw 0 color-mix(in srgb, var(--pal-night) 18%, transparent)); }
+.vm-window { position: absolute; left: 10.3%; top: 54.4%; width: 76.6%; height: 34%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4%; padding: 1.4% 2%; box-sizing: border-box; }
+.vm-reel { position: relative; overflow: hidden; border-radius: 12% / 7%; background: var(--pal-white); }
+.vm-reel::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(0,0,0,.32), rgba(0,0,0,0) 26%, rgba(0,0,0,0) 74%, rgba(0,0,0,.32)), linear-gradient(to right, rgba(0,0,0,.14), rgba(0,0,0,0) 14%, rgba(0,0,0,0) 86%, rgba(0,0,0,.14)); }
+.vm-strip { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
+.vm-strip span { display: grid; place-items: center; box-sizing: border-box; font: 800 2.6cqw/1 'Fredoka', 'Nunito', sans-serif; white-space: nowrap; color: var(--pb-a); }
+.vm-reel[data-kind="verb"] .vm-strip span { color: var(--pb-b-ink); }
+.vm-reel[data-kind="adjective"] .vm-strip span { color: var(--pb-ink); font-size: 2.3cqw; }
+.vm-reel.spin .vm-strip { filter: blur(1.2px); }
+.pb-vending.win .vm-reel { background: var(--pb-c); }
+.pb-vending.win { animation: vm-win .5s ease-in-out 2; }
+@keyframes vm-win { 50% { transform: translateY(-.8cqw) rotate(-.8deg); } }
+.vm-lever { position: absolute; left: 90%; top: 27%; width: 10%; height: 52%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 3; }
+.vm-lever svg { width: 100%; height: 100%; overflow: visible; }
+.vm-lever:disabled { cursor: wait; }
+.vm-lever .vm-rod { transform-origin: 36px 174px; transition: transform .22s ease-in; }
+.vm-lever .vm-ball { transition: transform .22s ease-in; }
+.vm-lever.pull .vm-rod { transform: scaleY(.22); }
+.vm-lever.pull .vm-ball { transform: translateY(112px); }
+.vm-lever:not(.pull) .vm-rod, .vm-lever:not(.pull) .vm-ball { transition-duration: .5s; transition-timing-function: cubic-bezier(.3, 1.5, .5, 1); }
+.vm-status { position: absolute; left: 9%; right: 13%; bottom: 3.2%; margin: 0; text-align: center; font: 700 1.6cqw/1 'Fredoka', 'Nunito', sans-serif; letter-spacing: .06em; color: var(--pal-white); }
+.pb-vending.win .vm-status { color: var(--pb-c); }
+
 /* ---- test practice page: same pills as the chapter ---- */
 .pb .yl-pill, .pb .lt-pill, .pb .lav-pill { background: var(--pb-soft-c); color: var(--pb-a); border: .2cqw solid var(--pb-a); }
 .pb .yl-pill b, .pb .lt-pill b, .pb .lav-pill b { color: var(--pb-b-ink); opacity: 1; }

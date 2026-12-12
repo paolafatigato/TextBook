@@ -22,7 +22,7 @@
   };
 
   /* ---------- stickers: drag, keep place ---------- */
-  const KEY = 'an-stickers-v1';
+  const KEY = 'an-stickers-v2';   // v2: new stickers on p. 46, old places forgotten
   let store = {};
   try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { store = {}; }
   const stickers = [];
@@ -93,6 +93,7 @@
     if (!moved) { if (el.dataset.alt && e.pointerType === 'touch') el.dispatchEvent(new Event('an-tap')); else gag(el); return; }
     store[el.dataset.anId] = [pagesOf(el.closest('.spread')).indexOf(el.closest('.page')), parseFloat(el.style.getPropertyValue('--x')), parseFloat(el.style.getPropertyValue('--y'))];
     try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* private mode: they just go back next time */ }
+    window.stickerPeel?.(el.querySelector('[data-peel]'), false);   // the lifted corner goes back down
     play(el, 'an-a-stick');   // pressed back down: squash, shadow shrinks, corner sticks
   };
   document.addEventListener('pointerup', drop);
@@ -105,6 +106,7 @@
     '🦜': ['hop', 'Polly has got colorful feathers!'],
     '🐘': ['wiggle', 'An elephant has a trunk and big ears.'],
     '🐑': ['hop', 'Baa! Sheep have thick wool.'],
+    '🐐': ['wiggle', 'The goat has got horns. The sheep has got curly wool.'],
     '?': ['spin', 'No peeking at the answers!'],
     '🔎': ['wiggle', 'Detectives ask: Does it have…? Can it…?'],
     '🐿️': ['run', 'I squirrel away nuts for later!'],

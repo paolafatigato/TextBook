@@ -594,7 +594,7 @@ textarea.cb5-fallen { color: transparent !important; }
 .sc-mark b { display: inline-block; margin-left: 1cqw; padding: 0 1.2cqw; border: .3cqw solid var(--pal-coral); border-radius: 50%; font-weight: 700; font-size: 3.4cqw; animation: sc-pop .3s ease-out; }
 @keyframes sc-pop { from { transform: scale(1.5); opacity: 0; } }
 /* the squid */
-.sq { width: 24cqw; height: 28cqw; transform: rotate(-16deg); transform-origin: 50% 90%; z-index: 3; }
+#sq { width: 24cqw; height: 28cqw; transform: rotate(-16deg); transform-origin: 50% 90%; z-index: 3; }
 .sq-svg { width: 100%; height: 100%; overflow: visible; }
 .sq-body { animation: sq-bob 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 60%; }
 @keyframes sq-bob { 50% { transform: translateY(-2.4px) rotate(2deg); } }
