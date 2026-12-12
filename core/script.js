@@ -1691,22 +1691,80 @@ document.querySelectorAll('img[data-pic]').forEach(img => {
 
 /* ================= toolbar ================= */
 
-/* zoom: scales the spread width (the page content scales with it) */
+/* zoom: scales the spread width (the page content scales with it).
+   Pinch, Ctrl + wheel and Ctrl +/- zoom the book too, not the browser,
+   so the toolbar and the page arrows never grow or leave the screen. */
 {
   const ZOOM_MIN = 0.5, ZOOM_MAX = 3, ZOOM_STEP = 0.25;
+  const root = document.documentElement;
   const level = document.getElementById('zoomLevel');
   let zoom = 1;
   try { zoom = parseFloat(localStorage.getItem('zoom')) || 1; } catch (e) {}
-  const setZoom = z => {
+  // (x, y): the point of the screen that stays still while the page grows
+  const setZoom = (z, x = innerWidth / 2, y = innerHeight / 2) => {
+    const page = document.querySelector('.spread.current, .spread.sheet-on');
+    const before = page && page.getBoundingClientRect();
     zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(z * 100) / 100));
-    document.documentElement.style.setProperty('--zoom', zoom);
+    root.style.setProperty('--zoom', zoom);
     document.body.classList.toggle('zoomed', zoom >= 1);
     level.textContent = Math.round(zoom * 100) + '%';
     try { localStorage.setItem('zoom', zoom); } catch (e) {}
+    if (!before || !before.width) return;
+    const after = page.getBoundingClientRect();
+    scrollBy({
+      left: after.left + (x - before.left) / before.width * after.width - x,
+      // at the top of the page it stays at the top
+      top: scrollY ? after.top + (y - before.top) / before.height * after.height - y : 0,
+      behavior: 'instant'
+    });
   };
-  document.getElementById('zoomIn').addEventListener('click', () => setZoom(zoom + ZOOM_STEP));
-  document.getElementById('zoomOut').addEventListener('click', () => setZoom(zoom - ZOOM_STEP));
+  // + and - go to the next multiple of 25%, also after a pinch has left e.g. 83%
+  const stepUp = () => setZoom((Math.floor(zoom / ZOOM_STEP + 0.01) + 1) * ZOOM_STEP);
+  const stepDown = () => setZoom((Math.ceil(zoom / ZOOM_STEP - 0.01) - 1) * ZOOM_STEP);
+  document.getElementById('zoomIn').addEventListener('click', stepUp);
+  document.getElementById('zoomOut').addEventListener('click', stepDown);
   level.addEventListener('click', () => setZoom(1));
+
+  // the width of the window without the scrollbar, for the CSS
+  const measure = () => root.style.setProperty('--client-w', root.clientWidth + 'px');
+  addEventListener('resize', measure);
+  new ResizeObserver(measure).observe(root);
+  measure();
+
+  // pop-ups keep the browser's own zoom
+  const inPopup = e => e.target instanceof Element && e.target.closest('dialog');
+
+  addEventListener('wheel', e => {
+    if (!e.ctrlKey || inPopup(e)) return; // Ctrl + wheel, or a pinch on a touchpad
+    e.preventDefault();
+    const d = Math.max(-50, Math.min(50, e.deltaY));
+    setZoom(zoom * Math.exp(-d * 0.004), e.clientX, e.clientY);
+  }, { passive: false });
+
+  addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    if (e.key === '+' || e.key === '=') { e.preventDefault(); stepUp(); }
+    else if (e.key === '-') { e.preventDefault(); stepDown(); }
+    else if (e.key === '0') setZoom(1); // not prevented: the browser goes back to 100% too
+  });
+
+  // two fingers (phone, tablet, interactive whiteboard)
+  let pinch = null;
+  const spreadOf = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  // if the browser itself is already zoomed in, leave it the gesture, to zoom back out
+  const browserZoomed = () => window.visualViewport && visualViewport.scale > 1.01;
+  if (window.visualViewport) visualViewport.addEventListener('resize', () => root.classList.toggle('browser-zoomed', browserZoomed()));
+  addEventListener('touchstart', e => {
+    pinch = e.touches.length === 2 && !inPopup(e) && !browserZoomed() ? { d: spreadOf(e.touches), z: zoom } : null;
+  }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (!pinch || e.touches.length !== 2) return;
+    if (e.cancelable) e.preventDefault();
+    const t = e.touches;
+    setZoom(pinch.z * spreadOf(t) / pinch.d, (t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2);
+  }, { passive: false });
+  addEventListener('touchend', e => { if (e.touches.length < 2) pinch = null; });
+
   setZoom(zoom);
 }
 

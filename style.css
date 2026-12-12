@@ -3948,16 +3948,29 @@ body.not-visible .goto { color: #fff; }
 /* zoom */
 .zoom { display: flex; gap: 4px; }
 .zoom button { min-width: 32px; }
+/* same width for 50% and 300%: − and + do not move under the mouse */
+.zoom #zoomLevel { width: 5.2em; padding-left: 0; padding-right: 0; font-variant-numeric: tabular-nums; }
+@media screen { html { overflow-y: scroll; } } /* the scrollbar is always there, so the toolbar never shifts */
+/* two fingers zoom the book (script.js), not the browser */
+html:not(.browser-zoomed) :is(.spread, .toolbar, .side) { touch-action: pan-x pan-y; }
 body.zoomed .spread { margin-left: 70px; margin-right: 70px; }
-body.zoomed .toolbar { position: sticky; left: 0; width: 100vw; }
+/* a page wider than the screen: the body grows with it, and the toolbar stays in view while scrolling sideways */
+@media screen {
+  body:has(.spread.current, .spread.sheet-on) { width: fit-content; min-width: 100%; }
+  body:has(.spread.current) .toolbar { left: 0; box-sizing: border-box; width: var(--client-w, 100%); }
+}
 @media (max-width: 760px) {
   body.zoomed .spread { margin-left: 12px; margin-right: 12px; }
+}
+/* phones: − and + work here too (100% = the width of the screen) */
+@media screen and (max-width: 760px) {
+  .spread { width: calc((var(--client-w, 100vw) - 32px) * var(--zoom, 1)); }
+  body.zoomed .spread { width: calc((var(--client-w, 100vw) - 24px) * var(--zoom, 1)); }
 }
 
 /* compact toolbar on phones */
 @media (max-width: 640px) {
-  .toolbar { gap: 4px; padding: 4px 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .toolbar::-webkit-scrollbar { display: none; }
+  .toolbar { gap: 4px; padding: 4px 8px; } /* a second row if needed: no button hidden off the side */
   .toolbar > * { flex: 0 0 auto; }
   .toolbar button, .home-btn { font-size: 12px; padding: 3px 8px; }
   .toolbar .lbl, .toolbar-title, .goto label, .goto > span { display: none; }
@@ -3966,6 +3979,7 @@ body.zoomed .toolbar { position: sticky; left: 0; width: 100vw; }
   .goto input { width: 3.2em; font-size: 12px; padding: 2px; }
   .zoom { gap: 2px; }
   .zoom button { min-width: 26px; }
+  .zoom #zoomLevel { width: 4.4em; }
   #accountBtn { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .spread { margin-top: 10px; }
 }
