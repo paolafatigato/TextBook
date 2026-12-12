@@ -491,11 +491,9 @@
 .an-hero.small.two.an-mid { text-align: center; }
 .an-catspot { display: block; width: max-content; margin: 0 auto; position: relative; }
 .spread[data-id="own-idioms"] .an-hero.small.two .an-push { display: inline-block; font-size: inherit; }
-/* demo proportions: the word starts 238 units from the left of the 207.68-unit drawing; the cat is 2.5em wide */
-.an-cat { display: none; position: absolute; bottom: .1em; right: calc(100% + .42em); width: 2.5em; height: 1.97em; overflow: visible; pointer-events: none; fill: var(--an-navy); z-index: 5; }
+/* the kitten is a canvas (animals-cat.js sets its size and place in em of the title) */
+.an-cat { display: none; position: absolute; pointer-events: none; z-index: 5; }
 .an-cat.on { display: block; }
-.an-cat .eye { fill: #fff; }
-.an-cat [data-k] { transform-box: fill-box; transform-origin: 0 0; }
 .an-push { position: relative; transform-origin: 50% 50%; }
 @media print {
   .an-cat { display: none !important; }

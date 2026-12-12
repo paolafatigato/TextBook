@@ -1,165 +1,96 @@
 /* p. "Animal idioms": a kitten comes out and pushes the word "idioms" down; then the word falls back into place.
    Plays every time the page is opened or reloaded. Digital only: not with reduced motion, never in print.
-   Cat drawing and moves adapted from a GSAP demo chosen by the author, here without libraries. */
+   The cat is the author's own drawing (8 s, 12 fps, img/animals/cat-atlas.png: one picture with all the frames, transparent);
+   the word moves with the timeline below (times in seconds, values in the pixels of the first demo; PX turns them into em). */
 (() => {
   const word = document.querySelector('.an-push');
   if (!word || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const spot = word.parentNode, spread = word.closest('.spread');
 
-  spot.insertAdjacentHTML('afterbegin', `
-  <svg class="an-cat" viewBox="0 0 207.68 163.77" preserveAspectRatio="none" aria-hidden="true">
-    <circle data-k="backc" cx="76.86" cy="83.31" r="45.5"/>
-    <circle data-k="frontc" cx="150.86" cy="83.31" r="45.5"/>
-    <rect data-k="between" x="74.65" y="37.89" width="83.04" height="90.61"/>
-    <circle data-k="head" cx="161.76" cy="52.75" r="45.92"/>
-    <circle class="eye" data-k="eyel" cx="153.51" cy="46.5" r="8.25"/>
-    <circle class="eye" data-k="eyer" cx="185.76" cy="46.5" r="8.25"/>
-    <g data-k="ears">
-      <polygon data-k="earl" points="132.76 19 132.76 0 149.55 8.81"/>
-      <polygon data-k="earr" points="179.44 11.2 197 4.06 195.16 22.9"/>
-    </g>
-    <rect data-k="tail" x="-11" y="32.87" width="107" height="20" rx="9.58"/>
-    <g data-k="backlegs">
-      <path transform="translate(-1.58 -.92)" d="M74,124.85a6,6,0,0,0-4.7-7.07l-4.41-.89a6,6,0,0,0-7.07,4.7l-6.31,31.35a8.25,8.25,0,1,0,15.64,5,5.94,5.94,0,0,0,.44-1.33Z"/>
-      <path transform="translate(-1.58 -.92)" d="M88.22,125.86a6,6,0,0,0-4.38-7.27l-4.37-1.08a6,6,0,0,0-7.27,4.38l-7.69,31a8.25,8.25,0,1,0,15.41,5.72,5.94,5.94,0,0,0,.5-1.31Z"/>
-    </g>
-    <g data-k="frontlegs">
-      <path data-k="paw" d="M162.89,120.91a6,6,0,0,0-7.65-3.68L151,118.72a6,6,0,0,0-3.68,7.65l10.57,30.18a8.25,8.25,0,1,0,16-3.65,5.94,5.94,0,0,0-.3-1.37Z"/>
-      <path transform="translate(-1.58 -.92)" d="M175.77,120.08a6,6,0,0,0-7.48-4l-4.31,1.3a6,6,0,0,0-4,7.48l9.22,30.62a8.25,8.25,0,1,0,16.17-2.94,5.94,5.94,0,0,0-.24-1.38Z"/>
-    </g>
-  </svg>`);
-  const cat = spot.querySelector('.an-cat');
-  const el = { cat, word };
-  cat.querySelectorAll('[data-k]').forEach(n => { el[n.dataset.k] = n; });
-
-  /* ---------- a very small timeline (same positions as GSAP: "label+=0.1", "+=0.5") ---------- */
-  const tracks = {}, labels = {};
-  let end = 0;
-  const track = (k, p) => ((tracks[k] ||= {})[p] ||= { from: p.startsWith('scale') || p === 'opacity' ? 1 : 0, steps: [] });
-  const set = (k, v) => Object.entries(v).forEach(([p, n]) => { track(k, p).from = n; });
-  const at = pos => {
-    if (pos === undefined) return end;
-    const [, name, sign, num] = pos.match(/^\s*([a-z]*)\s*(?:([+-]?)=\s*(-?[\d.]+))?$/i);
-    return (name ? labels[name] : end) + (num ? (sign === '-' ? -num : +num) : 0);
+  /* ---------- the cat: frames [x, y, w, h, ox, oy] in the atlas (ox, oy = place inside the 1280x720 drawing); 0 = empty ---------- */
+  const FPS = 12;
+  const FRAMES = [
+    0,0,0,0,0,[0,0,242,154,288,191],
+    [242,0,242,154,288,191],[484,0,242,154,288,191],[726,0,242,154,288,191],[968,0,242,154,288,191],[1210,0,242,154,288,191],[1452,0,242,150,288,195],
+    [1694,0,240,130,290,214],[0,154,239,125,290,219],[239,154,240,126,292,217],[479,154,240,122,293,221],[719,154,240,124,293,219],[959,154,240,124,293,219],
+    [1199,154,240,124,293,219],[1439,154,240,124,293,219],[1679,154,240,126,293,218],[0,280,237,126,295,218],[237,280,237,129,295,218],[474,280,237,127,295,218],
+    [711,280,237,126,295,218],[948,280,238,127,294,218],[1186,280,238,126,294,218],[1424,280,238,126,294,218],[1662,280,237,126,295,218],[0,409,238,126,294,218],
+    [238,409,238,126,294,218],[476,409,238,125,294,218],[714,409,238,125,294,218],[952,409,238,125,294,218],[1190,409,238,125,294,218],[1428,409,238,125,294,218],
+    [1666,409,238,125,294,218],[0,535,238,125,294,218],[238,535,238,127,294,218],[476,535,238,128,294,218],[714,535,238,125,294,218],[952,535,238,125,294,218],
+    [1190,535,238,127,293,218],[1428,535,238,127,293,218],[1666,535,237,126,294,218],[0,663,237,126,294,218],[237,663,238,126,293,218],[475,663,238,126,293,218],
+    [713,663,238,128,293,218],[951,663,238,128,293,218],[1189,663,238,126,293,218],[1427,663,238,127,293,218],[1665,663,243,126,293,218],[0,791,238,127,293,218],
+    [238,791,238,127,293,218],[476,791,238,127,293,218],[714,791,238,127,293,218],[952,791,238,127,293,218],[1190,791,238,127,293,218],[1428,791,238,126,293,218],
+    [1666,791,238,126,293,218],[0,918,239,123,291,222],[239,918,239,123,291,222],[478,918,239,123,291,222],[717,918,239,123,291,222],[956,918,239,123,291,222],
+    [1195,918,239,123,291,222],[1434,918,239,123,291,222],[1673,918,239,124,291,222],[0,1042,239,124,291,222],[239,1042,239,124,291,222],[478,1042,239,124,291,222],
+    [717,1042,239,124,291,222],[956,1042,239,124,291,222],[1195,1042,239,124,291,222],[1434,1042,239,124,291,222],[1673,1042,239,124,291,222],[0,1166,239,123,291,222],
+    [239,1166,239,123,291,222],[478,1166,226,158,302,189],[704,1166,226,158,302,189],[930,1166,266,160,297,186],[1196,1166,267,163,416,184],[1463,1166,262,141,536,223],
+    [1725,1166,254,211,616,227],[0,1377,255,212,693,325],0,0,0,0,
+    0,0,0,0,0,0
+  ];
+  const U = { x0: 288, y0: 184, x1: 948, y1: 537 };        // box that holds every frame
+  const REST = { right: 531, bottom: 345 };                  // where the resting cat's head ends and its belly touches the line
+  const K = 0.0108;                                          // em of the title per pixel of the drawing
+  const atlas = new Image(); atlas.src = 'img/animals/cat-atlas.png';
+  const cv = document.createElement('canvas');
+  cv.className = 'an-cat'; cv.setAttribute('aria-hidden', 'true');
+  cv.width = U.x1 - U.x0; cv.height = U.y1 - U.y0;
+  cv.style.cssText = `width:${cv.width * K}em;height:${cv.height * K}em;left:${(U.x0 - REST.right) * K - 0.05}em;bottom:${0.1 - (U.y1 - REST.bottom) * K}em`;
+  spot.prepend(cv);
+  const ctx = cv.getContext('2d');
+  let shown = -2;
+  const drawCat = t => {
+    const i = Math.min(FRAMES.length, Math.floor(t * FPS));
+    if (i === shown) return;
+    shown = i; ctx.clearRect(0, 0, cv.width, cv.height);
+    const f = FRAMES[i];
+    if (f) ctx.drawImage(atlas, f[0], f[1], f[2], f[3], f[4] - U.x0, f[5] - U.y0, f[2], f[3]);
   };
-  const to = (keys, d, v, pos) => {
-    const s = at(pos);
-    keys.split(' ').forEach(k => Object.entries(v).forEach(([p, n]) => track(k, p).steps.push({ s, d, v: n })));
-    end = Math.max(end, s + d);
+
+  /* ---------- the word: [start, duration, value] per property; each move starts from where the last one ended ---------- */
+  const WORD = {
+    x: [[1.9, .1, 5], [2.2, .3, 10], [3.2, .1, 12], [3.5, .3, 17], [4, .1, 20], [4.3, .5, 30], [5.7, .1, 70], [5.9, .5, 90]],
+    rotation: [[4.8, .1, 10], [5.7, .1, 60], [5.8, .1, 120], [5.9, .1, 270]],
+    y: [[5.8, .5, 50], [5.9, .5, 550]],
+    opacity: [[5.7, .5, 0]],
   };
-  const label = name => { labels[name] = end; };
-  const HEAD = 'head eyel eyer ears';
-
-  // starting pose: a little crouched cat
-  set('cat', { opacity: 0 });
-  set('head', { x: 30, y: 20 }); set('eyel', { x: 30, y: 20 }); set('eyer', { x: 30, y: 20 }); set('ears', { x: 30, y: 20 });
-  set('backc', { x: 40, y: 35 }); set('frontc', { x: 10, y: 35 }); set('between', { x: 45, y: 35, scaleX: .5 });
-  set('tail', { x: 30, y: 110 }); set('backlegs', { x: 50, y: 55, rotation: -100 }); set('paw', { x: -1.58, y: -.92 });
-
-  to('cat', .3, { opacity: 1 }, '+=0.4');
-  to(HEAD, .2, { x: 30, y: 45 }, '+=0.2');
-  label('twink');
-  to('eyel eyer', .1, { scaleY: .1, y: 55 }, 'twink');
-  to('eyel eyer', .1, { scaleY: 1, y: 45 }, 'twink+=0.1');
-  to('earl', .1, { x: -5, y: 8, rotation: -20 }, 'twink+=0.1');
-  to('earr', .1, { x: -15, y: 16, rotation: -60 }, 'twink+=0.1');
-  // paw pats: the word slides a bit more each time (word values are the demo's pixels)
-  const pat = (x, extra, pos) => to('paw', .1, { x, y: 35, rotation: -60, ...extra }, pos);
-  pat(15, {}, '+=0.5'); to('word', .1, { x: 5 }); pat(5); pat(15); to('word', .3, { x: 10 }); pat(-5);
-  pat(25, {}, '+=0.5'); to('word', .1, { x: 12 }); pat(5); pat(25); to('word', .3, { x: 17 }); pat(-5);
-  pat(35); to('word', .1, { x: 20 }); pat(-5); to('paw', .1, { x: 30, y: 30, rotation: -60, scaleY: 1.2 });
-  to('word', .5, { x: 30 }); to('word', .1, { rotation: 10 }); pat(-15, { scaleY: 1 });
-  // wiggle before the big push
-  label('wiggle');
-  to(HEAD, .1, { y: 48 }, 'wiggle');
-  to('earl', .1, { x: -5, y: 10, rotation: -20 }, 'wiggle');
-  to('earr', .1, { x: -15, y: 18, rotation: -60 }, 'wiggle');
-  to('backc', .1, { x: 40, y: 30 }, 'wiggle-=0.2');
-  to('backc', .1, { x: 37, y: 30 }, 'wiggle-=0.1');
-  to('backc', .1, { x: 40, y: 35 }, 'wiggle');
-  for (let i = 0; i < 2; i++) { to('backc', .1, { x: 40, y: 30 }); to('backc', .1, { x: 37, y: 30 }); to('backc', .1, { x: 40, y: 35 }); }
-  // down goes "idioms"
-  label('push');
-  to('paw', .1, { x: 30, y: 35, rotation: -60, scaleY: 1.25 }, 'push-=0.1');
-  to('word', .1, { rotation: 60, x: 70 }, 'push');
-  to('word', .5, { y: 50 }, 'push+=0.1');
-  to('word', .1, { rotation: 120 }, 'push+=0.1');
-  to('word', .1, { rotation: 270 }, 'push+=0.2');
-  to('word', .5, { y: 550, x: 90 }, 'push+=0.2');
-  to('word', .5, { opacity: 0 }, 'push');
-  pat(-15, { scaleY: 1 });
-  // the cat jumps away
-  label('jump');
-  to(HEAD, .1, { y: 5 }, 'jump');
-  to('frontc', .1, { x: 5, y: 15 }, 'jump');
-  to('between', .1, { x: 25, y: 38, rotation: -25 }, 'jump');
-  to('paw', .1, { x: 0, y: 0, rotation: 0 }, 'jump');
-  to('tail', .1, { x: 20, y: 115, rotation: -10 }, 'jump');
-  to('frontlegs', .1, { y: -20 }, 'jump+=0.1');
-  to(HEAD, .1, { x: 75, y: 5 }, 'jump+=0.2');
-  to('frontc', .1, { x: 55, y: 5 }, 'jump+=0.2');
-  to('between', .1, { scaleX: 1, x: 45, y: 25, rotation: -15 }, 'jump+=0.2');
-  to('backc', .1, { x: 50, y: 25 }, 'jump+=0.2');
-  to('backlegs', .1, { x: 70 }, 'jump+=0.2');
-  to('frontlegs', .1, { x: 250, y: 5, rotation: -45 }, 'jump+=0.3');
-  to('frontc', .1, { x: 250 }, 'jump+=0.3');
-  to('backc', .1, { x: 250, y: 0 }, 'jump+=0.3');
-  to('between', .1, { x: 255, y: 0, scaleX: 1, rotation: 4 }, 'jump+=0.3');
-  to(HEAD, .1, { x: 275 }, 'jump+=0.3');
-  to('tail', .1, { x: 230, y: 25, rotation: 15 }, 'jump+=0.3');
-  to('backlegs', .1, { x: 250, y: -25, rotation: 45 }, 'jump+=0.3');
-  [[.4, 0], [.5, 1]].forEach(([t, i]) => {
-    const p = `jump+=${t}`, dx = i * 80, dy = i * 100;
-    to('frontlegs', .1, { x: 340 + dx, y: 105 + dy, rotation: -15 }, p);
-    to('frontc', .1, { x: 340 + dx, y: 105 + dy }, p);
-    to('backc', .1, { x: 350 + dx, y: 60 + dy }, p);
-    to('between', .1, { x: 380 + dx, y: 70 + dy, scaleX: 1, rotation: 35 }, p);
-    to(HEAD, .1, { x: 385 + dx, y: 125 + dy }, p);
-    to('tail', .1, { x: 370 + dx, y: 50 + dy, rotation: 35 }, p);
-    to('backlegs', .1, { x: 350 + dx, y: 5 + dy * .9, rotation: 95 }, p);
-  });
-  to('cat', .5, { opacity: 0 }, 'jump+=0.3');
-  const BACK = end + .5, TOTAL = BACK + 1;   // then "idioms" drops back from above
-
+  const BACK = 7.8, TOTAL = 8.8;   // then "idioms" drops back from above
   const ease = p => 1 - (1 - p) * (1 - p);
-  const value = (tr, t) => {
-    const steps = tr.steps.filter(x => x.s <= t);
-    return steps.reduce((v, st, i) => {
-      const until = i + 1 < steps.length ? steps[i + 1].s : t;
-      return v + (st.v - v) * ease(Math.min(1, (until - st.s) / st.d));
-    }, tr.from);
+  const value = (steps, from, t) => {
+    const on = steps.filter(s => s[0] <= t);
+    return on.reduce((v, s, i) => {
+      const until = i + 1 < on.length ? on[i + 1][0] : t;
+      return v + (s[2] - v) * ease(Math.min(1, (until - s[0]) / s[1]));
+    }, from);
   };
-  Object.values(tracks).forEach(props => Object.values(props).forEach(tr => tr.steps.sort((a, b) => a.s - b.s)));
-
-  const PX = 2.5 / 240;   // demo pixels -> em of the title (the cat is 2.5em wide, 240px in the demo)
+  const PX = 2.5 / 240;   // demo pixels -> em of the title
   const draw = t => {
-    Object.entries(tracks).forEach(([k, props]) => {
-      const v = p => props[p] ? value(props[p], t) : (p.startsWith('scale') || p === 'opacity' ? 1 : 0);
-      const u = k === 'word' ? PX : 1, unit = k === 'word' ? 'em' : 'px';
-      el[k].style.transform = `translate(${v('x') * u}${unit}, ${v('y') * u}${unit}) rotate(${v('rotation')}deg) scale(${v('scaleX')}, ${v('scaleY')})`;
-      el[k].style.opacity = v('opacity');
-    });
+    const v = (p, from) => value(WORD[p], from, t);
+    word.style.transform = `translate(${v('x', 0) * PX}em, ${v('y', 0) * PX}em) rotate(${v('rotation', 0)}deg)`;
+    word.style.opacity = v('opacity', 1);
     if (t >= BACK) {
       const p = ease(Math.min(1, t - BACK));
       word.style.transform = `translateY(${(p - 1) * 1.6}em)`;
       word.style.opacity = p;
     }
+    drawCat(t);
   };
-  const clear = () => Object.values(el).forEach(n => { n.style.transform = ''; n.style.opacity = ''; });
 
   let raf = 0;
-  const stop = () => { cancelAnimationFrame(raf); raf = 0; clear(); cat.classList.remove('on'); };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; word.style.transform = ''; word.style.opacity = ''; cv.classList.remove('on'); ctx.clearRect(0, 0, cv.width, cv.height); shown = -2; };
   const start = () => {
-    stop(); cat.classList.add('on');
-    const t0 = performance.now();
-    const tick = now => {
-      const t = Math.max(0, (now - t0) / 1000);
-      if (t >= TOTAL) { stop(); return; }
-      draw(t);
+    stop(); cv.classList.add('on');
+    const go = () => {
+      const t0 = performance.now();
+      const tick = now => {
+        const t = Math.max(0, (now - t0) / 1000);
+        if (t >= TOTAL) { stop(); return; }
+        draw(t);
+        raf = requestAnimationFrame(tick);
+      };
+      draw(0);
       raf = requestAnimationFrame(tick);
     };
-    draw(0);
-    raf = requestAnimationFrame(tick);
+    atlas.complete ? go() : atlas.addEventListener('load', go, { once: true });   // the picture is ready before the first frame
   };
 
   // play when the title comes into view; again only after leaving the page
