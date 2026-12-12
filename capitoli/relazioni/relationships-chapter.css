@@ -473,3 +473,16 @@ textarea.fill.rl-ta.h5 { height: 22cqw; line-height: 3.6cqw; }
 .rl-sp .sp-rim { fill: none; stroke: var(--pal-white); stroke-width: 7; stroke-linejoin: round; }
 .rl-sp text { fill: var(--pal-white); font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 700; }
 .rl-sp .sp-shade { stroke-width: 0; opacity: 0; }
+
+/* ---- [rl-friend] the two LED people walking on the thread (walkers.js): their feet are at y = 130.4 ---- */
+.rl-walk { position: absolute; z-index: 2; left: 0; top: 116.3cqw; width: 100cqw; height: 15cqw; overflow: hidden; pointer-events: none; }
+.rl-walk-pair { position: absolute; bottom: 0; display: block; width: 19cqw; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.rl-walk-pair[hidden] { display: none; }
+.rl-walk-pair:focus-visible { outline: .3cqw solid var(--pal-plum); border-radius: 1cqw; }
+.rl-walk svg { display: block; width: 100%; height: auto; fill: none; stroke-linecap: round; stroke-width: .78; }
+.rl-walk .people { stroke: var(--pal-green); }
+.rl-walk .love { stroke: var(--pal-coral); transform-origin: 17.5px 5px; }
+.rl-walk-pair.there .love { animation: rl-beat 900ms cubic-bezier(.23, 1, .32, 1) 3; }
+@keyframes rl-beat { 30% { transform: scale(1.3); } }
+@media (prefers-reduced-motion: reduce) { .rl-walk-pair.there .love { animation: none; } }
+@media print { .rl-walk { display: none; } }
