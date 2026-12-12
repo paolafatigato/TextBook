@@ -331,23 +331,29 @@ textarea.fill.rl-ta.h5 { height: 22cqw; line-height: 3.6cqw; }
 [data-id="rl-read"] .rl-voices article:nth-child(5) { grid-column: 1 / -1; width: 66%; }
 
 /* chapter palette only: purple casing, plum inside, lilac highlights, coral and lime LEDs */
-.tl, .tl-pole { --tl-face: var(--pal-purple); --tl-deep: var(--pal-plum); --tl-side: var(--pal-lilac); --tl-lip: var(--pal-lilac-light); --tl-red: var(--pal-coral); --tl-green: var(--pal-lime); }
-.tl { position: absolute; z-index: 2; left: 72cqw; top: 16cqw; width: 24cqw; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 140ms cubic-bezier(.23, 1, .32, 1); }
+.tl, .tl-pole { --tl-face: var(--pal-lilac); --tl-side: var(--pal-lilac-light); --tl-shade: var(--pal-purple); --tl-red: var(--pal-coral); --tl-green: var(--pal-lime); }
+.tl { position: absolute; z-index: 2; left: 72.2cqw; top: 16cqw; width: 25cqw; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 140ms cubic-bezier(.23, 1, .32, 1); }
 /* the pole goes on to the foot of the page, lined up with the one in the drawing */
-.tl-pole { position: absolute; z-index: 1; left: 91.36cqw; top: 56cqw; bottom: 0; width: 3.6cqw; background: linear-gradient(90deg, var(--tl-face) 0 66.6%, var(--tl-side) 66.6%); filter: drop-shadow(.6cqw .8cqw .6cqw rgb(10 0 16 / .22)); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-.tl svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(.6cqw .8cqw .6cqw rgb(10 0 16 / .22)); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.tl-pole { position: absolute; z-index: 1; left: 92.47cqw; top: 56.4cqw; bottom: 0; width: 3.38cqw; background: linear-gradient(90deg, var(--tl-face) 0 68%, var(--tl-side) 68%); filter: drop-shadow(.5cqw .7cqw .7cqw rgb(10 0 16 / .14)); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.tl svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(.5cqw .7cqw .7cqw rgb(10 0 16 / .14)); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 .tl:active { transform: scale(.97); }
 @media (hover: hover) and (pointer: fine) { .tl:hover { transform: translateY(-.4cqw); } .tl:hover:active { transform: scale(.97); } }
 .tl:focus-visible { outline: .35cqw solid var(--pal-plum); outline-offset: .8cqw; border-radius: 2cqw; }
-.tl-face, .tl-side, .tl-under, .tl-inner, .tl-lip { stroke-width: 7; stroke-linejoin: round; }
-.tl-face { fill: var(--tl-face); stroke: var(--tl-face); }
-rect.tl-face, rect.tl-side { stroke-width: 0; }
-.tl-side { fill: var(--tl-side); stroke: var(--tl-side); }
-.tl-under, .tl-inner { fill: var(--tl-deep); stroke: var(--tl-deep); stroke-width: 3; }
-.tl-lip { fill: var(--tl-lip); stroke: var(--tl-lip); stroke-width: 3; }
-.tl-bolt { fill: var(--pal-slate); }
-.tl-screen { fill: var(--pal-night); stroke: var(--pal-night); stroke-width: 6; stroke-linejoin: round; }
-.tl-off { fill: none; stroke: var(--pal-slate); stroke-width: 4.6; stroke-linecap: round; }
+/* rounded corners come from a round stroke of the same colour */
+.tl-face, .tl-box, .tl-side, .tl-post { stroke-linejoin: round; }
+.tl-face { fill: var(--tl-face); stroke: var(--tl-face); stroke-width: 9; }
+.tl-post { fill: var(--tl-face); }
+.tl-box { fill: var(--tl-side); stroke: var(--tl-side); stroke-width: 6; }
+.tl-side { fill: var(--tl-side); stroke: var(--tl-side); stroke-width: 6; }
+/* a thin edge keeps the flank apart from the box behind it */
+.tl-unit .tl-side { stroke: color-mix(in srgb, var(--tl-side) 78%, var(--tl-face)); stroke-width: 3; }
+/* no light: only a soft shadow inside the visor */
+.tl-roof, .tl-wall { fill: var(--tl-shade); stroke: var(--tl-shade); stroke-width: 3; stroke-linejoin: round; }
+.tl-roof { fill-opacity: .42; stroke-opacity: .12; }
+.tl-wall { fill-opacity: .28; stroke-opacity: .08; }
+.tl-bolt { fill: var(--pal-cool-grey); }
+.tl-screen { fill: var(--pal-charcoal); stroke: var(--pal-charcoal); stroke-width: 10; stroke-linejoin: round; }
+.tl-off { fill: none; stroke: var(--pal-slate); stroke-width: 5; stroke-linecap: round; }
 .tl-glint { fill: none; stroke: var(--pal-cool-grey); stroke-opacity: .55; stroke-width: 1.7; stroke-linecap: round; }
 .tl-glow { opacity: 0; transition: opacity 160ms ease-out; }
 .tl-red .tl-glow { fill: url(#tlGlowRed); }
@@ -372,3 +378,98 @@ rect.tl-face, rect.tl-side { stroke-width: 0; }
 [data-id="rl-read"] .rl-voices { gap: 1.8cqw 2.4cqw; }
 [data-id="rl-read"] .rl-voices h3 { margin-bottom: .8cqw; }
 [data-id="rl-read"] .rl-voices h3 b { display: inline; margin-right: 1.2cqw; }
+/* a faint reflection of the lit screen on its own walls */
+.tl-spill { opacity: 0; transition: opacity 160ms ease-out; }
+.tl-red .tl-spill { fill: url(#tlSpillRed); }
+.tl-green .tl-spill { fill: url(#tlSpillGreen); }
+.tl[data-state="red"] .tl-red .tl-spill, .tl[data-state="green"] .tl-green .tl-spill { opacity: .5; transition: opacity 420ms ease-out 160ms; }
+.tl[data-state="green"] .tl-green .tl-spill { opacity: .85; }
+
+/* ---- [rl-intro] warm-up inside the cover, tighter match, a little grammar ---- */
+.rl-top .rl-p { margin: 0; color: var(--pal-white); font-size: 1.75cqw; line-height: 1.4; }
+.rl-lab.light { color: var(--pal-white); }
+.rl-lab.light > b:first-child { background: var(--rl-b); color: var(--rl-a); }
+[data-id="rl-intro"] .page-left .match li { height: 5.3cqw; }
+[data-id="rl-intro"] #rl-pc { gap: 1cqw; }
+[data-id="rl-intro"] #rl-pc > li { font-size: 1.75cqw; min-height: 3.6cqw; }
+[data-id="rl-intro"] #rl-pc input.fill.blank { width: 17cqw; }
+[data-id="rl-intro"] #rl-pc em { font-style: italic; color: var(--pal-slate); }
+
+/* ---- road safety (road-signs.js): signs, the zebra crossing, the three lamps ---- */
+.rs { display: block; font-style: normal; line-height: 0; pointer-events: none; }
+.rs svg { display: block; width: 100%; height: auto; overflow: visible; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.rs.abs { z-index: 2; aspect-ratio: 1; }
+.rs.abs.post { aspect-ratio: 100 / 150; }
+.rs.abs svg { filter: drop-shadow(.4cqw .5cqw .5cqw rgb(10 0 16 / .16)); }
+.rs.in { display: inline-block; width: 2.9cqw; flex: none; vertical-align: middle; margin: 0 .7cqw 0 0; }
+.rs text { font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 700; text-anchor: middle; }
+.rs .red { fill: var(--pal-coral); }
+.rs .coral { fill: var(--pal-salmon); }
+.rs .plum { fill: var(--pal-plum); }
+.rs .white { fill: var(--pal-white); }
+.rs .paper { fill: var(--pal-white); }
+.rs .leaf { fill: var(--pal-lime); }
+.rs .grey { fill: var(--pal-cool-grey); }
+.rs .line-r { stroke: var(--pal-coral); }
+.rs .line-p { stroke: var(--pal-plum); }
+.rs .line-w { stroke: var(--pal-white); }
+.rl-rulebox li .rs.in { align-self: center; margin: 0; }
+.rl-rulebox ul { gap: .4cqw; }
+.rl-rule .rs.in { width: 2.6cqw; margin-right: .5cqw; }
+.rl-help h3 .rs.in { width: 5.4cqw; margin-right: 1.2cqw; }
+.rl-stop { position: absolute; z-index: 2; left: 81cqw; top: 4.6cqw; width: 11cqw; }
+[data-id="rl-intro"] .page-right .rl-lab small { display: block; margin: .3cqw 0 0; }
+.rl-stop svg { filter: drop-shadow(.4cqw .5cqw .5cqw rgb(10 0 16 / .16)); }
+
+/* a crossing seen from the pavement */
+.rl-zebra { height: 8.6cqw; transform: perspective(40cqw) rotateX(38deg); background: repeating-linear-gradient(90deg, var(--pal-salmon) 0 5.4cqw, transparent 5.4cqw 10.75cqw); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+/* three lamps in one lilac casing */
+.rl .opt.rl-tl { gap: .7cqw; padding: .35cqw .8cqw; background: var(--pal-lilac); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.rl .opt.rl-tl button { display: block; width: 5.4cqw; height: 5.4cqw; padding: 0; border: 0; background: none; font-size: 0; line-height: 0; transition: transform 140ms cubic-bezier(.23, 1, .32, 1); }
+.rl .opt.rl-tl button:active { transform: scale(.93); }
+.rl .opt.rl-tl button:focus-visible { outline: .3cqw solid var(--pal-plum); outline-offset: .2cqw; }
+.rl .opt.rl-tl button svg { display: block; width: 100%; height: 100%; overflow: visible; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.rl-tl button[aria-label="control"] { --lamp: var(--pal-coral); }
+.rl-tl button[aria-label="not sure"] { --lamp: var(--pal-mustard); }
+.rl-tl button[aria-label="respect"] { --lamp: var(--pal-lime); }
+.rl-tl .lens { fill: var(--pal-charcoal); }
+.rl-tl .visor { fill: var(--pal-purple); }
+.rl-tl .off { fill: none; stroke: var(--pal-slate); stroke-opacity: .6; stroke-width: 2.8; stroke-linecap: round; }
+/* switched off, the picture is only just there */
+.rl-tl .pic { fill: none; stroke: color-mix(in srgb, var(--lamp) 52%, var(--pal-slate)); stroke-width: 4.4; stroke-linecap: round; transform-origin: 50px 50px; transition: stroke 140ms ease-out; }
+.rl-tl .glow { fill: var(--lamp); opacity: 0; transition: opacity 140ms ease-out; }
+.rl-tl button:hover .pic { stroke: color-mix(in srgb, var(--lamp) 90%, var(--pal-slate)); }
+.rl-tl button.on svg { filter: drop-shadow(0 0 .8cqw var(--lamp)); }
+.rl-tl button.on .pic { stroke: var(--lamp); stroke-width: 5.2; animation: rl-lamp 320ms cubic-bezier(.23, 1, .32, 1); transition: stroke 240ms ease-out 60ms; }
+.rl-tl button.on .glow { opacity: .42; transition: opacity 420ms ease-out 80ms; }
+@keyframes rl-lamp { from { transform: scale(.75); } }
+@media (prefers-reduced-motion: reduce) { .rl-tl button.on .pic { animation: none; } .rl .opt.rl-tl button { transition: none; } }
+/* on paper all the lamps show their picture, to circle one */
+@media print { .rl-tl .pic { stroke: var(--lamp) !important; } .rl-tl button.on { outline: .4cqw solid var(--pal-plum); border-radius: 50%; } }
+
+[data-id="rl-intro"] .page-right .rl-pair .s { padding: .9cqw 1cqw .9cqw; gap: .7cqw; }
+[data-id="rl-intro"] .rl-pair .s + .s { padding-left: 2.2cqw; }
+[data-id="rl-intro"] .rl-pair .s:first-of-type { padding-right: 2.2cqw; }
+
+/* [rl-read] 4.19: taller cards, standing on the zebra crossing */
+[data-id="rl-read"] .rl-zebra { z-index: 0; }
+[data-id="rl-read"] .page-right .rl-flow:has(#rl-md) { z-index: 2; }
+[data-id="rl-read"] #rl-md > div { justify-content: center; gap: 1.6cqw; min-height: 11.4cqw; padding: 1.4cqw .4cqw; }
+[data-id="rl-read"] #rl-md p { font-size: 2cqw; }
+[data-id="rl-read"] #rl-md .opt button { font-size: 1.25cqw; padding: .6cqw .65cqw; }
+[data-id="rl-read"] #rl-md { grid-template-columns: 1fr 1.2fr 1fr; }
+
+/* ---- [rl-dale] the DALE / MAUREEN street sign (signpost.js, drawn in the pixels of the video) ---- */
+.rl-sp { z-index: 2; pointer-events: none; }
+.rl-sp-btn { display: block; width: 100%; padding: 0; border: 0; background: none; -webkit-tap-highlight-color: transparent; }
+.rl-sp-btn:focus-visible { outline: .3cqw solid var(--pal-plum); outline-offset: .5cqw; border-radius: 1cqw; }
+.rl-sp svg { display: block; width: 100%; height: auto; overflow: visible; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.rl-sp .sway { pointer-events: visiblePainted; cursor: pointer; }
+.rl-sp .dale { --board: var(--pal-plum); --side: color-mix(in srgb, var(--pal-plum) 65%, var(--pal-night)); }
+.rl-sp .maureen { --board: var(--pal-salmon); --side: var(--pal-coral); }
+.rl-sp .sp-board { fill: var(--board); stroke: var(--board); stroke-width: 11; stroke-linejoin: round; }
+.rl-sp .sp-edge { fill: var(--side); stroke: var(--side); stroke-width: 9; stroke-linejoin: round; }
+.rl-sp .sp-rim { fill: none; stroke: var(--pal-white); stroke-width: 7; stroke-linejoin: round; }
+.rl-sp text { fill: var(--pal-white); font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 700; }
+.rl-sp .sp-shade { stroke-width: 0; opacity: 0; }

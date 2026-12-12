@@ -10,19 +10,32 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const EASE_OUT = 'cubic-bezier(.23, 1, .32, 1)';
 
-  /* ---- casing ---- */
-  /* each unit: the hood, then the square screen, then the right flank ON TOP of
-     the screen, which hides part of it */
-  const hood = dy => `
-    <path class="tl-face" d="M64 ${52 + dy} L232 ${27 + dy} L281 ${55 + dy} L284 ${232 + dy} L307 ${236 + dy} L306 ${245 + dy} L140 ${251 + dy} L126 ${241 + dy} Z"/>
-    <path class="tl-under" d="M70 ${56 + dy} L232 ${31 + dy} L244 ${72 + dy} L136 ${80 + dy} Z"/>
-    <path class="tl-inner" d="M68 ${60 + dy} L136 ${80 + dy} L138 ${234 + dy} L126 ${236 + dy} Z"/>
-    <path class="tl-lip" d="M126 ${239 + dy} L138 ${235 + dy} L260 ${226 + dy} L304 ${236 + dy} L140 ${249 + dy} Z"/>`;
-  const flank = dy => `<path class="tl-side" d="M232 ${29 + dy} L278 ${56 + dy} L281 ${229 + dy} L256 ${227 + dy} Z"/>`;
-
-  /* screen corners: top left, top right, bottom right, bottom left */
-  const TOP = [[136, 80], [262, 69], [267, 222], [138, 234]];
-  const BOTTOM = TOP.map(([x, y]) => [x, y + 212]);
+  /* ---- casing, traced from the reference photo ---- */
+  /* Each unit, back to front: the side of the box, the visor with its two inner
+     walls in light shadow, the square screen, and the right flank of the visor
+     ON TOP of the screen, which hides a wedge of it. */
+  const UNITS = {
+    top: {
+      box: 'M316 80 L342 89 Q353 93 353 104 L353 297 Q353 309 341 312 L320 297 Z',
+      hood: 'M52 75 L243 46 L320 80 L322 291 L340 312 L140 331 L112 305 Z',
+      roof: 'M62 83 L243 55 L263 98 L148 117 Z',
+      wall: 'M62 83 L148 117 L149 303 L121 301 Z',
+      flank: 'M243 46 L320 80 L322 291 L301 291 Z',
+      screen: [[147, 116], [291, 96], [300, 289], [149, 303]],
+    },
+    bottom: {
+      box: 'M317 353 L343 362 Q354 366 354 376 L354 570 Q354 581 342 584 L320 570 Z',
+      hood: 'M50 346 L243 333 L320 355 L322 568 L340 584 L142 590 L108 573 Z',
+      roof: 'M60 354 L243 342 L262 374 L147 380 Z',
+      wall: 'M60 354 L147 380 L146 562 L117 563 Z',
+      flank: 'M243 333 L320 355 L322 568 L303 569 Z',
+      screen: [[146, 379], [290, 363], [300, 563], [146, 563]],
+    },
+  };
+  const hood = u => `<path class="tl-box" d="${u.box}"/><path class="tl-face" d="${u.hood}"/>
+    <path class="tl-roof" d="${u.roof}"/><path class="tl-wall" d="${u.wall}"/>
+    <path class="tl-spill" d="${u.roof} ${u.wall}"/>`;
+  const flank = u => `<path class="tl-side" d="${u.flank}"/>`;
 
   /* ---- the two pictures, dot by dot ---- */
   const HEART = {
@@ -61,7 +74,7 @@
     ],
   };
 
-  const COLS = 18, ROWS = 22, LEFT = 1; /* pictures sit left of the part the flank hides */
+  const COLS = 19, ROWS = 22, LEFT = 1; /* pictures sit left of the part the flank hides */
   const screen = (q, picture) => {
     const lerp = (a, b, t) => a + (b - a) * t;
     const top = Math.round((ROWS - picture.rows.length) / 2);
@@ -78,7 +91,7 @@
         const part = picture.parts[picture.rows[r - top]?.[c - LEFT]];
         if (part) {
           const d = Math.round(Math.hypot(c - LEFT - (wide - 1) / 2, r - (ROWS - 1) / 2) * 40);
-          (lit[part] ||= []).push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.9" style="--d:${d}ms"/>`);
+          (lit[part] ||= []).push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.1" style="--d:${d}ms"/>`);
         }
       }
     }
@@ -88,19 +101,22 @@
       <g class="tl-lit">${Object.entries(lit).map(([k, v]) => `<g class="tl-${k}">${v.join('')}</g>`).join('')}</g>`;
   };
 
-  btn.innerHTML = `<svg xmlns="${NS}" viewBox="50 16 300 530" aria-hidden="true">
+  btn.innerHTML = `<svg xmlns="${NS}" viewBox="40 38 370 624" aria-hidden="true">
     <defs>
-      <radialGradient id="tlGlowRed"><stop offset="0" style="stop-color:var(--tl-red);stop-opacity:.5"/><stop offset="1" style="stop-color:var(--tl-red);stop-opacity:0"/></radialGradient>
-      <radialGradient id="tlGlowGreen"><stop offset="0" style="stop-color:var(--tl-green);stop-opacity:.45"/><stop offset="1" style="stop-color:var(--tl-green);stop-opacity:0"/></radialGradient>
+      <radialGradient id="tlSpillRed" gradientUnits="userSpaceOnUse" cx="218" cy="205" r="185"><stop offset=".3" style="stop-color:var(--tl-red);stop-opacity:.75"/><stop offset=".65" style="stop-color:var(--tl-red);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--tl-red);stop-opacity:0"/></radialGradient>
+      <radialGradient id="tlSpillGreen" gradientUnits="userSpaceOnUse" cx="218" cy="466" r="185"><stop offset=".3" style="stop-color:var(--tl-green);stop-opacity:1"/><stop offset=".65" style="stop-color:var(--tl-green);stop-opacity:.6"/><stop offset="1" style="stop-color:var(--tl-green);stop-opacity:0"/></radialGradient>
+      <radialGradient id="tlGlowRed"><stop offset="0" style="stop-color:var(--tl-red);stop-opacity:.45"/><stop offset="1" style="stop-color:var(--tl-red);stop-opacity:0"/></radialGradient>
+      <radialGradient id="tlGlowGreen"><stop offset="0" style="stop-color:var(--tl-green);stop-opacity:.4"/><stop offset="1" style="stop-color:var(--tl-green);stop-opacity:0"/></radialGradient>
     </defs>
-    <rect class="tl-side" x="292" y="22" width="45" height="530" rx="3"/>
-    <rect class="tl-face" x="292" y="22" width="30" height="530" rx="3"/>
-    <rect class="tl-face" x="270" y="40" width="74" height="440" rx="8"/>
-    <path class="tl-inner" d="M230 482 H320 V522 L295 520 V498 L230 494 Z"/>
-    <rect class="tl-bolt" x="250" y="27" width="18" height="14" rx="3"/>
-    <rect class="tl-bolt" x="251" y="504" width="14" height="16" rx="3"/>
-    <g class="tl-unit tl-red">${hood(0)}${screen(TOP, HEART)}${flank(0)}</g>
-    <g class="tl-unit tl-green">${hood(212)}${screen(BOTTOM, SMILE)}${flank(212)}</g>
+    <!-- the post with its plate, the mount under the lower box and the two bolts -->
+    <path class="tl-side" d="M338 44 L383 41 L385 66 L398 92 L400 602 L390 608 L390 662 L340 662 L340 608 Z"/>
+    <path class="tl-post" d="M338 44 L370 42 L372 66 L374 92 L374 662 L340 662 Z"/>
+    <path class="tl-bolt" d="M283 49 h15 v14 h-15 Z M284 640 h14 v13 h-14 Z"/>
+    <path class="tl-side" d="M258 608 L340 605 L340 628 L366 626 L366 657 L338 657 L312 636 L260 632 Z"/>
+    <path class="tl-post" d="M258 608 L318 607 L318 633 L260 632 Z M318 625 L340 628 L338 657 L312 636 Z"/>
+    <path class="tl-face" d="M143 590 L342 584 L398 590 L390 606 L146 607 Z"/>
+    <g class="tl-unit tl-red">${hood(UNITS.top)}${screen(UNITS.top.screen, HEART)}${flank(UNITS.top)}</g>
+    <g class="tl-unit tl-green">${hood(UNITS.bottom)}${screen(UNITS.bottom.screen, SMILE)}${flank(UNITS.bottom)}</g>
   </svg>`;
 
   let state = 'red';
@@ -128,7 +144,7 @@
   };
   const blink = () => {
     stop();
-    play(btn.querySelector('.tl-green .tl-lit'), [{ opacity: 1 }, { opacity: .08, offset: .4 }, { opacity: .08, offset: .6 }, { opacity: 1 }], { duration: 360, iterations: reduced.matches ? 1 : 3, easing: EASE_OUT });
+    ['.tl-green .tl-lit', '.tl-green .tl-spill'].forEach(sel => play(btn.querySelector(sel), [{ opacity: 1 }, { opacity: .08, offset: .4 }, { opacity: .08, offset: .6 }, { opacity: 1 }], { duration: 360, iterations: reduced.matches ? 1 : 3, easing: EASE_OUT }));
   };
 
   btn.addEventListener('click', () => set(state === 'red' ? 'green' : 'red'));
