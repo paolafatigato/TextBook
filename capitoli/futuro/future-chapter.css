@@ -287,3 +287,11 @@
 .fu-tick.talk::after { content: "⏸ click to pause"; position: absolute; right: .8cqw; top: 50%; transform: translateY(-50%); padding: .5cqw 1.2cqw; border-radius: 999px; background: var(--pal-night); color: var(--fu-c); font: 700 1cqw/1 'Space Mono', monospace; letter-spacing: .05em; }
 .fu-tick.talk:has(.fu-pause:checked)::after { content: "▶ click to play"; }
 .fu-tick.talk:focus-within { outline: .25cqw solid var(--pal-night); outline-offset: -.25cqw; }
+
+/* ---- futuristic effects (future-fx.js) ---- */
+/* the warped titles: the canvas paints the liquid-glass letters, the real title stays underneath for print and screen readers */
+@media screen { .fu .big-title.fu-warped { color: transparent !important; } }
+.fu-warp { position: absolute; max-width: none; touch-action: pan-y; cursor: crosshair; }
+/* magnet lines, p. 151-152: a light background only; `color` = the lines, `border-top-color` = the lines near the pointer */
+.fu-magnet { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; color: var(--fu-a); border-top-color: var(--fu-bl); }
+@media print { .fu-warp, .fu-magnet { display: none; } }

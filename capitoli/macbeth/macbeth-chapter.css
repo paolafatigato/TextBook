@@ -1,27 +1,41 @@
 /* ---------- Literature: Macbeth (3rd year) · spreads mb-intro … mb-stage, print-mb-scripts, scaf-mb-lessons ---------- */
-/* Look: a night in the Scottish moors, set as a reading workbook. Three colors of the chapter:
-   wine (--mb-a, the chapter color of the contents page), night (--mb-b, dark pages) and mustard (--mb-c, the crown and small marks);
-   the paper for reading is ivory. The only other color is a pale green for the line of branches (Birnam Wood) that crosses the fold.
+/* Look: witches and power. Plum (--mb-a, the chapter color of the contents page), night (dark pages), crown gold (--mb-c),
+   potion lime (--mb-d, exercise numbers) and blood (--mb-e, only the murder); the paper is a very pale lilac.
+   Emblems (.mb-emb) sit beside the titles; the big extracts are .mb-tome.
    Pieces that come back, never all on one page: the pill with the exercise number, the cards where pupils write (always WHITE, so they print white),
-   the drawing frame (img/macbeth/<name>.png), the dashed "text to add" box with line numbers, the twigs that cross the middle of the book.
+   the drawing frame (img/macbeth/<name>.png), the dashed "text to add" box with line numbers, the emblems beside the titles.
    Small text is always night or wine (mustard is a fill on dark pages and a highlighter on light ones). Class prefix mb- (short names clash with style.css). */
 .mb, .mb-modal {
-  --mb-a: #7a1f2b;                    /* wine: titles, numbers, accents */
+  --mb-a: var(--pal-plum);            /* witch plum: titles, numbers, accents */
   --mb-b: var(--pal-night);           /* night: dark pages, deep text */
-  --mb-c: var(--pal-mustard);         /* mustard: crown, marks, highlighter */
-  --mb-paper: var(--pal-ivory);
-  --mb-mist: var(--pal-pale-lime);    /* the branches of Birnam Wood */
-  --mb-soft: color-mix(in srgb, #7a1f2b 10%, var(--pal-white));
-  --mb-soft-c: color-mix(in srgb, var(--pal-mustard) 38%, var(--pal-white));
+  --mb-c: var(--pal-mustard);         /* crown gold: power, marks, highlighter */
+  --mb-d: var(--pal-lime);            /* potion green: the witches' magic */
+  --mb-e: #7a1f2b;                    /* blood: Lady Macbeth and the murder */
+  --mb-lilac: var(--pal-lilac-light);
+  --mb-paper: color-mix(in srgb, var(--pal-lilac-light) 17%, var(--pal-white));
+  --mb-mist: var(--pal-pale-lime);
+  --mb-soft: color-mix(in srgb, var(--pal-purple) 11%, var(--pal-white));
+  --mb-soft-c: color-mix(in srgb, var(--pal-mustard) 34%, var(--pal-white));
+  --mb-line: color-mix(in srgb, var(--pal-plum) 24%, var(--pal-white));
   --mb-mute: var(--pal-slate);
-  --rc: #7a1f2b;                      /* color of the labels in .mt-line */
+  --rc: var(--pal-plum);              /* color of the labels in .mt-line */
 }
-.mb { background: var(--mb-paper); color: var(--pal-charcoal); }
-.mb.dark { background: var(--mb-b); color: var(--pal-white); }
-.mb.wine { background: var(--mb-a); color: var(--pal-white); }
-.mb .page-bg, .mb .art { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-.mb .art { z-index: 1; pointer-events: none; }
-.mb .art svg { overflow: visible; }
+.mb { background: radial-gradient(120% 34% at 50% 0, color-mix(in srgb, var(--pal-lilac-light) 46%, transparent), transparent), var(--mb-paper); color: var(--pal-charcoal); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+/* night sky: a plum glow, a few stars, a green mist from the cauldron at the bottom */
+.mb.dark, .mb.wine { color: var(--pal-white); background:
+  radial-gradient(.28cqw .28cqw at 12% 9%, var(--pal-white) 45%, transparent 55%),
+  radial-gradient(.2cqw .2cqw at 68% 4%, var(--pal-white) 45%, transparent 55%),
+  radial-gradient(.34cqw .34cqw at 92% 17%, var(--mb-c) 45%, transparent 55%),
+  radial-gradient(.2cqw .2cqw at 4% 44%, var(--pal-white) 45%, transparent 55%),
+  radial-gradient(.24cqw .24cqw at 96% 61%, var(--pal-white) 45%, transparent 55%),
+  radial-gradient(130% 26% at 30% 103%, color-mix(in srgb, var(--pal-lime) 20%, transparent), transparent),
+  radial-gradient(110% 52% at 82% 6%, color-mix(in srgb, var(--pal-purple) 62%, transparent), transparent),
+  var(--mb-b); }
+.mb.wine { background-color: var(--mb-a); background:
+  radial-gradient(.28cqw .28cqw at 14% 6%, var(--pal-white) 45%, transparent 55%),
+  radial-gradient(.3cqw .3cqw at 94% 30%, var(--mb-c) 45%, transparent 55%),
+  radial-gradient(130% 26% at 70% 103%, color-mix(in srgb, var(--pal-lime) 18%, transparent), transparent),
+  linear-gradient(168deg, var(--pal-plum), color-mix(in srgb, var(--pal-plum) 38%, var(--pal-night))); }
 
 /* ---- type ---- */
 .mb-kick { margin: 0; font: 800 1.45cqw/1 'Nunito', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--mb-a); }
@@ -55,7 +69,7 @@ mark.mb-m { background: linear-gradient(transparent 52%, var(--mb-c) 52%, var(--
 
 /* ---- the pill with the exercise number ---- */
 .mb-pill { display: flex; align-items: center; gap: 1.2cqw; width: fit-content; max-width: 100%; background: var(--mb-b); color: var(--pal-white); border-radius: 2.4cqw; padding: .6cqw 1.8cqw .6cqw .6cqw; font: 800 1.6cqw/1.2 'Nunito', sans-serif; }
-.mb-pill i.n { flex: 0 0 auto; font: 800 1.35cqw/1 'Nunito', sans-serif; font-style: normal; background: var(--mb-c); color: var(--mb-b); border-radius: 999px; padding: .6cqw 1.2cqw; }
+.mb-pill i.n { flex: 0 0 auto; font: 800 1.35cqw/1 'Nunito', sans-serif; font-style: normal; background: var(--mb-d); color: var(--mb-b); border-radius: 999px; padding: .6cqw 1.2cqw; }
 .mb-pill small { display: block; font: 600 1.3cqw/1.2 'Nunito', sans-serif; opacity: .8; margin-top: .2cqw; }
 .dark .mb-pill, .wine .mb-pill { background: var(--mb-c); color: var(--mb-b); }
 .dark .mb-pill i.n, .wine .mb-pill i.n { background: var(--mb-a); color: var(--pal-white); }
@@ -66,7 +80,7 @@ mark.mb-m { background: linear-gradient(transparent 52%, var(--mb-c) 52%, var(--
 .mb .check:hover { background: color-mix(in srgb, var(--mb-a) 80%, black); }
 
 /* ---- cards (white: pupils write here, so they print white) ---- */
-.mb-card { background: var(--pal-white); color: var(--pal-charcoal); border: .22cqw solid color-mix(in srgb, var(--mb-a) 30%, transparent); border-radius: 1.2cqw; padding: 1.6cqw 2cqw; }
+.mb-card { background: var(--pal-white); color: var(--pal-charcoal); box-shadow: 0 .6cqw 0 color-mix(in srgb, var(--pal-lilac) 42%, transparent); border: .22cqw solid color-mix(in srgb, var(--mb-a) 30%, transparent); border-radius: 1.2cqw; padding: 1.6cqw 2cqw; }
 .mb-card.tint { background: var(--mb-soft); border-color: transparent; }
 .mb-card.gold { background: var(--mb-soft-c); border-color: transparent; }
 .mb-card.night { background: var(--mb-b); color: var(--pal-white); border-color: transparent; }
@@ -91,14 +105,14 @@ mark.mb-m { background: linear-gradient(transparent 52%, var(--mb-c) 52%, var(--
 .mb.dark .mb-card.night .mb-p b { color: var(--mb-c); }
 
 /* ---- writing places ---- */
-textarea.fill.mb-write { height: calc(var(--n, 3) * 3.7cqw); background: repeating-linear-gradient(var(--pal-white) 0 calc(3.7cqw - .14cqw), #cfc6c8 calc(3.7cqw - .14cqw) 3.7cqw); border-radius: .8cqw; padding: 0 1.2cqw; font-size: 2.1cqw; line-height: 3.7cqw; }
+textarea.fill.mb-write { height: calc(var(--n, 3) * 3.7cqw); background: repeating-linear-gradient(var(--pal-white) 0 calc(3.7cqw - .14cqw), var(--mb-line) calc(3.7cqw - .14cqw) 3.7cqw); border-radius: .8cqw; padding: 0 1.2cqw; font-size: 2.1cqw; line-height: 3.7cqw; }
 textarea.fill.mb-write:focus { background-color: var(--pal-white); }
 .mb .mt-line { height: 4cqw; }
 .mb input.fill { font-size: 2.1cqw; }
 .mb .mt-line input.fill { background: var(--pal-white); }
 .mb ol.al-fill li { min-height: 4.4cqw; align-items: center; font: 400 1.75cqw/1.3 'Nunito', sans-serif; }
 .mb ol.al-fill li > i { color: var(--mb-a); font-size: 1.5cqw; }
-.mb ol.al-fill input.fill:not(.blank) { background: var(--pal-white); border-bottom: .14cqw solid #cfc6c8; }
+.mb ol.al-fill input.fill:not(.blank) { background: var(--pal-white); border-bottom: .14cqw solid var(--mb-line); }
 .mb.white { background: var(--pal-white); }
 .mb .pd-sort li { height: 4.2cqw; }
 .mb ol.al-fill input.fill.blank { width: 12cqw; background: var(--pal-white); }
@@ -106,9 +120,9 @@ textarea.fill.mb-write:focus { background-color: var(--pal-white); }
 .mb .tf-list li { margin-bottom: 1.5cqw; align-items: center; }
 .mb .tf button, .mb .opt button { cursor: pointer; }
 .mb .opt { display: inline-flex; gap: .5cqw; vertical-align: middle; }
-.mb .opt button { font: 800 1.3cqw/1 'Nunito', sans-serif; background: #ece6e8; color: #6b5a5e; border: 0; border-radius: 999px; padding: .6cqw 1.2cqw; }
+.mb .opt button { font: 800 1.3cqw/1 'Nunito', sans-serif; background: var(--mb-soft); color: var(--mb-a); border: 0; border-radius: 999px; padding: .6cqw 1.2cqw; }
 .mb .opt button.on, .mb .tf button.on { background: var(--mb-a); color: #fff; box-shadow: none; }
-.mb .tf button { font: 800 1.3cqw/1 'Nunito', sans-serif; background: #ece6e8; color: #6b5a5e; border: 0; border-radius: 999px; padding: .6cqw 1.3cqw; }
+.mb .tf button { font: 800 1.3cqw/1 'Nunito', sans-serif; background: var(--mb-soft); color: var(--mb-a); border: 0; border-radius: 999px; padding: .6cqw 1.3cqw; }
 .mb .tf.ok, .mb .opt.ok { box-shadow: 0 0 0 .25cqw #43a047; border-radius: 999px; }
 .mb .tf.no, .mb .opt.no { box-shadow: 0 0 0 .25cqw #e53935; border-radius: 999px; }
 .mb li.ok > span:last-child { }
@@ -173,18 +187,18 @@ textarea.fill.mb-write:focus { background-color: var(--pal-white); }
 .mb-chain { display: grid; gap: .8cqw; }
 .mb-chain .box { color: var(--pal-charcoal); background: var(--pal-white); border: .22cqw solid var(--mb-a); border-radius: 1cqw; padding: 1cqw 1.6cqw; }
 .mb-chain .box > b { display: block; font: 800 1.3cqw/1 'Nunito', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--mb-a); margin-bottom: .4cqw; }
-.mb-chain .box input.fill { border-bottom: .14cqw solid #cfc6c8; }
+.mb-chain .box input.fill { border-bottom: .14cqw solid var(--mb-line); }
 .mb-turns .t { display: flex; gap: 1.2cqw; align-items: flex-end; }
 .mb-turns .t > b { flex: 0 0 4.4cqw; height: 3.4cqw; border-radius: 999px; display: grid; place-items: center; font: 800 1.3cqw/1 'Nunito', sans-serif; margin-bottom: .3cqw; color: #fff; background: var(--mb-a); }
 .mb-turns .t.b > b { background: var(--mb-b); }
-.mb-turns .t input.fill { border-bottom: .14cqw solid #cfc6c8; background: var(--pal-white); }
+.mb-turns .t input.fill { border-bottom: .14cqw solid var(--mb-line); background: var(--pal-white); }
 .mb-twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6cqw; }
 .mb-twocol > div > h4 { margin: 0 0 .8cqw; font: 400 2.6cqw/1 'Gloock', serif; color: var(--mb-a); }
 .mb-table { width: 100%; border-collapse: collapse; font: 400 1.6cqw/1.3 'Nunito', sans-serif; }
 .mb-table th { text-align: left; font: 800 1.25cqw/1.2 'Nunito', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--mb-a); padding: .8cqw 1.2cqw; }
-.mb-table td { border-bottom: .16cqw solid #d8cfd1; padding: .5cqw 1.2cqw; vertical-align: middle; background: var(--pal-white); }
+.mb-table td { border-bottom: .16cqw solid var(--mb-line); padding: .5cqw 1.2cqw; vertical-align: middle; background: var(--pal-white); }
 .mb-table td:first-child { font-weight: 800; color: var(--mb-a); width: 20%; }
-.mb-table td input.fill { border-bottom: .12cqw solid #cfc6c8; }
+.mb-table td input.fill { border-bottom: .12cqw solid var(--mb-line); }
 .mb-scene { background: var(--pal-white); border: .25cqw solid var(--mb-a); border-radius: 1.2cqw; padding: 1.4cqw 1.8cqw; color: var(--pal-charcoal); }
 .mb-scene h4 { margin: 0 0 .6cqw; font: 400 2.3cqw/1.1 'Gloock', serif; color: var(--mb-a); }
 .mb-scene h4 small { display: block; font: 800 1.25cqw/1.2 'Nunito', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--mb-mute); margin-top: .4cqw; }
@@ -192,7 +206,7 @@ textarea.fill.mb-write:focus { background-color: var(--pal-white); }
 .mb-scene .ln b { font: 800 1.25cqw/1 'Nunito', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--mb-a); margin-right: .8cqw; }
 .mb-grid { width: 100%; border-collapse: collapse; font: 400 1.35cqw/1.3 'Nunito', sans-serif; }
 .mb-grid th { background: var(--mb-a); color: #fff; padding: .8cqw 1cqw; font: 800 1.2cqw/1.2 'Nunito', sans-serif; text-align: left; }
-.mb-grid td { border: .16cqw solid #d8cfd1; padding: .8cqw 1cqw; vertical-align: top; background: var(--pal-white); }
+.mb-grid td { border: .16cqw solid var(--mb-line); padding: .8cqw 1cqw; vertical-align: top; background: var(--pal-white); }
 .mb-grid td:first-child { font-weight: 800; color: var(--mb-a); }
 
 /* ---- teacher & printout pages ---- */
@@ -201,12 +215,57 @@ textarea.fill.mb-write:focus { background-color: var(--pal-white); }
 .mb-scf h3 { margin: 1.6cqw 0 .6cqw; font: 800 1.7cqw/1.2 'Nunito', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--mb-a); }
 .mb-scf table { width: 100%; border-collapse: collapse; font: 400 1.5cqw/1.35 'Nunito', sans-serif; }
 .mb-scf th { background: var(--mb-a); color: #fff; padding: .7cqw 1cqw; text-align: left; font: 800 1.2cqw/1.2 'Nunito', sans-serif; letter-spacing: .06em; }
-.mb-scf td { border-bottom: .16cqw solid #d8cfd1; padding: .7cqw 1cqw; vertical-align: top; }
+.mb-scf td { border-bottom: .16cqw solid var(--mb-line); padding: .7cqw 1cqw; vertical-align: top; }
 .mb-scf td:first-child { font-weight: 800; color: var(--mb-a); white-space: nowrap; }
 .mb-scf ul { margin: 0; padding-left: 2.4cqw; font: 400 1.6cqw/1.4 'Nunito', sans-serif; }
 .mb-scf p { margin: 0 0 1cqw; font: 400 1.6cqw/1.4 'Nunito', sans-serif; }
 .mb-scf .warn { background: var(--mb-soft-c); border-radius: 1cqw; padding: 1.2cqw 1.6cqw; }
 
+/* ---- the ribbon under every title: gold, plum, potion ---- */
+.mb-h { width: fit-content; max-width: 100%; }
+.mb-h::after { content: ""; display: block; height: .5cqw; margin-top: .9cqw; width: 22cqw; border-radius: 999px; background: linear-gradient(90deg, var(--mb-c) 0 48%, var(--mb-a) 48% 82%, var(--mb-d) 82%); }
+.dark .mb-h::after, .wine .mb-h::after { background: linear-gradient(90deg, var(--mb-c) 0 48%, var(--mb-lilac) 48% 82%, var(--mb-d) 82%); }
+
+/* ---- emblems (crown, hat, cauldron, dagger, moon, raven): one shape each, the color comes from the page ---- */
+.mb-emb { position: absolute; left: calc(var(--x) * 1cqw); top: calc(var(--y) * 1cqw); width: calc(var(--w, 11) * 1cqw); aspect-ratio: 1; z-index: 1; pointer-events: none; transform: rotate(var(--r, 0deg)); background: var(--c, var(--mb-a)); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.dark > .mb-emb, .wine > .mb-emb { background: var(--c, var(--mb-c)); }
+.mb-emb.crown { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M8 30l20 18L50 14l22 34 20-18-9 46H17zM17 80h66v10H17z'/%3E%3C/svg%3E"); }
+.mb-emb.hat { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M58 6c-12 3-18 11-21 23L27 68h47L63 32l13 4C74 24 68 14 58 6zM26 71l-2 8h53l-2-8zM4 87c14-9 78-9 92 0-14 9-78 9-92 0z'/%3E%3C/svg%3E"); }
+.mb-emb.cauldron { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10 38h80v10h-6c6 16 1 31-10 39l5 9H67l-4-6c-8 3-18 3-26 0l-4 6H21l5-9C15 79 10 64 16 48h-6z'/%3E%3Ccircle cx='37' cy='24' r='9'/%3E%3Ccircle cx='57' cy='13' r='6'/%3E%3Ccircle cx='67' cy='28' r='4'/%3E%3C/svg%3E"); }
+.mb-emb.dagger { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 97L40 70V38h20v32zM24 26h52v10H24zM44 10h12v16H44zM50 0a7 7 0 110 14 7 7 0 010-14z'/%3E%3C/svg%3E"); }
+.mb-emb.moon { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M62 6C36 10 18 29 18 52c0 25 20 43 44 43 14 0 26-6 34-16-30 6-54-13-54-40 0-14 7-26 20-33z'/%3E%3C/svg%3E"); }
+.mb-emb.raven { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M96 30l-17-3c-3-9-16-12-23-4-4 5-4 11-6 17C40 52 22 55 4 80l24-8-8 14 24-12-2 14h6l3-13 8-2 3 15h6l-2-18c14-7 22-19 21-33z'/%3E%3C/svg%3E"); }
+
+/* ---- the extract pages: a spell book leaf waiting for the text (rows = lines of verse) ---- */
+.mb-tome { --t: var(--mb-a); position: relative; border: .45cqw solid var(--t); border-radius: 9cqw 9cqw 1.4cqw 1.4cqw; background: var(--pal-white); color: var(--pal-charcoal); box-shadow: 0 .9cqw 0 color-mix(in srgb, var(--t) 28%, transparent); overflow: hidden; }
+.mb-tome.blood { --t: var(--mb-e); }
+.mb-tome.night { --t: var(--mb-b); }
+.mb-tome header { background: var(--t); color: var(--pal-white); text-align: center; padding: 2cqw 6cqw 1.6cqw; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.mb-tome header span { display: block; font: 800 1.3cqw/1 'Nunito', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--mb-d); }
+.mb-tome header b { display: block; margin-top: .7cqw; font: 400 2.9cqw/1.15 'Gloock', serif; }
+.mb-tome.blood header span { color: var(--mb-c); }
+.mb-leaf { display: grid; grid-template-columns: 3.4cqw 1fr 21cqw; gap: 1.4cqw; padding: 1.8cqw 1.8cqw 2cqw 1.2cqw; min-height: var(--h, 88cqw); }
+.mb-leaf .nums { list-style: none; margin: 0; padding: 0; font: 700 1.25cqw/3.4cqw 'Nunito', sans-serif; color: var(--mb-mute); text-align: right; white-space: pre-line; }
+.mb-verse { position: relative; background: repeating-linear-gradient(transparent 0 3.3cqw, var(--mb-soft) 3.3cqw 3.4cqw); font: 400 1.85cqw/3.4cqw 'Gloock', serif; }
+.mb-verse p { margin: 0; }
+.mb-verse .who { font: 800 1.3cqw/3.4cqw 'Nunito', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--t); }
+.mb-verse .todo { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%) rotate(-3deg); width: 88%; text-align: center; border: .3cqw dashed var(--t); border-radius: 1.4cqw; background: var(--pal-white); padding: 2cqw; font: 600 1.6cqw/1.45 'Nunito', sans-serif; }
+.mb-verse .todo b { display: block; font: 400 2.6cqw/1.2 'Gloock', serif; color: var(--t); margin-bottom: .6cqw; }
+.mb-gloss { border-left: .22cqw solid var(--t); padding-left: 1.3cqw; font: 600 1.35cqw/3.4cqw 'Nunito', sans-serif; color: var(--mb-mute); }
+.mb-gloss h4 { margin: 0; font: 800 1.2cqw/3.4cqw 'Nunito', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--t); }
+
 @media print {
+  .mb.dark, .mb.wine { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .mb-ph { background: var(--pal-white); }
 }
+
+/* matching with whole sentences on both sides */
+.mb .match.long .match-words { width: 38cqw; }
+.mb .match.long li { height: 6.4cqw; }
+.mb .match.long .match-words button { font: 700 1.55cqw/1.25 'Nunito', sans-serif; }
+
+/* ---- easter egg (macbeth-witch.js): the word "witch" turns the mouse into smoke for 5 seconds ---- */
+.mb-ghost-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2147483000; pointer-events: none; filter: drop-shadow(0 0 .5rem rgba(10, 0, 16, .6)); }   /* a night edge: lime alone is lost on the pale pages */
+html.mb-bewitched, html.mb-bewitched * { cursor: none !important; }
+html.mb-bewitched .an-mouse { display: none; }   /* the Animals pointer shows wherever the cursor is hidden */
+@media print { .mb-ghost-layer { display: none; } }
