@@ -1,0 +1,54 @@
+/* the colors of the book (style.css of the textbook) */
+:root { --coral: #f06054; --purple: #8e3db5; --navy: #1f2a6b; --desk: #e7e3dd; --cream: #f8eddc; --white: #fff; --lemon: #fffa80; --blush: #ffd7d3; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--desk); color: var(--navy);
+  font-family: 'Nunito', system-ui, sans-serif;
+  touch-action: manipulation; -webkit-user-select: none; user-select: none;
+}
+button { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer; border: 0; color: inherit; }
+button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+h1, h2, #ask, #score { font-family: 'Fredoka', 'Nunito', sans-serif; }
+
+.screen { min-height: 100%; display: grid; place-items: center; padding: 16px; }
+.card { width: min(640px, 100%); background: var(--white); border-radius: 22px; padding: 26px; box-shadow: 0 8px 24px rgba(60, 40, 20, .18); }
+h1 { margin: 0 0 8px; font-size: clamp(2.4rem, 9vw, 4rem); line-height: 1; font-weight: 700; color: var(--coral); }
+h2 { margin: 22px 0 10px; font-size: 1.2rem; }
+.how { margin: 0; line-height: 1.55; }
+
+#levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+.level { background: var(--white); border: 2px solid var(--c); color: var(--c); border-radius: 16px; padding: 14px 8px; display: grid; gap: 4px; justify-items: center; }
+.level:nth-child(4n+1) { --c: #f06054; }
+.level:nth-child(4n+2) { --c: #0b4e87; }
+.level:nth-child(4n+3) { --c: #8e3db5; }
+.level:nth-child(4n) { --c: #3e7d3c; }
+.level:hover { background: var(--c); color: var(--white); }
+.level i { font-style: normal; font-size: 1.8rem; }
+.level small { font: 600 .8rem 'Nunito', sans-serif; min-height: 1.2em; }
+
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { background: var(--cream); border-radius: 30px; padding: 9px 18px; }
+.chip[aria-pressed="true"] { background: var(--purple); color: var(--white); }
+.big { background: var(--coral); color: var(--white); border-radius: 30px; padding: 11px 26px; font-size: 1.1rem; }
+
+#game { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+header { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--white); border-bottom: 4px solid var(--coral); }
+#ask { flex: 1; min-width: 0; font-size: clamp(.95rem, 3.6vw, 1.5rem); line-height: 1.1; }
+#progress { color: var(--purple); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#score { min-width: 2ch; text-align: right; font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--coral); }
+.icon { width: 38px; height: 38px; flex: none; background: var(--cream); border-radius: 10px; }
+
+#field { flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--cream); }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; touch-action: none; }
+#tip { position: absolute; left: 0; right: 0; top: 42%; margin: 0; text-align: center; pointer-events: none; font: 700 1.3rem 'Fredoka', 'Nunito', sans-serif; }
+#tip:not(:empty) { left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); padding: 8px 18px; border-radius: 30px; background: var(--white); box-shadow: 0 4px 14px rgba(60, 40, 20, .18); }
+#panel { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; background: rgba(31, 42, 107, .35); }
+#panel .card { width: min(460px, 100%); max-height: 100%; overflow: auto; text-align: center; }
+#panel h2 { margin: 0 0 8px; font-size: 1.8rem; color: var(--coral); }
+#panel p { margin: 0 0 16px; line-height: 1.5; }
+#panel .row { justify-content: center; align-items: center; }
+#words { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }
+#words:empty { display: none; }
+#words li { background: var(--lemon); border-radius: 30px; padding: 4px 12px; font-weight: 800; font-size: .95rem; }

@@ -85,6 +85,13 @@ window.addEventListener('load', () => {
   phone.innerHTML = '<summary>Verb Telephone <small>1</small></summary><div class="topic-pages"><a href="paradigm-phone/index.html?practice" target="_blank" rel="noopener">📞 Verb Telephone</a></div>';
   list.append(phone);
   document.addEventListener('click', e => { if (!e.target.closest('#gameList')) phone.open = false; });
+  // Word Flight (folder word-flight/): every column is a word; touch the words of the level (fruit, verbs, adjectives...), fly past the others
+  const flight = document.createElement('details');
+  flight.className = 'game-topic';
+  flight.style.setProperty('--c', '#8e3db5');
+  flight.innerHTML = '<summary>Word Flight <small>1</small></summary><div class="topic-pages"><a href="word-flight/index.html" target="_blank" rel="noopener">🐦 Word Flight</a></div>';
+  list.append(flight);
+  document.addEventListener('click', e => { if (!e.target.closest('#gameList')) flight.open = false; });
   list.addEventListener('toggle', e => {
     if (e.target.open) list.querySelectorAll('.game-topic').forEach(o => { if (o !== e.target) o.open = false; });
   }, true);
