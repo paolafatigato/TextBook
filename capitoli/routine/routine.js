@@ -1,6 +1,6 @@
 // Daily routine ([ps-routine-pictures … ps-routine-linking]): the routine clock of [ps-routine-clock] and the missing vowels of [ps-routine-linking:R].
 // The clock: drag the hands (or use the buttons) and read the time in words.
-// Two games with Leo's day (the reading of [ps-routine-clock:R]): "Read it" (choose the right time)
+// Two games with Artie's day (the reading of [ps-routine-clock:R]): "Read it" (choose the right time)
 // and "Set it" (move the hands to the time in the sentence).
 
 (() => {
@@ -15,20 +15,20 @@
   const digital = (h, m) => `${h}:${String(m).padStart(2, '0')}`;
   const cap = s => s[0].toUpperCase() + s.slice(1);
 
-  // Leo's day ([ps-routine-clock:R])
-  const LEO = [
-    { e: '🥱', s: 'Leo wakes up', h: 7, m: 0 },
-    { e: '🐕', s: 'Leo takes Pepper for a walk', h: 7, m: 10 },
-    { e: '🥣', s: 'Leo has breakfast', h: 7, m: 25 },
-    { e: '🚌', s: 'Leo goes to school by bus', h: 7, m: 45 },
+  // Artie's day ([ps-routine-clock:R])
+  const ARTIE = [
+    { e: '🥱', s: 'Artie wakes up', h: 7, m: 0 },
+    { e: '🐕', s: 'Artie takes Cavall for a walk', h: 7, m: 10 },
+    { e: '🥣', s: 'Artie has breakfast', h: 7, m: 25 },
+    { e: '🚌', s: 'Artie goes to school by bus', h: 7, m: 45 },
     { e: '🏫', s: 'school starts', h: 8, m: 0 },
     { e: '🔔', s: 'school finishes', h: 1, m: 30 },
-    { e: '🥪', s: 'Leo has lunch with his grandma', h: 1, m: 50 },
-    { e: '📝', s: 'Leo does his homework', h: 3, m: 15 },
-    { e: '⚽', s: 'Leo plays football in the park', h: 5, m: 0 },
+    { e: '🥪', s: 'Artie has lunch with Mr. Merlin', h: 1, m: 50 },
+    { e: '📝', s: 'Artie does his homework', h: 3, m: 15 },
+    { e: '🤺', s: 'Artie practices fencing in the park', h: 5, m: 0 },
     { e: '🍝', s: 'the family has dinner', h: 7, m: 30 },
-    { e: '📖', s: 'Leo reads a comic in bed', h: 9, m: 5 },
-    { e: '😴', s: 'Leo goes to sleep', h: 9, m: 30 },
+    { e: '📖', s: 'Artie reads a comic in bed', h: 9, m: 5 },
+    { e: '😴', s: 'Artie goes to sleep', h: 9, m: 30 },
   ];
 
   const box = document.getElementById('rt-clock');
@@ -149,7 +149,7 @@
   function setMode(next) {
     mode = next;
     document.querySelectorAll('.rt-modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
-    round = shuffle(LEO); at = 0; points = 0;
+    round = shuffle(ARTIE); at = 0; points = 0;
     opts.innerHTML = ''; say.textContent = ''; say.className = 'rt-say'; score.textContent = '';
     checkBtn.hidden = true; nextBtn.hidden = true;
     emo.textContent = '';

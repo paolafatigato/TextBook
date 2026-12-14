@@ -1,0 +1,88 @@
+/* "Green, yellow or red flag?" (flag-game.js): big enough to be read from the back of the class */
+.fg-open-btn { position: absolute; z-index: 5; display: inline-flex; align-items: center; gap: .6cqw; padding: 1cqw 1.8cqw; border: 0; border-radius: 999px; background: var(--pal-plum); color: var(--pal-white); font: 800 1.6cqw/1 'Nunito', sans-serif; cursor: pointer; box-shadow: .4cqw .4cqw 0 var(--pal-salmon); transition: transform 140ms cubic-bezier(.23, 1, .32, 1); }
+.fg-open-btn:active { transform: scale(.97); }
+@media print { .fg-open-btn, .fg-overlay { display: none !important; } }
+
+.fg-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; background: var(--pal-plum); color: var(--pal-night); font-family: 'Nunito', sans-serif; overflow: auto; }
+.fg-overlay[hidden] { display: none; }
+.fg-box { width: min(1200px, 100%); margin: auto; padding: clamp(10px, 2vmin, 24px); outline: 0; }
+.fg-box button { font-family: 'Nunito', sans-serif; cursor: pointer; }
+.fg-box button:disabled { cursor: default; }
+.fg-box svg { width: 1em; height: 1em; }
+.fg-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; color: var(--pal-white); }
+.fg-title { margin-right: auto; display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; color: inherit; font: 400 clamp(18px, 3vmin, 30px)/1.2 'Gloock', serif !important; }
+.fg-ico { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--pal-white); color: var(--pal-plum); font-size: 18px; }
+.fg-area { background: var(--pal-cream); border-radius: 28px 28px 28px 0; padding: clamp(14px, 3vmin, 36px); text-align: center; }
+
+.fg-home { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; text-align: left; }
+.fg-home section { display: flex; flex-direction: column; gap: 12px; background: var(--pal-white); border-radius: 20px; padding: 22px; }
+.fg-home section.teacher { background: var(--pal-rose-white); }
+.fg-home h3 { margin: 0; font: 400 26px/1.2 'Gloock', serif; color: var(--pal-plum); }
+.fg-home p { margin: 0; font-weight: 700; }
+.fg-home label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; color: var(--pal-plum); }
+.fg-home input { font: 700 20px 'Nunito', sans-serif; padding: 10px 14px; border: 2px solid var(--pal-lilac-light); border-radius: 12px; }
+.fg-home input.fg-code { letter-spacing: .3em; text-transform: uppercase; }
+.fg-n { display: flex; gap: 8px; }
+.fg-n button { flex: 1; padding: 10px; border: 2px solid var(--pal-plum); border-radius: 12px; background: var(--pal-white); color: var(--pal-plum); font-weight: 800; font-size: 18px; }
+.fg-n button.on { background: var(--pal-plum); color: var(--pal-white); }
+.fg-btn { align-self: center; padding: 14px 30px; border: 2px solid var(--pal-plum); border-radius: 999px; background: var(--pal-plum); color: var(--pal-white); font-weight: 800; font-size: clamp(16px, 2.4vmin, 22px); }
+.fg-btn.ghost { background: none; color: var(--pal-plum); }
+.fg-btn:disabled { opacity: .45; }
+.fg-msg { min-height: 1.2em; margin: 8px 0 0; font-weight: 700; color: var(--pal-coral); }
+
+.fg-lead { margin: 0; font-weight: 700; font-size: clamp(16px, 2.6vmin, 24px); }
+.fg-url { margin: 4px 0; font-weight: 800; font-size: clamp(15px, 2.6vmin, 24px); color: var(--pal-plum); word-break: break-all; }
+.fg-big { margin: 0; font: 400 clamp(72px, 20vmin, 190px)/1.15 'Gloock', serif; letter-spacing: .12em; color: var(--pal-plum); }
+.fg-groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; margin: 10px 0 20px; padding: 0; }
+.fg-groups li { padding: 8px 18px; border-radius: 999px; background: var(--pal-pale-lime); font-weight: 800; font-size: clamp(15px, 2.4vmin, 22px); }
+.fg-groups li.empty { background: none; opacity: .6; }
+
+.fg-num { display: flex; justify-content: space-between; margin: 0; font-weight: 800; color: var(--pal-plum); font-size: clamp(14px, 2.2vmin, 20px); }
+.fg-clock { font: 400 clamp(22px, 4vmin, 40px)/1 'Gloock', serif; }
+.fg-text { display: flex; align-items: center; justify-content: center; min-height: 2.6em; margin: 1vmin 0 2vmin; font: 400 clamp(24px, 5.6vmin, 60px)/1.25 'Gloock', serif; color: var(--pal-night); text-wrap: balance; }
+.fg-pads { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 2vmin, 22px); }
+.fg-pad { --flag: var(--pal-green); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: clamp(10px, 2.4vmin, 26px) 6px; border: 4px solid var(--flag); border-radius: 22px; background: var(--pal-white); color: var(--pal-night); transition: transform 200ms cubic-bezier(.23, 1, .32, 1), opacity 200ms ease-out; }
+.fg-pad.yellow { --flag: var(--pal-mustard); }
+.fg-pad.red { --flag: var(--pal-coral); }
+.fg-pad > svg { color: var(--flag); font-size: clamp(34px, 8vmin, 90px); }
+.fg-pad b { font-size: clamp(14px, 2.8vmin, 28px); font-weight: 800; }
+.fg-pad small { font-size: clamp(12px, 2vmin, 20px); font-weight: 600; }
+button.fg-pad:not(:disabled):active { transform: scale(.97); }
+.fg-pad.mine { box-shadow: 0 0 0 6px var(--pal-plum); }
+/* the answer: the right flag fills with its color, the others step back */
+.shown .fg-pad:not(.right), .fg-g .fg-pads:has(.right) .fg-pad:not(.right), .fg-g .fg-opts:has(.right) .fg-opt:not(.right) { opacity: .35; }
+.fg-pad.right { background: var(--flag); transform: scale(1.03); }
+.fg-pad.right > svg { color: var(--pal-white); }
+.shown .fg-pad:not(.right):has(.who button) { opacity: .8; }
+.who { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.who button { padding: 5px 12px; border: 2px solid var(--pal-plum); border-radius: 999px; background: var(--pal-white); color: var(--pal-plum); font-weight: 800; font-size: clamp(13px, 2vmin, 18px); }
+.who button.on { background: var(--pal-plum); color: var(--pal-white); }
+.fg-count { margin: 2vmin 0; font-weight: 800; font-size: clamp(14px, 2.4vmin, 22px); }
+.fg-why { margin: 2vmin 0 0; font-size: clamp(16px, 3vmin, 30px); line-height: 1.4; }
+.fg-ask { margin: 1.4vmin 0 2vmin; font-weight: 800; color: var(--pal-plum); font-size: clamp(15px, 2.6vmin, 24px); }
+.fg-ask small { font-weight: 600; opacity: .75; }
+
+.fg-end h2 { margin: 0 0 12px; font: 400 clamp(30px, 7vmin, 64px)/1.2 'Gloock', serif; color: var(--pal-plum); }
+.fg-end ol { max-width: 520px; margin: 0 auto 16px; padding: 0; list-style: none; counter-reset: fg; }
+.fg-end li { counter-increment: fg; display: flex; align-items: center; gap: 12px; margin: 8px 0; padding: 10px 18px; border-radius: 999px; background: var(--pal-white); font-size: clamp(16px, 3vmin, 28px); }
+.fg-end li::before { content: counter(fg); font-family: 'Gloock', serif; color: var(--pal-plum); }
+.fg-end li:first-child { background: var(--pal-pale-lime); }
+.fg-end li span { margin-left: auto; font-weight: 800; }
+
+@media (max-width: 600px) { .fg-pads { grid-template-columns: 1fr; } .fg-pad { flex-direction: row; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .fg-pad, .fg-open-btn { transition: none; } }
+
+/* what kind of card it is; long situations in smaller letters; the three fillings of a cloze */
+.fg-kind { margin: 1vmin 0 0; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--pal-plum); font-size: clamp(14px, 2.4vmin, 22px); }
+.fg-kind em { --flag: var(--pal-green); display: inline-flex; align-items: center; gap: .4em; padding: .2em .8em; border-radius: 999px; background: var(--flag); color: var(--pal-white); font-style: normal; }
+.fg-kind em.red { --flag: var(--pal-coral); }
+.fg-text.story { font-size: clamp(20px, 4.2vmin, 44px); }
+.fg-opts { display: flex; flex-direction: column; gap: clamp(8px, 1.6vmin, 16px); max-width: 900px; margin: 0 auto; }
+.fg-opt { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; padding: clamp(10px, 1.8vmin, 20px) 18px; border: 3px solid var(--pal-lilac); border-radius: 18px; background: var(--pal-white); color: var(--pal-night); text-align: left; font-weight: 700; font-size: clamp(16px, 3vmin, 30px); }
+.fg-opt i { flex: none; display: grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--pal-plum); color: var(--pal-white); font: 400 .8em/1 'Gloock', serif; }
+.fg-opt span:not(.who) { flex: 1 1 12em; }
+button.fg-opt:not(:disabled):active { transform: scale(.98); }
+.fg-opt.mine { box-shadow: 0 0 0 5px var(--pal-plum); }
+.shown .fg-opt:not(.right) { opacity: .55; }
+.fg-opt.right { border-color: var(--pal-green); background: var(--pal-pale-lime); }
+.fg-text.tr { font-size: clamp(22px, 5vmin, 52px); }

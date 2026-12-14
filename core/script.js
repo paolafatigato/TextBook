@@ -2112,7 +2112,7 @@ function folderRange(ch) {
 
 function chapterCard(ch) {
   const color = esc(ch.color || '#f05f4b');
-  const pic = ch.follow ? '<span class="chapter-pic follow"><canvas class="home-deer" role="img" aria-label="A deer girl who follows your mouse"></canvas></span>' : ch.image ? `<span class="chapter-pic"><img src="${esc(ch.image)}" alt=""${ch.zoom ? ` style="--zoom:${+ch.zoom}${ch.dy ? `;--dy:${+ch.dy}%` : ""}"` : ''}></span>` : '';
+  const pic = ch.glass ? '<span class="chapter-pic glass"><glass-orb></glass-orb></span>' : ch.follow ? '<span class="chapter-pic follow"><canvas class="home-deer" role="img" aria-label="A deer girl who follows your mouse"></canvas></span>' : ch.image ? `<span class="chapter-pic"><img src="${esc(ch.image)}" alt=""${ch.zoom ? ` style="--zoom:${+ch.zoom}${ch.dy ? `;--dy:${+ch.dy}%` : ""}"` : ''}></span>` : '';
   // not written yet: only the teacher sees it, to have the plan of the year in view
   if (!ch.items.length) {
     return isTeacher() && !ch.collect ? `

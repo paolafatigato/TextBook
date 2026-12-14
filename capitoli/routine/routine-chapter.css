@@ -221,7 +221,7 @@
 .rt-table > .q::before { content: attr(data-e); margin-right: .9cqw; font: 400 1.9cqw/1 var(--rt-emoji); }
 .rt-table input.fill { height: 4cqw; padding: 0 1.4cqw; border-radius: 999px; background: #fff; font-size: 1.9cqw; }
 
-/* ---------- [ps-routine-clock:R]: Leo's day ---------- */
+/* ---------- [ps-routine-clock:R]: Artie's day ---------- */
 /* the story under a wide, low arch */
 .rt-story {
   padding: 3cqw 3cqw 2cqw; border-radius: 42cqw 42cqw 2.4cqw 2.4cqw / 9cqw 9cqw 2.4cqw 2.4cqw;

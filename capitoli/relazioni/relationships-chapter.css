@@ -93,6 +93,12 @@ textarea.fill.rl-ta.h5 { height: 23.7cqw; }
 .rl-fr figcaption small { display: block; margin-top: .4cqw; font: 600 1cqw/1.2 'Nunito', sans-serif; color: var(--pal-slate); }
 .rl-fr::before { content: ""; position: absolute; inset: .6cqw; border: .2cqw dashed var(--rl-b); }
 .rl-fr:has(img)::before, .rl-fr:has(img) figcaption { display: none; }
+/* drawings that pop out of their polaroid: the frame is empty, the drawing sits on it and is cut only where it would pass the bottom edge of the card */
+.rl-pop.abs { position: absolute; z-index: 4; transform: rotate(var(--rot, 0deg)); pointer-events: none; }
+.rl-pop .rl-fr.polaroid { width: 100%; height: 100%; box-sizing: border-box; transform: none; }
+.rl-pop .rl-fr.bare::before { display: none; }
+.rl-cut { position: absolute; left: -12cqw; right: -12cqw; top: -15cqw; bottom: 0; overflow: hidden; }
+.rl-cut img { position: absolute; max-width: none; left: calc(12cqw + var(--il)); top: calc(15cqw + var(--it)); width: var(--iw); height: auto; }
 .rl-tape { height: 3cqw; z-index: 3; background: color-mix(in srgb, var(--rl-c) 85%, transparent); transform: rotate(var(--rot, 0deg)); }
 
 /* ---- [rl-intro] ---- */
@@ -127,6 +133,11 @@ textarea.fill.rl-ta.h5 { height: 23.7cqw; }
 .rl-mask { width: 42cqw; height: 48cqw; display: flex; flex-direction: column; align-items: center; gap: .8cqw; padding: 1.4cqw 1.6cqw; background: var(--pal-white); border-radius: 21cqw 21cqw 2cqw 2cqw; text-align: center; color: var(--rl-a); }
 .rl-mask .rl-fr { width: 29cqw; height: 29cqw; flex: none; border-radius: 15cqw 15cqw 1cqw 1cqw; }
 .rl-mask .rl-fr::before { inset: 0; border-radius: inherit; }
+/* a drawing that pops out of its arch (see .rl-cut above) */
+.rl-face { position: relative; width: 29cqw; height: 29cqw; flex: none; pointer-events: none; }
+.rl-face .rl-fr { width: 100%; height: 100%; background: var(--pal-lime); }
+.rl-face .rl-fr.bare::before { display: none; }
+.rl-face .rl-cut { z-index: 2; }
 .rl-mask h3 { margin: 0; font: 400 2.5cqw/1.1 'Gloock', serif; }
 .rl-mask p { margin: 0; font: 600 1.45cqw/1.35 'Nunito', sans-serif; color: var(--pal-night); }
 .rl-rule { padding: .8cqw 1.4cqw; border-radius: 1.2cqw; background: var(--rl-c); font: 600 1.4cqw/1.4 'Nunito', sans-serif; text-align: center; }

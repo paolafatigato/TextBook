@@ -133,6 +133,9 @@
   aspect-ratio: 1.6; overflow: hidden; border: .35cqw solid var(--pal-lime); border-radius: 1.4cqw;
   background: linear-gradient(var(--pal-cream) 0 74%, var(--pal-lime) 74% calc(74% + .3cqw), var(--pal-wheat) calc(74% + .3cqw));
 }
+/* the window light in the bedroom (room-light.js): over the wall and the objects, under the object's tools */
+.hm-light { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 300; pointer-events: none; mix-blend-mode: multiply; }
+@media print { .hm-light { display: none; } }
 .hm-missions { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .7cqw 2cqw; font: 400 1.5cqw/1.2 'Nunito', sans-serif; color: var(--pal-charcoal); }
 .hm-missions li { display: flex; align-items: center; gap: 1cqw; min-height: 4cqw; padding: .4cqw 1cqw; border-radius: 1cqw; background: var(--pal-ivory); transition: background .25s; }
 .hm-missions li > i { flex: 0 0 2.4cqw; height: 2.4cqw; border-radius: 50%; border: .2cqw solid var(--pal-lime); background: var(--pal-white); font: 800 1.4cqw/2cqw 'Nunito', sans-serif; font-style: normal; text-align: center; color: var(--pal-white); }

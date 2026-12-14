@@ -33,6 +33,16 @@ window.closeStoryRoom = () => { document.getElementById('storyRoom')?.remove(); 
     box.innerHTML = ''; box.hidden = true;
     if (typeof spreads === 'undefined' || typeof chapterOf === 'undefined') return;
     if (typeof home !== 'undefined' && home && !home.hidden) return;
+    // a page's own games: data-bar="which:emoji:tip|…" on the spread (which = the data-ft of the Future games)
+    const bar = (spreads[current].dataset.bar || '').split('|').filter(Boolean);
+    bar.forEach(item => {
+      const [ft, emoji, ...tip] = item.split(':');
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'aside-btn room'; b.textContent = emoji; b.style.background = '#1d1035'; b.dataset.ft = ft;
+      b.dataset.tip = tip.join(':'); b.setAttribute('aria-label', b.dataset.tip);
+      box.append(b);
+    });
+    box.hidden = !bar.length;
     const ch = chapterOf.get(spreads[current]); if (!ch || !ch.start) return;
     const rooms = window.SOLITERARY.rooms.filter(r => r.chapters.includes(ch.start));
     rooms.forEach(r => {
@@ -42,7 +52,7 @@ window.closeStoryRoom = () => { document.getElementById('storyRoom')?.remove(); 
       b.onclick = () => window.openStoryRoom(r.id);
       box.append(b);
     });
-    box.hidden = !rooms.length;
+    box.hidden = !box.children.length;
   };
   document.addEventListener('spreadchange', paint);
   window.addEventListener('hashchange', () => setTimeout(paint, 60));

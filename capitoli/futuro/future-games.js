@@ -40,13 +40,14 @@
   });
 
   /* ---------- [fut-will-dice]: Mabel rolls the dice ---------- */
-  // one list of six predictions for each question (data-cat on the dice button)
+  // For each question (data-cat on the dice button): six predictions = the faces of a real die, also printed on
+  // [scaf-fut-mabel] (keep the two the same), and eight more that only come out on screen (✨).
   const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
   const PREDICTIONS = [
-    ['You\'ll live in a treehouse.', 'You\'ll live in a mansion.', 'You\'ll live in a boat near a tropical island.', 'You\'ll live in a flat in New York.', 'You\'ll live in a camper van on the beach.', 'You\'ll live on the moon.'],
+    ['You\'ll live in a treehouse.', 'You\'ll live in a mansion.', 'You\'ll live in a boat near a tropical island.', 'You\'ll live in an apartment in New York.', 'You\'ll live in a camper van on the beach.', 'You\'ll live on the moon.'],
     ['You\'ll have a yellow bicycle.', 'You\'ll have a submarine.', 'You\'ll drive a racing car.', 'You\'ll have a horse.', 'You\'ll have a space hopper.', 'You\'ll have a helicopter.'],
     ['You\'ll wear a top hat every day.', 'You\'ll only wear purple clothes.', 'You\'ll dress up like a pirate on Fridays.', 'You\'ll wear sunglasses all the time.', 'You\'ll only wear green clothes.', 'You\'ll dress up like an astronaut every day.'],
-    ['You\'ll be a zoo keeper.', 'You\'ll be a dancer.', 'You\'ll be an astronaut.', 'You\'ll be a singer.', 'You\'ll be a firefighter.', 'You\'ll be a pirate.'],
+    ['You\'ll be a zookeeper.', 'You\'ll be a dancer.', 'You\'ll be an astronaut.', 'You\'ll be a singer.', 'You\'ll be a firefighter.', 'You\'ll be a pirate.'],
     ['You\'ll live in Spain.', 'You\'ll live in Australia.', 'You\'ll live in Japan.', 'You\'ll live in France.', 'You\'ll live in Egypt.', 'You\'ll live in Peru.'],
     ['You\'ll become the world champion table tennis player.', 'You\'ll sing opera.', 'You\'ll look after your 12 cats.', 'You\'ll learn juggling.', 'You\'ll write comics.', 'You\'ll take photographs of animals.'],
     ['Your best friend will be your favorite singer.', 'Your best friend will be your favorite actor.', 'Your best friend will be a pirate.', 'Your best friend will be a spy.', 'Your best friend will be your favorite sports star.', 'Your best friend will be your favorite writer.'],
@@ -55,13 +56,27 @@
     ['You\'ll go to bed at 6 p.m. every day.', 'You\'ll go to bed at 8 p.m. every day.', 'You\'ll go to bed at 8:32 p.m. every day.', 'You\'ll go to bed at 11 p.m. every day.', 'You\'ll go to bed at 2 a.m. every day.', 'You\'ll go to bed at 3 a.m. every day.'],
     ['You\'ll have a dog named Bruno.', 'You\'ll have two cats called Bill and Bob.', 'You\'ll have a pet donkey called Billy.', 'You\'ll have 25 pet spiders.', 'You\'ll have a pet hamster called Bella.', 'You\'ll have 100 dogs and 100 cats!'],
   ];
+  const EXTRA = [
+    ['You\'ll live in a castle with a dragon in the yard.', 'You\'ll live in a house made of chocolate.', 'You\'ll live in an igloo at the North Pole.', 'You\'ll live in a lighthouse.', 'You\'ll live in a bus with a swimming pool on the roof.', 'You\'ll live in a giant pineapple.', 'You\'ll live in an upside-down house.', 'You\'ll live in your school. Forever!'],
+    ['You\'ll travel on a magic carpet.', 'You\'ll ride a giant snail.', 'You\'ll travel by hot-air balloon.', 'You\'ll ride an ostrich.', 'You\'ll travel in a shopping cart.', 'You\'ll fly from a catapult every morning.', 'You\'ll have a skateboard with rockets.', 'You\'ll walk backwards everywhere.'],
+    ['You\'ll wear pajamas to every party.', 'You\'ll wear a banana costume to work.', 'You\'ll wear shoes on your hands.', 'You\'ll wear a superhero cape.', 'You\'ll wear ten hats at the same time.', 'You\'ll wear flippers to the supermarket.', 'You\'ll wear clothes made of pizza boxes.', 'You\'ll wear only one sock. Never two!'],
+    ['You\'ll be a professional sleeper.', 'You\'ll be a chocolate taster.', 'You\'ll be a dentist for sharks.', 'You\'ll be a dog hairdresser.', 'You\'ll be a ghost hunter.', 'You\'ll be a penguin trainer.', 'You\'ll be a video game tester.', 'You\'ll be the president of the world.'],
+    ['You\'ll live in Iceland.', 'You\'ll live in Kenya.', 'You\'ll live in Brazil.', 'You\'ll live in India.', 'You\'ll live in Canada.', 'You\'ll live on a tiny island with one coconut tree.', 'You\'ll live at the South Pole with the penguins.', 'You\'ll live in a country that you invented.'],
+    ['You\'ll talk to your plants.', 'You\'ll train snails for the Olympics.', 'You\'ll knit sweaters for penguins.', 'You\'ll collect rubber ducks.', 'You\'ll sing in the shower for three hours.', 'You\'ll count the stars.', 'You\'ll dance with your grandma.', 'You\'ll chase butterflies in your pajamas.'],
+    ['Your best friend will be a talking parrot.', 'Your best friend will be your English teacher.', 'Your best friend will be a robot.', 'Your best friend will be a little dinosaur.', 'Your best friend will be an alien with three eyes.', 'Your best friend will be a famous YouTuber.', 'Your best friend will be a ghost who loves pizza.', 'Your best friend will be the person next to you!'],
+    ['You\'ll have spaghetti with chocolate sauce.', 'You\'ll have onion ice cream.', 'You\'ll have a birthday cake every morning.', 'You\'ll have fish with marshmallows.', 'You\'ll have invisible cereal.', 'You\'ll have French fries with jam.', 'You\'ll have a watermelon bigger than your head.', 'You\'ll have a bowl of popcorn and milk.'],
+    ['You\'ll get up when the cat sits on your face.', 'You\'ll get up at 5 a.m. to milk the cows.', 'You\'ll never get up. You\'ll work in bed!', 'You\'ll get up one minute after midnight.', 'You\'ll get up when your alarm rings 20 times.', 'You\'ll get up at lunchtime, of course.', 'You\'ll get up before the sun.', 'You\'ll get up early only on your birthday.'],
+    ['You\'ll go to bed at sunrise.', 'You\'ll go to bed at 7 p.m. with your teddy bear.', 'You\'ll go to bed at midnight, like Cinderella.', 'You\'ll go to bed at 4 p.m. for a very long night.', 'You\'ll go to bed when the pizza is finished.', 'You\'ll go to bed after one last video… at 4 a.m.', 'You\'ll never go to bed. You\'ll sleep standing up.', 'You\'ll go to bed before your parrot.'],
+    ['You\'ll have a penguin that lives in your fridge.', 'You\'ll have a dragon called Fluffy.', 'You\'ll have a goldfish that can sing.', 'You\'ll have a very lazy sloth.', 'You\'ll have a pet rock called Rocky.', 'You\'ll have a giraffe in your bedroom.', 'You\'ll have a parrot that tells your secrets.', 'You\'ll have three baby elephants.'],
+  ];
+  const face = n => FACES[n - 1] || '✨';
   const dice = [...document.querySelectorAll('.ft-roll')].map(btn => {
     const out = $(btn.id + '-out');
     const question = btn.closest('li').querySelector('input');
-    const answers = PREDICTIONS[Number(btn.dataset.cat)];
+    const answers = [...PREDICTIONS[Number(btn.dataset.cat)], ...EXTRA[Number(btn.dataset.cat)]];
     const paint = () => {
       const n = Number(saved[btn.id]);
-      out.innerHTML = n ? `<b>${FACES[n - 1]}</b>${esc(answers[n - 1])}` : '';
+      out.innerHTML = n ? `<b>${face(n)}</b>${esc(answers[n - 1])}` : '';
     };
     btn.addEventListener('click', () => {
       if (!question.value.trim()) {
@@ -77,7 +92,10 @@
         out.innerHTML = `<b>${FACES[Math.floor(Math.random() * 6)]}</b>`;
         if (++spins < 8) return;
         clearInterval(spin);
-        saved[btn.id] = String(1 + Math.floor(Math.random() * 6));
+        // any answer but the one just shown
+        let n = 1 + Math.floor(Math.random() * (answers.length - 1));
+        if (n >= Number(saved[btn.id] || answers.length)) n++;
+        saved[btn.id] = String(n);
         persist();
         paint();
       }, 70);
@@ -461,5 +479,6 @@
     if (e.key === 'Escape') close();
     e.stopPropagation();
   }, true);
-  document.querySelectorAll('[data-ft]').forEach(b => b.addEventListener('click', () => open(b.dataset.ft)));
+  // (delegated: the toolbar buttons of a page are made later, by core/pupil-links.js)
+  document.addEventListener('click', e => { const b = e.target.closest('[data-ft]'); if (b) open(b.dataset.ft); });
 })();
