@@ -2,6 +2,8 @@
 // The teacher questions 2–5 pupils together. One question at a time comes at random: first the facts every pupil
 // must know (MUST), then the details pupils may have studied on their own (DETAILS). Under the question, each pupil
 // has ✓ (answered) / ✗ (didn't know) / nothing (not asked to him): a question nobody answered can go to another pupil.
+// After a ✓, like in the Present simple oral exam: 💬 = spoke on their own and expanded, 🇮🇹 = said it in Italian first,
+// an optional Language mark; after ✓ or ✗ a comment. ⏭ Skip = a question the teacher does not want to ask to anybody.
 // Below: the register of the questions asked and the grading grid (Content · Language · Fluency, 4–10).
 // Every session is saved in saved['ow-oral'] (this browser + the teacher's account) and can be opened again.
 // Opened by a button with data-ow-oral on the scaffolding spread [scaf-ow-bring].
@@ -96,10 +98,18 @@
     const m = t.must[1] ? t.must[0] / t.must[1] : t.detail[0] / t.detail[1];
     return String(Math.min(10, Math.max(4, round5(4 + 5 * m + Math.min(1, t.detail[0] * .5)))));
   };
+  // what the teacher noted on one answer: ex (💬), it (🇮🇹), l (Language mark), c (comment)
+  const note = (x, p) => (x.d && x.d[p]) || {};
+  const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return Number.isFinite(n) ? Math.min(10, Math.max(4, n)) : null; };
+  const mean = a => (a.length ? String(round5(a.reduce((x, y) => x + y, 0) / a.length)) : '');
+  // Fluency, as in the Present simple exam: in Italian first 5.5, on their own 9, only answered 7, didn't know 5
+  // (only for sessions that have these buttons, v2: the older ones have no information about it)
+  const suggestF = (s, p) => (s.v === 2 ? mean(s.q.filter(x => x.m[p]).map(x => { const d = note(x, p); return x.m[p] !== 'y' ? 5 : d.it ? 5.5 : d.ex ? 9 : 7; })) : '');
+  const suggestL = (s, p) => mean(s.q.filter(x => x.m[p] === 'y').map(x => num(note(x, p).l)).filter(v => v !== null));
+  const SUGGEST = { c: suggest, l: suggestL, f: suggestF };
+  const markOf = (s, p, k) => (s.g[p] || {})[k] || SUGGEST[k](s, p);
   const finalMark = (s, p) => {
-    const g = s.g[p] || {};
-    const c = g.c || suggest(s, p);
-    const v = [c, g.l, g.f].filter(Boolean).map(Number);
+    const v = ['c', 'l', 'f'].map(k => markOf(s, p, k)).filter(Boolean).map(Number);
     return v.length === 3 ? String(round5(v.reduce((a, b) => a + b) / 3)) : '';
   };
 
@@ -138,15 +148,16 @@
 
   function start() {
     const names = Array.from({ length: setupN }, (_, i) => ($(`owOralName${i}`).value || '').trim() || `Pupil ${i + 1}`);
-    cur = { id: Date.now().toString(36), date: new Date().toISOString(), names, q: [], g: names.map(() => ({})) };
+    cur = { id: Date.now().toString(36), date: new Date().toISOString(), names, q: [], skip: [], v: 2, g: names.map(() => ({})) };
     sessions.push(cur);
     draw();
   }
 
   /* ---------- 2. the questions ---------- */
+  const used = () => new Set([...cur.q.map(x => x.q), ...(cur.skip || [])]); // asked or skipped: they do not come back
   // a question not asked yet in this session: the facts to know first, then the details
   function draw(kind) {
-    const asked = new Set(cur.q.map(x => x.q));
+    const asked = used();
     const left = list => list.filter(([q]) => !asked.has(q));
     const must = left(MUST), det = left(DETAILS);
     const k = kind || (must.length ? 'must' : 'detail');
@@ -159,10 +170,10 @@
     board();
   }
 
-  function board(note = '') {
+  function board(msg = '') {
     $('owOralBack').hidden = false;
     const it = cur.q[cur.q.length - 1];
-    const asked = new Set(cur.q.map(x => x.q));
+    const asked = used();
     const mustLeft = MUST.filter(([q]) => !asked.has(q)).length, detLeft = DETAILS.filter(([q]) => !asked.has(q)).length;
     const cols = `style="--cols:${cur.names.length}"`;
     const [icon, text] = it ? clue(it.q) : ['', ''];
@@ -174,14 +185,18 @@
         <div class="ow-oral-a"${shown ? '' : ' hidden'}>${it.a}</div>
         <div class="ow-oral-pupils" ${cols}>${cur.names.map((n, p) => {
           const t = tally(cur, p);
+          const d = note(it, p);
           return `<div class="ow-oral-p"><b>${esc(n)}</b><small>must ${t.must[0]}/${t.must[1]} · details ${t.detail[0]}/${t.detail[1]}</small>
-            <span class="ow-oral-yn"><button type="button" data-p="${p}" data-v="y" class="${it.m[p] === 'y' ? 'on' : ''}" title="answered">✓</button><button type="button" data-p="${p}" data-v="n" class="${it.m[p] === 'n' ? 'on' : ''}" title="didn’t know">✗</button></span></div>`;
+            <span class="ow-oral-yn"><button type="button" data-p="${p}" data-v="y" class="${it.m[p] === 'y' ? 'on' : ''}" title="answered">✓</button><button type="button" data-p="${p}" data-v="n" class="${it.m[p] === 'n' ? 'on' : ''}" title="didn’t know">✗</button></span>
+            ${it.m[p] === 'y' ? `<span class="ow-oral-how"><button type="button" data-t="ex" data-p="${p}" class="${d.ex ? 'on' : ''}" title="spoke on their own, expanded the answer">💬</button><button type="button" data-t="it" data-p="${p}" class="${d.it ? 'on' : ''}" title="said it in Italian first">🇮🇹</button><label title="Language mark (optional, double click = 10)">L<input type="text" inputmode="decimal" data-d="l" data-p="${p}" value="${esc(d.l || '')}"></label></span>` : ''}
+            ${it.m[p] ? `<input type="text" class="ow-oral-c" data-d="c" data-p="${p}" placeholder="comment" aria-label="comment" value="${esc(d.c || '')}">` : ''}</div>`;
         }).join('')}</div>
-        <p class="ow-oral-legend">✓ answered · ✗ didn’t know · nothing = not asked to this pupil</p>
+        <p class="ow-oral-legend">✓ answered · ✗ didn’t know · nothing = not asked to this pupil · 💬 speaks on their own, expands · 🇮🇹 in Italian first</p>
       </div>` : ''}
-      ${note ? `<p class="ow-oral-note">${esc(note)}</p>` : ''}
+      ${msg ? `<p class="ow-oral-note">${esc(msg)}</p>` : ''}
       <div class="gq-row ow-oral-tools">
         ${it ? `<button type="button" class="gq-btn alt" id="owOralShow">${shown ? '🙈 Hide the answer' : '👁 Show the answer'}</button>` : ''}
+        ${it && !it.m.some(Boolean) ? '<button type="button" class="gq-btn alt" id="owOralSkip" title="Do not ask this question to anybody">⏭ Skip</button>' : ''}
         <button type="button" class="gq-btn" id="owOralNext"${mustLeft || detLeft ? '' : ' disabled'}>Next question ▶ <small>${mustLeft ? `must know · ${mustLeft} left` : `details · ${detLeft} left`}</small></button>
       </div>
       ${register()}
@@ -195,18 +210,18 @@
     ${cur.q.map((x, i) => `<tr class="${x.kind}"><td>${i + 1}</td><td>${esc(clue(x.q)[1])}<small>${x.kind === 'must' ? 'must know' : 'detail'}</small></td>${x.m.map((m, p) => `<td><button type="button" class="ow-oral-cell ${m}" data-q="${i}" data-p="${p}" aria-label="change">${m === 'y' ? '✓' : m === 'n' ? '✗' : '·'}</button></td>`).join('')}</tr>`).join('')}
     </tbody></table></div>` : '';
 
-  // the grading grid: Content is suggested from the answers (you can change it), Language and Fluency are yours
+  // the grading grid: the marks are suggested from the answers, you can change them
   const grid = () => `<div class="gq-card ow-oral-grid">
     <h3>Grading grid</h3>
     <table><thead><tr><th></th>${cur.names.map(n => `<th>${esc(n)}</th>`).join('')}</tr></thead><tbody>
       ${CRITERIA.map(c => `<tr><th>${c.name}<small>${c.sub}</small></th>${cur.names.map((_, p) => {
         const v = (cur.g[p] || {})[c.k] || '';
-        const s = c.k === 'c' ? suggest(cur, p) : '';
+        const s = SUGGEST[c.k](cur, p);
         return `<td><select data-p="${p}" data-k="${c.k}">${MARKS.map(m => `<option value="${m}"${m === v ? ' selected' : ''}>${m || (s ? `${s} ✦` : '–')}</option>`).join('')}</select></td>`;
       }).join('')}</tr>`).join('')}
       <tr class="fin"><th>Final mark<small>average of the three</small></th>${cur.names.map((_, p) => `<td><b>${finalMark(cur, p) || '–'}</b></td>`).join('')}</tr>
     </tbody></table>
-    <p class="ow-oral-legend">✦ = suggested from the answers: the facts to know count most, each detail answered adds ½ point (max 1).</p>
+    <p class="ow-oral-legend">✦ = suggested. Content: the facts to know count most, each detail answered adds ½ point (max 1). Language: average of the L marks. Fluency: 💬 on their own 9, only answered 7, 🇮🇹 5.5, didn’t know 5.</p>
     <details class="ow-oral-bands"><summary>What the marks mean</summary>
       <table><thead><tr><th></th>${BANDS.map(b => `<th>${b}</th>`).join('')}</tr></thead><tbody>
       ${CRITERIA.map(c => `<tr><th>${c.name}</th>${c.bands.map(b => `<td>${b}</td>`).join('')}</tr>`).join('')}
@@ -228,11 +243,33 @@
     if (!cur) return;
     const it = cur.q[cur.q.length - 1];
     const yn = e.target.closest('.ow-oral-yn button');
-    if (yn && it) { const p = +yn.dataset.p; it.m[p] = it.m[p] === yn.dataset.v ? '' : yn.dataset.v; store(); return board(); }
+    if (yn && it) { const p = +yn.dataset.p; setMark(it, p, it.m[p] === yn.dataset.v ? '' : yn.dataset.v); store(); return board(); }
+    const how = e.target.closest('.ow-oral-how button');
+    if (how && it) { const d = edit(it, +how.dataset.p); d[how.dataset.t] = d[how.dataset.t] ? '' : '1'; store(); return board(); }
+    if (e.target.closest('#owOralSkip') && it) { (cur.skip = cur.skip || []).push(cur.q.pop().q); return draw(); }
     const cell = e.target.closest('.ow-oral-cell');
-    if (cell) { const x = cur.q[+cell.dataset.q], p = +cell.dataset.p; x.m[p] = { '': 'y', y: 'n', n: '' }[x.m[p]]; store(); return board(); }
+    if (cell) { const x = cur.q[+cell.dataset.q], p = +cell.dataset.p; setMark(x, p, { '': 'y', y: 'n', n: '' }[x.m[p]]); store(); return board(); }
     if (e.target.closest('#owOralShow')) { shown = !shown; return board(); }
     if (e.target.closest('#owOralNext')) return draw();
+  });
+  const edit = (x, p) => { x.d = x.d || cur.names.map(() => ({})); return (x.d[p] = x.d[p] || {}); };
+  // 💬 🇮🇹 and the L mark belong to a ✓: they go away with it
+  const setMark = (x, p, v) => { x.m[p] = v; if (v !== 'y' && x.d && x.d[p]) { const { c } = x.d[p]; x.d[p] = c ? { c } : {}; } };
+  // typed L marks and comments: only the grid is drawn again, so the next click is not lost
+  area.addEventListener('input', e => {
+    const f = e.target.closest('input[data-d]');
+    const it = cur && cur.q[cur.q.length - 1];
+    if (!f || !it) return;
+    edit(it, +f.dataset.p)[f.dataset.d] = f.value;
+    store();
+    const g = area.querySelector('.ow-oral-grid');
+    const wasOpen = g.querySelector('details').open;
+    g.outerHTML = grid();
+    if (wasOpen) area.querySelector('.ow-oral-grid details').open = true;
+  });
+  area.addEventListener('dblclick', e => {
+    const f = e.target.closest('input[data-d="l"]');
+    if (f) { f.value = '10'; f.dispatchEvent(new Event('input', { bubbles: true })); }
   });
   area.addEventListener('change', e => {
     const s = e.target.closest('select[data-p]');
@@ -265,16 +302,22 @@
   const DATE = iso => new Date(iso).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
   const rowsOf = s => s.names.map((n, p) => {
     const t = tally(s, p), g = s.g[p] || {};
-    return { name: n, must: t.must, det: t.detail, c: g.c || suggest(s, p), l: g.l || '', f: g.f || '', fin: finalMark(s, p),
-      yes: s.q.filter(x => x.m[p] === 'y').map(x => clue(x.q)[1]), no: s.q.filter(x => x.m[p] === 'n').map(x => clue(x.q)[1]) };
+    const yes = s.q.filter(x => x.m[p] === 'y'), no = s.q.filter(x => x.m[p] === 'n');
+    // the comments for the register: what was answered (Content) and how (Fluency)
+    const line = x => clue(x.q)[1] + (note(x, p).c ? ` (${note(x, p).c})` : '');
+    const cc = yes.length + no.length ? [`Ha risposto ${yes.length} su ${yes.length + no.length}${yes.length ? ': ' + yes.map(line).join('; ') : '.'}`, no.length ? `Non sapeva: ${no.map(line).join('; ')}` : ''].filter(Boolean).join(' ') : '';
+    const own = yes.filter(x => note(x, p).ex).length, ita = yes.filter(x => note(x, p).it).length;
+    const fc = s.v === 2 && yes.length ? `Risposte autonome e ampliate: ${own} su ${yes.length}${ita ? `; prima in italiano: ${ita}` : ''}.` : '';
+    return { name: n, must: t.must, det: t.detail, c: g.c || suggest(s, p), l: markOf(s, p, 'l'), f: markOf(s, p, 'f'), fin: finalMark(s, p),
+      yes: yes.map(x => clue(x.q)[1]), no: no.map(x => clue(x.q)[1]), cc, fc };
   });
   // a CSV file for Excel (Italian Excel: “;” between the columns, “,” for the decimals)
   function exportCsv(list) {
     const cell = v => '"' + String(v).replace(/"/g, '""') + '"';
     const num = v => String(v).replace('.', ',');
-    const head = ['Date', 'Pupil', 'Must know (answered)', 'Must know (asked)', 'Details (answered)', 'Details (asked)', 'Content', 'Language', 'Fluency', 'Final mark', 'Answered', 'Didn’t know'];
+    const head = ['Date', 'Pupil', 'Must know (answered)', 'Must know (asked)', 'Details (answered)', 'Details (asked)', 'Content', 'Language', 'Fluency', 'Final mark', 'Answered', 'Didn’t know', 'Content - commento', 'Fluency - commento'];
     const lines = [head.map(cell).join(';')];
-    list.forEach(s => rowsOf(s).forEach(r => lines.push([DATE(s.date), r.name, r.must[0], r.must[1], r.det[0], r.det[1], num(r.c), num(r.l), num(r.f), num(r.fin), r.yes.join(' | '), r.no.join(' | ')].map(cell).join(';'))));
+    list.forEach(s => rowsOf(s).forEach(r => lines.push([DATE(s.date), r.name, r.must[0], r.must[1], r.det[0], r.det[1], num(r.c), num(r.l), num(r.f), num(r.fin), r.yes.join(' | '), r.no.join(' | '), r.cc, r.fc].map(cell).join(';'))));
     const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);

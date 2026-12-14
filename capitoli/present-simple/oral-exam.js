@@ -246,7 +246,9 @@
       if (!x) { box.innerHTML = `<p class="oe-hint">${o.teacher ? 'Type the names (up to 6), then press <b>🟠</b> <b>🟣</b> or <b>❓</b>. Mark ✓ or ✗ for each pupil who answers; after a purple ✓ press 💬 if the pupil expands and argues, and add the marks if you want (double click = 10). You can ask the same question to a second pupil.' : 'Premi <b>🟠</b> <b>🟣</b> oppure <b>❓</b>. Rispondi a voce, poi segna ✓ o ✗. Dopo un ✓ viola premi 💬 se hai ampliato e argomentato (non hai solo risposto) e, se vuoi, scrivi i tuoi voti (doppio clic = 10). Se rispondi prima in italiano e poi traduci, premi 🇮🇹.'}</p>`; return; }
       const head = x.t === 'o' ? `🟠 Conjugate <b>${esc(x.q.replace(/ \(.*/, ''))}</b> in the <b>${esc(x.q.replace(/.*\(|\)/g, ''))}</b> form`
         : x.t === 'p' ? '🟣 ' + esc(x.q) : '❓ ' + esc(x.q) + (x.opts && x.opts.length ? ` <em>(${esc(x.opts.join(' / '))})</em>` : '');
-      box.innerHTML = `<div class="oe-q ${x.t}"><span>${head}</span>${x.key ? '<button type="button" data-oe-key class="key">key</button>' : ''}</div>${x.key ? `<small class="oe-key" hidden>${esc(x.key)}</small>` : ''}
+      // skip = a question nobody is asked: only while no pupil has ✓ / ✗ on it
+      const skip = x.r.some(r => r.ok) ? '' : `<button type="button" data-oe-skip class="key" title="${o.teacher ? 'Do not ask this question to anybody: draw another one' : 'Salta questa domanda'}">⏭ ${o.teacher ? 'skip' : 'salta'}</button>`;
+      box.innerHTML = `<div class="oe-q ${x.t}"><span>${head}</span>${x.key ? '<button type="button" data-oe-key class="key">key</button>' : ''}${skip}</div>${x.key ? `<small class="oe-key" hidden>${esc(x.key)}</small>` : ''}
         ${who.length ? who.map(i => {
           const r = x.r[i];
           return `<div class="oe-pr" data-i="${i}"><b>${esc(name(i))}</b>
@@ -305,6 +307,11 @@
         const r = x.r[+it.closest('.oe-pr').dataset.i];
         r.it = r.it ? '' : '1';
         if (r.it) r.f = '5.5'; else if (r.f === '5.5') r.f = '';
+        return drawAll();
+      }
+      if (e.target.closest('[data-oe-skip]') && x) {      // another question of the same colour instead of this one
+        S.log.splice(S.cur, 1);
+        ({ o: addOrange, p: addPurple, c: addCard })[x.t]();
         return drawAll();
       }
       if (e.target.closest('[data-oe-key]')) { const k = q('cur').querySelector('.oe-key'); if (k) k.hidden = !k.hidden; return; }
