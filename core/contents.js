@@ -112,7 +112,7 @@ const CONTENTS = {
   ],
 
   topics: [
-    { title: 'INVALSI practice: reading', color: '#e3b505', pages: ['inv-animals:L', 'inv-clubs', 'inv-race', 'inv-maze', 'inv-plans:L', 'inv-library'] },
+    { title: 'INVALSI practice: reading', color: '#e3b505', pages: ['inv-animals:L', 'inv-clubs', 'inv-race', 'inv-traditions', 'inv-maze', 'inv-plans:L', 'inv-library'] },
     { title: 'INVALSI practice: listening', color: '#e3b505', pages: ['inv-animals:R', 'inv-voice', 'inv-radio:L', 'inv-station:L', 'inv-plans:R'] },
     { title: 'Verb to be', color: '#7b3fc4', pages: ['gk-guess', 'tobe-verb', ['tobe-rules', 'tobe-test'], 'own-adjectives'] },
     { title: 'Subject pronouns', color: '#4aa8ec', pages: [['tobe-intro', 'tobe-pronouns']] },

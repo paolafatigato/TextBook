@@ -388,6 +388,15 @@
     });
     renderList();
     drawAll();
+
+    // the "Oral tests" page of the teacher (oral-hub.js)
+    if (o.teacher) (window.ORAL_SOURCES ||= []).push({
+      id: 'ps',
+      records: () => load().map(s => { const n = oldNotes(s); return { key: String(s.id), date: s.date, name: s.name, final: s.final,
+        marks: CRIT.map(([k, label]) => [label, s.m[k]]), notes: CRIT.map(([k, label]) => [label, short(n[k])]) }; }),
+      remove: key => { delOne(key); store(); },
+      csv: () => { list = load(); exportCsv(); },
+    });
   }
 
   /* ---------- the teacher's page ---------- */

@@ -302,5 +302,20 @@
   document.addEventListener('spreadchange', results);
   results();
 
+  // the "Oral tests" page of the teacher (oral-hub.js): one record per pupil of a session, key = <session>.<pupil>
+  (window.ORAL_SOURCES ||= []).push({
+    id: 'ht',
+    records: () => load().flatMap(s => rowsOf(s).map((r, p) => ({ key: `${s.id}.${p}`, date: s.date, name: r.name, final: r.fin,
+      marks: [['Content', r.c], ['Language', r.l], ['Fluency', r.f]], notes: [['Answered', r.yes.join('; ')], ['Didn’t know', r.no.join('; ')]] }))),
+    // the session goes away when all its pupils are deleted
+    remove: (key, gone) => {
+      const sid = key.split('.')[0];
+      sessions = load();
+      const s = sessions.find(x => x.id === sid);
+      if (s && s.names.every((_, p) => gone(`${sid}.${p}`))) { sessions = sessions.filter(x => x !== s); store(); }
+    },
+    csv: () => exportCsv(load()),
+  });
+
   window.HT_ORAL = { open, must: MUST, details: DETAILS };
 })();

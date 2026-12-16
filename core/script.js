@@ -2177,7 +2177,9 @@ function renderHome() {
     }).join('');
     // "Games for the teacher" (teacher-games.js) come first in the teacher's part, before the guided meditations
     const games = part.title === 'For the teacher' && isTeacher() && window.TEACHER_GAMES ? window.TEACHER_GAMES.tiles() : '';
-    return (cards + games).trim() ? `<h3 class="part-h${part.teacher ? ' teacher' : ''}${part.gradient ? ' grad' : ''}">${esc(part.title)}</h3>${games}${cards}` : '';
+    // "Oral tests" (oral-hub.js): the first thing of the teacher's part
+    const orals = part.title === 'For the teacher' && isTeacher() && window.ORAL_HUB ? window.ORAL_HUB.tile() : '';
+    return (orals + cards + games).trim() ? `<h3 class="part-h${part.teacher ? ' teacher' : ''}${part.gradient ? ' grad' : ''}">${esc(part.title)}</h3>${orals}${games}${cards}` : '';
   }).join('');
 
   renderTopics();
@@ -2276,14 +2278,15 @@ function renderToc() {
       }
       // "Games for the teacher" (teacher-games.js): the first entry of the teacher's part
       const games = part.title === 'For the teacher' && isTeacher() && window.TEACHER_GAMES ? window.TEACHER_GAMES.toc(tocChaptersOpen.has('Games for the teacher')) : '';
-      if (!(games + chapters).trim()) return '';
+      const orals = part.title === 'For the teacher' && isTeacher() && window.ORAL_HUB ? window.ORAL_HUB.toc() : '';
+      if (!(orals + games + chapters).trim()) return '';
       const color = part.teacher ? '#1f2a6b' : YEAR_COLORS[pi % YEAR_COLORS.length];
       const badge = part.badge || (part.teacher ? '🔒' : pi + 1);
       const [title, sub] = part.title.split(' · ');
       return `
       <details class="toc-year${part.teacher ? ' teacher' : ''}${part.gradient ? ' grad' : ''}" data-year="${esc(part.title)}" style="--y:${color}"${tocYearsClosed.has(part.title) ? '' : ' open'}>
         <summary><b class="toc-badge">${badge}</b><span>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</span></summary>
-        <div class="toc-chs">${games}${chapters}</div>
+        <div class="toc-chs">${orals}${games}${chapters}</div>
       </details>`;
     }).join('');
   markToc();

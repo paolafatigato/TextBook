@@ -217,6 +217,16 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
+  // the "Oral tests" page of the teacher (oral-hub.js)
+  (window.ORAL_SOURCES ||= []).push({
+    id: 'shk',
+    records: () => load().map(s => ({ key: s.id, date: s.date, name: s.name, final: finalOf(s),
+      marks: grid(s).rows.map(([k, n]) => [n, (s.rows[k] || {}).m]),
+      notes: grid(s).rows.map(([k, n]) => { const r = s.rows[k] || {}; return [n, [r.ck === 'y' ? '✓' : r.ck === 'n' ? '✗' : '', (r.c || '').trim()].filter(Boolean).join(' ')]; }) })),
+    remove: key => { saved[PK + key] = JSON.stringify({ del: 1 }); persist(); },
+    csv: exportCsv,
+  });
+
   /* ---------- open / close ---------- */
   const open = () => { modal.hidden = false; document.documentElement.classList.add('gq-open'); showList(); };
   const close = () => { flush(); cur = null; modal.hidden = true; document.documentElement.classList.remove('gq-open'); };
