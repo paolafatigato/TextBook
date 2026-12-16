@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prompt voci</title>
+<!-- Teacher-only: the prompts to record the long texts of core/voices.js. Not linked from the book. -->
+<style>
+  :root { --bg:#fbfaf7; --card:#fff; --ink:#222; --soft:#6b6b6b; --line:#e3e0d8; --ok:#dff2d8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1c1c1c; --card:#262626; --ink:#eee; --soft:#aaa; --line:#3a3a3a; --ok:#24361f; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui, sans-serif; }
+  main { max-width:900px; margin:0 auto; padding:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:14px 0; }
+  .card.done { background:var(--ok); }
+  h1 { font-size:1.6em; margin:.2em 0; } h2 { font-size:1.15em; margin:0; }
+  .soft { color:var(--soft); font-size:.92em; }
+  button { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:8px; padding:3px 10px; cursor:pointer; }
+  .turn { display:flex; gap:10px; align-items:flex-start; border-top:1px solid var(--line); padding:8px 0; }
+  .turn div { flex:1; white-space:pre-line; }
+  code { background:rgba(128,128,128,.15); padding:1px 5px; border-radius:4px; }
+  audio { width:100%; margin-top:8px; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="gemini-prompts.html">← Prompt per le immagini</a></p>
+  <h1>Prompt per le registrazioni vocali</h1>
+  <p><b>Google Vids (account della scuola)</b>: nuovo video → Voiceover AI. Per ogni battuta incolla il testo (“📋 Testo”) e scegli la voce indicata; metti le battute in fila, poi scarica il video in MP4.<br>
+  <b>Google AI Studio</b> (se ce l’hai): “Generate speech”, incolla “📋 Tutto per AI Studio”, scegli le voci indicate e scarica l’audio.</p>
+  <p>Salva il file in <code>audio/voices/</code> con il nome scritto nella scheda (va bene <code>.mp3</code>, <code>.m4a</code>, <code>.wav</code> o <code>.mp4</code>). Ricarica questa pagina: se il nome è giusto compare il lettore.</p>
+  <div id="list"></div>
+</main>
+<script src="core/voices.js"></script>
+<script src="capitoli/invalsi/invalsi-data.js"></script>
+<script>
+const EXT = ['mp3', 'm4a', 'wav', 'mp4'];
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const copyBtn = (label, text) => el('button', { type: 'button', textContent: label, onclick: async e => {
+  const b = e.target;
+  await navigator.clipboard.writeText(text);
+  b.textContent = '✓ Copiato'; setTimeout(() => b.textContent = label, 1200);
+} });
+VOICES.forEach(item => {
+  const turns = item.turns || INV_AUDIO[item.inv];
+  const name = who => item.cast[who].name || who;
+  const card = el('section', { className: 'card' }, el('h2', { textContent: item.title }),
+    el('p', { className: 'soft' }, `${item.where} · file: `, el('code', { textContent: `audio/voices/${item.id}.mp3` })));
+  Object.keys(item.cast).forEach(who => {
+    const c = item.cast[who];
+    card.append(el('p', {}, el('b', { textContent: `${name(who)} → voce ${c.voice}` }), el('br'), el('span', { className: 'soft', textContent: c.style + ' ' }), copyBtn('📋 Stile', c.style)));
+  });
+  const all = 'Read the script exactly as written.\n\n' + Object.keys(item.cast).map(w => `${name(w)}: ${item.cast[w].style}`).join('\n') + '\n\n' + turns.map(([w, t]) => `${name(w)}: ${t}`).join('\n');
+  card.append(copyBtn('📋 Tutto per AI Studio', all));
+  turns.forEach(([who, text], i) => card.append(el('div', { className: 'turn' }, el('b', { textContent: `${i + 1}. ${name(who)}` }), el('div', { textContent: text }), copyBtn('📋 Testo', text))));
+  document.getElementById('list').append(card);
+  (async () => {
+    for (const e of EXT) {
+      const a = el('audio', { controls: true, preload: 'metadata' });
+      const ok = await new Promise(res => { a.onloadedmetadata = () => res(true); a.onerror = () => res(false); a.src = `audio/voices/${item.id}.${e}`; });
+      if (ok) { card.classList.add('done'); card.querySelector('h2').after(a); return; }
+    }
+  })();
+});
+</script>
+</body>
+</html>

@@ -16,5 +16,6 @@
 		"sideBar.border": "#ff9884",
 		"statusBar.background": "#f06054",
 		"statusBar.foreground": "#2a1233"
-	}
+	},
+	"liveServer.settings.port": 5504
 }

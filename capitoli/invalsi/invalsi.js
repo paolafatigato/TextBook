@@ -160,7 +160,10 @@
     synth.speak(u);
   });
   async function talk(player, id) {
+    const clip = await window.VoiceClip?.find('inv-' + player.dataset.audio); // recorded voices, if there are
+    if (id !== run) return;
     player.classList.add('talking');
+    if (clip) { await window.VoiceClip.play(clip); if (id === run) player.classList.remove('talking'); return; }
     for (const [who, text] of AUDIO[player.dataset.audio]) {
       // one sentence at a time: long utterances stop halfway in some browsers
       for (const part of text.match(/[^.!?]+[.!?]*/g)) { await say(part.trim(), who, id); if (id !== run) return; }
@@ -171,6 +174,7 @@
   const stop = () => {
     run++;
     synth?.cancel();
+    window.VoiceClip?.stop();
     if (!busy) return;
     busy.classList.remove('talking');
     $$('.inv-steps li', busy).forEach(li => li.classList.remove('on'));
