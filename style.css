@@ -5746,6 +5746,9 @@ body.game-sheet .mz-cell { font-size: 1.35cqw; }
 .oe-key[hidden], .oe-names[hidden] { display: none; }
 .oe-pr .ex { width: 4cqw; height: 4cqw; border-radius: 50%; border: .25cqw solid #ccc; background: #fff; font-size: 1.9cqw; cursor: pointer; flex: 0 0 auto; }
 .oe-pr .ex.on { background: #c9de3c; border-color: #9fb41d; }
+.oe-pr .cm { border: .25cqw solid #ccc; border-radius: 2cqw; background: #fff; font-size: 1.5cqw; padding: .3cqw .7cqw; cursor: pointer; flex: 0 0 auto; white-space: nowrap; }
+.oe-pr .cm.on { background: #c9de3c; border-color: #9fb41d; font-weight: 700; }
+.oe-dlg .oe-pr .cm { font-size: 13px; padding: 4px 8px; border-width: 2px; border-radius: 16px; }
 
 /* "For the teacher": a thin folder for each chapter, same color as the chapter (script.js folderRange) */
 .chapter.folder { border-radius: 14px; display: flex; flex-direction: column; box-shadow: 0 3px 10px rgba(60,40,20,.12); border-top: 6px solid var(--c); }

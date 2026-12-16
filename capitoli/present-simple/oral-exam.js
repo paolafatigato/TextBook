@@ -4,7 +4,8 @@
 // top: ✓ / ✗ for every pupil who answers and a comment. Three criteria: GRAMMAR = the orange and ❓ questions, CONTENT = the
 // purple questions, FLUENCY = on the purple questions: only answered, or 💬 expanded and argued. After a purple ✓ the marks C and
 // F can be typed (4–10, double click = 10; 🇮🇹 = answered in Italian first and then translated: Fluency 5–6). The same question can go to
-// more pupils. Under it: what each pupil has done, with marks that can be changed, then 💾 saves them in saved['ps-oral']
+// more pupils. A purple ✓ has no automatic Content mark: it is chosen with the grid (10 / 8 / 6 / 5 or typed), and until
+// then Content and the final mark stay empty and the pupil cannot be saved. Under it: what each pupil has done, with marks that can be changed, then 💾 saves them in saved['ps-oral']
 // (browser + teacher account) and ⬇ exports a CSV for teacherREGISTRO ("Student", criterion, "criterion - commento"; the
 // criteria are the ones of "Present simple · Conversation" in textbook-verifiche.js: Grammar, Content, Fluency).
 // The same tool opens in a pop-up on p.63 ("Simulate your oral exam") so that pupils can assess themselves: no saving there.
@@ -124,6 +125,8 @@
   const isSaxon = c => (typeof c === 'string' ? /POSSESSIVE 'S|POSSESSIVE FORM/.test(c) : (c.options || []).length > 0 && c.options.every(x => /^((THE|YOUR|OUR|THEIR|MY) )?\w+'S?$/.test(x)));
   const cardText = c => (typeof c === 'string' ? c : c.text);
 
+  // Content after a purple ✓: the marks of the grid
+  const C_MARKS = [['10', 'completa e pertinente'], ['8', 'qualche informazione manca'], ['6', 'parziale o serve aiuto'], ['5', 'una parola']];
   const half = x => Math.round(x * 2) / 2;
   const avg = a => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
   const num = v => { const n = parseFloat(String(v).replace(',', '.')); return Number.isFinite(n) ? Math.min(10, Math.max(1, n)) : null; };
@@ -205,20 +208,24 @@
       const pYes = p.filter(x => x.r[i].ok === 'y');
       const yes = x => x.r[i].ok === 'y';
       // Grammar (orange and ❓): right 10, wrong 5; if not every orange one is right, between 5 and 6 (more right = nearer 6).
-      // Content (purple): the mark typed, else right 10, wrong 5.
+      // Content (purple): the mark chosen with the grid, wrong 5; a ✓ without a mark leaves Content empty.
       // Fluency (purple): the mark typed, else 🇮🇹 5.5, 💬 expanded and argued 9, only answered 7, no answer 5.
       const sug = {
         g: avg(oc.map(x => (yes(x) ? 10 : 5))),
-        t: avg(p.map(x => (yes(x) ? (num(x.r[i].t) ?? 10) : 5))),
+        t: avg(p.map(x => (yes(x) ? num(x.r[i].t) : 5))),
         f: avg(p.map(x => (yes(x) ? (num(x.r[i].f) ?? (x.r[i].it ? 5.5 : x.r[i].ex ? 9 : 7)) : 5))),
       };
+      const pend = pYes.some(x => num(x.r[i].t) === null);    // Content still to choose
+      if (pend) sug.t = null;
       if (ex('o').some(x => !yes(x))) sug.g = 5 + oc.filter(yes).length / oc.length;
       CRIT.forEach(([k]) => { sug[k] = sug[k] !== null ? String(half(sug[k])) : ''; });
       const cnt = t => { const l = ex(t); return [l.filter(yes).length, l.length]; };
-      return { o: cnt('o'), c: cnt('c'), p: [pYes.length, p.length], ex: pYes.filter(x => x.r[i].ex).length, sug, it: p.some(x => x.r[i].it) };
+      return { pend, o: cnt('o'), c: cnt('c'), p: [pYes.length, p.length], ex: pYes.filter(x => x.r[i].ex).length, sug, it: p.some(x => x.r[i].it) };
     }
     const eff = (i, k) => (S.ov[i][k] !== undefined && S.ov[i][k] !== '' ? S.ov[i][k] : stats(i).sug[k]);
+    const missingC = i => stats(i).pend && num(eff(i, 't')) === null;
     const finalOf = i => {
+      if (missingC(i)) return '';
       const v = CRIT.map(([k]) => num(eff(i, k))).filter(x => x !== null);
       return v.length ? String(half(avg(v))) : '';
     };
@@ -243,7 +250,7 @@
     function drawCur() {
       const x = S.log[S.cur], box = q('cur');
       const who = idxs.filter(named);
-      if (!x) { box.innerHTML = `<p class="oe-hint">${o.teacher ? 'Type the names (up to 6), then press <b>🟠</b> <b>🟣</b> or <b>❓</b>. Mark ✓ or ✗ for each pupil who answers; after a purple ✓ press 💬 if the pupil expands and argues, and add the marks if you want (double click = 10). You can ask the same question to a second pupil.' : 'Premi <b>🟠</b> <b>🟣</b> oppure <b>❓</b>. Rispondi a voce, poi segna ✓ o ✗. Dopo un ✓ viola premi 💬 se hai ampliato e argomentato (non hai solo risposto) e, se vuoi, scrivi i tuoi voti (doppio clic = 10). Se rispondi prima in italiano e poi traduci, premi 🇮🇹.'}</p>`; return; }
+      if (!x) { box.innerHTML = `<p class="oe-hint">${o.teacher ? 'Type the names (up to 6), then press <b>🟠</b> <b>🟣</b> or <b>❓</b>. Mark ✓ or ✗ for each pupil who answers; after a purple ✓ choose the Content mark (C 10 / 8 / 6 / 5) and press 💬 if the pupil expands and argues. You can ask the same question to a second pupil.' : 'Premi <b>🟠</b> <b>🟣</b> oppure <b>❓</b>. Rispondi a voce, poi segna ✓ o ✗. Dopo un ✓ viola premi 💬 se hai ampliato e argomentato (non hai solo risposto) e scegli il voto di Content (C 10 / 8 / 6 / 5). Se rispondi prima in italiano e poi traduci, premi 🇮🇹.'}</p>`; return; }
       const head = x.t === 'o' ? `🟠 Conjugate <b>${esc(x.q.replace(/ \(.*/, ''))}</b> in the <b>${esc(x.q.replace(/.*\(|\)/g, ''))}</b> form`
         : x.t === 'p' ? '🟣 ' + esc(x.q) : '❓ ' + esc(x.q) + (x.opts && x.opts.length ? ` <em>(${esc(x.opts.join(' / '))})</em>` : '');
       // skip = a question nobody is asked: only while no pupil has ✓ / ✗ on it
@@ -253,7 +260,7 @@
           const r = x.r[i];
           return `<div class="oe-pr" data-i="${i}"><b>${esc(name(i))}</b>
             <button type="button" class="yn ${r.ok === 'y' ? 'on y' : ''}" data-oe-yn="y" aria-label="yes">✓</button><button type="button" class="yn ${r.ok === 'n' ? 'on n' : ''}" data-oe-yn="n" aria-label="no">✗</button>
-            ${x.t === 'p' && r.ok === 'y' ? `<button type="button" class="ex ${r.ex ? 'on' : ''}" data-oe-ex title="${o.teacher ? 'Expanded and argued the answer (not only answered)' : 'Hai ampliato e argomentato la risposta (non hai solo risposto)'}">💬</button><button type="button" class="it ${r.it ? 'on' : ''}" data-oe-it title="Ha risposto prima in italiano e poi ha tradotto">🇮🇹</button>` + PURPLE_CRIT.map(([k, n, L]) => `<label title="${n}">${L}<input type="text" inputmode="decimal" data-oe-num="${k}" value="${esc(r[k])}"></label>`).join('') : ''}
+            ${x.t === 'p' && r.ok === 'y' ? `<button type="button" class="ex ${r.ex ? 'on' : ''}" data-oe-ex title="${o.teacher ? 'Expanded and argued the answer (not only answered)' : 'Hai ampliato e argomentato la risposta (non hai solo risposto)'}">💬</button>${C_MARKS.map(([v, d]) => `<button type="button" class="cm ${r.t === v ? 'on' : ''}" data-oe-cm="${v}" title="Content ${v}: ${d}">C ${v}</button>`).join('')}<button type="button" class="it ${r.it ? 'on' : ''}" data-oe-it title="Ha risposto prima in italiano e poi ha tradotto">🇮🇹</button>` + PURPLE_CRIT.map(([k, n, L]) => `<label title="${n}">${L}<input type="text" inputmode="decimal" data-oe-num="${k}" value="${esc(r[k])}"></label>`).join('') : ''}
             ${r.ok ? `<input type="text" class="note" data-oe-c placeholder="${o.teacher ? 'comment' : 'commento'}" value="${esc(r.c)}" aria-label="comment">` : ''}</div>`;
         }).join('') : `<p class="oe-hint">${o.teacher ? 'Write the names of the pupils above.' : 'Scrivete i nomi qui sopra.'}</p>`}`;
     }
@@ -267,7 +274,7 @@
       q('sum').innerHTML = `<table><thead><tr><th>Pupil</th><th>🟠</th><th>❓</th><th>🟣</th><th title="💬 expanded and argued">💬</th>${CRIT.map(([, n]) => `<th>${n}</th>`).join('')}<th>${o.teacher ? 'Final' : 'Voto'}</th></tr></thead><tbody>
         ${used.map(i => { const st = stats(i); return `<tr data-i="${i}"><td>${esc(name(i))}</td><td>${fr(st.o)}</td><td>${fr(st.c)}</td><td>${fr(st.p)}</td><td>${st.p[0] ? `${st.ex}/${st.p[0]}` : '–'}</td>
           ${CRIT.map(([k]) => `<td><input type="text" inputmode="decimal" class="mk" data-oe-ov="${k}" value="${esc(eff(i, k))}" aria-label="${k}"></td>`).join('')}<td><b data-oe-fin>${finalOf(i) || '–'}</b></td></tr>`; }).join('')}</tbody></table>
-        <div class="oe-end"><small>${o.teacher ? 'Marks are suggested: Grammar = orange and ❓ (✓ = 10, ✗ = 5; an orange ✗ = between 5 and 6); Content = purple (✓ = 10, ✗ = 5, or your number); Fluency = purple (only answered 7, 💬 expanded 9, no answer 5, or your number). You can type over them. Final = average, to .5.' : 'I voti sono suggeriti: Grammar = arancioni e ❓ (✓ = 10, ✗ = 5; con un’arancione sbagliata tra 5 e 6); Content = viola (✓ = 10, ✗ = 5 o il tuo numero); Fluency = viola (solo risposto 7, 💬 ampliato 9, nessuna risposta 5 o il tuo numero). Puoi cambiarli. Voto = media, a .5.'}</small>${o.teacher ? '<button type="button" data-r="save">💾 Save these pupils</button>' : ''}<button type="button" data-r="new" class="ghost">${o.teacher ? 'New group' : (o.single ? 'Ricomincia' : 'Nuovo gruppo')}</button></div>`;
+        <div class="oe-end"><small>${o.teacher ? 'Marks are suggested: Grammar = orange and ❓ (✓ = 10, ✗ = 5; an orange ✗ = between 5 and 6); Content = purple (after a ✓ choose C 10 / 8 / 6 / 5 from the grid, ✗ = 5); Fluency = purple (only answered 7, 💬 expanded 9, no answer 5, or your number). You can type over them. Final = average, to .5.' : 'I voti sono suggeriti: Grammar = arancioni e ❓ (✓ = 10, ✗ = 5; con un’arancione sbagliata tra 5 e 6); Content = viola (dopo un ✓ scegli C 10 / 8 / 6 / 5 con la griglia, ✗ = 5); Fluency = viola (solo risposto 7, 💬 ampliato 9, nessuna risposta 5 o il tuo numero). Puoi cambiarli. Voto = media, a .5.'}</small>${o.teacher ? '<button type="button" data-r="save">💾 Save these pupils</button>' : ''}<button type="button" data-r="new" class="ghost">${o.teacher ? 'New group' : (o.single ? 'Ricomincia' : 'Nuovo gruppo')}</button></div>`;
     }
     const drawAll = () => { root.querySelectorAll('[data-oe-name]').forEach(inp => { if (document.activeElement !== inp) inp.value = S.names[+inp.dataset.oeName]; }); drawCur(); drawHist(); drawSum(); keep(); };
 
@@ -294,6 +301,12 @@
         const r = x.r[+yn.closest('.oe-pr').dataset.i];
         r.ok = r.ok === yn.dataset.oeYn ? '' : yn.dataset.oeYn;
         if (r.ok !== 'y') { r.t = r.f = ''; r.it = ''; r.ex = ''; }
+        return drawAll();
+      }
+      const cm = e.target.closest('[data-oe-cm]');
+      if (cm && x) {                                     // Content mark of this purple answer, from the grid
+        const r = x.r[+cm.closest('.oe-pr').dataset.i];
+        r.t = r.t === cm.dataset.oeCm ? '' : cm.dataset.oeCm;
         return drawAll();
       }
       const exb = e.target.closest('[data-oe-ex]');
@@ -326,6 +339,8 @@
     function save() {
       const ids = idxs.filter(named);
       if (!ids.length) { alert('Write the names of the pupils first.'); return; }
+      const no = ids.filter(missingC);
+      if (no.length) { alert(`Choose the Content mark (C 10 / 8 / 6 / 5) for: ${no.map(name).join(', ')}.`); return; }
       const when = new Date().toISOString();
       ids.forEach(i => {
         const st = stats(i);
