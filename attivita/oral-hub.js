@@ -19,7 +19,7 @@
   const DATE = iso => new Date(iso).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
   const source = id => (window.ORAL_SOURCES || []).find(s => s.id === id);
   const state = (id, key) => saved[`${PK}${id}:${key}`] || '0';
-  const setState = (id, key, v) => { saved[`${PK}${id}:${key}`] = v; persist(); };
+  const setState = (id, key, v) => { saved[`${PK}${id}:${key}`] = v; persist(); document.dispatchEvent(new Event('oral-state')); };   // the recording tools hide what is archived
   const recordsOf = sec => (sec.src && source(sec.src)?.records() || []).filter(r => state(sec.src, r.key) !== 'x')
     .sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const count = v => SECTIONS.reduce((n, sec) => n + recordsOf(sec).filter(r => state(sec.src, r.key) === v).length, 0);
@@ -119,7 +119,10 @@
     if (what === 'close' || what === 'go') return close();
     if (what === 'todo' || what === 'arch') { archive = what === 'arch'; return draw(); }
     if (what === 'sec') { shown = shown === +b.dataset.i ? -1 : +b.dataset.i; return draw(); }
-    if (what === 'csv') return source(b.dataset.src).csv();
+    if (what === 'csv') {                 // only what is not archived yet (not ticked as "in the register")
+      const sec = SECTIONS.find(s => s.src === b.dataset.src);
+      return source(sec.src).csv(recordsOf(sec).filter(r => state(sec.src, r.key) === '0').map(r => r.key));
+    }
     if (what === 'del') {
       const row = b.closest('.oh-rec'), id = row.dataset.src;
       const rec = source(id).records().find(r => r.key === row.dataset.key);

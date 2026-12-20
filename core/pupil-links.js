@@ -52,6 +52,14 @@ window.closeStoryRoom = () => { document.getElementById('storyRoom')?.remove(); 
       b.onclick = () => window.openStoryRoom(r.id);
       box.append(b);
     });
+    // a chapter's own games (window.BAR_GAMES, added by the game's script, e.g. dragon-game.js)
+    (window.BAR_GAMES || []).filter(g => g.chapters.includes(ch.start)).forEach(g => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'aside-btn room'; b.textContent = g.emoji; b.style.background = g.color;
+      b.dataset.tip = g.name; b.setAttribute('aria-label', g.name);
+      b.onclick = g.open;
+      box.append(b);
+    });
     box.hidden = !box.children.length;
   };
   document.addEventListener('spreadchange', paint);

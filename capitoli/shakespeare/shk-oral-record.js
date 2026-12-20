@@ -197,8 +197,8 @@
   });
 
   /* ---------- CSV for the register (Italian Excel: ";" and decimal comma) ---------- */
-  function exportCsv() {
-    const list = load().reverse();
+  function exportCsv(keys) {                         // keys = only the tests not yet in the register
+    const list = load().reverse().filter(s => !Array.isArray(keys) || keys.includes(s.id));
     const cell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
     const dec = v => String(v ?? '').replace('.', ',');
     const crit = [];
@@ -224,7 +224,7 @@
       marks: grid(s).rows.map(([k, n]) => [n, (s.rows[k] || {}).m]),
       notes: grid(s).rows.map(([k, n]) => { const r = s.rows[k] || {}; return [n, [r.ck === 'y' ? '✓' : r.ck === 'n' ? '✗' : '', (r.c || '').trim()].filter(Boolean).join(' ')]; }) })),
     remove: key => { saved[PK + key] = JSON.stringify({ del: 1 }); persist(); },
-    csv: exportCsv,
+    csv: keys => exportCsv(keys),
   });
 
   /* ---------- open / close ---------- */

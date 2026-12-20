@@ -27,7 +27,8 @@
   ];
   const gridHtml = () => `<table class="oral-grid"><thead><tr><th></th><th>Grammar <small>domande 🟠 e ❓</small></th><th>Content <small>domande 🟣</small></th><th>Fluency <small>risponde solo / amplia e argomenta</small></th></tr></thead><tbody>
     ${GRID.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table>
-    <p class="oral-it">🇮🇹 <b>Se prima risponde in italiano e poi traduce: Fluency 5 o 6.</b></p>`;
+    <p class="oral-it">🇮🇹 <b>Se prima risponde in italiano e poi traduce: Fluency 5 o 6.</b></p>
+    <p class="oral-it">⚖️ <b>Sufficienza = conosce il present simple e ha un po’ di lessico per comunicare. Se sbaglia le coniugazioni (Grammar sotto il 6), recupera solo parlando tanto e con molto lessico (Content e Fluency alti): altrimenti la prova è insufficiente.</b></p>`;
   const fillGrids = () => document.querySelectorAll('[data-oe-grid]').forEach(g => { if (!g.innerHTML.trim()) g.innerHTML = gridHtml(); });
 
   /* ---------- the questions ---------- */
@@ -352,14 +353,17 @@
       drawAll();
     }
     const DATE = iso => new Date(iso).toLocaleDateString('en-US', { day: 'numeric', month: 'short' });
+    // a pupil ticked "in the register" in the Oral tests page is archived there and leaves this list
+    const archived = s => saved[`oral-state:ps:${s.id}`] === '1';
     function renderList() {
       const box = q('list');
       if (!box) return;
+      const all = list, list_ = all.filter(s => !archived(s)), gone = all.length - list_.length;
       const fr = a => (a && a[1] ? a[0] + '/' + a[1] : '–');
-      box.innerHTML = list.length ? `<div class="oe-lt"><b>Saved pupils</b><small>${list.length} · saved in your account</small>
+      box.innerHTML = list_.length || gone ? `<div class="oe-lt"><b>Saved pupils</b><small>${list_.length} to register${gone ? ` · ${gone} in the archive (Oral tests)` : ''}</small>
         <button type="button" data-oe-x="csv">⬇ Export CSV for the register</button><button type="button" data-oe-x="del-all">🗑 Delete all</button></div>
         <table><thead><tr><th>Pupil</th><th>🟠</th><th>❓</th><th>🟣</th><th>G</th><th>C</th><th>F</th><th>Final</th><th></th></tr></thead><tbody>
-        ${list.map(s => `<tr><td>${esc(s.name)}<small>${DATE(s.date)}</small></td><td>${fr(s.orange)}</td><td>${fr(s.card)}</td><td>${fr(s.ans)}</td><td>${esc(s.m.g) || '–'}</td><td>${esc(s.m.t) || '–'}</td><td>${esc(s.m.f) || '–'}</td><td><b>${s.final || '–'}</b></td><td style="white-space:nowrap"><button type="button" data-oe-x="edit" data-id="${s.id}" aria-label="Change the name" title="Change the name">✏️</button><button type="button" data-oe-x="del" data-id="${s.id}" aria-label="Delete">🗑</button></td></tr>`).join('')}
+        ${list_.map(s => `<tr><td>${esc(s.name)}<small>${DATE(s.date)}</small></td><td>${fr(s.orange)}</td><td>${fr(s.card)}</td><td>${fr(s.ans)}</td><td>${esc(s.m.g) || '–'}</td><td>${esc(s.m.t) || '–'}</td><td>${esc(s.m.f) || '–'}</td><td><b>${s.final || '–'}</b></td><td style="white-space:nowrap"><button type="button" data-oe-x="edit" data-id="${s.id}" aria-label="Change the name" title="Change the name">✏️</button><button type="button" data-oe-x="del" data-id="${s.id}" aria-label="Delete">🗑</button></td></tr>`).join('')}
         </tbody></table>` : '';
     }
     // pupils saved before 2026-12-03 have all the comments in Grammar: the purple questions ("Where do you live?: …")
@@ -377,11 +381,11 @@
       return { g: g.join(' · '), t: t.join(' · '), f: n.f || '' };
     }
     const short = v => String(v || '').replace(/✓ answered/g, '✓').replace(/✗ no answer/g, '✗').replace(/: no answer/g, ': ✗');
-    function exportCsv() {
+    function exportCsv(keys) {                         // keys = only these pupils (the ones not yet in the register)
       const cell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
       const dec = v => String(v ?? '').replace('.', ',');
       const lines = [['Student', ...CRIT.flatMap(([, n]) => [n, `${n} - commento`])].map(cell).join(';')];
-      list.forEach(s => { const notes = oldNotes(s); lines.push([s.name, ...CRIT.flatMap(([k]) => [dec(s.m[k]), short(notes[k])])].map(cell).join(';')); });
+      list.filter(s => (keys ? keys.includes(String(s.id)) : !archived(s))).forEach(s => { const notes = oldNotes(s); lines.push([s.name, ...CRIT.flatMap(([k]) => [dec(s.m[k]), short(notes[k])])].map(cell).join(';')); });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
       a.download = `present-simple-conversation-${new Date().toISOString().slice(0, 10)}.csv`;
@@ -392,7 +396,7 @@
       const b = e.target.closest('[data-oe-x]');
       if (!b) return;
       if (b.dataset.oeX === 'csv') return exportCsv();
-      if (b.dataset.oeX === 'del-all') { if (confirm('Delete all saved pupils? Export first!')) { list.forEach(s => delOne(s.id)); store(); } return; }
+      if (b.dataset.oeX === 'del-all') { if (confirm('Delete all the pupils still to register? (the archived ones stay in the archive) Export first!')) { list.filter(s => !archived(s)).forEach(s => delOne(s.id)); store(); } return; }
       if (b.dataset.oeX === 'edit') {
         const p = list.find(s => String(s.id) === b.dataset.id);
         const n = p && prompt('Name of the pupil:', p.name)?.trim();
@@ -401,6 +405,7 @@
       }
       if (b.dataset.oeX === 'del') { delOne(b.dataset.id); store(); }
     });
+    document.addEventListener('oral-state', renderList);
     renderList();
     drawAll();
 
@@ -410,7 +415,7 @@
       records: () => load().map(s => { const n = oldNotes(s); return { key: String(s.id), date: s.date, name: s.name, final: s.final,
         marks: CRIT.map(([k, label]) => [label, s.m[k]]), notes: CRIT.map(([k, label]) => [label, short(n[k])]) }; }),
       remove: key => { delOne(key); store(); },
-      csv: () => { list = load(); exportCsv(); },
+      csv: keys => { list = load(); exportCsv(keys); },
     });
   }
 

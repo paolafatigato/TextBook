@@ -258,12 +258,12 @@
       yes: s.q.filter(x => x.m[p] === 'y').map(x => clue(x.q)[1]), no: s.q.filter(x => x.m[p] === 'n').map(x => clue(x.q)[1]) };
   });
   // a CSV file for Excel (Italian Excel: “;” between the columns, “,” for the decimals)
-  function exportCsv(list) {
+  function exportCsv(list, keys) {                  // keys = only these pupils (`session.position`), the ones not yet in the register
     const cell = v => '"' + String(v).replace(/"/g, '""') + '"';
     const num = v => String(v).replace('.', ',');
     const head = ['Date', 'Pupil', 'Must know (answered)', 'Must know (asked)', 'Details (answered)', 'Details (asked)', 'Content', 'Language', 'Fluency', 'Final mark', 'Answered', 'Didn’t know'];
     const lines = [head.map(cell).join(';')];
-    list.forEach(s => rowsOf(s).forEach(r => lines.push([DATE(s.date), r.name, r.must[0], r.must[1], r.det[0], r.det[1], num(r.c), num(r.l), num(r.f), num(r.fin), r.yes.join(' | '), r.no.join(' | ')].map(cell).join(';'))));
+    list.forEach(s => rowsOf(s).forEach((r, p) => (keys && !keys.includes(`${s.id}.${p}`)) || lines.push([DATE(s.date), r.name, r.must[0], r.must[1], r.det[0], r.det[1], num(r.c), num(r.l), num(r.f), num(r.fin), r.yes.join(' | '), r.no.join(' | ')].map(cell).join(';'))));
     const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -314,7 +314,7 @@
       const s = sessions.find(x => x.id === sid);
       if (s && s.names.every((_, p) => gone(`${sid}.${p}`))) { sessions = sessions.filter(x => x !== s); store(); }
     },
-    csv: () => exportCsv(load()),
+    csv: keys => exportCsv(load(), keys),
   });
 
   window.HT_ORAL = { open, must: MUST, details: DETAILS };

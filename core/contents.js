@@ -160,7 +160,7 @@ const CONTENTS = {
     { title: 'Reading: Coraline', color: '#c9de3c', pages: ['home-coraline'] },
     { title: "A genius's bedroom: describe your room and a character's room", color: '#c9de3c', pages: ['home-bedroom'] },
     { title: 'Describing photos: the 6-step lens (Cambridge speaking)', color: '#46d9c0', pages: [['dp-intro', 'dp-speak']] },
-    { title: 'Photos: the big picture, weather and time', color: '#46d9c0', pages: ['dp-where'] },
+    { title: 'Photos: the big picture, weather and time', color: '#46d9c0', pages: ['dp-intro:R'] },
     { title: 'There is / There are: what I can see', color: '#46d9c0', pages: ['dp-there'] },
     { title: 'Prepositions of place: where things are in a photo', color: '#46d9c0', pages: ['dp-prep'] },
     { title: 'Present continuous: what is happening in a photo', color: '#46d9c0', pages: ['dp-doing'] },
