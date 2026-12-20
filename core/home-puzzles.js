@@ -92,6 +92,13 @@ window.addEventListener('load', () => {
   flight.innerHTML = '<summary>Word Flight <small>1</small></summary><div class="topic-pages"><a href="word-flight/index.html" target="_blank" rel="noopener">🐦 Word Flight</a></div>';
   list.append(flight);
   document.addEventListener('click', e => { if (!e.target.closest('#gameList')) flight.open = false; });
+  // Place Quest (folder place-quest/): side-scrolling game about prepositions of place
+  const quest = document.createElement('details');
+  quest.className = 'game-topic';
+  quest.style.setProperty('--c', '#3e7d3c');
+  quest.innerHTML = '<summary>Place Quest <small>1</small></summary><div class="topic-pages"><a href="place-quest/index.html" target="_blank" rel="noopener">🧭 Place Quest</a></div>';
+  list.append(quest);
+  document.addEventListener('click', e => { if (!e.target.closest('#gameList')) quest.open = false; });
   list.addEventListener('toggle', e => {
     if (e.target.open) list.querySelectorAll('.game-topic').forEach(o => { if (o !== e.target) o.open = false; });
   }, true);

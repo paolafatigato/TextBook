@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f06054">
+<title>Place Quest: Free Prepositions of Place Game Online</title>
+<meta name="description" content="Walk, jump and hide in a side-scrolling adventure: stand behind the tree, crawl under the bed, hide in the wardrobe. Then remember the whole list of instructions. A free online prepositions of place game for English learners.">
+<link rel="canonical" href="https://paolafatigato.github.io/TextBook/place-quest/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="English Textbook">
+<meta property="og:title" content="Place Quest: Free Prepositions of Place Game Online">
+<meta property="og:description" content="Walk, jump and hide in a side-scrolling adventure: stand behind the tree, crawl under the bed, hide in the wardrobe. Then remember the whole list of instructions.">
+<meta property="og:url" content="https://paolafatigato.github.io/TextBook/place-quest/">
+<meta property="og:image" content="https://paolafatigato.github.io/TextBook/img/share/place-quest.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="960" height="540" aria-label="Place Quest"></canvas>
+
+  <!-- MENU -->
+  <main id="menu">
+    <h1>Place Quest</h1>
+    <p class="sub">Walk, jump and hide: <b>behind</b>, <b>under</b>, <b>on</b>, <b>in</b>, <b>next to</b>, <b>between</b>…</p>
+    <section class="col" aria-label="Levels">
+      <h2>Choose a level</h2>
+      <div id="levels"></div>
+    </section>
+    <section class="col" aria-label="Characters">
+      <h2>Choose your character</h2>
+      <div id="chars"></div>
+      <p id="menuNote"></p>
+    </section>
+    <button type="button" id="howBtn" class="chip">How to play</button>
+    <div id="how" hidden>
+      <p><b>← →</b> walk · <b>↑ ↓</b> go to the back or to the front of the scene · <b>Space</b> jump (also: hop into a barrel, a box or a wardrobe, and open a chest or a book).</p>
+      <p>In the first four levels you read <b>one instruction at a time</b>. Do it and the next one comes.</p>
+      <p>Later you find a <b>chest</b> or a <b>book</b> with a list. Read it, remember it: then it disappears and you must do everything <b>in order</b>!</p>
+    </div>
+  </main>
+
+  <div id="loading" hidden><p>Loading…</p></div>
+
+  <!-- PLAYING -->
+  <div id="hud" hidden>
+    <div id="banner">
+      <span id="count"></span>
+      <p id="instr"></p>
+      <i id="barWrap"><i id="bar"></i></i>
+    </div>
+    <div id="tools">
+      <span id="pages" hidden></span>
+      <span id="lvlName"></span>
+      <button type="button" id="peek" class="ico" hidden title="Look at the list again (it costs points)">📜</button>
+      <button type="button" id="mute" class="ico" aria-label="Sound">🔊</button>
+      <button type="button" id="menuBtn" class="ico" aria-label="Menu">☰</button>
+    </div>
+    <p id="toast"></p>
+  </div>
+
+  <div id="touch" hidden>
+    <div class="pad l"><button type="button" data-k="L" aria-label="Left">◀</button><button type="button" data-k="R" aria-label="Right">▶</button></div>
+    <div class="pad r"><button type="button" data-k="U" aria-label="Back">▲</button><button type="button" data-k="D" aria-label="Front">▼</button><button type="button" data-k="J" class="jump" aria-label="Jump">JUMP</button></div>
+  </div>
+
+  <!-- THE LIST (chest / book) -->
+  <div id="read" hidden>
+    <div class="scroll">
+      <h2 id="readTitle"></h2>
+      <ol id="readList"></ol>
+      <p id="readBody" hidden></p>
+      <p id="readHint"></p>
+      <button type="button" id="readGo" class="big"></button>
+    </div>
+  </div>
+
+  <!-- END OF A LEVEL -->
+  <div id="end" hidden>
+    <div class="scroll">
+      <h2 id="endTitle"></h2>
+      <div id="endStars"></div>
+      <p id="endStory"></p>
+      <p id="endPage" hidden></p>
+      <p id="endInfo"></p>
+      <div id="endNew" hidden></div>
+      <div class="row">
+        <button type="button" id="endMain" class="big"></button>
+        <button type="button" id="endAgain" class="chip">Play again</button>
+        <button type="button" id="endMenu" class="chip">Menu</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="scenes.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
