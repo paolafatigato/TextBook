@@ -19,7 +19,7 @@
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* ignore */ } };
   const ALL = /[?&]all\b/.test(location.search);               // ?all opens every level and character (for the teacher)
   const finished = () => Object.keys(save.stars).filter(k => save.stars[k]).length;
-  const levelOpen = id => ALL || id === 1 || !!save.stars[id - 1];
+  const levelOpen = id => { const t = window.Team && Team.levelOpen(id); return t !== null && t !== undefined ? t : (ALL || id === 1 || !!save.stars[id - 1]); };
   const charsOpen = () => ALL ? 9 : Math.min(9, 1 + finished());
 
   /* ---------- images ---------- */
@@ -297,7 +297,7 @@
       if (f === 'read') { reading = true; }
     }
     if (S.step >= S.steps.length) return finish();
-    if (S.steps[S.step].stage !== S.stage) {          // the list is done: a new chest / book appears
+    if (S.L.stages && S.steps[S.step].stage !== S.stage) {          // the list is done: a new chest / book appears
       S.stage = S.steps[S.step].stage; S.opened = false; S.mission = S.stageObjs[S.stage];
       S.objs.push(S.mission); S.objs.sort((a, b) => a.x - b.x);
       burst(S.mission.x, GY - S.mission.h, 24, '#ffd84a'); sfx.open();
@@ -326,6 +326,9 @@
       $('endInfo').textContent = !!S.L.stages
         ? `${S.mistakes} mistake${S.mistakes === 1 ? '' : 's'} · ${S.peeks} peek${S.peeks === 1 ? '' : 's'} at the list`
         : `${S.mistakes} mistake${S.mistakes === 1 ? '' : 's'}`;
+      const tc = window.Team && Team.clueFor(S.L.id), ec = $('endClue');
+      ec.hidden = !tc;
+      if (tc) ec.innerHTML = `🔎 <b>Mia left you these clues</b> · team ${tc.team.name}, PC ${tc.pc}<br>${tc.texts.map(t => `“${t}”`).join('<br>')}<br><small>Remember them! Your teammates have other clues. Now go to “Team race” in the menu and think together.</small>`;
       const nc = $('endNew');
       if (newCh >= 0) {
         nc.hidden = false;

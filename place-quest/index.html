@@ -41,6 +41,8 @@
       <p id="menuNote"></p>
     </section>
     <button type="button" id="howBtn" class="chip">How to play</button>
+    <button type="button" id="teamBtn" class="chip">👥 Team race</button>
+    <p id="teamNote"></p>
     <div id="how" hidden>
       <p><b>← →</b> walk · <b>↑ ↓</b> go to the back or to the front of the scene · <b>Space</b> jump (also: hop into a barrel, a box or a wardrobe, and open a chest or a book).</p>
       <p>In the first four levels you read <b>one instruction at a time</b>. Do it and the next one comes.</p>
@@ -91,6 +93,7 @@
       <p id="endStory"></p>
       <p id="endPage" hidden></p>
       <p id="endInfo"></p>
+      <div id="endClue" hidden></div>
       <div id="endNew" hidden></div>
       <div class="row">
         <button type="button" id="endMain" class="big"></button>
@@ -103,6 +106,8 @@
 
 <script src="data.js"></script>
 <script src="scenes.js"></script>
+<script type="module" src="online.js"></script>
+<script src="team.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
