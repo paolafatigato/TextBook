@@ -314,7 +314,7 @@
     $('readGo').textContent = 'I remember!';
     S.cardCb = null; show('read');
   }
-  // Dad is made of simple shapes, like Frank: white body, dark pencil line, a few flat colours
+  // Dad is made like Frank: ONE geometric shape with legs and eyes, plus one detail (moustache)
   function drawGuard() {
     const g = S.g; if (!g || g.alpha <= 0) return;
     const sc = S.charH / 118 * 1.0, y0 = LANE_Y[1] + 2, t = S.t;
@@ -328,33 +328,19 @@
     ctx.translate(g.x, y0); ctx.scale(g.dir * sc, sc);
     ctx.lineWidth = 4.5; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = '#2a2a2a';
     const box = (x, y, w, h, r, fill) => { ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); ctx.stroke(); };
-    // shadow
-    ctx.fillStyle = 'rgba(40,30,20,.2)'; ctx.beginPath(); ctx.ellipse(0, 2, 38, 8, 0, 0, 7); ctx.fill();
-    // legs + slippers
-    for (const [dx, ph] of [[-14, 1], [14, -1]]) { const lift = Math.max(0, sw * ph) * 8; box(dx - 7, -44 - lift, 14, 42, 6, '#fff'); box(dx - 10 + 6 * (dx > 0 ? 1 : 0), -8 - lift, 24, 12, 6, '#ef7a4b'); }
-    // arm behind
-    ctx.save(); ctx.translate(-30, -112); ctx.rotate(-sw * .35 + (wonder ? -.4 : 0)); box(-6, 0, 12, 52, 6, '#fff'); ctx.restore();
-    // body, shirt, tie
-    box(-34, -124, 68, 86, 20, '#fff');
-    ctx.fillStyle = '#9fd3d6'; ctx.beginPath(); ctx.moveTo(-34, -96); ctx.quadraticCurveTo(0, -84, 34, -96); ctx.lineTo(34, -78); ctx.quadraticCurveTo(0, -66, -34, -78); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#ef7a4b'; ctx.beginPath(); ctx.moveTo(-7, -118); ctx.lineTo(7, -118); ctx.lineTo(10, -70); ctx.lineTo(0, -60); ctx.lineTo(-10, -70); ctx.closePath(); ctx.fill(); ctx.stroke();
-    // arm in front
-    ctx.save(); ctx.translate(30, -112); ctx.rotate(sw * .35 + (wonder ? -1.1 : 0)); box(-6, 0, 12, 52, 6, '#fff'); ctx.restore();
-    // head, hair, ears, glasses, moustache
-    const hy = -158;
-    ctx.fillStyle = '#fff'; for (const ex of [-31, 31]) { ctx.beginPath(); ctx.arc(ex, hy + 4, 7, 0, 7); ctx.fill(); ctx.stroke(); }
-    ctx.beginPath(); ctx.arc(0, hy, 31, 0, 7); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#2a2a2a'; ctx.beginPath(); ctx.arc(0, hy - 2, 32, Math.PI * 1.08, Math.PI * 1.92); ctx.lineTo(0, hy - 26); ctx.closePath(); ctx.fill();
-    ctx.lineWidth = 3.5; ctx.fillStyle = 'rgba(191,224,226,.5)';
-    for (const ex of [-13, 13]) { ctx.beginPath(); ctx.arc(ex, hy + 2, 10, 0, 7); ctx.fill(); ctx.stroke(); }
-    ctx.beginPath(); ctx.moveTo(-3, hy + 2); ctx.lineTo(3, hy + 2); ctx.stroke();
-    ctx.fillStyle = '#2a2a2a'; const wide = look ? 4.6 : 3; for (const ex of [-13, 13]) { ctx.beginPath(); ctx.arc(ex + 2, hy + 2, wide, 0, 7); ctx.fill(); }
-    if (wonder || look) { ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-22, hy - 16); ctx.lineTo(-5, hy - 10); ctx.moveTo(22, hy - 16); ctx.lineTo(5, hy - 10); ctx.stroke(); }
-    ctx.fillStyle = '#2a2a2a'; ctx.beginPath(); ctx.ellipse(0, hy + 18, 17, 6, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(40,30,20,.2)'; ctx.beginPath(); ctx.ellipse(0, 2, 40, 8, 0, 0, 7); ctx.fill();
+    // like Frank: one simple shape (a tall rounded rectangle), two little legs, two eyes, and ONE detail (the moustache)
+    for (const [dx, ph] of [[-16, 1], [16, -1]]) { const lift = Math.max(0, sw * ph) * 7; box(dx - 6, -34 - lift, 12, 32, 6, '#fff'); }
+    box(-40, -150, 80, 124, 38, '#fff');
+    const ey = -102;
+    ctx.fillStyle = '#2a2a2a';
+    if (look) { ctx.fillStyle = '#fff'; for (const ex of [-16, 16]) { ctx.beginPath(); ctx.arc(ex, ey, 11, 0, 7); ctx.fill(); ctx.stroke(); } ctx.fillStyle = '#2a2a2a'; for (const ex of [-14, 18]) { ctx.beginPath(); ctx.arc(ex, ey, 4, 0, 7); ctx.fill(); } }
+    else for (const ex of [-16, 16]) { ctx.beginPath(); ctx.arc(ex, ey, wonder ? 6 : 4.5, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#2a2a2a'; ctx.beginPath(); ctx.ellipse(0, ey + 22, 20, 6.5, 0, 0, 7); ctx.fill();
     ctx.restore();
     // speech bubble
     if (wonder || look) {
-      const txt = look ? '!' : 'Hmm?', bx = g.x, by = y0 - 232 * sc + Math.sin(t * 8) * 3;
+      const txt = look ? '!' : 'Hmm?', bx = g.x, by = y0 - 176 * sc + Math.sin(t * 8) * 3;
       ctx.save(); ctx.font = '700 22px Fredoka, sans-serif'; ctx.textAlign = 'center';
       const tw = ctx.measureText(txt).width + 28;
       ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2a2a2a'; ctx.lineWidth = 3;
