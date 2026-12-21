@@ -1,5 +1,5 @@
 // Place Quest: a side-scrolling game about prepositions of place.
-// ← → walk · ↑ ↓ step to the back / to the front lane · Space jump (and: hop into a barrel, open a chest or a book)
+// ← → walk · ↑ ↓ step to the back / to the front lane · Space jump · E (or H) use: open a chest or a book, switch on a lamp, hide inside a barrel / box / wardrobe
 // Levels 1-4: one instruction at a time, the thing is marked.  Levels 5-9: a list in a chest or a book, then it disappears.
 (() => {
   'use strict';
@@ -131,26 +131,28 @@
       L, steps, stageObjs, stage: 0, noteImg, sc, layers, deco, objs, byKey, mission, frames, dark: !!L.dark, light: 0, lightOn: false, carry: false, notes: [], lamp: objs.find(o => o.def.switch) || null, charH: (f0.naturalHeight || 130) * CS,
       cam: 0, t: 0, step: 0, dwell: 0, mistakes: 0, peeks: 0, wrongT: 0, wrongRel: null, toastT: 0,
       opened: !mission, started: false, flash: 0, parts: [], hintT: 0, done: false,
+      g: L.guard ? { x: L.guard.x1 - 150, dir: -1, mode: 'walk', t: 0, next: 5, caught: false, alpha: 1 } : null,
       p: { x: L.start, h: 0, vh: 0, lane: 1, ly: LANE_Y[1], face: 1, vx: 0, t: 0, sq: 1, inside: null, on: null, under: null, grounded: true },
     };
     keys_.clear();
     show('play');
     renderHud();
     if (L.story && L.story.intro) openCard(`Level ${L.id} · ${L.title}`, L.story.intro, "Let's go!");
-    if (id === 1) toast('← → walk · ↑ ↓ go to the back or the front · Space jump', 7000);
-    if (L.stages && !(L.story && L.story.intro)) toast('Find the ' + kind() + ' and press Space next to it!', 6000);
+    if (L.guard && !(L.story && L.story.intro)) toast('Dad is at home! If he stops and says “Hmm?”, hide!', 5000);
+    if (id === 1) toast('← → walk · ↑ ↓ go to the back or the front · Space jump · E use · run + ↓ slide', 8000);
+    if (L.stages && !(L.story && L.story.intro)) toast('Find the ' + kind() + ' and press E next to it!', 6000);
   }
 
   /* ---------- input ---------- */
   const keys_ = new Set();
-  const KEYMAP = { ArrowLeft: 'L', a: 'L', A: 'L', ArrowRight: 'R', d: 'R', D: 'R', ArrowUp: 'U', w: 'U', W: 'U', ArrowDown: 'D', s: 'D', S: 'D', ' ': 'J' };
+  const KEYMAP = { ArrowLeft: 'L', a: 'L', A: 'L', ArrowRight: 'R', d: 'R', D: 'R', ArrowUp: 'U', w: 'U', W: 'U', ArrowDown: 'D', s: 'D', S: 'D', ' ': 'J', e: 'A', E: 'A', h: 'A', H: 'A' };
   addEventListener('keydown', e => {
     const k = KEYMAP[e.key];
     if (screen === 'read' && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); if (!e.repeat) closeRead(); return; }
     if (screen === 'end' && e.key === 'Enter') { e.preventDefault(); $('endMain').click(); return; }
     if (screen !== 'play' || !S) return;
     if (e.key === 'Escape') { show('menu'); buildMenu(); return; }
-    if ((e.key === 'h' || e.key === 'H' || e.key === 'p' || e.key === 'P') && S.L.stages && S.opened) { peek(); return; }
+    if ((e.key === 'p' || e.key === 'P') && S.L.stages && S.opened) { peek(); return; }
     if (!k) return;
     e.preventDefault();
     if (!keys_.has(k) && !e.repeat) press(k);
@@ -170,7 +172,12 @@
     if (screen !== 'play' || !S) return;
     const p = S.p;
     if (k === 'J') return jump();
+    if (k === 'A') return act();
     if (p.inside) return;
+    // slide: run and press ↓ together (↓ first, then a direction, also works). Standing still, ↓ still steps to the front.
+    if (k === 'D') S.dT = S.t;
+    if (k === 'D' && (keys_.has('L') || keys_.has('R'))) return slide();
+    if ((k === 'L' || k === 'R') && keys_.has('D') && S.t - (S.dT || -9) < .5) return slide(k);
     if ((k === 'U' || k === 'D') && p.grounded && p.h < 2) {
       const nl = Math.max(0, Math.min(2, p.lane + (k === 'U' ? -1 : 1)));
       if (nl !== p.lane) { p.lane = nl; sfx.pop(); }
@@ -179,20 +186,29 @@
 
   /* ---------- the world ---------- */
   const platX = (o) => [o.x - o.w / 2 + o.def.tx0 * o.w, o.x - o.w / 2 + o.def.tx1 * o.w];
+  // Space = jump, always (also from the top of a chest of drawers: a running jump reaches the wardrobe)
   function jump() {
     const p = S.p;
     if (p.inside) return leave();
-    if (!p.grounded || p.h > 2) return;
-    // "Switch on the lamp": Space next to it
-    const st = S.steps[S.step];
-    if (S.opened && st && st.p === 'use' && p.lane === 1) { const lo = S.byKey[st.o]; if (Math.abs(p.x - lo.x) < lo.w / 2 + 50) return success(); }
-    // the chest / the book
-    const m = S.mission;
-    if (m && !S.opened && Math.abs(p.x - m.x) < m.w / 2 + 50 && p.lane === 1) return openMission();
-    // hop into a barrel, a box, a wardrobe
-    if (p.lane === 1) for (const o of S.objs) if (o.def.inside && Math.abs(p.x - o.x) < o.w * .45) { p.inside = o; p.vx = 0; sfx.pop(); S.bounce = { o, t: 0 }; burst(o.x, GY - o.h * .5, 6, '#fff'); return; }
-    if (p.under) return;
+    if (!p.grounded || p.under) return;
     p.vh = JUMP_V; p.grounded = false; sfx.jump();
+  }
+  // E (or H) = use what is here: the lamp, the chest / the book, or hide inside a barrel, a box, a wardrobe
+  function act() {
+    const p = S.p;
+    if (p.inside) return leave();
+    if (!p.grounded || p.h > 2 || p.lane !== 1) return;
+    const st = S.steps[S.step];
+    if (S.opened && st && st.p === 'use') { const lo = S.byKey[st.o]; if (Math.abs(p.x - lo.x) < lo.w / 2 + 50) return success(); }
+    const m = S.mission;
+    if (m && !S.opened && Math.abs(p.x - m.x) < m.w / 2 + 50) return openMission();
+    for (const o of S.objs) if (o.def.inside && Math.abs(p.x - o.x) < o.w * .45) { p.inside = o; p.vx = 0; sfx.pop(); S.bounce = { o, t: 0 }; burst(o.x, GY - o.h * .5, 6, '#fff'); return; }
+  }
+  function slide(dirKey) {
+    const p = S.p;
+    if (!p.grounded || p.h > 2 || p.inside || p.slide > 0) return;
+    const dir = dirKey ? (dirKey === 'R' ? 1 : -1) : keys_.has('R') ? 1 : keys_.has('L') ? -1 : p.face;
+    p.face = dir; p.sdir = dir; p.slide = .6; sfx.pop(); burst(p.x, p.ly - 4, 7, '#e8d9b0');
   }
   function leave() {
     const p = S.p, o = p.inside;
@@ -205,11 +221,22 @@
     if (p.inside) {
       if (keys_.has('L') || keys_.has('R')) leave();
     } else {
-      const dir = (keys_.has('R') ? 1 : 0) - (keys_.has('L') ? 1 : 0);
-      const sp = SPEED * (p.under ? .6 : 1);
+      let dir = (keys_.has('R') ? 1 : 0) - (keys_.has('L') ? 1 : 0);
+      if (p.slide > 0) { dir = p.sdir; p.slide -= dt; }
+      const sp = p.slide > 0 ? SPEED * 1.6 : SPEED * (p.under ? .6 : 1);
       p.vx += (dir * sp - p.vx) * Math.min(1, dt * 12);
       if (dir) p.face = dir;
-      p.x = Math.max(40, Math.min(S.L.width - 40, p.x + p.vx * dt));
+      let nx = Math.max(40, Math.min(S.L.width - 40, p.x + p.vx * dt));
+      // a low gap (a bed) can only be entered with a slide: otherwise Frank stops in front of it
+      if (p.lane === 1 && p.grounded && p.h < 2 && !(p.slide > 0) && !p.under) for (const o of S.objs) {
+        const u = o.def.under; if (!u || u.clear * o.h >= S.charH + 6) continue;
+        const a = o.x - o.w / 2 + u.x0 * o.w, b = o.x - o.w / 2 + u.x1 * o.w;
+        if ((p.x < a && nx >= a) || (p.x > b && nx <= b)) {
+          nx = p.x < a ? a - 1 : b + 1; p.vx = 0;
+          if (S.t - (S.hintT || -9) > 5) { S.hintT = S.t; toast('Too low to walk! Run and press <b>↓</b> together to <b>slide</b> under it.', 3500); }
+        }
+      }
+      p.x = nx;
       p.ly += (LANE_Y[p.lane] - p.ly) * Math.min(1, dt * 14);
       // the thing you stand on: only a surface you were above a moment ago
       let sup = 0, on = null;
@@ -230,17 +257,110 @@
         const l = o.x - o.w / 2;
         if (p.x >= l + u.x0 * o.w && p.x <= l + u.x1 * o.w) { p.under = o; p.clear = u.clear * o.h; }
       }
-      const target = p.under && p.clear < S.charH + 6 ? Math.max(.4, (p.clear - 4) / S.charH) : 1;
+      let target = p.under && p.clear < S.charH + 6 ? Math.max(.4, (p.clear - 4) / S.charH) : 1;
+      if (p.slide > 0) target = Math.min(target, .55);
       p.sq += (target - p.sq) * Math.min(1, dt * 14);
       if (p.grounded && Math.abs(p.vx) > 25) p.t += dt;
     }
     S.cam += (Math.max(0, Math.min(S.L.width - W, p.x - W * .4)) - S.cam) * Math.min(1, dt * 4);
     if (S.bounce) { S.bounce.t += dt; if (S.bounce.t > .4) S.bounce = null; }
+    if (S.g) guardUpdate(dt);
     judge(dt);
     for (const q of S.parts) { q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 700 * dt; q.life -= dt; q.r += q.vr * dt; }
     S.parts = S.parts.filter(q => q.life > 0);
     if (S.flash > 0) S.flash -= dt;
     if (S.toastT > 0) { S.toastT -= dt * 1000; if (S.toastT <= 0) $('toast').classList.remove('on'); }
+  }
+
+  /* ---------- Dad: walks around; when he stops and says "Hmm?" Frank must hide. If he sees the page, he takes it ---------- */
+  const GSEE = 540;                                            // how far Dad sees
+  const hidden = () => {
+    const p = S.p;
+    if (p.inside || p.under) return true;
+    return p.lane === 0 && S.objs.some(o => !o.def.deco && !o.isMission && Math.abs(p.x - o.x) < o.w * .42 && o.h >= S.charH * .9);
+  };
+  function guardUpdate(dt) {
+    const g = S.g, G = S.L.guard, p = S.p;
+    if (g.mode === 'gone') { g.alpha = Math.max(0, g.alpha - dt * .8); return; }
+    if (S.done) return;
+    g.t += dt;
+    if (g.mode === 'walk') {
+      g.x += g.dir * 62 * dt;
+      if (g.x > G.x1) g.dir = -1; if (g.x < G.x0) g.dir = 1;
+      if (S.carry && !S.p.inside && g.t > g.next) { g.mode = 'wonder'; g.t = 0; g.dir = p.x >= g.x ? 1 : -1; sfx.pop(); toast('Dad stops: <b>“Hmm?”</b> Hide now! Go behind something, slide under it or hop inside.', 2600); }
+    } else if (g.mode === 'wonder') {
+      if (g.t > 1.7) { g.mode = 'look'; g.t = 0; }
+    } else if (g.mode === 'look') {
+      if (g.t > .9) {
+        const d = p.x - g.x, seen = Math.sign(d) === g.dir && Math.abs(d) < GSEE && !hidden();
+        if (seen) return guardCaught();
+        g.mode = 'walk'; g.t = 0; g.next = 5 + Math.random() * 3; sfx.ok();
+        toast('Dad did not see Frank. Phew!', 1800);
+      }
+    }
+  }
+  function guardCaught() {
+    const g = S.g, G = S.L.guard;
+    g.caught = true; g.mode = 'gone'; S.carry = false; S.mistakes += 2; sfx.wrong();
+    const pen = G.penalties[Math.floor(Math.random() * G.penalties.length)];
+    const add = pen.steps.map(x => ({ ...norm(x), stage: S.stage }));
+    S.steps.splice(S.step, 0, ...add);
+    S.dwell = 0; S.wrongT = 0; S.wrongRel = null;
+    renderHud(true);
+    $('readTitle').textContent = 'Dad saw the page!';
+    $('readList').hidden = false; $('readBody').hidden = false; $('readBody').textContent = pen.text;
+    $('readList').innerHTML = add.map(x => `<li>${sent(x)}${x.why ? ` <span class="why">${x.why}</span>` : ''}</li>`).join('');
+    $('readHint').textContent = 'New steps for your list, before the others. Remember them! You cannot see them again.'; $('readHint').hidden = false;
+    $('readGo').textContent = 'I remember!';
+    S.cardCb = null; show('read');
+  }
+  // Dad is made of simple shapes, like Frank: white body, dark pencil line, a few flat colours
+  function drawGuard() {
+    const g = S.g; if (!g || g.alpha <= 0) return;
+    const sc = S.charH / 118 * 1.0, y0 = LANE_Y[1] + 2, t = S.t;
+    const walking = g.mode === 'walk', sw = walking ? Math.sin(t * 7) : 0, look = g.mode === 'look', wonder = g.mode === 'wonder';
+    ctx.save(); ctx.globalAlpha = g.alpha;
+    if (wonder || look) {                                   // what Dad sees: a soft yellow cone
+      const fx = g.x + g.dir * 18, ey = y0 - 150 * sc;
+      const gr = ctx.createLinearGradient(fx, 0, fx + g.dir * GSEE, 0); gr.addColorStop(0, look ? 'rgba(255,230,90,.5)' : 'rgba(255,230,90,.25)'); gr.addColorStop(1, 'rgba(255,230,90,0)');
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(fx, ey); ctx.lineTo(fx + g.dir * GSEE, y0 - 280); ctx.lineTo(fx + g.dir * GSEE, y0 + 20); ctx.closePath(); ctx.fill();
+    }
+    ctx.translate(g.x, y0); ctx.scale(g.dir * sc, sc);
+    ctx.lineWidth = 4.5; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = '#2a2a2a';
+    const box = (x, y, w, h, r, fill) => { ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); ctx.stroke(); };
+    // shadow
+    ctx.fillStyle = 'rgba(40,30,20,.2)'; ctx.beginPath(); ctx.ellipse(0, 2, 38, 8, 0, 0, 7); ctx.fill();
+    // legs + slippers
+    for (const [dx, ph] of [[-14, 1], [14, -1]]) { const lift = Math.max(0, sw * ph) * 8; box(dx - 7, -44 - lift, 14, 42, 6, '#fff'); box(dx - 10 + 6 * (dx > 0 ? 1 : 0), -8 - lift, 24, 12, 6, '#ef7a4b'); }
+    // arm behind
+    ctx.save(); ctx.translate(-30, -112); ctx.rotate(-sw * .35 + (wonder ? -.4 : 0)); box(-6, 0, 12, 52, 6, '#fff'); ctx.restore();
+    // body, shirt, tie
+    box(-34, -124, 68, 86, 20, '#fff');
+    ctx.fillStyle = '#9fd3d6'; ctx.beginPath(); ctx.moveTo(-34, -96); ctx.quadraticCurveTo(0, -84, 34, -96); ctx.lineTo(34, -78); ctx.quadraticCurveTo(0, -66, -34, -78); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ef7a4b'; ctx.beginPath(); ctx.moveTo(-7, -118); ctx.lineTo(7, -118); ctx.lineTo(10, -70); ctx.lineTo(0, -60); ctx.lineTo(-10, -70); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // arm in front
+    ctx.save(); ctx.translate(30, -112); ctx.rotate(sw * .35 + (wonder ? -1.1 : 0)); box(-6, 0, 12, 52, 6, '#fff'); ctx.restore();
+    // head, hair, ears, glasses, moustache
+    const hy = -158;
+    ctx.fillStyle = '#fff'; for (const ex of [-31, 31]) { ctx.beginPath(); ctx.arc(ex, hy + 4, 7, 0, 7); ctx.fill(); ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(0, hy, 31, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#2a2a2a'; ctx.beginPath(); ctx.arc(0, hy - 2, 32, Math.PI * 1.08, Math.PI * 1.92); ctx.lineTo(0, hy - 26); ctx.closePath(); ctx.fill();
+    ctx.lineWidth = 3.5; ctx.fillStyle = 'rgba(191,224,226,.5)';
+    for (const ex of [-13, 13]) { ctx.beginPath(); ctx.arc(ex, hy + 2, 10, 0, 7); ctx.fill(); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(-3, hy + 2); ctx.lineTo(3, hy + 2); ctx.stroke();
+    ctx.fillStyle = '#2a2a2a'; const wide = look ? 4.6 : 3; for (const ex of [-13, 13]) { ctx.beginPath(); ctx.arc(ex + 2, hy + 2, wide, 0, 7); ctx.fill(); }
+    if (wonder || look) { ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-22, hy - 16); ctx.lineTo(-5, hy - 10); ctx.moveTo(22, hy - 16); ctx.lineTo(5, hy - 10); ctx.stroke(); }
+    ctx.fillStyle = '#2a2a2a'; ctx.beginPath(); ctx.ellipse(0, hy + 18, 17, 6, 0, 0, 7); ctx.fill();
+    ctx.restore();
+    // speech bubble
+    if (wonder || look) {
+      const txt = look ? '!' : 'Hmm?', bx = g.x, by = y0 - 232 * sc + Math.sin(t * 8) * 3;
+      ctx.save(); ctx.font = '700 22px Fredoka, sans-serif'; ctx.textAlign = 'center';
+      const tw = ctx.measureText(txt).width + 28;
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2a2a2a'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(bx - tw / 2, by - 22, tw, 34, 17); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = look ? '#e8195a' : '#2a2a2a'; ctx.fillText(txt, bx, by + 3); ctx.restore();
+    }
   }
 
   /* ---------- what is the player doing in relation to a thing? ---------- */
@@ -301,7 +421,7 @@
       S.stage = S.steps[S.step].stage; S.opened = false; S.mission = S.stageObjs[S.stage];
       S.objs.push(S.mission); S.objs.sort((a, b) => a.x - b.x);
       burst(S.mission.x, GY - S.mission.h, 24, '#ffd84a'); sfx.open();
-      toast(`A new list! Find the <b>${kind()}</b> and press Space next to it.`, 5000);
+      toast(`A new list! Find the <b>${kind()}</b> and press E next to it.`, 5000);
     }
     renderHud(true);
     if (reading) setTimeout(() => { if (S && !S.done) openCard(S.L.page.t, S.L.page.x, 'OK, I have read it!'); }, 500);
@@ -366,7 +486,7 @@
     $('readList').hidden = true; $('readBody').hidden = false; $('readBody').textContent = text;
     $('readHint').hidden = true;
     $('readGo').textContent = btn;
-    S.cardCb = S.mission && !S.opened ? () => toast('Find the ' + kind() + ' and press Space next to it!', 6000) : null;
+    S.cardCb = S.mission && !S.opened ? () => toast('Find the ' + kind() + ' and press E next to it!', 6000) : null;
     show('read');
   }
   function closeRead() { const cb = S && S.cardCb; if (S) S.cardCb = null; show('play'); renderHud(); keys_.clear(); if (cb) cb(); }
@@ -403,6 +523,8 @@
     }
   }
 
+  let grainPat = null;
+  { const gi = new Image(); gi.onload = () => { grainPat = ctx.createPattern(gi, 'repeat'); }; gi.src = GRAIN_URL; }
   function drawBack() {
     const sc = S.sc;
     const g = ctx.createLinearGradient(0, 0, 0, GY); g.addColorStop(0, sc.sky[0]); g.addColorStop(1, sc.sky[1]);
@@ -413,6 +535,7 @@
       for (; x < W; x += iw) ctx.drawImage(l.img, Math.round(x), l.y);
       if (l.y + (l.img.naturalHeight || 0) < H && l.speed === 1 && l.y > 0) { /* ground tile already reaches the bottom */ }
     }
+    if (grainPat) { ctx.globalAlpha = .22; ctx.fillStyle = grainPat; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }   // paper grain on the background only
     // the floor / ground of the world beyond the tile is always covered by the tile (tile height reaches the bottom)
   }
 
@@ -468,6 +591,7 @@
     if (backL) drawChar(p);
     if (!backL && !frontL && p.under) drawChar(p);       // crawling under: behind the bed / the table
     for (const o of S.objs) drawObj(o);
+    drawGuard();
     if (!backL && !frontL && !p.under) drawChar(p);
     if (frontL) drawChar(p);
     // the arrows that mark the target of the instruction
@@ -484,7 +608,7 @@
       const m = S.mission, near = Math.abs(p.x - m.x) < m.w / 2 + 50;
       const y = GY - m.h - 34 + Math.sin(S.t * 5) * 5;
       ctx.font = '700 20px Fredoka, sans-serif'; ctx.textAlign = 'center';
-      const txt = near ? 'Press SPACE' : '?';
+      const txt = near ? 'Press E' : '?';
       const tw = ctx.measureText(txt).width + 26;
       ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2a2a2a'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.roundRect(m.x - tw / 2, y - 20, tw, 32, 16); ctx.fill(); ctx.stroke();
@@ -495,7 +619,7 @@
     if (S.opened && stu && stu.p === 'use' && !S.done) {
       const lo = S.byKey[stu.o], near = Math.abs(p.x - lo.x) < lo.w / 2 + 50, y = GY - lo.h - 30 + Math.sin(S.t * 5) * 5;
       ctx.font = '700 20px Fredoka, sans-serif'; ctx.textAlign = 'center';
-      const txt = near ? 'Press SPACE' : '💡', tw = ctx.measureText(txt).width + 26;
+      const txt = near ? 'Press E' : '💡', tw = ctx.measureText(txt).width + 26;
       ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2a2a2a'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.roundRect(lo.x - tw / 2, y - 20, tw, 32, 16); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#f06054'; ctx.fillText(txt, lo.x, y + 3);

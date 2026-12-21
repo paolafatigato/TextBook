@@ -46,7 +46,7 @@ const OBJ = {
   hoffice:   { src: '../img/home/chair.png', h: 170, name: 'the office chair' },
   hchair:    { src: '../img/home/chair-2.png', h: 160, name: 'the chair' },
   hrock:     { src: '../img/home/rocking-chair.png', h: 150, name: 'the rocking chair' },
-  hstool:    { src: '../img/home/stool.png', h: 90, name: 'the stool', top: .94, tx0: .1, tx1: .9 },
+  hstool:    { src: '../img/place-quest/home-stool.png', h: 66, name: 'the stool', top: .94, tx0: .1, tx1: .9 },
   hside:     { src: '../img/home/side-table.png', h: 100, name: 'the side table', top: .94, tx0: 0, tx1: 1 },
   hpouf:     { src: '../img/home/pouf.png', h: 70, name: 'the pouf', top: .92, tx0: .05, tx1: .95 },
   hfloorlamp:{ src: '../img/home/floor-lamp.png', h: 250, name: 'the floor lamp', switch: true },
@@ -99,14 +99,14 @@ const LEVELS = [
       outro: 'Page 2 is safe on the stool. In the plant pot Frank finds a pink note: “Not on your phone? Wow! Page 3 is in your bedroom. It is dark there, so look for a lamp. Mia”' },
     page: { t: 'Page 2: ON', x: 'ON = on the top of something, touching it. The book is on the table. The cat is on the sofa.' },
     objs: [['hfridge', 900], ['hcooker', 1150], ['hsink', 1560], ['hdesk', 1980], ['hstool', 2350], ['hbin', 2700], ['hchair', 2200], ['hplant', 3100]],
-    deco: [['window', 640, 80], ['clock', 1560, 60], ['frame', 2650, 110], ['rug', 1980, 0]],
+    deco: [['kwindow', 620, 70], ['klamps', 1050, 0], ['kshelf', 1500, 120], ['kclock', 2000, 70], ['klamps', 2250, 0]],
     stages: [
       { mission: ['book', 480], title: 'The recipe book says…', steps: [
         { v: 'Jump', p: 'in', o: 'hbin', fx: ['find'], why: 'page 2 is in there, under the old newspapers.' },
         { v: 'Stand', p: 'between', o: 'hfridge', o2: 'hcooker', why: 'the page is wet. The cooker is hot and the fridge is cold: the middle is the best place to dry it.' },
         { v: 'Hide', p: 'behind', o: 'hsink', why: 'Mum is coming, and she throws away all the old papers.' } ] },
       { mission: ['book', 1700], title: 'Another recipe, in Mia’s handwriting…', steps: [
-        { v: 'Crawl', p: 'under', o: 'hdesk', why: 'Mum is at the door with the broom, and she cannot see Frank under the table.' },
+        { v: 'Slide', p: 'under', o: 'hdesk', why: 'Mum is at the door with the broom, and she cannot see Frank under the table.' },
         { v: 'Climb', p: 'on', o: 'hstool', fx: ['hide'], why: 'the page must stay high and dry, and Mum never looks up.' },
         { v: 'Stand', p: 'next', o: 'hplant', why: 'Mum’s next message is in the plant pot.' } ] },
     ] },
@@ -115,11 +115,11 @@ const LEVELS = [
       intro: 'It is night and the bedroom is dark. Mia hid page 3 in here, and she wants Frank to look for it without his phone torch! Frank has to find the page under the bed, switch on the lamp to read it and then hide it on the wardrobe. A book on the floor gives the plan: first Frank finds the page, then…',
       outro: 'Frank gives the milk and goes to bed with page 3 safe. In the morning there is a light under the door and a drawing of a sleeping Grandma: “Page 4 is here. Shhh! Mia”' },
     page: { t: 'Page 3: UNDER', x: 'UNDER = lower than something, with a space between. The ball is under the chair. The shoes are under the bed.' },
-    objs: [['hbed', 1050], ['hbedlamp', 1480], ['dresser', 1900], ['hwardrobe', 2200], ['hchair', 2620], ['door', 3150], ['stool', 2850]],
+    objs: [['hbed', 1050], ['hbedlamp', 1480], ['dresser', 1900], ['hwardrobe', 2150], ['hchair', 2620], ['door', 3150], ['stool', 2850]],
     deco: [['nightwindow', 640, 80], ['frame', 1700, 100], ['rug', 1050, 0], ['nightwindow', 2900, 80]],
     stages: [
       { mission: ['book', 500], title: 'The book says…', steps: [
-        { v: 'Crawl', p: 'under', o: 'hbed', fx: ['find'], why: 'Mia pushed page 3 under it.' },
+        { v: 'Slide', p: 'under', o: 'hbed', fx: ['find'], why: 'Mia pushed page 3 under it.' },
         { v: 'Switch on', p: 'use', o: 'hbedlamp', fx: ['light', 'read'], why: 'the room is dark and Frank cannot read the page.' },
         { v: 'Climb', p: 'on', o: 'hwardrobe', fx: ['hide'], why: 'Mia cannot reach the top. (Use the chest of drawers like stairs!)' } ] },
       { mission: ['book', 2400], title: 'A second book, under the pillow…', steps: [
@@ -136,7 +136,7 @@ const LEVELS = [
     deco: [['window', 680, 80], ['frame', 1500, 110], ['clock', 2100, 90], ['rug', 2000, 0]],
     stages: [
       { mission: ['book', 500], title: 'The book says…', steps: [
-        { v: 'Crawl', p: 'under', o: 'hcoffee', fx: ['find'], why: 'Mia pushed page 4 under it.' },
+        { v: 'Slide', p: 'under', o: 'hcoffee', fx: ['find'], why: 'Mia pushed page 4 under it.' },
         { v: 'Switch on', p: 'use', o: 'hfloorlamp', fx: ['light', 'read'], why: 'the letters on the page are tiny.' },
         { v: 'Stand', p: 'between', o: 'sofa', o2: 'harmchair', why: 'Grandma is there, and the page says: “Look at her blanket”.' } ] },
       { mission: ['book', 1900], title: 'A note on Grandma’s blanket…', steps: [
@@ -146,10 +146,19 @@ const LEVELS = [
     ] },
   { id: 6, title: 'The Bathroom', scene: 'bathroom', mode: 'mission', width: 3500, start: 120,
     story: {
-      intro: 'Page 5 is wet! Mia dropped it in the bath (she says it was an accident). Frank must save it, dry it and hide it. This list is longer, but every action has a reason: the reasons will help you remember.',
+      intro: 'Page 5 is wet! Mia dropped it in the bath (she says it was an accident). Frank must save it, dry it and hide it. Dad is at home too! If he stops and says “Hmm?”, hide, or he will take the page. This list is longer, but every action has a reason: the reasons will help you remember.',
       outro: 'Page 5 is dry and safe. On the mirror there is a message in soap: “Mia was here. Page 6 is in the attic!”' },
     page: { t: 'Page 5: IN FRONT OF', x: 'IN FRONT OF = at the front of something. The girl is in front of the mirror. The car is in front of the house.' },
-    objs: [['hbath', 900], ['hmirror', 1300], ['hshower', 1700], ['hside', 2050], ['htoilet', 2400], ['hsink', 2800], ['hplant', 3200], ['hstool', 1050]],
+    objs: [['hbath', 900], ['hmirror', 1300], ['hshower', 1700], ['hside', 2050], ['htoilet', 2400], ['hbookcase', 2800], ['hplant', 3200], ['hstool', 1050]],
+    guard: { who: 'dad', x0: 1500, x1: 3300, penalties: [
+      { text: 'Dad: “What is this wet paper? Homework in the bathroom? I will put it on the bookcase to dry!” He takes the page and puts it on a shelf.', steps: [
+        { v: 'Stand', p: 'next', o: 'hbookcase', why: 'Dad put the page on one of its shelves.' },
+        { v: 'Climb', p: 'on', o: 'hside', why: 'it is the only high thing near the bookcase.' },
+        { v: 'Stand', p: 'front', o: 'hbookcase', fx: ['find'], why: 'Frank takes the page back, quietly.' } ] },
+      { text: 'Dad: “A paper in the bath? It is a pirate map! The treasure is hidden in this bathroom…” He takes the page and invents a long story.', steps: [
+        { v: 'Stand', p: 'front', o: 'hmirror', why: 'the story says: “the treasure waves at you in the mirror”.' },
+        { v: 'Hide', p: 'behind', o: 'hshower', why: '“…then it runs away behind the waterfall!”' },
+        { v: 'Climb', p: 'on', o: 'hstool', fx: ['find'], why: '“…and it falls asleep on the highest stool.” Frank takes the page back.' } ] } ] },
     deco: [['window', 700, 80], ['clock', 1300, 40], ['frame', 2000, 110], ['rug', 2400, 0]],
     stages: [
       { mission: ['book', 480], title: 'The book says…', steps: [
@@ -176,20 +185,29 @@ const LEVELS = [
         { v: 'Stand', p: 'between', o: 'barrel', o2: 'crate', why: 'the map has a big X right in the middle.' },
         { v: 'Climb', p: 'on', o: 'table', why: 'the map says: “Look from above”.' } ] },
       { mission: ['chest', 2450], title: 'A second chest, with a key inside…', steps: [
-        { v: 'Crawl', p: 'under', o: 'bed', why: 'the key of the next door fell there.' },
+        { v: 'Slide', p: 'under', o: 'bed', why: 'the key of the next door fell there.' },
         { v: 'Hide', p: 'behind', o: 'chair', fx: ['hide'], why: 'a mouse is running in the attic and Frank wants the page to be safe.' },
         { v: 'Stand', p: 'next', o: 'wardrobe', why: 'the door of the secret room is on its side.' } ] },
     ] },
   { id: 8, title: 'The Study', scene: 'study', mode: 'mission', width: 3900, start: 120,
     story: {
-      intro: 'Mia hid page 7 in the study, between the old books. This list is long, so the book gives a reason for every action. Understand the story and you will not forget it!',
+      intro: 'Mia hid page 7 in the study, between the old books. Dad is working here: if he stops and says “Hmm?”, hide or he will take the page. This list is long, so the book gives a reason for every action. Understand the story and you will not forget it!',
       outro: 'Page 7 is with the others. Only one page is missing, and the last note says: “Go home, Frank. Your room. I am waiting there. Mia”' },
     page: { t: 'Page 7: BETWEEN', x: 'BETWEEN = in the middle of two things. The cat is between the sofa and the armchair.' },
     objs: [['hbookcase', 900], ['hdesk', 1300], ['hoffice', 1700], ['hcomputer', 1300], ['hfloorlamp', 2150], ['harmchair', 2550], ['hplant', 2900], ['hrock', 3250], ['hstool', 3600]],
     deco: [['window', 600, 80], ['frame', 1900, 110], ['clock', 2800, 80], ['rug', 1500, 0]],
+    guard: { who: 'dad', x0: 1500, x1: 3700, penalties: [
+      { text: 'Dad: “Homework in my study? Old books are for old people. I will put it between two books on my bookcase!”', steps: [
+        { v: 'Stand', p: 'front', o: 'hbookcase', why: 'Dad put the page between two old books.' },
+        { v: 'Climb', p: 'on', o: 'harmchair', why: 'from the armchair Frank can see the shelf.' },
+        { v: 'Stand', p: 'next', o: 'hbookcase', fx: ['find'], why: 'Frank takes the page back before Dad comes.' } ] },
+      { text: 'Dad: “This page is from a secret society! Its first rule: nobody reads it under the lamp.” He takes it and tells an endless story.', steps: [
+        { v: 'Slide', p: 'under', o: 'hdesk', why: 'the story says: “the secret society meets under the table”.' },
+        { v: 'Hide', p: 'behind', o: 'hoffice', why: '“…and its president hides behind a chair!”' },
+        { v: 'Stand', p: 'between', o: 'hplant', o2: 'hrock', fx: ['find'], why: '“…the page waits between two quiet friends.” Frank takes it back.' } ] } ] },
     stages: [
       { mission: ['book', 500], title: 'The book says…', steps: [
-        { v: 'Crawl', p: 'under', o: 'hdesk', fx: ['find'], why: 'page 7 is there, next to Dad’s old shoes.' },
+        { v: 'Slide', p: 'under', o: 'hdesk', fx: ['find'], why: 'page 7 is there, next to Dad’s old shoes.' },
         { v: 'Hide', p: 'behind', o: 'hoffice', why: 'Dad is working and he must not see the page.' },
         { v: 'Stand', p: 'front', o: 'hbookcase', why: 'the page has a title and Frank wants to find the same book.' },
         { v: 'Switch on', p: 'use', o: 'hfloorlamp', fx: ['light', 'read'], why: 'the title is written in very small letters.' } ] },
@@ -207,7 +225,7 @@ const LEVELS = [
     deco: [['window', 640, 80], ['frame', 1450, 110], ['clock', 2250, 90], ['rug', 900, 0], ['window', 3050, 80]],
     stages: [
       { mission: ['book', 500], title: 'The book says…', steps: [
-        { v: 'Crawl', p: 'under', o: 'bed2', fx: ['find'], why: 'the last page is there, with the dust.' },
+        { v: 'Slide', p: 'under', o: 'bed2', fx: ['find'], why: 'the last page is there, with the dust.' },
         { v: 'Hide', p: 'in', o: 'wardrobe', why: 'Mia is checking all the rooms and cannot see Frank.' },
         { v: 'Switch on', p: 'use', o: 'hfloorlamp', fx: ['light', 'read'], why: 'now Mia is gone and Frank can read in secret.' },
         { v: 'Stand', p: 'between', o: 'bed2', o2: 'nightstand', why: 'the page says: “Your treasure is in the middle”.' } ] },

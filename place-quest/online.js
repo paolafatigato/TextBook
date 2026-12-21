@@ -61,11 +61,17 @@ window.QuestOnline = {
     const s = await getDoc(roomRef(code));
     return s.exists() ? s.data() : null;
   },
-  watchRoom(code, cb, err) { return onSnapshot(roomRef(code), s => cb(s.exists() ? s.data() : null), err); },
-  updateRoom(code, patch) { return updateDoc(roomRef(code), { ...patch, updated: Date.now() }); },
-  setPlayer(code, id, data) { return setDoc(playerRef(code, id), data, { merge: true }); },
+  // every call waits for the anonymous sign-in: a pupil who comes back to a saved room would otherwise ask before being signed in
+  watchRoom(code, cb, err) { return this._watch(() => roomRef(code), s => cb(s.exists() ? s.data() : null), err); },
+  async updateRoom(code, patch) { await this.ready(); return updateDoc(roomRef(code), { ...patch, updated: Date.now() }); },
+  async setPlayer(code, id, data) { await this.ready(); return setDoc(playerRef(code, id), data, { merge: true }); },
   watchPlayers(code, cb, err) {
-    return onSnapshot(collection(db, 'duels', code, 'players'), s => cb(s.docs.map(d => ({ id: d.id, ...d.data() }))), err);
+    return this._watch(() => collection(db, 'duels', code, 'players'), s => cb(s.docs.map(d => ({ id: d.id, ...d.data() }))), err);
+  },
+  _watch(ref, cb, err) {
+    let un = () => {}, dead = false;
+    this.ready().then(() => { if (!dead) un = onSnapshot(ref(), cb, err); }).catch(e => err && err(e));
+    return () => { dead = true; un(); };
   },
 };
 window.dispatchEvent(new Event('quest-online-ready'));
