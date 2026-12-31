@@ -26,7 +26,7 @@ const CONTENTS = {
         { title: 'Literature: Greek mythology', start: 'greek-gods', color: '#fe7366', image: 'img/hades-p34.png' },
         { title: 'Owners & animals', start: 'own-adjectives', color: '#8fb82e', image: 'img/goat-p28.png' },
         { title: 'Present Simple', start: 'ps-affirmative', color: '#c97df6', image: 'img/game-p34.png', zoom: 1.8 },
-        { title: 'Daily routine', start: 'ps-routine-pictures', color: 'var(--pal-lilac-light)' },
+        { title: 'Daily routine', start: 'ps-routine-pictures', color: 'var(--pal-lilac-light)', image: 'img/routine/breakfast.png' },
         // the history lessons that used to be at the end of Daily routine: Wulf, Aemilia, the Clash (history-chapter.css)
         { title: 'CLIL: Romans & Longobards', start: 'ps-clil-guess', color: '#4e964c', follow: 'deer-home' },   // follow: the deer in the circle follows the mouse (home-deer.js)
         { title: 'Home', start: 'home-coraline', color: '#c9de3c', image: 'img/home/sofa.png' },
@@ -39,50 +39,50 @@ const CONTENTS = {
           dy: 12,
           linkColors: { 'alice-rain': '#dfec72', 'alice-caucus': '#de3796', 'alice-society': '#de3796' },
         },
-        { title: 'Sports & Hobbies', start: 'sp-talents', color: '#f06054' },
-        { title: 'Emotions', start: 'emo-intro', color: '#de3796' },
-        { title: 'Tiny habits', start: 'hb-intro', color: '#073226' },
-        { title: 'Teach Teaching', start: 'teach-intro', color: '#2e6890' },
-        { title: 'CLIL: Witch hunt', start: 'wh-intro', color: '#67288a' },
+        { title: 'Sports & Hobbies', start: 'sp-talents', color: '#f06054', image: 'img/sports/guitar.png' },
+        { title: 'Emotions', start: 'emo-intro', color: '#de3796', image: 'img/emotions/body.png' },
+        { title: 'Tiny habits', start: 'hb-intro', color: '#073226', image: 'img/habits/friends.png' },
+        { title: 'Teach Teaching', start: 'teach-intro', color: '#2e6890', image: 'img/jobs/cards/teacher.png' },
+        { title: 'CLIL: Witch hunt', start: 'wh-intro', color: '#67288a', image: 'img/witch/herbalist.png' },
       ],
     },
     {
       title: '2nd year · Seconda media',
       chapters: [
         { title: 'Describing people', start: 'people-body', color: '#f96d5a', image: 'img/face-p40.png', zoom: 1.6 },
-        { title: 'Literature: Metaphors', start: 'meta-intro', color: '#7b3fc4', image: 'img/metaphors-p50.svg' },
+        { title: 'Literature: Metaphors', start: 'meta-intro', color: '#7b3fc4', image: 'img/metaphors/dragon-teacher.png' },
         { title: 'Personality', start: 'pers-big5', color: '#c08be8', image: 'img/big5-laila.png', zoom: 1.2 },
-        { title: 'Literature: Shakespeare', start: 'shk-meet', color: '#b23a48' },
-        { title: 'Literature: Romeo & Juliet', start: 'rj-verona', color: '#d6334f' },
+        { title: 'Literature: Shakespeare', start: 'shk-meet', color: '#b23a48', image: 'img/shakespeare/portrait.png' },
+        { title: 'Literature: Romeo & Juliet', start: 'rj-verona', color: '#d6334f', image: 'img/romeo/cover.png' },
         { title: 'Clothes & Fashion show', start: 'clothes-vocab', color: '#dc3394', image: 'img/clothes/cover-hamster.png' },
-        { title: 'Murdoku: prepositions of place', start: 'mk-intro', color: '#d6423b' },
-        { title: 'Describing photos', start: 'dp-intro', color: '#46d9c0' },
+        { title: 'Murdoku: prepositions of place', start: 'mk-intro', color: '#d6423b', image: 'img/covers/murdoku.png' },
+        { title: 'Describing photos', start: 'dp-intro', color: '#46d9c0', image: 'img/jobs/cards/photographer.png' },
         // regular verbs, was / were, did, the 11 gangs of irregular verbs (the old "Paradigms" chapter is inside it) and a final story (past-simple-chapter.css)
-        { title: 'Past simple & Paradigms', start: 'pst-intro', color: '#f06054' },
-        { title: 'CLIL: the Haitian revolution', start: 'ht-intro', color: '#4e964c' },
+        { title: 'Past simple & Paradigms', start: 'pst-intro', color: '#f06054', image: 'img/covers/past.png' },
+        { title: 'CLIL: the Haitian revolution', start: 'ht-intro', color: '#4e964c', image: 'img/haiti/cover.png' },
         // countable / uncountable, containers, quantifiers, the seven nutrients, plates, speed dating, shopping and a debate (food-chapter.css, food.js)
-        { title: 'CLIL: Food', start: 'fd-plates', color: '#a9584a' },
+        { title: 'CLIL: Food', start: 'fd-plates', color: '#a9584a', image: 'img/food/fx/jam-jar.png' },
       ],
     },
     {
       title: '3rd year · Terza media',
       chapters: [
-        { title: 'Summer holidays', start: 'summer-homework', color: '#f5a53b' },
-        { title: 'School trip', start: 'trip-intro', color: '#f06054' },
+        { title: 'Summer holidays', start: 'summer-homework', color: '#f5a53b', image: 'img/covers/summer.png' },
+        { title: 'School trip', start: 'trip-intro', color: '#f06054', image: 'img/covers/trip.png' },
         { title: 'Jobs & CVs', start: 'jobs-reading', color: '#e8820c', image: 'img/jobs/doctor.png' },
-        { title: 'Dating', start: 'dt-intro', color: '#de3796' },
-        { title: 'Healthy relationships', start: 'rl-intro', color: '#67288a' },
-        { title: 'Literature: Orwell', start: 'author-meet', color: '#262626' },
+        { title: 'Dating', start: 'dt-intro', color: '#de3796', image: 'img/dating/angy.png' },
+        { title: 'Healthy relationships', start: 'rl-intro', color: '#67288a', image: 'img/rel/cover.png' },
+        { title: 'Literature: Orwell', start: 'author-meet', color: '#262626', image: 'img/orwell/portrait.png' },
         { title: 'Future', start: 'fut-intro', color: '#8e2de2', image: 'img/future-p120.svg', glass: true },
-        { title: 'Literature: Macbeth', start: 'mb-intro', color: '#4b1d6e' },
-        { title: 'Experiences', start: 'xp-intro', key: 'present-perfect', color: '#3a7a41' },
-        { title: 'Relative clauses', start: 'rcl-intro', color: '#c97df6' },
+        { title: 'Literature: Macbeth', start: 'mb-intro', color: '#4b1d6e', image: 'img/macbeth/cast-lady-macbeth.png' },
+        { title: 'Experiences', start: 'xp-intro', key: 'present-perfect', color: '#3a7a41', image: 'img/experiences/cover-suitcase.png' },
+        { title: 'Relative clauses', start: 'rcl-intro', color: '#c97df6', image: 'img/relative/cover-chain.png' },
         // news tools (5W+H, who says what, fact / claim / opinion, headlines, pictures and posts), a newsroom, then a poet and a poem (current-events.css)
-        { title: 'Current events', start: 'ce-intro', color: '#232323' },
+        { title: 'Current events', start: 'ce-intro', color: '#232323', image: 'img/jobs/cards/journalist.png' },
         // listening, songs, feelings, memories, traditional songs, a festival, a joy song, a guessing competition, playlists (music-chapter.css, music.js, music-game.js)
-        { title: 'Music', start: 'mus-intro', color: '#dc3394' },
-        { title: 'INVALSI practice', color: '#e3b505' },
-        { title: 'Exam practice', color: '#262626' },
+        { title: 'Music', start: 'mus-intro', color: '#dc3394', image: 'img/music/playlist-headphones.png' },
+        { title: 'INVALSI practice', color: '#e3b505', image: 'img/covers/test.png' },
+        { title: 'Exam practice', color: '#262626', image: 'img/covers/exam.png' },
       ],
     },
     {
@@ -91,7 +91,7 @@ const CONTENTS = {
       gradient: true, // lilac → fuchsia → lime (book palette): heading and chapter covers
       chapters: [
         // the last pages of the pupils' book: writing challenges, one per page (writing-challenges.css)
-        { title: 'Writing challenges', start: 'wc-2', color: '#de3796' },
+        { title: 'Writing challenges', start: 'wc-2', color: '#de3796', image: 'img/covers/writing.png' },
       ],
     },
     {

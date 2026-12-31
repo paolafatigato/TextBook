@@ -532,3 +532,25 @@ textarea.fill.ac-write { width: 100%; resize: none; border: 0; outline: none; ba
 .is-axis span { display: flex; justify-content: space-between; color: var(--pal-slate); }
 .is-card .is-x { position: absolute; top: 8px; right: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--pal-lime); color: var(--pal-plum); font: 800 18px/1 'Nunito', sans-serif; cursor: pointer; }
 .is-card .is-note { margin-top: 12px; font-size: 13px; color: var(--pal-slate); }
+
+/* ---- pencil drawings (2026-12-31): a little air inside the frames ---- */
+.ac-draw img:is([src$="dodo.png"], [src$="turtle.png"], [src$="crown.png"], [src$="tea.png"]) { box-sizing: border-box; padding: 9%; }
+.ac-draw img:is([src$="tears.png"], [src$="vic-dunce.png"], [src$="vic-rich-poor.png"], [src$="vic-class.png"]) { box-sizing: border-box; padding: 3%; }
+.ac-draw img[src$="tears.png"] { mix-blend-mode: multiply; padding: 7%; }
+.ac-draw img[src$="marx.png"] { box-sizing: border-box; padding-top: 6%; object-position: 50% 100%; }
+.ac-draw img[src$="side-stretch.png"] { box-sizing: border-box; padding: 6% 4% 2%; object-position: 50% 100%; transform: scaleX(-1); /* right arm up, she leans to her left, like steps 2 and 3 */ }
+.ac-draw img[src$="vic-rich-poor.png"] { padding: .6cqw .4cqw .2cqw; }
+/* the drawings come out of their frames at the top and on one side; only the bottom edge cuts them */
+.ac-draw:has(img:is([src$="rabbit.png"], [src$="turtle.png"], [src$="crown.png"], [src$="tea.png"], [src$="tears.png"], [src$="side-stretch.png"], [src$="marx.png"], [src$="vic-rich-poor.png"], [src$="vic-class.png"], [src$="vic-dunce.png"])) { overflow: visible; clip-path: inset(-30cqw -30cqw 0 -30cqw round 0 0 1.4cqw 1.4cqw); z-index: 3; }
+.ac-draw img:is([src$="rabbit.png"], [src$="turtle.png"], [src$="crown.png"], [src$="tea.png"], [src$="tears.png"], [src$="side-stretch.png"], [src$="marx.png"], [src$="vic-rich-poor.png"], [src$="vic-class.png"], [src$="vic-dunce.png"]) { inset: auto; bottom: 0; left: var(--pl, -8%); width: var(--pw, 116%); height: var(--ph, 116%); max-width: none; padding: 0; object-position: 50% 100%; }
+.ac-draw img[src$="rabbit.png"] { --pl: -16%; --pw: 120%; --ph: 122%; }
+.ac-draw img[src$="turtle.png"] { --pl: -6%; --pw: 117%; bottom: 7%; }
+.ac-draw img[src$="crown.png"] { --pl: -15%; --pw: 120%; --ph: 106%; bottom: 3%; }
+.ac-draw img[src$="tea.png"] { --pl: -5%; --pw: 114%; --ph: 104%; bottom: 5%; }
+.ac-draw.blob:has(img[src$="tears.png"]) { clip-path: none; }
+.ac-draw img[src$="tears.png"] { --pl: -13%; --pw: 122%; --ph: 114%; bottom: 4%; mix-blend-mode: normal; }
+.ac-draw img[src$="side-stretch.png"] { --pl: -7%; --pw: 114%; --ph: 111%; }
+.ac-draw img[src$="marx.png"] { --pl: -14%; --pw: 118%; --ph: 117%; }
+.ac-draw img[src$="vic-rich-poor.png"] { --pl: 0%; --pw: 100%; --ph: 113%; }
+.ac-draw img[src$="vic-class.png"] { --pl: -13%; --pw: 114%; --ph: 106%; }
+.ac-draw img[src$="vic-dunce.png"] { --pl: -12%; --pw: 128%; --ph: 127%; }

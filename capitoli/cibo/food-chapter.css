@@ -590,3 +590,9 @@ textarea.fill.fd-ta.sm { min-height: 10cqw; font-size: 1.8cqw; }
   .fd-cart { display: none !important; }
   .fd-cart-print { display: block; position: absolute; left: calc(var(--x) * 1cqw); top: calc(var(--y) * 1cqw); width: calc(var(--w) * 1cqw); }
 }
+
+/* the ingredients in pencil (img/food/fx/*.png): the whole drawing inside the coloured shape */
+.fd-fx .sh img[src$=".png"]:not([src*="hero-"]) { box-sizing: border-box; padding: 13%; object-fit: contain; }
+/* the drawings are bigger than their discs: they come out at the top and on the left */
+.fd-fx .sh:has(img[src$=".png"]:not([src*="hero-"])) { overflow: visible; }
+.fd-fx .sh img[src$=".png"]:not([src*="hero-"]) { position: absolute; left: -15%; top: -11%; width: 116%; height: 112%; max-width: none; padding: 0; }

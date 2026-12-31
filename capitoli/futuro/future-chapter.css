@@ -353,3 +353,13 @@ glass-orb.flat canvas { background: radial-gradient(circle at 34% 28%, #fff 0 6%
 .fu.fu .cz-opts .opt button.on { background: var(--fu-c); }
 .cz-opts .opt.ok { box-shadow: 0 0 0 .2cqw #43a047; }
 .cz-opts .opt.no { box-shadow: 0 0 0 .2cqw #e53935; }
+
+/* ---- pencil drawings (img/future): they come out of the frame at the top and on one side, never at the bottom ---- */
+.fu-fr img[src*="img/future/"] { inset: auto; left: var(--l, 0); bottom: var(--b, 0); width: var(--wd, 100%); height: auto; max-width: none; border-radius: 0; z-index: 1; }
+.fu-fr img[src$="/will-oracle.png"] { --l: 6cqw; --b: 0; --wd: 28.5cqw; }
+.fu-fr img[src$="/going-to-plan.png"] { --l: 9cqw; --b: 0; --wd: 48cqw; }
+.fu-fr img[src$="/diary-person.png"] { --l: 11cqw; --b: 0; --wd: 45cqw; }
+/* in the round frames the bottom follows the circle (--cx, --cy: centre of the frame seen from the drawing) */
+.fu-fr.circ img[src*="img/future/"] { bottom: auto; top: var(--t); --m: linear-gradient(#000 var(--cy), transparent 0), radial-gradient(circle 10.7cqw at var(--cx) var(--cy), #000 98.5%, transparent); -webkit-mask: var(--m); mask: var(--m); }
+.fu-fr img[src$="/mabel.png"] { --l: 2.6cqw; --t: -2.2cqw; --wd: 16.2cqw; --cx: 8.1cqw; --cy: 12.9cqw; }
+.fu-fr img[src$="/cover-you-in-2040.png"] { --l: -2.6cqw; --t: -1.8cqw; --wd: 22cqw; --cx: 13.3cqw; --cy: 12.5cqw; }

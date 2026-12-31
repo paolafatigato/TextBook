@@ -314,3 +314,15 @@ textarea.fill.hb-ta.sm { min-height: 10cqw; font-size: 1.8cqw; }
 .hb-steps.two li::before { width: 5.2cqw; height: 5.2cqw; font-size: 2.8cqw; }
 .hb-steps.two b { font-size: 1.85cqw; }
 .hb-steps.two small { font-size: 1.05cqw; padding: .45cqw .9cqw; }
+
+/* ---- pencil drawings (all the img/habits pictures but the cover): they come out of the frame at the top and on one side, never at the bottom ---- */
+.hb-fr:has(img:not([src$="/cover-desk.png"])) { overflow: visible; }
+.hb-fr img[src*="img/habits/"]:not([src$="/cover-desk.png"]) { inset: auto; left: var(--l, 0); bottom: var(--b, 0); width: var(--wd, 100%); height: auto; max-width: none; }
+.hb-fr img[src$="/loop-phone.png"] { --l: -2.4cqw; --wd: 21.5cqw; }
+.hb-fr img[src$="/flames.png"] { --l: -3.2cqw; --wd: 23.5cqw; }
+.hb-fr img[src$="/friends.png"] { --l: 22cqw; --b: .4cqw; --wd: 28cqw; }
+.hb-fr img[src$="/talk.png"] { --l: -5.4cqw; --wd: 29cqw; }
+/* in the round frames the bottom follows the circle (--cx, --cy: centre of the frame seen from the drawing) */
+.hb-fr.circ img[src*="img/habits/"] { bottom: auto; top: var(--t); --m: linear-gradient(#000 var(--cy), transparent 0), radial-gradient(circle var(--r) at var(--cx) var(--cy), #000 98.5%, transparent); -webkit-mask: var(--m); mask: var(--m); }
+.hb-fr img[src$="/identity.png"] { --l: -1.6cqw; --t: -.3cqw; --wd: 16.6cqw; --r: 8.2cqw; --cx: 9.8cqw; --cy: 8.5cqw; }
+.hb-fr img[src$="/workout.png"] { --l: 1.5cqw; --t: -2.2cqw; --wd: 23cqw; --r: 10.7cqw; --cx: 9.2cqw; --cy: 12.9cqw; }

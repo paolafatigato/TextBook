@@ -808,3 +808,8 @@ textarea.fill.em-lines { height: calc(var(--rows, 4) * 4.2cqw); padding: 0 .6cqw
 /* eyes that follow the mouse (Act it out) */
 .em-eye { transition: transform .12s ease-out; }
 @media print { .em-eye { transform: none !important; } }
+
+/* the body in pencil, the numbers on top */
+.em-figure { position: relative; }
+.em-figure img { display: block; width: 100%; height: auto; }
+.em-figure .em-body { position: absolute; inset: 0; height: 100%; }

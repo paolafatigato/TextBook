@@ -475,3 +475,20 @@ html.xp-open { overflow: hidden; }
 .xp-bets > div input.fill { width: 100%; min-width: 0; font-size: 1.55cqw; padding: .5cqw .2cqw .2cqw; border-bottom: .2cqw solid var(--xp-a); }
 .xp-bets .h { font: 800 1.1cqw/1.1 'Nunito', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--xp-a); align-items: start; }
 .xp-bets .eg { font: 600 1.45cqw/1.3 'Nunito', sans-serif; color: var(--xp-mute); font-style: italic; padding: .4cqw .8cqw; border-radius: 1cqw; background: var(--xp-soft-b); }
+
+/* ---- pencil drawings (img/experiences): they come out of the frame at the top and on one side, never at the bottom ---- */
+.xp-fr.arch:has(img[src*="img/experiences/"]) { overflow: visible; background: var(--xp-soft-a); clip-path: inset(-6cqw -5cqw 0 -5cqw); }
+.xp-fr.arch img[src*="img/experiences/"] { inset: auto; left: var(--l, -1cqw); bottom: var(--b, -3cqw); width: auto; max-width: none; height: var(--h, 17.5cqw); object-fit: contain; }
+.xp-fr.arch img[src$="/ben.png"] { --l: -2.2cqw; --h: 19cqw; --b: -4.6cqw; }
+.xp-fr.arch img[src$="/rosa.png"] { --l: -.6cqw; --h: 18cqw; --b: -4.6cqw; }
+.xp-fr.arch img[src$="/chloe.png"] { --l: -3.4cqw; --h: 12.2cqw; --b: -.6cqw; }
+.xp-fr.arch img[src$="/marcus.png"] { --l: -.2cqw; --h: 17cqw; --b: -2.6cqw; }
+.xp-fr.pol .xp-in:has(img[src*="img/experiences/"]) { overflow: visible; }
+.xp-fr.pol .xp-in img[src*="img/experiences/"] { inset: auto; left: var(--l, 6%); top: var(--t, 4%); width: var(--wd, 100%); height: auto; object-fit: contain; }
+.xp-in img[src$="/cover-suitcase.png"] { --wd: 130%; --l: -11%; --t: -3%; }
+.xp-in img[src$="/suitcase-pass.png"] { --wd: 112%; --l: -16%; --t: 4%; }
+.xp-in img[src$="/suitcase-pills.png"] { --wd: 92%; --l: 10%; --t: -9%; }
+.xp-in img[src$="/suitcase-card.png"] { --wd: 108%; --l: 2%; --t: 6%; }
+.xp-in img[src$="/suitcase-glasses.png"] { --wd: 106%; --l: -14%; --t: -5%; }
+.xp-in img[src$="/suitcase-camera.png"] { --wd: 114%; --l: -3%; --t: 12%; }
+.xp-in img[src$="/suitcase-wax.png"] { --wd: 94%; --l: 14%; --t: -7%; }

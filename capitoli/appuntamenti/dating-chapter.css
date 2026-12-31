@@ -352,3 +352,6 @@ textarea.fill.dt-ta.sm { min-height: 10cqw; font-size: 1.8cqw; }
 .jb-imp .dt-foot { color: #9a9aa6; }
 .jb-imp .pageno { color: #9a9aa6; font: 400 2.3cqw/1 'Nunito', sans-serif; }
 .page.jb-imp:not(.jb-paper) { background: #fff; }
+/* the ogre's eyes come out of the photo at the top */
+.dt-fr:has(img[src$="shrek.png"]) { overflow: visible; clip-path: inset(-20cqw -20cqw 0 -20cqw); }
+.dt-prof .ph .dt-fr img[src$="shrek.png"] { inset: auto; bottom: -8%; left: 19%; width: auto; height: 128%; max-width: none; }

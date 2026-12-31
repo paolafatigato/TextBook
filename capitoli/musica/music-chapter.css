@@ -487,3 +487,16 @@ textarea.fill.mu-ta.sm { min-height: 10cqw; font-size: 1.8cqw; }
 .mu-mp3 small { font-size: 1.8cqw; margin-top: 1.2cqw; }
 .mu-small { zoom: .86; display: grid; gap: 1.5cqw; }
 @media (prefers-reduced-motion: reduce) { .mu-mp3 svg { transition: none; } }
+
+/* ---- pencil drawings (img/music): they come out of the frame at the top and on one side, never at the bottom ---- */
+.mu-fr:has(img[src*="img/music/"]) { overflow: visible; }
+.mu-fr::after { border-radius: inherit; }
+.mu-fr img[src*="img/music/"] { inset: auto; left: var(--l, 0); bottom: var(--b, 0); width: var(--wd, 100%); height: auto; max-width: none; }
+.mu-fr img[src$="/words-band.png"] { --l: -3.6cqw; --wd: 37cqw; }
+.mu-fr img[src$="/feel-dancer.png"] { --l: -2cqw; --b: .5cqw; --wd: 20.5cqw; }
+.mu-fr img[src$="/roots-folk.png"] { --l: 2cqw; --wd: 24.5cqw; }
+.mu-fr img[src$="/joy-singer.png"] { --l: -3cqw; --wd: 30cqw; }
+.mu-fr img[src$="/playlist-headphones.png"] { --l: 1.6cqw; --b: 1cqw; --wd: 23.4cqw; }
+.mu-fr img[src$="/project-stage.png"] { --l: 12cqw; --b: .3cqw; --wd: 11.3cqw; }
+/* in the round frame the bottom follows the circle */
+.mu-fr img[src$="/mem-grandma.png"] { --l: -2.5cqw; bottom: auto; top: -2.5cqw; --wd: 29cqw; -webkit-mask: linear-gradient(#000 72%, transparent 0), radial-gradient(circle 13.2cqw at 15.7cqw 15.7cqw, #000 99%, transparent); mask: linear-gradient(#000 72%, transparent 0), radial-gradient(circle 13.2cqw at 15.7cqw 15.7cqw, #000 99%, transparent); }

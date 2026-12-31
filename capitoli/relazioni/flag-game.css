@@ -54,9 +54,9 @@ button.fg-pad:not(:disabled):active { transform: scale(.97); }
 .fg-pad.right { background: var(--flag); transform: scale(1.03); }
 .fg-pad.right > svg { color: var(--pal-white); }
 .shown .fg-pad:not(.right):has(.who button) { opacity: .8; }
-.who { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.who button { padding: 5px 12px; border: 2px solid var(--pal-plum); border-radius: 999px; background: var(--pal-white); color: var(--pal-plum); font-weight: 800; font-size: clamp(13px, 2vmin, 18px); }
-.who button.on { background: var(--pal-plum); color: var(--pal-white); }
+.fg-box .who { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.fg-box .who button { padding: 5px 12px; border: 2px solid var(--pal-plum); border-radius: 999px; background: var(--pal-white); color: var(--pal-plum); font-weight: 800; font-size: clamp(13px, 2vmin, 18px); }
+.fg-box .who button.on { background: var(--pal-plum); color: var(--pal-white); }
 .fg-count { margin: 2vmin 0; font-weight: 800; font-size: clamp(14px, 2.4vmin, 22px); }
 .fg-why { margin: 2vmin 0 0; font-size: clamp(16px, 3vmin, 30px); line-height: 1.4; }
 .fg-ask { margin: 1.4vmin 0 2vmin; font-weight: 800; color: var(--pal-plum); font-size: clamp(15px, 2.6vmin, 24px); }

@@ -235,3 +235,16 @@ textarea.fill.ce-ta.sm { min-height: 9.6cqw; } textarea.fill.ce-ta.xs { min-heig
 @media print {
   .ce.dark { background: var(--ce-ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ---- pencil drawings (img/news): paper colour behind, no stripes; the readers come out at the top, the desk on the right ---- */
+.ce-fr:has(img:is([src$="/intro-readers.png"], [src$="/minneapolis-street.png"], [src$="/toolkit.png"])) { overflow: visible; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.ce-fr:has(img:is([src$="/intro-readers.png"], [src$="/minneapolis-street.png"], [src$="/toolkit.png"]))::before { content: none; }
+.ce-fr:has(img[src$="/intro-readers.png"]), .ce-fr:has(img[src$="/toolkit.png"]) { background: var(--pal-lemon, #fff685); }
+.ce-fr:has(img[src$="/minneapolis-street.png"]) { background: linear-gradient(color-mix(in srgb, var(--pal-slate) 22%, #fff) 82%, #fff 0); }
+.ce-fr img:is([src$="/intro-readers.png"], [src$="/minneapolis-street.png"], [src$="/toolkit.png"]) { flex: none; height: auto; margin: auto 0 0 var(--l, 0); width: var(--wd, 100%); max-width: none; }
+/* the negative margin lets the horns pass the top edge without pushing the caption down */
+.ce-fr:has(img[src$="/intro-readers.png"]) { justify-content: flex-end; }
+.ce-fr img[src$="/intro-readers.png"] { --l: -1.6cqw; --wd: 84cqw; margin-top: -8cqw; }
+.ce-fr:has(img[src$="/intro-readers.png"]) figcaption { margin-top: 0; }
+.ce-fr img[src$="/minneapolis-street.png"] { --l: 13cqw; --wd: 64cqw; }
+.ce-fr img[src$="/toolkit.png"] { --l: 17.5cqw; --wd: 70cqw; }

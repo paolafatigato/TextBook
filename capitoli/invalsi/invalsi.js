@@ -4,7 +4,7 @@
 // 2. The listening player (.inv-player): the real sequence (20″ look · listen · 5″ · listen · 20″) with the browser voices.
 // 3. The train of each spread moves while you answer.
 // 4. Easter eggs: departure board, ghost station, train toot, one golden ticket on each double page.
-// The answers are saved by script.js; here only the golden tickets are kept (this browser).
+// The answers are saved by script.js, the golden tickets too (saved['inv-gold']).
 (() => {
   const spreads = [...document.querySelectorAll('.spread.inv-ch')];
   if (!spreads.length) return;
@@ -236,7 +236,7 @@
     $$('.inv .ok-row, .inv .no-row').forEach(r => r.classList.remove('ok-row', 'no-row'));
     $$('.inv-stamp').forEach(s => s.remove());
     $$('.inv-score').forEach(s => { s.textContent = ''; });
-    got.clear(); store('inv-gold', []); paintGold();
+    got.clear(); window.book.setKey('inv-gold', []); paintGold();
   }));
 
   const toast = text => {
@@ -351,7 +351,11 @@
     }
   });
 
-  const got = new Set(store('inv-gold'));
+  // the tickets found are kept with the answers, so they follow the pupil's account (core/rewards.js gives the prizes)
+  const keepGold = list => { window.book.setKey('inv-gold', list); document.dispatchEvent(new Event('goldticket')); };
+  const old = store('inv-gold'); // found before, when they were kept only in this browser
+  if (old.length) { if (!window.book.getSaved()['inv-gold']) window.book.setKey('inv-gold', old); localStorage.removeItem('inv-gold'); }
+  const got = new Set(window.book.getSaved()['inv-gold'] || []);
   const paintGold = () => {
     $$('.inv-gold').forEach(b => b.classList.toggle('got', got.has(b.dataset.gold)));
   };
@@ -365,7 +369,7 @@
     toot();
   };
   $$('.inv-gold').forEach(b => b.addEventListener('click', () => {
-    got.add(b.dataset.gold); store('inv-gold', [...got]); paintGold();
+    got.add(b.dataset.gold); keepGold([...got]); paintGold();
     const all = got.size === $$('.inv-gold').length;
     if (all) parade();
     toast(all ? `🏆 You found all ${got.size} golden tickets! Tell your teacher.` : `🎫 Golden ticket! You have ${got.size}.`);

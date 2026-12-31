@@ -269,3 +269,14 @@ textarea.fill.mb-write:focus { background-color: var(--pal-white); }
 html.mb-bewitched, html.mb-bewitched * { cursor: none !important; }
 html.mb-bewitched .an-mouse { display: none; }   /* the Animals pointer shows wherever the cursor is hidden */
 @media print { .mb-ghost-layer { display: none; } }
+
+/* ---- pencil drawings: the cover, the cast (no names: 7.47 asks for them), the coven ---- */
+.mb-draw.mb-cover { overflow: visible; }
+.mb-draw.mb-cover img { inset: auto; left: 5%; bottom: 9%; width: 101%; height: auto; }
+.mb-who { position: relative; }
+.mb-cast { position: absolute; right: 1.4cqw; bottom: 0; display: flex; align-items: flex-end; gap: .4cqw; pointer-events: none; }
+.mb-cast img { display: block; height: 11.6cqw; width: auto; }
+.mb-cast img:nth-child(2) { height: 14.6cqw; margin-left: -.4cqw; }
+.mb-cast img:nth-child(3) { height: 12.6cqw; }
+.mb-cast img:nth-child(4) { height: 13.2cqw; margin-right: -2.6cqw; }
+.mb-coven { position: absolute; left: 30cqw; bottom: 8.4cqw; width: 42cqw; height: 21.6cqw; object-fit: cover; object-position: 50% 0; border-bottom: .3cqw solid var(--mb-a); pointer-events: none; }

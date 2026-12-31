@@ -33,9 +33,14 @@ const Team = (() => {
   try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* private mode */ }
   let sim = null;                                // the teacher's simulation (robots), see simulate()
   const persist = () => { if (sim) return; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* ignore */ } };
-  const mine = () => st.rooms[st.room] || (st.rooms[st.room] = { done: {} });
+  // the levels I finished are remembered per room AND per creation time: a code that is used again later starts from zero
+  const roomKey = () => st.room + '@' + ((room && room.created) || 0);
+  const mine = () => st.rooms[roomKey()] || (st.rooms[roomKey()] = { done: {} });
 
-  let room = null, players = [], unsubs = [];
+  let room = null, players = [], rawPlayers = [], unsubs = [];
+  // old documents of an earlier room with the same code do not count: only pupils who joined after this room was made
+  const SKEW = 3600000;                          // the pupils' clocks may differ from the teacher's by minutes; a leftover of an old room is at least 12 hours older
+  const refilter = () => { players = rawPlayers.filter(p => !room || !room.created || (p.joined || 0) >= room.created - SKEW); };
   const active = () => !!st.room && !st.host;
   const hosting = () => !!st.room && st.host;
   const goal = () => (room && room.cfg && room.cfg.goal) || 3;
@@ -130,8 +135,8 @@ const Team = (() => {
       const mem = players.filter(p => p.team === t.id);
       const solved = {}, wrong = {};
       mem.forEach(p => {
-        Object.entries(p.solved || {}).forEach(([l, ts]) => { if (!solved[l] || ts < solved[l]) solved[l] = ts; });
-        Object.entries(p.wrong || {}).forEach(([l, ts]) => { if (!wrong[l] || ts > wrong[l]) wrong[l] = ts; });
+        Object.entries(p.solved || {}).forEach(([l, ts]) => { if (ts < ((room && room.startedAt) || 0) - SKEW) return; if (!solved[l] || ts < solved[l]) solved[l] = ts; });
+        Object.entries(p.wrong || {}).forEach(([l, ts]) => { if (ts < ((room && room.startedAt) || 0) - SKEW) return; if (!wrong[l] || ts > wrong[l]) wrong[l] = ts; });
       });
       const times = Object.values(solved).sort((x, y) => x - y);
       return { ...t, mem, solved, wrong, n: times.length, reach: times.length >= goal() ? times[goal() - 1] : null };
@@ -150,8 +155,8 @@ const Team = (() => {
     unsubs.forEach(u => u()); unsubs = [];
     if (!st.room) return;
     online().then(o => {
-      unsubs.push(o.watchRoom(st.room, r => { room = r; sync(); render(); }));
-      unsubs.push(o.watchPlayers(st.room, p => { players = p; sync(); render(); }));
+      unsubs.push(o.watchRoom(st.room, r => { room = r; refilter(); sync(); render(); }));
+      unsubs.push(o.watchPlayers(st.room, p => { rawPlayers = p; refilter(); sync(); render(); }));
     }).catch(() => { msg = 'No internet connection.'; render(); });
   }
   // the teacher's list says in which team I am: copy it and tell my own document (stats read team/pc from there)
@@ -232,7 +237,7 @@ const Team = (() => {
     try {
       const o = await online(), r = await o.getRoom(code);
       if (!r || r.game !== 'pq') return setup('There is no team race with this code.');
-      st = { ...st, room: code, team: '', pc: 1, host: false, name: nm }; persist(); room = r; players = [];
+      st = { ...st, room: code, team: '', pc: 1, host: false, name: nm }; persist(); room = r; players = []; rawPlayers = [];
       await send({ name: nm, joined: Date.now() });
       watch(); table();
     } catch (e) { setup('No internet connection.'); }
@@ -251,7 +256,7 @@ const Team = (() => {
       $('tmMsg').textContent = 'Making the room…';
       try {
         const o = await online(); const code = await o.createRoom(cfg);
-        st = { ...st, room: code, host: true }; persist(); room = null; players = [];
+        st = { ...st, room: code, host: true }; persist(); room = null; players = []; rawPlayers = [];
         watch(); view = 'board'; board();
       } catch (e) { $('tmMsg').textContent = 'Could not make the room. Is there internet?'; }
     };
@@ -312,7 +317,7 @@ const Team = (() => {
     const c = $('lbClear'); if (c) c.onclick = () => saveAssign({});
     root.querySelectorAll('.tm-lt').forEach(b => b.onclick = () => { const m = curMap(); if (m[b.dataset.p] === b.dataset.t) delete m[b.dataset.p]; else m[b.dataset.p] = b.dataset.t; saveAssign(m); });
   }
-  function leave() { unsubs.forEach(u => u()); unsubs = []; st.room = ''; st.host = false; st.team = ''; persist(); room = null; players = []; close(); }
+  function leave() { unsubs.forEach(u => u()); unsubs = []; st.room = ''; st.host = false; st.team = ''; persist(); room = null; players = []; rawPlayers = []; close(); }
 
   // a pupil's table: my clues, the row of places, the answer
   function table() {
@@ -395,7 +400,7 @@ const Team = (() => {
     const asg = { me: { team: 'red', pc: 1 }, 'bot-red2': { team: 'red', pc: 2 }, 'bot-blue1': { team: 'blue', pc: 1 }, 'bot-blue2': { team: 'blue', pc: 2 }, 'bot-purple1': { team: 'purple', pc: 1 }, 'bot-purple2': { team: 'purple', pc: 2 } };
     api.setRoom({ code: 'DEMO', host: 'me', game: 'pq', cfg, phase: 'play', startedAt: Date.now(), assign: asg });
     st = { room: 'DEMO', team: 'red', pc: 1, host: false, name: 'You', rooms: {} };
-    room = null; players = []; lvl = 2; msg = '';
+    room = null; players = []; rawPlayers = []; lvl = 2; msg = '';
     watch();
     api.setPlayer('DEMO', 'me', { team: 'red', pc: 1, name: 'You', joined: Date.now() });
     // the robots: every one plays the levels at its own pace; when a whole team has its clues, it thinks and answers
@@ -437,7 +442,7 @@ const Team = (() => {
       view = 'table'; table();
     } else if (a === 'exit') {
       sim.dead = true; sim.timers.forEach(clearTimeout); unsubs.forEach(u => u()); unsubs = [];
-      st = sim.saved.st; sim = null; room = null; players = []; view = 'setup';
+      st = sim.saved.st; sim = null; room = null; players = []; rawPlayers = []; view = 'setup';
       if (st.room) watch();
       close();
     }

@@ -61,7 +61,10 @@ window.book = {
     if (!same) refreshAccess(); // the server repeats the list we already have: no need to draw the home again
   },
   setUser(u) { account = u; refreshAccess(); userKnown(); },
-  setSyncState(s) { syncState = s; paintAccount(); },
+  setSyncState(s) {
+    syncState = s; paintAccount();
+    document.dispatchEvent(new CustomEvent('booksync', { detail: s })); // avatar.js: the answers have come from the cloud
+  },
   // spreads were added or removed after the start (assign-pages.js): count the pages and the chapters again
   spreadsChanged() {
     const id = spreads[current]?.dataset.id;
@@ -2039,8 +2042,10 @@ if (isPrintCopy && !isSheet) (async () => {
   });
 }
 
+// what the pupil has won stays: the avatar, its prizes and the exercises already counted (rewards.js)
+const KEEP = ['avatar', 'avatar-unlocked', 'avatar-prizes', 'ex-done'];
 document.getElementById('clearBtn').addEventListener('click', () => {
-  saved = {};
+  saved = Object.fromEntries(KEEP.filter(k => saved[k]).map(k => [k, saved[k]]));
   persist();
   inputs.forEach(inp => { inp.value = ''; inp.classList.remove('ok', 'no'); inp.closest('li')?.classList.remove('ok', 'no'); });
   matches.forEach(m => m.reset());

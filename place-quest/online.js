@@ -5,7 +5,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {
-  getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, onSnapshot,
+  getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, collection, onSnapshot,
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 const firebaseConfig = {
@@ -49,6 +49,7 @@ window.QuestOnline = {
       if (old.exists()) {
         if (Date.now() - (old.data().updated || 0) < TTL) continue;
         await deleteDoc(roomRef(code));        // an old room: it is free again
+        try { const old2 = await getDocs(collection(db, 'duels', code, 'players')); await Promise.all(old2.docs.map(d => deleteDoc(d.ref))); } catch (e) { /* the pupils of the old room: team.js ignores them anyway */ }
       }
       const now = Date.now();
       await setDoc(roomRef(code), { code, host: clientId, game: 'pq', created: now, updated: now, cfg, phase: 'wait', startedAt: 0 });

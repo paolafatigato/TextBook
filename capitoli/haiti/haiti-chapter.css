@@ -444,3 +444,20 @@
 .ht-scf .rd table { font-size: 1.5cqw; } .ht-scf .s { font-size: 1.4cqw; } .ht-scf p.small { font-size: 1.5cqw; } .ht-scf .rd h3 { font-size: 2.2cqw; }
 .ht-print .ht-tape { transform: none; margin: 0 0 2.6cqw; }
 .ht-print h2 { padding-top: .6cqw; }
+
+/* ---- pencil drawings (img/haiti): they stand on the bottom edge and come out at the top and on one side ----
+   --dh height, --dl left, both in % of the frame; --bg colour behind */
+.ht-fr:has(> img[src*="img/haiti/"]) { overflow: visible; background: var(--bg, var(--pal-pale-lime)); }
+.ht-fr > img[src*="img/haiti/"] { inset: auto auto 0 var(--dl, 0); width: auto; max-width: none; height: var(--dh, 114%); object-fit: contain; }
+.ht-fr:has(> img[src$="/cover.png"]) { --bg: var(--pal-aqua); --dl: -4%; --dh: 121%; }
+.ht-fr > img[src$="/cover.png"] { bottom: -.5cqw; filter: drop-shadow(0 0 .12cqw #fff) drop-shadow(0 0 .12cqw #fff); }
+.ht-fr:has(> img[src$="/bois-caiman.png"]) { overflow: hidden; }
+.ht-fr > img[src$="/bois-caiman.png"] { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.ht-fr:has(> img[src$="/rose.png"]) { --bg: var(--pal-salmon); --dh: 116%; --dl: -5%; }
+.ht-fr:has(> img[src$="/jean-baptiste.png"]) { --bg: var(--pal-aqua); --dh: 112%; --dl: -14%; }
+.ht-fr:has(> img[src$="/lambert.png"]) { --bg: var(--pal-lime); --dh: 115%; --dl: -7%; }
+.ht-fr:has(> img[src$="/boukman.png"]) { --bg: var(--pal-salmon); --sc: var(--pal-forest); --dh: 112%; --dl: -9%; }
+.ht-fr:has(> img[src$="/toussaint.png"]) { --bg: var(--pal-aqua); --dh: 113%; --dl: 6%; }
+.ht-fr:has(> img[src$="/sanite.png"]) { --bg: var(--pal-lime); --dh: 104%; --dl: -9%; }
+.ht-fr:has(> img[src$="/dessalines.png"]) { --bg: var(--pal-salmon); --dh: 106%; --dl: -7%; }
+.pane .ht-fr:has(> img[src*="img/haiti/"]) { margin-top: 2.6cqw; }

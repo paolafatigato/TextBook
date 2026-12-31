@@ -1,0 +1,125 @@
+/* The pupil's avatar (avatar.js): on the home header and in its pop-up */
+.av-pic { display: block; width: 100%; overflow: visible; }
+
+/* the legs hang from the edge: each one swings from its knee */
+.av-leg { animation: av-swing 1.9s ease-in-out infinite alternate; }
+.av-leg1 { animation-delay: -1.15s; animation-duration: 2.1s; }
+.av-head { animation: av-nod 4.2s ease-in-out infinite alternate; }
+@keyframes av-swing { from { transform: rotate(9deg); } to { transform: rotate(-8deg); } }
+@keyframes av-nod { from { transform: rotate(-1.6deg); } to { transform: rotate(1.8deg); } }
+@media (prefers-reduced-motion: reduce) { .av-leg, .av-head { animation: none; } }
+
+/* ---------- home ---------- */
+/* the edge of the header is at y = 262 of the drawing (-170…400): the legs below it are 34.5% of the width */
+.home-hero { position: relative; }
+.home-avatar {
+  --w: 104px;
+  position: relative; flex: 0 0 var(--w); align-self: flex-end;
+  height: 112px; margin: 0 0 -28px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2;
+}
+.home-avatar .av-pic { position: absolute; left: 0; bottom: calc(var(--w) * -.345); pointer-events: none; }
+.home-make {
+  margin-top: 14px; padding: 6px 16px; border: 2px solid #fff; border-radius: 999px; background: rgba(120,30,40,.28); color: #fff;
+  font: 800 15px 'Nunito', sans-serif; cursor: pointer;
+}
+.home-make:hover { background: rgba(120,30,40,.5); }
+.home-continue + .home-make { margin-left: 6px; }
+.home-continue[hidden] + .home-make { margin-left: 0; }
+.home-make:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.home-avatar:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 18px; }
+/* the feet hang over the search box: its text starts after them */
+.home-search input { padding-left: 128px; }
+
+/* ---------- pop-up ---------- */
+.av-panel {
+  width: min(940px, 100vw - 32px); height: min(640px, 100dvh - 32px); max-width: none; max-height: none;
+  padding: 0; border: 0; border-radius: 28px; overflow: hidden; background: #fff; color: #2b2438;
+  box-shadow: 0 24px 70px rgba(50,20,40,.4);
+}
+.av-panel[open] { display: grid; grid-template-columns: 340px 1fr; }
+.av-panel::backdrop { background: rgba(43,28,56,.55); }
+.av-stage { position: relative; background: #fff; overflow: hidden; }
+.av-ledge {
+  position: absolute; inset: 0 0 16%;
+  background:
+    radial-gradient(ellipse at 0% 0%, #9c7cf2 0%, transparent 60%),
+    radial-gradient(ellipse at 100% 100%, #ffb44c 0%, transparent 55%),
+    #fb6f68;
+}
+.av-now { position: absolute; left: 50%; bottom: 16%; width: min(300px, 48dvh); translate: -50% 0; aspect-ratio: 400 / 558; }
+.av-now .av-pic { position: absolute; left: 0; top: 0; }
+.av-side { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 26px 28px 22px; }
+.av-side h2 { margin: 0 0 14px; font: 700 28px/1.1 'Fredoka', 'Nunito', sans-serif; }
+.av-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.av-panel button { cursor: pointer; font: 800 14px 'Nunito', sans-serif; color: inherit; }
+.av-tabs button { padding: 8px 14px; border: 0; border-radius: 999px; background: #f3eef9; }
+.av-tabs button:hover { background: #e6dcf5; }
+.av-tabs button[aria-selected=true] { background: #2b2438; color: #fff; }
+.av-items { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; align-content: start; padding: 4px; outline: none; }
+.av-items button { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; height: 128px; padding: 10px 6px 8px; border: 2px solid var(--ch, #e5deec); border-radius: 16px; background: #fff; font-size: 12.5px; line-height: 1.15; }
+.av-items button[style] { border-width: 3px; }
+.av-items button:hover { background: #faf6ff; }
+.av-items button[aria-pressed=true] { border-color: var(--ch, #f05f4b); background: #fff1ed; box-shadow: 0 0 0 3px #2b2438; }
+.av-items img, .av-items svg { width: 100%; height: 78px; object-fit: contain; }
+.av-items i { display: grid; place-items: center; height: 78px; font: 400 30px 'Nunito', sans-serif; color: #776d85; }
+.av-items .locked img, .av-items .locked svg { opacity: .3; }
+.av-items .locked { border-style: dashed; color: #6b6278; }
+.av-note { min-height: 20px; margin: 8px 0; font: 700 14px 'Nunito', sans-serif; color: #a62c20; }
+.av-foot { display: flex; flex-wrap: wrap; gap: 8px; }
+.av-foot button { padding: 11px 18px; border: 2px solid #ddd6cc; border-radius: 999px; background: #fff; font-size: 15px; }
+.av-foot button:hover { background: #faf6ff; }
+.av-foot .av-dice { margin-right: auto; }
+.av-foot .av-save { border-color: #c5392c; background: #c5392c; color: #fff; }
+.av-foot .av-save:hover { background: #a62c20; }
+.av-panel button:focus-visible { outline: 3px solid #6b3fb5; outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .home-avatar { --w: 92px; height: 96px; margin-top: 34px; }
+  .home-hero { flex-wrap: nowrap; gap: 16px; padding: 24px 18px 28px; }
+  .home-search input { padding-left: 114px; }
+  .av-panel { height: calc(100dvh - 16px); width: calc(100vw - 16px); border-radius: 22px; }
+  .av-panel[open] { grid-template-columns: 1fr; grid-template-rows: 36% 1fr; }
+  .av-ledge { inset: 0 0 14%; }
+  .av-now { width: min(36vw, 16dvh); bottom: 14%; }
+  .av-side { padding: 14px 14px 12px; }
+  .av-side h2 { font-size: 22px; margin-bottom: 8px; }
+  .av-tabs { flex-wrap: nowrap; overflow-x: auto; margin-bottom: 8px; }
+  .av-tabs button { flex: 0 0 auto; }
+  .av-items { grid-template-columns: repeat(3, 1fr); }
+  .av-foot button { padding: 11px 14px; font-size: 14px; }
+}
+@media (max-width: 480px) {
+  .home-avatar { --w: 88px; height: 92px; }
+  .home-search input { padding-left: 108px; }
+}
+
+/* ---------- prizes (rewards.js) ---------- */
+.av-prize {
+  width: min(780px, 100vw - 32px); max-height: calc(100dvh - 32px); padding: 28px 30px 24px; border: 0; border-radius: 28px; overflow-y: auto;
+  color: #2b2438; text-align: center; font: 700 16px/1.35 'Nunito', sans-serif; box-shadow: 0 24px 70px rgba(50,20,40,.4);
+  background:
+    radial-gradient(ellipse at 0% 0%, #9c7cf2 0%, transparent 60%),
+    radial-gradient(ellipse at 100% 100%, #ffb44c 0%, transparent 55%),
+    #fb8a80;
+}
+.av-prize::backdrop { background: rgba(43,28,56,.55); }
+.av-prize h2 { margin: 0 0 4px; font: 700 40px/1.1 'Fredoka', 'Nunito', sans-serif; }
+.av-prize p { margin: 0 auto; max-width: 46ch; text-wrap: balance; }
+.av-prize ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 20px 0; padding: 0; list-style: none; }
+.av-prize li { width: 132px; padding: 12px 8px 10px; border: 3px solid var(--ch, transparent); border-radius: 18px; background: #fff; font-size: 13.5px; animation: av-pop .45s cubic-bezier(.2,.9,.3,1.25) backwards; animation-delay: calc(var(--i) * .12s + .15s); }
+.av-prize li svg, .av-prize li img { display: block; width: 100%; height: 96px; margin-bottom: 8px; object-fit: contain; }
+.av-prize .av-more { margin-bottom: 18px; }
+.av-prize button { margin: 0 5px; padding: 12px 22px; border: 2px solid #2b2438; border-radius: 999px; background: #fff; color: #2b2438; font: 800 15px 'Nunito', sans-serif; cursor: pointer; }
+.av-prize .av-try { background: #2b2438; color: #fff; }
+.av-prize button:hover { filter: brightness(1.12); }
+.av-prize button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@keyframes av-pop { from { opacity: 0; transform: translateY(18px) scale(.7) rotate(-5deg); } }
+.av-toast {
+  position: fixed; left: 50%; bottom: 22px; z-index: 60; max-width: calc(100vw - 32px); padding: 11px 20px; border-radius: 999px; background: #2b2438; color: #fff;
+  font: 800 15px 'Nunito', sans-serif; text-align: center; opacity: 0; transform: translate(-50%, 14px); transition: opacity .2s, transform .2s ease-out; pointer-events: none;
+}
+.av-toast.on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .av-prize li { animation: none; } .av-toast { transition: none; } }
+@media (max-width: 480px) { .av-prize { padding: 22px 16px 18px; } .av-prize h2 { font-size: 32px; }
+  .av-prize ul { gap: 8px; margin: 14px 0; } .av-prize li { width: calc((100% - 16px) / 3); padding: 8px 4px; border-radius: 14px; font-size: 12px; line-height: 1.2; } .av-prize li svg, .av-prize li img { height: 72px; margin-bottom: 5px; } }
+@media print { .av-toast { display: none; } }

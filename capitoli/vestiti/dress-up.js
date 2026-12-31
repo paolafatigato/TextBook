@@ -8,7 +8,9 @@
 (() => {
   // w = width on the model, in % of the width of the dress-up area. The drawings of the pieces done so far were drawn on the same
   // page as the model, so w = pixel width of the piece (after the 50% scale) × 91.4 / 1492 (the model picture is 1492 px high and 91.4% of the area high).
-  // The drawing of a piece is img/dress/<name>.png (the name of the word, spaces → "-"), the model is img/dress/doll.png.
+  // The drawing of a piece is img/dress/<name>.png (the name of the word, spaces → "-"), the models are img/dress/doll.png (the monkey, set 1)
+  // and img/dress/doll-goat.png (the goat, set 2): same body, same place in the picture, so the same clothes and the same w fit both.
+  // f = another file: the shoes seen as worn (no inside to see); the hangman keeps the empty ones, img/dress/<name>.png.
   // A drawing that is not there yet shows its emoji (the model: img/dress/doll.svg): add the file with that name and it appears.
   const SETS = [
     {
@@ -39,32 +41,32 @@
     {
       id: '2', // [clothes-dress2]: a fancy party
       items: [
-        { k: 'fancy jacket', w: 32, emoji: '🧥' },
-        { k: 'vest', w: 26, emoji: '🦺' },
-        { k: 'colorful coat', w: 38, emoji: '🌈' },
-        { k: 'fur coat', w: 38, emoji: '🐻' },
-        { k: 'shirt', w: 28, emoji: '👔' },
-        { k: 'dress', w: 30, emoji: '👗' },
-        { k: 'suit pants', w: 24, emoji: '👖' },
+        { k: 'fancy jacket', w: 50, emoji: '🧥' },
+        { k: 'vest', w: 19.6, emoji: '🦺' },
+        { k: 'colorful coat', w: 57.1, emoji: '🌈' },
+        { k: 'fur coat', w: 53.3, emoji: '🐻' },
+        { k: 'shirt', w: 50.2, emoji: '👔' },
+        { k: 'dress', w: 40, emoji: '👗' },
+        { k: 'suit pants', w: 22.3, emoji: '👖' },
         { k: 'bell bottoms', w: 26, emoji: '🔔' },
-        { k: 'maxi skirt', w: 28, emoji: '👘' },
-        { k: 'loafers', w: 18, emoji: '👞' },
-        { k: 'cowboy boots', w: 18, emoji: '🤠' },
-        { k: 'high heels', w: 16, emoji: '👠' },
-        { k: 'top hat', w: 20, emoji: '🎩' },
-        { k: 'tie', w: 9, emoji: '🎀' },
-        { k: 'wig', w: 22, emoji: '💇' },
-        { k: 'necklace', w: 16, emoji: '📿' },
+        { k: 'maxi skirt', w: 33.5, emoji: '👘' },
+        { k: 'loafers', w: 25.8, emoji: '👞' },
+        { k: 'cowboy boots', f: 'cowboy-boots-worn', w: 25.5, emoji: '🤠' },
+        { k: 'high heels', f: 'high-heels-worn', w: 23.7, emoji: '👠' },
+        { k: 'top hat', w: 32, emoji: '🎩' },
+        { k: 'tie', w: 5.5, emoji: '🎀' },
+        { k: 'wig', w: 41.2, emoji: '💇' },
+        { k: 'necklace', w: 11, emoji: '📿' },
         { k: 'earrings', w: 8, emoji: '💎' },
         { k: 'handbag', w: 18, emoji: '👜' },
-        { k: 'belt', w: 22, emoji: '🥋' },
-        { k: 'bracelet', w: 10, emoji: '⌚' },
+        { k: 'belt', w: 17.8, emoji: '🥋' },
+        { k: 'bracelet', w: 7, emoji: '⌚' },
       ],
     },
   ];
   const BY_KEY = {};
   SETS.forEach(set => set.items.forEach(o => { BY_KEY[o.k] = o; }));
-  const file = k => k.replace(/ /g, '-');
+  const file = k => BY_KEY[k]?.f || k.replace(/ /g, '-');
 
   const KEY = 'dress-up';
   const COLOR = /^#[0-9a-f]{6}$/i;
@@ -506,7 +508,7 @@
       .name { text-align: left; margin: 0 4mm; font-size: 13pt; }
       </style></head><body>
       <h1>My model</h1><p>${theme}</p>
-      <div class="area"><img class="doll" src="${abs('img/dress/doll.png')}" onerror="this.onerror=null;this.src='${abs('img/dress/doll.svg')}'" alt="">${pieces}</div>
+      <div class="area"><img class="doll" src="${abs(set.area.querySelector('.du-doll')?.getAttribute('src') || 'img/dress/doll.png')}" onerror="this.onerror=null;this.src='${abs('img/dress/doll.svg')}'" alt="">${pieces}</div>
       <p class="name">Name: ______________________ &nbsp; My model is wearing …</p>
       ${filters.outerHTML}</body></html>`;
     const done = () => fr.remove();

@@ -1307,3 +1307,17 @@
 .ow-map-key { margin: 0 0 1.4cqw; padding: 0; list-style: none; font-size: 1.35cqw; line-height: 1.35; }
 .ow-map-key li { padding: .35cqw 0; border-bottom: .1cqw solid #e2d5bf; }
 .ow-map-key b { margin-right: .6cqw; color: #ee6054; }
+
+/* ---- pencil drawings (2026-12-31): the pig sticks out of the seal, the eye replaces the drawn rings ---- */
+.ow-seal .pic.has-pic { inset: -6% 3% 21% 18%; overflow: visible; border-radius: 0 0 48% 48% / 0 0 62% 62%; background: none; }
+.ow-seal .pic.has-pic img[data-pic] { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: none; }
+.ow84-eye.has-pic { background: #fff; box-shadow: 0 0 0 .5cqw var(--ow-g), 0 0 4cqw rgba(74,168,236,.25); }
+.ow84-eye.has-pic::before, .ow84-eye.has-pic::after { display: none; }
+.ow84-eye.has-pic img[data-pic] { inset: 0; width: 100%; height: 100%; box-sizing: border-box; padding: 8%; object-fit: contain; border-radius: 0; }
+.am-pic.has-pic:has(img[data-pic$="af-beasts-song"]) { background: none; overflow: visible; }
+.am-pic img[data-pic$="af-beasts-song"] { object-position: 50% 100%; }
+.am-pic.has-pic:has(img[data-pic$="af-beasts-song"]) { mix-blend-mode: multiply; } /* white paper of the drawing disappears on the page */
+.ow-seal .pic.seal-in { background: none; }
+.ow-seal .pic.seal-in img { width: 100%; height: 100%; object-fit: contain; }
+.af-general { z-index: 5; height: auto; pointer-events: none; } /* Napoleon on two legs, he walks on the title */
+.am-pic img[data-pic$="af-meeting"] { object-fit: cover; object-position: 50% 100%; }

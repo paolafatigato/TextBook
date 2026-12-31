@@ -136,6 +136,7 @@ textarea.fill.rl-ta.h5 { height: 23.7cqw; }
 /* a drawing that pops out of its arch (see .rl-cut above) */
 .rl-face { position: relative; width: 29cqw; height: 29cqw; flex: none; pointer-events: none; }
 .rl-face .rl-fr { width: 100%; height: 100%; background: var(--pal-lime); }
+.rl-face.b .rl-fr { background: var(--rl-b); }
 .rl-face .rl-fr.bare::before { display: none; }
 .rl-face .rl-cut { z-index: 2; }
 .rl-mask h3 { margin: 0; font: 400 2.5cqw/1.1 'Gloock', serif; }

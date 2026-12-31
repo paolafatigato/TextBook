@@ -244,3 +244,15 @@
   .spread[data-title="Literature · Metaphors"] .mt-art:not(:has(img)) { background: none; }
   .spread[data-title="Literature · Metaphors"] .check { display: none; }
 }
+
+/* ---------- the pencil drawings: a coloured frame, the drawing sticks out of it at the top and on one side ---------- */
+.spread[data-title="Literature · Metaphors"] .mt-art.pop:has(img) { overflow: visible; background: var(--rbg); border: .2cqw solid var(--m-navy); box-shadow: .7cqw .7cqw 0 var(--rc); }
+.spread[data-title="Literature · Metaphors"] .mt-art.pop img { position: absolute; width: var(--iw, 100%); height: auto; left: var(--il, 0); right: auto; bottom: var(--ib, .4cqw); max-width: none; object-fit: contain; }
+.spread[data-title="Literature · Metaphors"] .mt-art.butterflies { --iw: 31cqw; --il: 11.6cqw; }
+.spread[data-title="Literature · Metaphors"] .mt-art.cats-dogs { --iw: 14.6cqw; --il: 5.6cqw; }
+.spread[data-title="Literature · Metaphors"] .mt-art.time-thief { --iw: 27cqw; --il: -4cqw; --ib: .6cqw; }
+.spread[data-title="Literature · Metaphors"] .mt-art.stroop { --iw: 21cqw; --il: -1.4cqw; }
+.spread[data-title="Literature · Metaphors"] .mt-art.dragon-teacher { --iw: 22cqw; --il: -1.8cqw; }
+.spread[data-title="Literature · Metaphors"] .mt-art.diving-house { --iw: 20.5cqw; --il: -2.6cqw; --ib: -.6cqw; }
+.spread[data-title="Literature · Metaphors"] .mt-art.heart-drum { --iw: 17cqw; --il: .2cqw; --ib: -.6cqw; }
+.spread[data-title="Literature · Metaphors"] .mt-art.portrait { --iw: 30cqw; --il: -2cqw; --ib: 1.4cqw; height: 25cqw; margin-top: 9cqw; border-radius: 50% 50% 2cqw 2cqw / 46% 46% 2cqw 2cqw; }

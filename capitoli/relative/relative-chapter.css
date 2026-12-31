@@ -360,3 +360,16 @@
   .rcl-wheel .lt, .rcl-wheel .core .ctl { print-color-adjust: exact; }
   .rcl-wheel .core .ctl, .rcl-wheel .tm { display: none; }
 }
+
+/* ---- pencil drawings (img/relative): they come out of the frame at the top and on one side, never at the bottom ---- */
+.rcl-fr.arch:has(img[src*="img/relative/"]) { overflow: visible; }
+.rcl-fr.arch img[src*="img/relative/"] { inset: auto; left: var(--l, 0); bottom: var(--b, 0); width: auto; max-width: none; height: var(--h, 13cqw); object-fit: contain; }
+.rcl-fr.arch img[src$="/cover-chain.png"] { --l: 1cqw; --b: 1.4cqw; --h: 48cqw; }
+.rcl-fr.rel:has(img[src*="/suspect-"]) { clip-path: inset(-4cqw -4cqw 0 -4cqw); }
+.rcl-fr.arch img[src$="/suspect-ash.png"] { --l: -2cqw; --b: -1.2cqw; --h: 11.6cqw; }
+.rcl-fr.arch img[src$="/suspect-blake.png"] { --l: -.4cqw; --b: -1.4cqw; --h: 13.2cqw; }
+.rcl-fr.arch img[src$="/suspect-dunn.png"] { --l: -1cqw; --b: -1.8cqw; --h: 13.4cqw; }
+.rcl-fr.arch img[src$="/suspect-cole.png"] { --l: .2cqw; --b: -1.8cqw; --h: 13.8cqw; }
+.rcl-fr.pol .in:has(img[src$="/whose-1.png"]) { overflow: visible; }
+.rcl-fr.pol .in img[src$="/whose-1.png"] { inset: auto; left: -1.6cqw; bottom: .2cqw; width: 23.5cqw; height: auto; }
+.rcl-fr.pol:has(img[src$="/whose-1.png"])::after { left: 30%; z-index: 0; }

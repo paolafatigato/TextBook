@@ -443,3 +443,10 @@ body.eco-print .page .psk { display: none !important; }
 .psfx-ready .psfx-bar i { background: var(--psx-purple); }
 /* 5.2: the highlighter uses the chapter lime */
 .ps-page .hl-list li.on { background: linear-gradient(transparent 22%, var(--psx-lime) 22% 82%, transparent 82%); }
+/* pencil drawings: Auggie fills the circle, the capybara on the pizza sticks out of its frame */
+.psx-photo img[src$="auggie-face.png"] { object-position: 50% 30%; }
+.psx-photo.frame.has:has(img[src$="perfect-day.png"]) { overflow: visible; background: #eadcff; }
+.psx-photo img[src$="perfect-day.png"] { inset: -14% -8% 2% -10%; width: 118%; height: 112%; object-fit: contain; }
+/* Auggie's helmet and antenna come out of the circle; only the bottom of the circle cuts him */
+.psx-photo.round.has:has(img[src$="auggie-face.png"]) { overflow: visible; clip-path: inset(-6cqw -4cqw 0 -4cqw round 0 0 9cqw 9cqw); }
+.psx-photo.round img[src$="auggie-face.png"] { inset: auto; bottom: -6%; left: -12%; width: 118%; height: 146%; max-width: none; object-fit: contain; object-position: 50% 100%; }
